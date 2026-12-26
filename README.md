@@ -15,9 +15,15 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI.
 - **Nord** : faders, réglages, scènes et Master Clock. Les barres d'une section éteinte sont grisées.
 - **Programmes** : lecture des programmes du Nord.
 - **Concert** : setlists.
-- **Écoute** : trouve la tonalité, les notes à jouer et le tempo. Peut rendre muettes les notes hors tonalité.
-- **Looper** : boucles MIDI ou audio.
+- **Écoute** : trouve la tonalité, les notes à jouer et le tempo, et règle le Nord ou le looper sur ce tempo. Peut rendre muettes les notes hors tonalité.
+- **Looper** : boucles MIDI ou audio. La vue live montre un carré par prise ; la vue détaillée donne tous les réglages.
 - **Accords** : exercices.
+
+## Le looper en live
+
+- Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
+- Pendant une prise, choisir un autre carré vide enchaîne la prise suivante.
+- Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
 
 ## À savoir
 
