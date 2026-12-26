@@ -181,7 +181,6 @@ input[type=range].sl{appearance:none;-webkit-appearance:none;background:none;mar
 }
 @media (max-width:620px){#pgrid,#pgrid.list{grid-template-columns:repeat(2,minmax(0,1fr))}.songs thead{display:none}.songs tr{display:grid;grid-template-columns:auto 1fr 1fr;border-bottom:2px solid var(--sheet);padding:8px 0}}
 #v-accords>#setup,#v-accords>#play{grid-row:2}#v-accords>#live{grid-row:3}#v-accords>#keys{grid-row:4}#v-accords>.kbwrap{grid-row:5}
-.tip{grid-column:1/-1;margin:0;color:var(--soft);max-width:80ch}
 @media (max-width:1240px){.strip b{font-size:13px}.mix{padding-left:20px}}
 /* ===== écoute ===== */
 #v-ear{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
@@ -1361,7 +1360,7 @@ const st={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('nord.'+k))??d}
 const H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const conf={ch:1,inp:'',out:'',view:'nord',sec:'org',bank:0,set:0,...st.get('cfg',{})};
 const saveConf=()=>st.set('cfg',conf);
-let names=st.get('progs',{}),learn=st.get('learn',{}),sets=st.get('sets',[]),snaps=st.get('snaps',[]),raws=st.get('raw',{}),codes=st.get('codes',{}),enc=st.get('enc',{}),lives=st.get('live',{}),pulled=null;
+let names=st.get('progs',{}),learn=st.get('learn',{}),sets=st.get('sets',[]),snaps=st.get('snaps',[]),raws=st.get('raw',{}),codes=st.get('codes',{}),lives=st.get('live',{}),pulled=null;
 
 /* ---------- paramètres ---------- */
 const P=[],byId={},byCC={},byN={};
@@ -1397,7 +1396,7 @@ add('am','fx','Ampli et égaliseur','Ampli / EQ',[2,80],'switch');add('amt','fx'
 add('co','fx','Compresseur','Compresseur',[2,96],'switch');add('cof','fx','Compresseur','Rapide',[2,97],'switch');add('coa','fx','Compresseur','Quantité',117);
 const SEC={org:{n:'Orgue',c:'var(--v)',o:'#14213d'},pia:{n:'Piano',c:'var(--s-pia)',o:'var(--s-on)'},syn:{n:'Synthé',c:'var(--s-syn)',o:'var(--s-on)'},fx:{n:'Effets',c:'var(--fx)',o:'var(--s-on)'},snap:{n:'Instantanés',c:'var(--ink)',o:'#fff'}};
 
-Object.entries({...NS4.EN,oph:['2e','3e'],ops:['Lent','Rapide'],opl:['Normal','Doux']}).forEach(([k,v])=>byId[k].en=v);
+Object.entries({...NS4.EN,ovibt:['V1','C1','V2','C2','V3','C3'],oph:['2e','3e'],ops:['Lent','Rapide'],opl:['Normal','Doux']}).forEach(([k,v])=>byId[k].en=v);
 Object.entries({orgA:'vol',orgB:'vol',piaA:'vol',piaB:'vol',synA:'vol',synB:'vol',synC:'vol',fc:'frq',fa:'att',aa:'att',fde:'dec',ad:'dec',fre:'rel',ar:'rel',vr:'vib',amf:'eqf',dt:'dly',lr:'lfo',arr:'arp'}).forEach(([k,v])=>byId[k].u=NS4.TAB[v]);
 const sign=(x,d=1)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(d).replace('.',',').replace(/,0$/,'');
 ['amb','amm','amh'].forEach(k=>byId[k].f=v=>{const q=Math.max(-15,Math.min(15,(v-64)/4)),a=Math.abs(q);return sign(Math.sign(q)*(Math.floor(a)+[0,.2,.5,.8][a%1*4]))+' dB'});byId.opf.f=v=>sign(v-64,0)+' cent';
@@ -1414,17 +1413,14 @@ const txt=p=>TX[scope(p)]?.[p.id];
 const touch=p=>{const s=scope(p);dirty.add(s+'|'+p.id);if(TX[s])delete TX[s][p.id]};
 let prog=null,live=null,bankSel=[0,0],seen={note:false,pc:false,cc:false},nr=[0,0],chSeen=0;
 
-/* Sélecteurs : le Nord numérote ses positions soit 0, 1, 2…, soit étalées sur 0-127. La première position reçue le révèle. */
-const encOf=p=>enc[p.id]||enc._;
-function fromMidi(p,v){
-  const n=p.en.length,e=v===0?null:v<8?'direct':v>=32?'scaled':v>n-1?(encOf(p)==='direct'?'direct':'scaled'):null;
-  if(e&&enc[p.id]!==e){const first=!enc._;enc[p.id]=e;if(first)enc._=e;st.set('enc',enc);if(first)setTimeout(()=>{drawSec()},0)}
-  const i=encOf(p)==='scaled'?Math.floor(v*n/128):v;
-  if(v===0||encOf(p)){(codes[p.id]??={})[i]=v;st.set('codes',codes)}
-  return i;
-}
-const toMidi=(p,i)=>codes[p.id]?.[i]??(encOf(p)==='direct'?i:encOf(p)==='scaled'?Math.round(i*127/(p.en.length-1)):null);
-for(const p of P)if(p.en&&learn[p.id]){Object.keys(learn[p.id]).map(Number).sort((a,b)=>b-a).forEach(v=>v>=0&&fromMidi(p,v));delete learn[p.id];st.set('learn',learn)}
+/* Sélecteurs : le Nord partage 0-127 en parts égales, une par position, et l'appli envoie le milieu de la part.
+   Vérifié sur un Stage 4 par ns4mcp pour l'orgue, le type de piano et le synthé. L'ordre des voix (Poly, Mono, Legato)
+   n'est pas celui des programmes enregistrés (Poly, Legato, Mono). */
+byId.vm.ord=[0,2,1];
+const fromMidi=(p,v)=>{const i=Math.floor(v*p.en.length/128);return p.ord?p.ord[i]:i};
+const toMidi=(p,i)=>Math.round(((p.ord?p.ord.indexOf(i):i)+.5)*128/p.en.length);
+/* jusqu'ici la valeur était lue dans le mauvais message et valait toujours 0 : ce qui en avait été retenu ne sert plus */
+if(!st.get('nrpn',0)){for(const p of P)if(p.n){delete codes[p.id];delete learn[p.id]}st.set('codes',codes);st.set('learn',learn);st.set('nrpn',1)}
 
 /* ---------- réglages d'un programme, lus dans la sauvegarde ---------- */
 const rd=(b,w,o)=>{let v=0;for(let k=o;k<o+w;k++)v=v*2+(b[k>>3]>>(7-(k&7))&1);return v};
@@ -1471,9 +1467,9 @@ function gotFocus(c,v){
   if(sec==='fxp'){foc.fx=1+i;return relay('fx')}
   foc[sec]=sec==='fx'?[0,1+foc.pia,3+foc.syn][i]:i;relay(sec);
 }
-function sendFocus(c,i,n){tx(0xb0|conf.ch-1,c,codes['f'+c]?.[i]??Math.round(i*127/(n-1)))}
+function sendFocus(c,i,n){file.push({cc:[c,codes['f'+c]?.[i]??Math.round(i*127/(n-1))]});pump()}
 function setFoc(sec,i){
-  pump();foc[sec]=i;const s=val.scene>=64?1:0;
+  foc[sec]=i;const s=val.scene>=64?1:0;
   const one=(k,l)=>sendFocus({org:[82,83],pia:[109,112],syn:[115,119]}[k][s],l,LAY[k].length);
   if(sec!=='fx')one(sec,i);else{const k=i===0?0:i<3?1:2;sendFocus(31,k,3);if(k===1)sendFocus(91,i-1,2);else if(k)one('syn',i-3)}
   relay(sec);
@@ -1532,12 +1528,12 @@ function onMidi(e){
   if(c===0||c===32){bankSel[c?1:0]=v;return}
   if(c===99){nr[0]=v;return}if(c===98){nr[1]=v;return}
   if(FCC[c]){trace('in','f'+c,'Sélection de couche, '+({org:'orgue',pia:'piano',syn:'synthé',fx:'effets',fxp:'effets du piano'}[FCC[c][0]]),raw);return gotFocus(c,v)}
-  const p=c===6?byN[nr[0]*128+nr[1]]:byCC[c];
-  if(c===38)return;
-  if(!p){trace('in','c'+c,c===6?`Réglage non répertorié ${nr.join(':')}, valeur ${v}`:`Contrôleur ${c}, valeur ${v}`,raw);return}
+  if(c===6)return;
+  const p=c===38?byN[nr[0]*128+nr[1]]:byCC[c];
+  if(!p){trace('in','c'+c,c===38?`Réglage non répertorié ${nr.join(':')}, valeur ${v}`:`Contrôleur ${c}, valeur ${v}`,raw);return}
   if(!seen.cc&&!['ped','wheel','swell','vol'].includes(p.id)){seen.cc=true;drawSteps();drawNote()}
   if(p.en)v=fromMidi(p,v);
-  trace('in',p.id,full(p)+' : '+show(p,v),raw);
+  trace('in',p.id,full(p)+' : '+show(p,v),c===38?nr.join(':')+' = '+d[2]:raw);
   if(p.touch!=null&&performance.now()-p.touch<250)return;
   if(p.kind==='choice'&&!p.en){const L=learn[p.id]??={};if(!(v in L)){L[v]='';st.set('learn',learn)}}
   if(p.kind==='switch'&&v>0&&learn[p.id]?.on!==v){learn[p.id]={on:v};st.set('learn',learn)}
@@ -1561,17 +1557,27 @@ function forget(){
 }
 
 /* ---------- envoi ---------- */
-const queue=new Map();let qt=0;
+/* Le Nord perd les messages trop rapprochés : 12 ms après un contrôleur, 150 ms après un réglage NRPN.
+   Une seule file garde l'ordre, pour qu'un changement de couche passe avant les réglages de cette couche. */
+const file=[];let ft=0,fat=0;
 function tx(...b){if(!outPort)return false;try{outPort.send(b);return true}catch{return false}}
-function raw(p,v){const s=0xb0|conf.ch-1;if(p.en&&(v=toMidi(p,v))==null)return false;return p.n?tx(s,99,p.n[0])&&tx(s,98,p.n[1])&&tx(s,6,v):tx(s,p.cc,v)}
+function raw(p,v){const s=0xb0|conf.ch-1;return p.n?tx(s,99,p.n[0])&&tx(s,98,p.n[1])&&tx(s,6,0)&&tx(s,38,v):tx(s,p.cc,v)}
 function setP(p,v){
   v=clamp(v);touch(p);val[p.id]=v;p.touch=performance.now();paint(p);if(p.id==='scene')reaim();
-  queue.set(p,v);if(!qt)qt=setTimeout(pump,12);
+  for(let i=file.length-1;i>=0&&file[i].p;i--)if(file[i].p===p){file[i].v=v;return}
+  file.push({p,v});pump();
 }
-function pump(){clearTimeout(qt);qt=0;for(const[p,v]of queue){if(raw(p,v))trace('out',p.id,full(p)+' : '+show(p,v),p.n?p.n.join(':')+' = '+v:p.cc+' = '+v)}queue.clear()}
+function pump(){
+  while(!ft&&file.length){
+    const w=fat-performance.now();if(w>0){ft=setTimeout(()=>{ft=0;pump()},w);return}
+    const{p,v,cc}=file.shift();
+    if(p){const m=p.en?toMidi(p,v):v;p.touch=performance.now();if(raw(p,m))trace('out',p.id,full(p)+' : '+show(p,v),p.n?p.n.join(':')+' = '+m:p.cc+' = '+m)}else tx(0xb0|conf.ch-1,...cc);
+    fat=performance.now()+(p?.n?150:12);
+  }
+}
 function load(i){
   if(!outPort){toSet();return false}
-  const c=conf.ch-1;queue.clear();tx(0xb0|c,0,0);tx(0xb0|c,32,i>>7);tx(0xc0|c,i&127);bankSel=[0,i>>7];
+  const c=conf.ch-1;file.length=0;tx(0xb0|c,0,0);tx(0xb0|c,32,i>>7);tx(0xc0|c,i&127);bankSel=[0,i>>7];
   trace('out','pc','Programme '+loc(i)+(pname(i)?' '+pname(i):''),`0 / ${i>>7} / ${i&127}`);setProg(i);return true;
 }
 function step(d){
@@ -1617,8 +1623,8 @@ function paint(p){
     if(p.kind==='scene'||p.kind==='rotor'){QA('button',w).forEach(b=>b.setAttribute('aria-pressed',!un&&(v>=64)===(b.dataset.v==='127')));continue}
     if(p.kind==='choice'){
       const s=Q('select',w),b=Q('.mini',w);if(!s)continue;
-      if(p.en){const can=!!encOf(p);b.hidden=true;s.disabled=!can;s.title=can?'':'Change un sélecteur sur le Nord, une seule fois : l\'appli saura ensuite tous les commander.';
-        s.innerHTML=can?(un?`<option value="">${H(tx_||'?')}</option>`:v>=p.en.length?`<option value="${v}">Position ${v}</option>`:'')+p.en.map((x,i)=>`<option value="${i}">${H(x)}</option>`).join(''):`<option>${H(tx_||(un?'?':show(p,v)))}</option>`;if(can)s.value=un?'':v;continue}
+      if(p.en){b.hidden=true;s.disabled=false;
+        s.innerHTML=(un?`<option value="">${H(tx_||'?')}</option>`:v>=p.en.length?`<option value="${v}">Position ${v}</option>`:'')+p.en.map((x,i)=>`<option value="${i}">${H(x)}</option>`).join('');s.value=un?'':v;continue}
       const L=learn[p.id]||{},ks=Object.keys(L).map(Number).sort((a,b)=>a-b);
       s.disabled=!ks.length;s.innerHTML=ks.length?`${un?`<option value="">${H(tx_||'?')}</option>`:''}${ks.map(k=>`<option value="${k}">${H(L[k]||'Position '+k)}</option>`).join('')}`:`<option>${H(tx_||'À apprendre')}</option>`;
       s.title=ks.length?'':'Change ce réglage sur le Nord : l\'appli retient chaque position.';if(!un)s.value=v;b.hidden=un||!ks.length;continue}
@@ -1663,8 +1669,7 @@ function drawSec(){
   QA('#v-nord .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===k));
   if(k==='snap'){dim();return drawSnaps(g)}
   const gs=[...new Set(P.filter(p=>p.sec===k&&p.grp!=='mix').map(p=>p.grp))];
-  const tip=!enc._?'Les listes grisées se débloquent toutes dès que tu changes un sélecteur sur le Nord, par exemple le type de Mod 1.':'';
-  g.innerHTML=`<div class="grp full layrow"><span>${k==='fx'?'Effets de':'Couche'}</span><div class="lseg" data-lay="${k}">${LAY[k].map((n,i)=>`<button data-foc="${i}">${n}</button>`).join('')}</div><span class="soft">Avant de modifier, vérifie que cette couche est aussi sélectionnée sur le Nord.</span></div>`+(tip?`<p class="tip">${tip}</p>`:'')+gs.map(n=>{const ps=P.filter(p=>p.sec===k&&p.grp===n);
+  g.innerHTML=`<div class="grp full layrow"><span>${k==='fx'?'Effets de':'Couche'}</span><div class="lseg" data-lay="${k}">${LAY[k].map((n,i)=>`<button data-foc="${i}">${n}</button>`).join('')}</div><span class="soft">Avant de modifier, vérifie que cette couche est aussi sélectionnée sur le Nord.</span></div>`+gs.map(n=>{const ps=P.filter(p=>p.sec===k&&p.grp===n);
     if(n==='Tirettes')return`<div class="grp full"><h3>Tirettes</h3><div class="bars">${ps.map(p=>strip(p,1)).join('')}</div></div>`;
     const sw=ps.filter(p=>p.kind==='switch');
     return`<div class="grp"><h3>${H(n==='Section'?'Section et couches':n)}</h3>${sw.length?`<div class="sws">${sw.map(swb).join('')}</div>`:''}${ps.filter(p=>p.kind!=='switch').map(ctl).join('')}</div>`}).join('');
@@ -1680,7 +1685,7 @@ function drawSnaps(g){
 }
 function recall(s){
   const l=s.l||Object.entries(s.v).map(([k,v])=>byId[k]&&[scope(byId[k]),k,v]).filter(Boolean);
-  const f=()=>{for(const sc of[...new Set(l.map(x=>x[0]))].sort((a,b)=>(b==='g')-(a==='g'))){if(sc!=='g')setFoc(sc.slice(0,-1),+sc.slice(-1));l.filter(x=>x[0]===sc).forEach(x=>byId[x[1]]&&setP(byId[x[1]],x[2]));pump()}};
+  const f=()=>{for(const sc of[...new Set(l.map(x=>x[0]))].sort((a,b)=>(b==='g')-(a==='g'))){if(sc!=='g')setFoc(sc.slice(0,-1),+sc.slice(-1));l.filter(x=>x[0]===sc).forEach(x=>byId[x[1]]&&setP(byId[x[1]],x[2]))}};
   if(s.prog!=null&&s.prog!==prog){load(s.prog);setTimeout(f,300)}else f();
 }
 function drawProg(){
@@ -1828,14 +1833,14 @@ function drawSet(){
   v.innerHTML=`<div class="cols"><section><h2 class="disp">Liaison avec le Nord</h2><p>${linked()?H(clean(inPort.name))+' est connecté.':H(why())}</p>${linked()?'':`<button class="btn main" id="cbtn">${midi||problem?'Réessayer':'Connecter le Nord'}</button>`}
    <div class="pair"><label for="cin">Lire depuis</label><select class="field" id="cin">${opt(ports('inputs'),inPort)}</select><label for="cout">Envoyer vers</label><select class="field" id="cout">${opt(ports('outputs'),outPort)}</select><label for="cch">Canal du Nord</label><select class="field" id="cch">${Array.from({length:16},(_,i)=>`<option>${i+1}</option>`).join('')}</select></div><ol class="steps" id="steps"></ol><p>Pour vérifier l'envoi : dans l'onglet Nord, clique sur une flèche, le programme doit changer sur le clavier.</p></section>
    <section><h2 class="disp">Messages échangés</h2><p>Bouge quelque chose sur le Nord : chaque message reçu ou envoyé s'affiche ici.</p><div id="mon"></div></section>
-   <section><h2 class="disp">Tes données</h2><p>Setlists, noms, grilles, instantanés et progression restent dans ce navigateur. Garde une copie, surtout avant de changer d'ordinateur.</p><p style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="dexp">Enregistrer une copie</button><button class="btn" id="dimp">Reprendre une copie</button><input type="file" id="dfile" accept=".json" hidden><button class="btn" id="dlearn">Oublier les positions apprises</button></p><p id="dmsg" role="status"></p><p class="soft" style="font-size:14.5px;margin-top:26px">Application personnelle, sans lien avec Clavia. Numéros de contrôleurs : base midi.guide (CC BY-SA 4.0), d'après le manuel du Nord Stage 4. Lecture des programmes : ns4decode de Randy et guyd789 (licence MIT), via OpenNord. Lecture par USB : échange décrit par OpenNord.</p></section></div>`;
+   <section><h2 class="disp">Tes données</h2><p>Setlists, noms, grilles, instantanés et progression restent dans ce navigateur. Garde une copie, surtout avant de changer d'ordinateur.</p><p style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="dexp">Enregistrer une copie</button><button class="btn" id="dimp">Reprendre une copie</button><input type="file" id="dfile" accept=".json" hidden><button class="btn" id="dlearn">Oublier les positions apprises</button></p><p id="dmsg" role="status"></p><p class="soft" style="font-size:14.5px;margin-top:26px">Application personnelle, sans lien avec Clavia. Numéros de contrôleurs : base midi.guide (CC BY-SA 4.0), d'après le manuel du Nord Stage 4. Valeurs des sélecteurs : ns4mcp de gbulfon (licence MIT). Lecture des programmes : ns4decode de Randy et guyd789 (licence MIT), via OpenNord. Lecture par USB : échange décrit par OpenNord.</p></section></div>`;
   if($('cbtn'))$('cbtn').onclick=connect;
   $('cin').value=conf.inp;$('cout').value=conf.out;$('cch').value=conf.ch;
   $('cin').onchange=e=>{conf.inp=e.target.value;saveConf();wire()};$('cout').onchange=e=>{conf.out=e.target.value;saveConf();wire()};$('cch').onchange=e=>{conf.ch=+e.target.value;chSeen=0;saveConf();drawSteps()};
   $('dexp').onclick=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(nord|ii-v-i)\./.test(k))o[k]=localStorage.getItem(k)}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='pupitre-ns4-copie.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
   $('dimp').onclick=()=>$('dfile').click();
   $('dfile').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text()),ks=Object.keys(o).filter(k=>/^(nord|ii-v-i)\./.test(k)&&typeof o[k]==='string');if(!ks.length)throw 0;ks.forEach(k=>{JSON.parse(o[k]);localStorage.setItem(k,o[k])});location.reload()}catch{$('dmsg').textContent='Ce fichier n\'est pas une copie de Pupitre.'}};
-  $('dlearn').onclick=()=>{learn={};codes={};enc={};st.set('learn',learn);st.set('codes',codes);st.set('enc',enc);P.forEach(paint);$('dmsg').textContent='Positions oubliées. Elles reviendront quand tu tourneras les boutons du Nord.'};
+  $('dlearn').onclick=()=>{learn={};codes={};st.set('learn',learn);st.set('codes',codes);P.forEach(paint);$('dmsg').textContent='Positions oubliées. Elles reviendront quand tu tourneras les boutons du Nord.'};
   drawSteps();drawMon();
 }
 function drawSteps(){const o=$('steps');if(!o)return;
@@ -1868,7 +1873,7 @@ function boot(){
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }
-return{boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get enc(){return enc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort}};
+return{boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort}};
 })();
 /* ==================================================================
    Écoute : trouver la tonalité et les notes à jouer
