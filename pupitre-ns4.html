@@ -496,15 +496,37 @@ body{background:var(--red);color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){.lvoie.nx .lvn,.lsheet{animation:none}.lvoie.nx .lvn{background:#59636c}}
 @media (orientation:portrait) and (min-width:801px){.lgrid,.lgrid.two{--hh:max(var(--s),min(var(--s)*2.3,(100cqh - (var(--r) - 1)*var(--g))/var(--r)))}.lcol button{font-size:14.5px;padding:4px}}
+/* ===== batterie ===== */
+.dhead .sl{--slot:#434b53}
+.dhead{margin:10px 10px 0;border-radius:6px;background:var(--oled);color:#eef3f7;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:12px 16px}
+#dplay{border:0;border-radius:7px;background:var(--led);color:var(--dark);min-width:168px;min-height:104px;cursor:pointer;touch-action:manipulation;font-weight:700;box-shadow:inset 0 -4px 0 rgb(0 0 0/.3)}#dplay span{display:block;font-size:46px;line-height:1}#dplay small{font-weight:500;font-size:13.5px}#dplay.go{background:#eef3f7}#dplay:disabled{background:none;box-shadow:inset 0 0 0 2px #5b6771;color:#aab5c0;cursor:default}
+.dnow b{display:block;font-size:64px;line-height:.95;color:var(--lcd)}.dnow>span{font-size:18px;font-weight:650}.dnow p{margin:4px 0 0;color:var(--v);font-weight:600}.dnow p:empty{display:none}
+.dctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:flex-end}.dctl .lstep{display:flex;gap:8px;align-items:center}.dsl .sl{width:140px;height:44px}
+.dbar{display:flex;gap:8px 14px;align-items:center;margin:8px 10px 0;padding:8px 14px;border-radius:6px;background:var(--strip);color:#1d2329}.dbar>b{flex:0 0 46px}.dbar .lseg button,.dcap .lseg button{border:0;padding:6px 14px;font-weight:650;cursor:pointer;min-height:46px}
+.dwrap{margin:10px 10px 0;overflow-x:auto;padding-bottom:4px}.dgrid{display:grid;gap:5px;min-width:calc(176px + var(--n)*36px)}.drow{display:grid;grid-template-columns:170px repeat(var(--n),minmax(30px,1fr));gap:5px;align-items:stretch}.drow .field{width:100%;min-height:42px;padding:4px 6px;font-weight:600;font-size:15px}
+.dc{border:0;border-radius:4px;background:#2b2f33;min-height:42px;padding:0;cursor:pointer;touch-action:manipulation;position:relative}.dc.alt{background:#525f6c}.dc:hover{outline:2px solid #c2ccd6;outline-offset:-2px}.dc.bar{margin-left:3px;box-shadow:-5px 0 0 -2px var(--strip)}
+.dc.n1{background:#8fc7ea}.dc.n2{background:var(--v)}.dc.n3{background:color-mix(in srgb,#8fc7ea 38%,#2b2f33)}.dc.n3::after,.dc.n1::after,.dc.n2::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;margin-left:-3px;border-radius:2px;background:var(--dark)}.dc.n3::after{height:6px;background:#eef3f7}.dc.n1::after{height:14px}.dc.n2::after{height:26px}
+.dc.now{box-shadow:inset 0 4px 0 var(--ledr)}.drow.no .dc{opacity:.35}
+.dacts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 20px}.dacts p{margin:0 auto 0 0}.dt{margin:22px 20px 8px;font-size:19px}.dnote{margin:10px 20px;max-width:100ch}
+.dpads{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin:0 10px;padding:0}.dpads button{border:0;border-radius:6px;background:var(--panel);color:#fff;min-height:62px;padding:8px 12px;text-align:left;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 -3px 0 rgb(0 0 0/.3)}.dpads button:hover{background:#56636f}.dpads button:active{background:var(--led);color:var(--dark)}.dpads small{display:block;font-weight:500;color:#d5dde5;font-size:13.5px}.dpads button:active small{color:var(--dark)}
+.dwork{font-weight:650;color:var(--v);margin:8px 20px;min-height:1.45em}.dstep .dwork{margin:8px 0}
+.dcap{max-width:1040px;margin:0 auto;padding:18px 22px 40px}.dcap header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.dcap h1{margin:0;font-size:58px;line-height:1;font-weight:400}.dintro{font-size:18px;max-width:78ch;margin:10px 0 18px}
+.dstep{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 14px;background:var(--panel);border-radius:6px;padding:16px 20px 18px 12px;margin-bottom:10px}.dstep>b{font-size:62px;line-height:.9;text-align:center;color:var(--lcd)}.dstep h2{font-size:22px;line-height:1.3;margin:2px 0 8px}.dstep p{margin:0 0 10px;max-width:86ch}.dstep ol,.dstep ul{margin:0 0 12px;padding-left:22px;max-width:86ch}.dstep li{margin-bottom:8px}.dstep li .btn{margin-top:6px}.dstep summary{cursor:pointer;font-weight:650;min-height:34px}
+.dline{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 12px}.dline label{font-weight:650}.dline .field{max-width:260px;margin-left:6px}.dkits{margin-bottom:12px}.dkits small{display:block;font-weight:500;font-size:12.5px;line-height:1.1}.dkits button[aria-pressed=false]{opacity:.7}
+.drun{background:var(--oled);border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;align-items:center}.drun>b{font-size:58px;line-height:1;color:var(--lcd)}.drun p{margin:0 0 8px;font-weight:600;font-variant-numeric:tabular-nums}.drun .emeter{height:12px;width:100%;background:#2b2f33}.drun .emeter i{display:block;height:100%}.drun .dhold{grid-column:1/-1;color:var(--v);margin:0}.drun.hold .btn.main{grid-column:1/3;justify-self:start}
+.dok{background:var(--oled);border-left:7px solid var(--led);border-radius:4px;padding:10px 14px;margin:0 0 12px}.dok p{margin:0 0 8px}p.dok{margin:0 0 12px}.dbad{background:var(--v);color:var(--dark);font-weight:600;border-radius:4px;padding:9px 13px}
+@media (max-width:1100px){.dhead{grid-template-columns:auto minmax(0,1fr)}.dctl{grid-column:1/-1;justify-content:flex-start}}
+@media (max-width:700px){.dbar{display:block;padding:8px 10px}.dbar>b{display:block;margin-bottom:6px}.dhead{gap:10px 14px;padding:10px}#dplay{min-width:118px;min-height:84px}#dplay span{font-size:34px}.dnow b{font-size:44px}.dnow>span{font-size:16px}.drow{grid-template-columns:128px repeat(var(--n),minmax(30px,1fr))}.drow .field{position:sticky;left:0;z-index:2;font-size:14px}.dcap{padding:14px 10px 30px}.dcap h1{font-size:44px}.dstep{grid-template-columns:minmax(0,1fr);padding:12px 14px}.dstep>b{text-align:left;font-size:44px}.drun{grid-template-columns:minmax(0,1fr)}.drun.hold .btn.main{grid-column:auto}.dacts{margin:12px 10px}.dt,.dnote,.dwork{margin-left:10px;margin-right:10px}}
 </style>
 </head>
 <body>
-<div id="top"><div class="brand disp">Pupitre</div><nav aria-label="Vues"><button data-go="nord">Nord</button><button data-go="prog">Programmes</button><button data-go="live">Concert</button><button data-go="ear">Écoute</button><button data-go="loop">Looper</button><button data-go="acc">Accords</button><button data-go="set">Réglages</button></nav><div class="right"><button id="lchip" data-go="loop" hidden></button><button id="fchip" data-go="ear" hidden></button><span id="clk" hidden></span><span id="chip"></span><button id="vup" hidden></button><button id="link">Nord non connecté</button><button id="full">Plein écran</button></div></div>
+<div id="top"><div class="brand disp">Pupitre</div><nav aria-label="Vues"><button data-go="nord">Nord</button><button data-go="prog">Programmes</button><button data-go="live">Concert</button><button data-go="ear">Écoute</button><button data-go="loop">Looper</button><button data-go="drum">Batterie</button><button data-go="acc">Accords</button><button data-go="set">Réglages</button></nav><div class="right"><button id="lchip" data-go="loop" hidden></button><button id="fchip" data-go="ear" hidden></button><span id="clk" hidden></span><span id="chip"></span><button id="vup" hidden></button><button id="link">Nord non connecté</button><button id="full">Plein écran</button></div></div>
 <section class="view" id="v-nord" hidden></section>
 <section class="view" id="v-prog" hidden></section>
 <section class="view" id="v-live" hidden></section>
 <section class="view" id="v-ear" hidden></section>
 <section class="view" id="v-loop" hidden></section>
+<section class="view" id="v-drum" hidden></section>
 <section class="view" id="v-set" hidden></section>
 <section class="view idle" id="v-accords" hidden>
 <header>
@@ -1598,7 +1620,7 @@ const CAT={0:'Acoustique',1:'Basse',2:'Vents',3:'Batterie, percussions',4:'Fanta
 
 /* ---------- connexion ---------- */
 let midi=null,problem='',inPort=null,outPort=null;
-const VIRT=/through|iac|logic|network|session|réseau/i;
+const VIRT=/through|iac|logic|network|session|réseau|\brc-?\s?\d|\bboss\b/i;
 const ports=k=>midi?[...midi[k].values()].filter(x=>x.state!=='disconnected'&&!/midi through/i.test(x.name||'')):[];
 const choose=(list,want,like)=>list.find(x=>x.name===want)||list.find(x=>/nord/i.test(x.name||''))||(like&&list.find(x=>x.name===like))||list.find(x=>!VIRT.test(x.name||''))||null;
 function wire(){
@@ -1974,8 +1996,8 @@ function drawMon(){const m=$('mon');if(m)m.innerHTML=log.map(l=>`<div><span clas
 
 /* ---------- navigation ---------- */
 const Version=(()=>{
-const V='2.0',D='26 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['2.0',D,['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
+const V='2.1',D='26 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
+const NEWS=[['2.1',D,['Batterie : un nouvel onglet sort les kits du Boss RC-500, un son après l\'autre, sans carte son.','Batterie : une boîte à rythmes joue avec ces sons, avec onze rythmes prêts et trois à écrire.','Batterie : elle suit les boucles du looper, pistes A et B, et entre dans l\'export WAV ou MP3.','Batterie : les kits s\'exportent en WAV, pour Logic Pro ou un autre ordinateur.']],['2.0','26 décembre 2026',['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
  ['1.2','26 décembre 2026',['Looper : volume par prise, deux voies de boucles.']],['1.1','26 décembre 2026',['Looper : vue live en carrés.','Écoute : règle le tempo du looper.']],['1.0','26 décembre 2026',['Première version en ligne.']]];
 let info=null,state='';const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
@@ -1997,7 +2019,7 @@ setTimeout(()=>check(),1500);setInterval(()=>check(),36e5);
 return{V,check,get newer(){return newer()},wire(){paint();$('vchk').onclick=()=>check(true)},
  html:()=>`<section id="vsec"><h2 class="disp">Version ${V}</h2><p>Du ${D}.</p><div id="vst" role="status"></div><p class="vb"><button class="btn" id="vchk">Chercher une mise à jour</button></p>${NEWS.map(([v,d,l],i)=>`<details ${i?'':'open'}><summary>Nouveautés de la ${v}</summary><ul>${l.map(x=>`<li>${H(x)}</li>`).join('')}</ul></details>`).join('')}<div id="voldb" hidden><h3>Revenir à une ancienne version</h3><p>Elle s'ouvre à côté, sans toucher à celle-ci. Les boucles faites ici n'y apparaissent pas.</p><p class="vb" id="vold"></p></div></section>`};
 })();
-const VIEWS={nord:drawNord,prog:drawProgs,live:drawLive_,ear:()=>Ear.draw(),loop:()=>Loop.draw(),acc:()=>draw(),set:drawSet};
+const VIEWS={nord:drawNord,prog:drawProgs,live:drawLive_,ear:()=>Ear.draw(),loop:()=>Loop.draw(),drum:()=>Drums.draw(),acc:()=>draw(),set:drawSet};
 const el=k=>$(k==='acc'?'v-accords':'v-'+k);
 function go(k){
   if(k!=='acc'&&run)stop();if(conf.view==='loop'&&k!=='loop')Loop.left();if(k!=='ear')Ear.leave();conf.view=k;saveConf();
@@ -2008,7 +2030,7 @@ function go(k){
 const toSet=()=>go('set');
 function drawLink(){
   const l=$('link');l.className=linked()?'on':'';l.textContent=linked()?clean(inPort.name):'Nord non connecté';
-  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();
+  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();if(conf.view==='drum')Drums.draw();
 }
 $('link').onclick=()=>linked()?go('set'):connect();
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -2020,7 +2042,7 @@ function boot(){
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }
-return{Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort}};
+return{Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},outs:()=>ports('outputs')};
 })();
 /* ==================================================================
    Écoute : trouver la tonalité et les notes à jouer
@@ -2594,6 +2616,7 @@ function sched(uB,m=mode){
     ev.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);for(const[u,k,p]of ev)k?on(p,t0+u):offN_(p,t0+u);
   }
   if(L.n&&L.len)for(const b=beat();cc*b<uB-1e-9;cc++)if(lc.click!=='off'&&(cc<0||lc.click==='all'||lc.click==='rec'&&(m==='rec'||m==='dub'||next&&m==='count')))tick_(t0+cc*b,(cc<0?cc+L.nb:cc%L.n)%L.nb===0);
+  if(L.n&&L.len&&ctx?.state==='running')Drums.sched(cur,uB,L,t0-off,m);
   cur=uB;
 }
 function hush(f=()=>true){const cut=(ps,T)=>ps.filter(p=>{if(!f(p))return true;offN_(p,Math.max(now(),T+p.S)+.002);return false});pend=cut(pend,t0);O.pend=cut(O.pend,O.t0)}
@@ -2605,7 +2628,7 @@ function run(){
   if(worker||wt)return;navigator.wakeLock?.request('screen').then(w=>worker||wt?wl=w:w.release()).catch(()=>{});
   try{worker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'],{type:'text/javascript'})));worker.onmessage=tick;worker.onerror=()=>{worker=null;wt=setInterval(tick,25)}}catch{worker=null;wt=setInterval(tick,25)}
 }
-function rest(){wl?.release().catch(()=>{});wl=null;worker?.terminate();worker=null;clearInterval(wt);wt=0}
+function rest(){Drums.hush();wl?.release().catch(()=>{});wl=null;worker?.terminate();worker=null;clearInterval(wt);wt=0}
 function tick(){
   clock();if(!playing())return;anchor();if(sw&&now()>=t0+sw.at)turn();const u=U();
   if(mode==='count'&&u>=0){mode=next;next='';draw()}
@@ -2614,7 +2637,7 @@ function tick(){
   if(!fol&&L.n&&!frz&&!holds()&&Clock.on&&mode!=='count'&&Math.abs(Clock.bpm-L.bpm)>.05)tempo(Clock.bpm);
   schedule(U()+(document.hidden?.4:LA));
 }
-function begin(at,m){t0=at;A=null;cur=m==='count'?-1e3:0;cc=0;pend=[];sw=null;O.pend=[];for(const t of L.takes)for(const n of t.notes||[])n.u0=-1e9;mode=m;anchor();run()}
+function begin(at,m){t0=at;A=null;cur=m==='count'?-1e3:0;cc=0;pend=[];sw=null;O.pend=[];for(const t of L.takes)for(const n of t.notes||[])n.u0=-1e9;mode=m;anchor();Drums.join((m==='count'?at-beat()*L.nb:at)-off,L);run()}
 function count(then){next=then;const b=beat()*L.nb;begin(onBeat(now()+.15)+b,'count');cc=-L.nb;cur=-b-.1;geo()}
 const ready=()=>lc.src==='son'?!!stream:!!(Nord.out&&Nord.inp);
 const tempo0=()=>fol&&Math.round((ear()?.bpm||0)*10)/10||lc.bpm||Math.round(Clock.bpm)||100;
@@ -2753,7 +2776,7 @@ let fol=false,folT=0,folB=0,folI=0,folU=0;
 /* ce qu'on entend : le tempo, et l'instant d'un temps. nud corrige à la main un micro ou une carte en retard. */
 function ear(){const s=Ear.state,l=fol&&s.live;if(!s.src||!l&&(!s.tempo||!s.shown))return null;const b=l?l.bpm*s.mult:s.shown;return b<30||b>240?null:{bpm:b,at:((l||s.tempo).at+lc.nud)/1000,sure:(l||s.tempo).sure}}
 /* le prochain temps entendu après t, si l'on suit la musique */
-function onBeat(t){const e=fol&&ear();if(!e)return t;const P=60/e.bpm;return e.at+Math.ceil((t-e.at)/P)*P}
+function onBeat(t){const e=fol&&ear();if(!e){const d=ctx?Drums.next(t-off):null;return d==null?t:d+off}const P=60/e.bpm;return e.at+Math.ceil((t-e.at)/P)*P}
 /* écart entre les temps de la boucle et ceux de la musique : positif si la boucle est en retard */
 /* retard de la boucle sur la musique, compté maintenant : les deux n'ont pas forcément la même vitesse */
 function gap(e){const u=now(),x=(u-e.at)*e.bpm/60-(u-t0)*L.bpm/60;return(x-Math.round(x))*60/e.bpm}
@@ -2948,7 +2971,7 @@ async function mixer(rate=sr()){
   await engine();await warm();const s=sr(),ts=sonores(),ps=await fetchPcm(ts.map(t=>t.id)),len=Math.round(L.len*s);
   const X=new OfflineAudioContext(2,len*2,s);await X.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(WORKLET));
   const lays=ps.map(p=>{const t=find(p.id),n=p.l.length,k=((p.o%n)+n)%n,z=a=>{const b=new Float32Array(n);b.set(a.subarray(k));b.set(a.subarray(0,k),n-k);return b},l=z(p.l),r=z(p.r);return{id:p.id,l,r,g:gOf(t),at:attaques(l,r,s),...shape(t)}});
-  const w=new AudioWorkletNode(X,'pupitre-boucle',{numberOfInputs:0,outputChannelCount:[2],processorOptions:{lays,geo:{A:0,len,on:true}}});w.connect(X.destination);
+  const w=new AudioWorkletNode(X,'pupitre-boucle',{numberOfInputs:0,outputChannelCount:[2],processorOptions:{lays,geo:{A:0,len,on:true}}});w.connect(X.destination);Drums.mix(X,L);
   let b=await X.startRendering(),n=len;const c=[0,1].map(i=>{const a=b.getChannelData(i),o=a.slice(len),F=Math.min(256,len>>2);for(let j=0;j<F;j++){const q=(j+1)/(F+1);o[len-F+j]=o[len-F+j]*(1-q)+a[len-F+j]*q}return o});
   if(rate!==s){n=Math.round(len*rate/s);const Y=new OfflineAudioContext(2,n,rate),y=Y.createBuffer(2,len*3,s);for(const i of[0,1])for(const k of[0,1,2])y.copyToChannel(c[i],i,len*k);const q=Y.createBufferSource();q.buffer=y;q.connect(Y.destination);q.start(0,len/s);b=await Y.startRendering();return{l:b.getChannelData(0),r:b.getChannelData(1),rate}}
   return{l:c[0],r:c[1],rate};
@@ -3026,6 +3049,7 @@ const lenOf=()=>L?.len?long(L):L?'…':tps(lc.n,lc.nb),bpmOf=()=>L?L.n?L.bpm:0:t
 const steps=()=>stepper('Boucle','temps',lenOf(),!!L&&(!L.n||!!take||!!frz))+stepper('Tempo','tempo',bpmOf()?Clock.fmt(bpmOf())+' <small>BPM</small>':'–',!bpmOf()||holds()||fol,fol?'fol':'');
 const togg=(at,on,t,s)=>`<button class="ltog" ${at} aria-pressed="${on}"><i></i><span>${t}<small>${s}</small></span></button>`;
 const clic=()=>togg('data-clk',lc.click!=='off','Clic',{off:'Coupé',count:'Décompte',rec:'Aux prises',all:'Toujours'}[lc.click]);
+const drm=()=>Drums.any?togg('data-drm',Drums.on,'Batterie',Drums.label):'';
 const step1=k=>d=>k==='tempo'?tempo(Math.round(bpmOf())+d):beats(L?.len?L.n+d:lc.n?Math.max(1,lc.n+d):d>0?lc.nl:0);
 /* ---------- volets : gros boutons, fermés d'un geste ---------- */
 let sheet='',taps=[];
@@ -3060,7 +3084,7 @@ const SHEETS={
   },
   export(){
     const s=sonores(),m=(L?.takes||[]).filter(t=>t.kind==='midi'&&!t.mute&&t!==take),no=busy||take||frz?'disabled':'';
-    return[two()?'Exporter la piste '+ab(lc.v):'Exporter la boucle',!L?.len?'<p>Rien à exporter ici : enregistre d\'abord une prise.</p>':`<p>${s.length?`${s.length} prise${s.length>1?'s':''} audio, ${long(L)}${L.n?` à ${Clock.fmt(L.bpm)} BPM, ${L.len.toFixed(1).replace('.',',')} s`:''}, avec les volumes du moment.`:'Cette piste ne contient pas encore de son.'}</p>
+    return[two()?'Exporter la piste '+ab(lc.v):'Exporter la boucle',!L?.len?'<p>Rien à exporter ici : enregistre d\'abord une prise.</p>':`<p>${s.length?`${s.length} prise${s.length>1?'s':''} audio, ${long(L)}${L.n?` à ${Clock.fmt(L.bpm)} BPM, ${L.len.toFixed(1).replace('.',',')} s`:''}, avec les volumes du moment${Drums.on&&L.n?' et la batterie':''}.`:'Cette piste ne contient pas encore de son.'}</p>
      <div class="lquick"><button data-au="wav" ${no||!s.length?'disabled':''}>WAV<small>qualité complète, tourne sans blanc</small></button><button data-au="mp3" ${no||!s.length?'disabled':''}>MP3<small>fichier léger, pour partager</small></button></div>
      ${m.length?`<p><b>${m.length>1?`Les prises ${m.map(t=>t.no).join(', ')} viennent`:`La prise ${m[0].no} vient`} du câble USB :</b> ce sont des notes, pas du son. Fige-${m.length>1?'les':'la'} pour l'entendre dans le fichier.</p><div class="lquick">${m.map(t=>`<button data-fz="${t.id}" ${no}>Figer la prise ${t.no}</button>`).join('')}</div>`:''}
      <h3>Pour Logic Pro</h3><div class="lquick"><button id="lzip" ${no||!L.takes.length?'disabled':''}>Prises séparées<small>un WAV par prise audio, les notes en MIDI</small></button></div>`];
@@ -3086,7 +3110,7 @@ const VOIES=()=>`<div><b>Pistes</b>${seg('two',[[0,'1'],[1,'2']])}</div>`;
 function live(by){
   const n=squares(),nxt=take||frz||mode==='arm'||chain||sw?0:free(),fl=!take&&!frz&&full(),hear=lc.src==='son'&&stream&&!frz&&!take&&L?.takes.some(t=>t.kind==='midi'&&!t.mute),m=msg||(fl?`Les carrés ${two()?'de la piste '+ab(lc.v)+' ':''}sont pleins.`:lc.src==='son'?err||(hear?'Tes prises USB s\'entendront aussi dans la prise audio. Coupe-les avant.':''):'');
   return`<div class="lhead ${frz?'frz':mode||'nil'}"><div class="lpos disp"></div><div class="lbeats"></div><div class="linfo"><p class="lst">${H(status())}</p><p id="lmsg" role="status">${H(m)}</p></div><div class="lbtns">${fl?`<button class="ebtn" id="lmore">Ajouter ${two()?8:4} carrés</button>`:''}<button class="ebtn" data-sheet="memo">Mémoire</button><button class="ebtn" data-sheet="export">Exporter</button><button class="ebtn" data-sheet="regl">Réglages</button></div></div>
-  <div class="lbar">${steps()}${togg('data-fol',fol,'Suivre',fol?'La musique mène':'Tempo fixe')}${clic()}<div class="lsel"><b>Prochaine prise</b>${seg('src',[['midi','Câble USB'],['son','Audio']])}</div>${lc.src==='midi'?by:stream?'<div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>':''}</div>
+  <div class="lbar">${steps()}${togg('data-fol',fol,'Suivre',fol?'La musique mène':'Tempo fixe')}${clic()}${drm()}<div class="lsel"><b>Prochaine prise</b>${seg('src',[['midi','Câble USB'],['son','Audio']])}</div>${lc.src==='midi'?by:stream?'<div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>':''}</div>
   <div class="lpads"><div class="lgrid ${two()?'two':''}" style="--r:${n/4};--k:${n/8}"><div class="lsqs">${two()?[0,1].map(v=>voie(v)+Array.from({length:n},(_,i)=>i+1).filter(i=>wayOf(i)===v).map(i=>square(i,nxt)).join('')).join(''):Array.from({length:n},(_,i)=>square(i+1,nxt)).join('')}</div>
    <div class="lcol"><button id="lplay" class="${playing()||mode==='arm'?'go':''}" ${L?.len||mode==='arm'?'':'disabled'}><span class="disp">${playing()||mode==='arm'?'Arrêter':'Lire'}</span><small>Espace</small></button>
     <div class="ltri"><button id="lundo" ${L?.takes.length&&!frz||mode==='arm'?'':'disabled'}>Annuler la prise<small>Retour arrière</small></button><button id="lback" ${back?'':'disabled'}>Rétablir</button><button id="lclr" ${L&&mode!=='arm'?'':'disabled'}>${two()?'Effacer la piste '+ab(lc.v):'Tout effacer'}</button></div></div></div></div>`;
@@ -3101,7 +3125,7 @@ function draw(){
   v.innerHTML=(lc.live?live(by):`<div class="lhead ${frz?'frz':mode||'nil'}"><button id="lrec" class="disp">${frz?'Annuler':lc.src==='son'&&!stream&&(mode===''||mode==='stop'||mode==='play')?'Activer l\'entrée audio':MAIN[mode]}</button><div class="lpos disp"></div><div class="linfo"><p class="lst">${H(status())}</p><div class="lbeats"></div><p id="lmsg" role="status">${H(msg)}</p></div>
    <div class="lbtns"><button class="ebtn" id="lvue">Vue live</button><button class="ebtn" id="lplay" ${L?.len||mode==='arm'?'':'disabled'}>${playing()||mode==='arm'?'Arrêter':'Lire'}</button><button class="ebtn" id="lundo" ${L?.takes.length&&!frz?'':'disabled'}>Annuler la dernière prise</button>${back?'<button class="ebtn" id="lback">Rétablir</button>':''}<button class="ebtn" id="lclr" ${L?'':'disabled'}>${two()?'Effacer la piste '+ab(lc.v):'Tout effacer'}</button><button class="ebtn" data-sheet="memo">Mémoire</button><button class="ebtn" data-sheet="export" id="lexp" ${L?.len&&!take&&!frz?'':'disabled'}>Exporter</button></div></div>
   <div class="lbar">${steps()}<div class="lsel"><b>Prochaine prise</b>${seg('src',[['midi','Câble USB du Nord'],['son','Audio']])}</div>
-   <div><b>Clic</b>${sel('click',CLICS)}</div><div><b>Caler les notes</b>${sel('q',[[0,'Non'],[.5,'À la croche'],[1/3,'Au triolet'],[.25,'À la double-croche']])}</div>
+   <div><b>Clic</b>${sel('click',CLICS)}</div>${drm()}<div><b>Caler les notes</b>${sel('q',[[0,'Non'],[.5,'À la croche'],[1/3,'Au triolet'],[.25,'À la double-croche']])}</div>
    ${lc.src==='midi'?by:''}${VOIES()}${two()?`<div><b>Passage</b>${sel('sw',[['fin','Fin de la boucle'],['mes','Fin de la mesure'],['now','Tout de suite']])}</div>`:''}</div>
   ${lc.src==='son'?`<div class="lin">${stream?`<div><b>Entrée</b><select class="field" id="ldev">${devs.i.map(d=>`<option value="${H(d.deviceId)}" ${d.deviceId===cu?.getSettings().deviceId?'selected':''}>${H(d.label.replace(USB,'').trim()||'Entrée audio')}</option>`).join('')}</select></div><div><b>Côtés</b>${sel('ch',[['st','Stéréo'],['l','Gauche seule'],['r','Droite seule']])}</div><div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>
     ${ctx?.setSinkId?`<div><b>Sortie</b>${sel('out',[['','Celle du Mac'],...devs.o.map(d=>[d.deviceId,d.label.replace(USB,'').trim()])])}</div>`:''}<div class="ltmp"><b>Délai</b><button class="btn sm" data-lt="-1" aria-label="Réduire le délai">−</button><span class="lfix">${Math.round(lat()*1000)} ms</span><button class="btn sm" data-lt="1" aria-label="Augmenter le délai">+</button></div><button class="btn" id="ltest" ${busy||take||frz?'disabled':''}>Tester le branchement</button><label class="opt"><input type="checkbox" id="lmon" ${lc.mon?'checked':''}> M'entendre par le Mac</label>`:`<button class="btn" id="lopen">Activer l'entrée audio</button>`}
@@ -3121,7 +3145,7 @@ function draw(){
   on('[data-sheet]',b=>b.onclick=()=>{sheet=b.dataset.sheet;msg='';draw();v.querySelector('.lx')?.focus({preventScroll:true})});on('[data-close]',b=>b.onclick=shut);
   /* maintenir + ou − répète */
   on('[data-st]',b=>hit(b,()=>{const f=step1(b.dataset.st),d=+b.dataset.d;f(d);clearTimeout(repT);const go=()=>{f(d);repT=setTimeout(go,80)};repT=setTimeout(go,420)}));
-  on('[data-launch]',b=>hit(b,()=>launch(+b.dataset.launch)));on('[data-clk]',b=>hit(b,()=>{if(lc.click==='off')lc.click=lc.ck==='off'?'rec':lc.ck;else{lc.ck=lc.click;lc.click='off'}saveC();draw()}));
+  on('[data-launch]',b=>hit(b,()=>launch(+b.dataset.launch)));on('[data-clk]',b=>hit(b,()=>{if(lc.click==='off')lc.click=lc.ck==='off'?'rec':lc.ck;else{lc.ck=lc.click;lc.click='off'}saveC();draw()}));on('[data-drm]',b=>hit(b,()=>Drums.setOn(!Drums.on)));
   on('[data-n]',b=>{b.onclick=()=>beats(+b.dataset.n)});on('[data-x]',b=>b.onclick=()=>b.dataset.x==='d'?beats(L.n*2,true):beats(Math.max(1,Math.floor(L.n/2))));on('[data-nb]',b=>b.onclick=()=>bars_(+b.dataset.nb));
   on('[data-tap]',b=>hit(b,ts=>{taps=taps.filter(x=>ts-x<8000);if(taps.length&&ts-taps.at(-1)>2200)taps=[];taps.push(ts);if(taps.length>=4)tempo(6e4*(taps.length-1)/(ts-taps[0]))}));
   on('[data-ear]',b=>b.onclick=()=>listen(b.dataset.ear));on('[data-em]',b=>b.onclick=()=>{Ear.times(+b.dataset.em);paint()});on('[data-align]',b=>hit(b,align));on('[data-fol]',b=>b.onclick=()=>setFol(!fol));
@@ -3199,8 +3223,390 @@ addEventListener('resize',()=>{if(Nord.conf.view==='loop'){tk().forEach(t=>t.dir
 navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ctx)list().then(()=>{if(lc.src==='son'&&!take)draw()})});
 document.addEventListener('visibilitychange',()=>{if(playing())tick()});
 load();
-return{memorize,recallS,forget,get memo(){return memo},get wants(){return fol||Nord.conf.view==='loop'&&sheet==='tempo'},left(){sheet='';if(!fol)Ear.stop()},beats,launch,align,audio,mixer,ways,clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}chip()},get playing(){return playing()},get mode(){return mode},get L(){return L},get u(){return U()},get cfg(){return lc},get lat(){return lat()},get ctx(){return ctx},get stream(){return stream},get frz(){return frz},get t0(){return t0},get off(){return off},get msg(){return msg}};
+return{sound,tools:{wav,zip,give},memorize,recallS,forget,get memo(){return memo},get wants(){return fol||Nord.conf.view==='loop'&&sheet==='tempo'},left(){sheet='';if(!fol)Ear.stop()},beats,launch,align,audio,mixer,ways,clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}chip()},get playing(){return playing()},get mode(){return mode},get L(){return L},get u(){return U()},get cfg(){return lc},get lat(){return lat()},get ctx(){return ctx},get stream(){return stream},get frz(){return frz},get t0(){return t0},get off(){return off},get msg(){return msg}};
 })();
+
+/* ==================================================================
+   Batterie : sortir les kits du RC-500, puis jouer avec, calé sur le looper.
+   Le RC-500 ne donne pas ses sons par USB. Pupitre les lui fait donc jouer un par un en MIDI pendant qu'il s'enregistre
+   lui-même ; chaque kit commence par un code sonore, qui dit au moment de l'ouverture de quel kit il s'agit et où il débute.
+   Les sons restent dans ce navigateur : rien n'est envoyé en ligne.
+   ================================================================== */
+const Drums=(()=>{
+const E=id=>document.getElementById(id),H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nord.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('nord.'+k,JSON.stringify(v))}catch{}};
+/* dans l'ordre du RC-500, d'après son guide des paramètres */
+const KITS=['Studio','Live','Light','Heavy','Rock','Metal','Jazz','Brush','Cajon','Drum&Bass','R&B','Dance','Techno','Dance Beats','HipHop','808+909'];
+/* le RC-500 ne publie pas la liste de ses notes : ces noms sont ceux de l'usage courant (General MIDI et Roland GS) */
+const NAMES='Blip aigu|Slap|Scratch 1|Scratch 2|Baguettes|Clic|Métronome|Cloche de métronome|Grosse caisse 2|Grosse caisse|Cercle|Caisse claire|Claps|Caisse claire 2|Tom basse grave|Charleston fermé|Tom basse|Charleston au pied|Tom grave|Charleston ouvert|Tom médium grave|Tom médium|Crash|Tom aigu|Ride|Cymbale chinoise|Cloche de ride|Tambourin|Splash|Cloche|Crash 2|Vibraslap|Ride 2|Bongo aigu|Bongo grave|Conga étouffée|Conga aiguë|Conga grave|Timbale aiguë|Timbale grave|Agogo aigu|Agogo grave|Cabasa|Maracas|Sifflet court|Sifflet long|Guiro court|Guiro long|Claves|Wood-block aigu|Wood-block grave|Cuica étouffée|Cuica ouverte|Triangle étouffé|Triangle|Shaker|Grelots|Carillon|Castagnettes|Surdo étouffé|Surdo'.split('|');
+const nameN=n=>NAMES[n-27]||'Son '+n;
+const dc={on:false,kit:null,pat:'rock',vol:.9,sw:{},ed:{},map:{},port:'',m:0,auto:1,sel:null,...get('drum',{})};
+const saveD=()=>put('drum',dc);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- les kits gardés dans le navigateur ---------- */
+let db=null,kits=[];
+const idb=(m,f)=>new Promise((res,rej)=>{
+  const go=()=>{try{const t=db.transaction('kits',m),q=f(t.objectStore('kits'));t.oncomplete=()=>res(q?.result);t.onerror=t.onabort=()=>rej(t.error)}catch(e){rej(e)}};
+  if(db)return go();const o=indexedDB.open('pupitre-batterie',1);o.onupgradeneeded=()=>o.result.createObjectStore('kits');o.onsuccess=()=>{db=o.result;go()};o.onerror=()=>rej(o.error);
+});
+const has=id=>kits.some(k=>k.id===id),kitName=id=>kits.find(k=>k.id===id)?.name||KITS[id]||'';
+async function keepKit(k){
+  await idb('readwrite',s=>s.put(k,'k'+k.id));
+  const m={id:k.id,name:k.name,n:k.sounds.length,t:Date.now()};kits=[...kits.filter(x=>x.id!==k.id),m].sort((a,b)=>a.id-b.id);
+  await idb('readwrite',s=>s.put(kits,'liste'));bufs.delete(k.id);navigator.storage?.persist?.().catch(()=>{});
+}
+async function dropKit(id){kits=kits.filter(k=>k.id!==id);await idb('readwrite',s=>s.delete('k'+id));await idb('readwrite',s=>s.put(kits,'liste'));bufs.delete(id);delete dc.map[id];if(dc.kit===id){snd=null;dc.kit=null;if(kits[0])await choose(kits[0].id);else{halt();dc.on=false}}saveD();draw();Loop.draw()}
+
+/* ---------- jouer un son ---------- */
+const bufs=new Map();let snd=null,out=null,outX=null,vo=[],hat={};
+function loadKit(id){
+  if(!bufs.has(id))bufs.set(id,(async()=>{
+    const k=await idb('readonly',s=>s.get('k'+id));if(!k){bufs.delete(id);return null}const m=new Map();
+    for(const s of k.sounds){const b=new AudioBuffer({length:Math.max(1,s.l.length),numberOfChannels:s.r?2:1,sampleRate:k.rate});[s.l,s.r].forEach((a,c)=>{if(a){const f=new Float32Array(a.length),g=s.g/32767;for(let i=0;i<f.length;i++)f[i]=a[i]*g;b.copyToChannel(f,c)}});
+      if(!m.has(s.n))m.set(s.n,[]);m.get(s.n).push({v:s.v,b})}
+    return{id,m,g:k.gain||1};
+  })().catch(()=>{bufs.delete(id);return null}));
+  if(bufs.size>3){const k=[...bufs.keys()].find(x=>x!==id&&x!==dc.kit);if(k!=null)bufs.delete(k)}
+  return bufs.get(id);
+}
+async function choose(id){dc.kit=id;saveD();const k=await loadKit(id);if(dc.kit===id&&k)snd=k;return!!snd}
+const amp=v=>(v/127)**1.5,HATS=new Set([42,44,46]);
+/* X : là où ça sonne, en direct ou pour un export ; st : les sons de charleston en cours, que le suivant étouffe */
+function hit(n,v,t,X=outX,to=out,st=hat){
+  const l=snd?.m.get(n);if(!l||!X)return;const s=l.reduce((a,b)=>Math.abs(b.v-v)<Math.abs(a.v-v)?b:a),q=X.createBufferSource(),g=X.createGain();
+  q.buffer=s.b;g.gain.value=amp(v)/amp(s.v)*snd.g;q.connect(g).connect(to);q.start(Math.max(0,t));
+  if(HATS.has(n)){if(st.g)st.g.gain.setTargetAtTime(0,t,.008);st.g=g}
+  if(X===outX){vo.push({q,t});if(vo.length>80)vo=vo.filter(x=>x.t>X.currentTime-.1)}
+}
+const hush=()=>{if(!outX)return;for(const x of vo)if(x.t>outX.currentTime+.002)try{x.q.stop()}catch{}vo=[];see=[]};
+async function ready(){
+  await Loop.sound();const X=Loop.ctx;if(outX!==X){outX=X;out=X.createGain();out.gain.value=dc.vol;out.connect(X.destination)}
+  if(dc.kit==null&&kits[0])dc.kit=kits[0].id;if(!snd||snd.id!==dc.kit)await choose(dc.kit);
+}
+
+/* ---------- motifs ----------
+   Une ligne par instrument, un caractère par double-croche : . rien, o léger, x normal, X accentué. */
+const ROWS=[['k',[36,35]],['s',[38,40]],['r',[37,39,31]],['h',[42,44]],['o',[46]],['c',[51,59,53]],['l',[41,43,45]],['t',[48,50,47]],['z',[49,57]],['p',[54,70,82,56,69]]];
+const ROLE={k:'Grosse caisse',s:'Caisse claire',r:'Cercle',h:'Charleston fermé',o:'Charleston ouvert',c:'Ride',l:'Tom grave',t:'Tom aigu',z:'Crash',p:'Percussion'};
+const VEL={o:55,x:98,X:122},CYC='.xXo';
+const PATS=[
+ ['rock','Rock',4,.5,{k:'X.......X.x.....',s:'....X.......X...',h:'X.x.X.x.X.x.X.x.'}],
+ ['pop','Pop',4,.5,{k:'X.....x.X.......',s:'....X.......X...',h:'x.x.x.x.x.x.x...',o:'..............x.'}],
+ ['funk','Funk',4,.5,{k:'X..x..x...X..x..',s:'....X..o.o..X..o',h:'X.x.X.x.X.x.X.x.'}],
+ ['disco','Disco',4,.5,{k:'X...X...X...X...',s:'....X.......X...',h:'x.o.x.o.x.o.x.o.',o:'..x...x...x...x.'}],
+ ['hiphop','Hip-hop',4,.58,{k:'X......x..X.....',s:'....X.......X...',h:'X.x.X.x.X.x.X.xo'}],
+ ['shuffle','Shuffle',4,.66,{k:'X.......X.....x.',s:'....X.......X...',h:'X.x.X.x.X.x.X.x.'}],
+ ['swing','Swing',4,.66,{k:'o...o...o...o...',h:'....x.......x...',c:'X...X.x.X...X.x.'}],
+ ['bossa','Bossa',4,.5,{k:'X.....x.X.....x.',r:'x..x..x...x..x..',h:'x.o.x.o.x.o.x.o.'}],
+ ['ballade','Ballade',4,.5,{k:'X.......x.o.....',r:'....X.......X...',h:'x.o.x.o.x.o.x.o.'}],
+ ['reggae','Reggae',4,.6,{k:'........X.......',r:'........X.......',h:'x.x.X.x.x.x.X.x.'}],
+ ['valse','Valse',3,.66,{k:'X...........',h:'....x...x...',c:'X...x.x.x...'}],
+ ['m1','Motif 1',4,.5,{}],['m2','Motif 2',4,.5,{}],['m3','Motif 3',4,.5,{}]].map(([id,name,nb,sw,r])=>({id,name,nb,sw,r}));
+const patOf=id=>PATS.find(p=>p.id===id)||PATS[0];
+/* le motif tel qu'il est joué : l'original, ou ce que tu en as fait */
+const P=()=>{const p=patOf(dc.pat),e=dc.ed[p.id];return{...p,r:e?.r||p.r,bars:e?.bars||1,own:!!e}};
+const swOf=()=>dc.sw[dc.pat]??patOf(dc.pat).sw;
+const noteFor=row=>{const m=dc.map[dc.kit]?.[row];return m===-1?null:m!=null&&snd?.m.has(m)?m:ROWS.find(r=>r[0]===row)[1].find(n=>snd?.m.has(n))??null};
+/* swing : la seconde croche de chaque temps arrive plus tard */
+const warp=(k,s)=>{const b=Math.floor(k/4),p=(k-b*4)/4;return b+(p<.5?p*2*s:s+(p-.5)*2*(1-s))};
+/* joue les coups placés entre les temps a et b. at : l'heure d'un temps ; n : temps de la boucle (0 : sans fin) ; nb : temps par mesure */
+function emit(a,b,at,n,nb,X,to,st){
+  if(!snd||!(b>a))return;const p=P(),s=swOf(),W=nb*4,L=p.nb*4,rows=ROWS.map(([r])=>[p.r[r],noteFor(r)]).filter(x=>x[0]&&x[1]!=null);
+  for(let k=Math.floor(a*4)-1;k<=Math.ceil(b*4);k++){
+    const u=warp(k,s);if(u<a||u>=b)continue;const q=n?mod(k,n*4):mod(k,W*p.bars),bar=Math.floor(q/W)%p.bars,i=bar*L+q%W%L,t=at(u);
+    for(const[z,m]of rows){const c=z[i];if(c&&c!=='.')hit(m,VEL[c],t,X,to,st)}
+    if(!X)see.push([t,i]);
+  }
+}
+
+/* ---------- avec le looper ---------- */
+/* le looper annonce chaque tranche de temps qu'il prépare ; la batterie y pose ses coups, à la même horloge que les boucles */
+let carry=false;
+function sched(a,b,L,t0,m){
+  if(solo?.till!=null){if(t0+b<=solo.till)return;upTo(solo.till);a=Math.max(a,solo.till-t0)}solo=null;
+  if(!dc.on||!snd||!outX)return;const q=L.len/L.n;if(m==='count'&&!carry)a=Math.max(a,0);emit(a/q,b/q,u=>t0+u*q,L.n,L.nb);
+}
+/* le looper démarre à l'instant t : si la batterie jouait déjà, elle continue sans trou, puis suit la boucle */
+function join(t,L){if(!L?.n){carry=false;return}carry=!!solo;if(solo){dc.on=true;saveD();solo.till=t}run()}
+/* la prochaine mesure de la batterie après t, pour y poser le début d'une boucle */
+function next(t){if(!solo||!outX)return null;const q=60/bpm(),nb=Loop.cfg.nb,T=Math.max(t,solo.t);let b=Math.ceil((solo.b+(T-solo.t)/q-1e-6)/nb)*nb;return solo.t+(b-solo.b)*q}
+const bpm=()=>Loop.pace.bpm||Loop.cfg.bpm||100;
+async function setOn(v){if(v&&!kits.length)return Nord.go('drum');dc.on=v;saveD();if(v)await ready();else if(Loop.playing&&!solo)hush();draw();Loop.draw()}
+/* dans l'export d'une boucle : deux tours, comme le mixage du looper */
+function mix(X,L){if(!dc.on||!snd||!L?.n)return;const g=X.createGain(),q=L.len/L.n,st={};g.gain.value=dc.vol;g.connect(X.destination);for(const k of[0,1])emit(0,L.n,u=>k*L.len+u*q,L.n,L.nb,X,g,st)}
+
+/* ---------- seule ---------- */
+let solo=null,worker=null,wt=0,see=[];
+function run(){if(worker||wt)return;try{worker=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),25)'],{type:'text/javascript'})));worker.onmessage=tick;worker.onerror=()=>{worker=null;wt=setInterval(tick,25)}}catch{worker=null;wt=setInterval(tick,25)}if(!raf)raf=requestAnimationFrame(frame)}
+function rest(){worker?.terminate();worker=null;clearInterval(wt);wt=0}
+/* prépare les coups de la batterie seule jusqu'à l'instant z */
+function upTo(z){if(z<=solo.t)return;const q=60/bpm(),{t,b}=solo,c=b+(z-t)/q;emit(b,c,u=>t+(u-b)*q,0,Loop.cfg.nb);solo.t=z;solo.b=c}
+function tick(){
+  pump();
+  if(solo&&outX){upTo(Math.min(outX.currentTime+(document.hidden?.4:.12),solo.till??1e9));if(solo.till!=null&&!Loop.playing)solo.till=null}
+  if(!solo&&!cap&&!(Loop.playing&&dc.on))rest();
+}
+async function play(){
+  if(cap||!kits.length)return;
+  if(Loop.playing&&Loop.L?.n){await setOn(!dc.on);return}
+  if(solo){halt();return draw()}
+  await ready();if(!snd)return draw();solo={t:outX.currentTime+.08,b:0,till:null};run();draw();
+}
+function halt(){solo=null;hush()}
+const going=()=>!!solo||Loop.playing&&dc.on&&!!Loop.L?.n;
+
+/* ---------- la suite de notes d'un kit ---------- */
+const LONG=new Set([46,49,51,52,53,55,57,59]),MID=new Set([35,36,41,43,45,47,48,50]);
+const PRE=[0,.2,.5],BIT=1,STEP=.4,NB=9,HEAD=5.4;
+/* m : 1, toutes les notes au lieu des notes usuelles ; 2, deux forces au lieu d'une */
+function seq(m){
+  const[a,b]=m&1?[27,87]:[35,81],V=m&2?[127,70]:[127],o=[];let t=HEAD;
+  for(let n=a;n<=b;n++)for(const v of V){const d=LONG.has(n)?4.5:MID.has(n)?1.8:1.3;o.push({n,v,t,d});t+=d}return{o,end:t};
+}
+/* le code du début : trois coups pour se repérer, puis neuf chiffres (kit, mode, contrôle), en avance ou en retard dans leur case */
+const code=(k,m)=>k|m<<4|((k^k>>1^m<<1^5)&7)<<6;
+const head=(k,m)=>[...PRE,...Array.from({length:NB},(_,i)=>BIT+i*STEP+(code(k,m)>>i&1)*.2)];
+const CH=9,CC=80,ccOf=k=>Math.ceil(k*127/15);
+
+/* ---------- envoi au RC-500 ---------- */
+let cap=null,fail='',rep=null,work='';
+const outs=()=>Nord.outs(),like=x=>/rc-?\s?\d|boss/i.test(x.name||'');
+const port=()=>outs().find(x=>x.name===dc.port)||outs().find(like)||null;
+const send=(b,t)=>{try{port()?.send(b,Math.max(performance.now(),t))}catch{}};
+const tap=(n,v,t,d=80)=>{send([0x90|CH,n,v],t);send([0x80|CH,n,0],t+d)};
+function essai(){const t=performance.now()+60;fail='';if(!port())return need();'k.h.s.h.k.k.s.h.k.h.s.h.k.k.s.o.'.split('').forEach((c,i)=>{const n={k:36,s:38,h:42,o:46}[c];if(n)tap(n,c==='h'?80:115,t+i*110)})}
+function tour(){const t=performance.now()+60;if(!port())return need();for(let k=0;k<16;k++){send([0xb0,CC,ccOf(k)],t+k*700);tap(36,115,t+k*700+120);tap(38,115,t+k*700+330);tap(42,100,t+k*700+540)}send([0xb0,CC,0],t+16*700)}
+function need(){fail=outs().length?'Choisis la prise MIDI du RC-500 dans la liste.':'Aucune prise MIDI trouvée. Branche le RC-500, puis touche « Chercher ».';draw()}
+const chosen=()=>dc.sel||KITS.map((_,i)=>i),lenK=()=>seq(dc.m).end+1.8;
+function launch(){
+  if(!port())return need();if(cap||work||!chosen().length)return;if(Loop.playing)Loop.halt();halt();fail='';rep=null;done=false;
+  cap={l:[...chosen()].sort((a,b)=>a-b),i:0,m:dc.m,auto:!!dc.auto,q:[],p:0};lead(1500);run();draw();
+}
+function lead(ms){
+  const k=cap.l[cap.i],t=performance.now()+ms,q=[],s=seq(cap.m),z=t+(cap.auto?900:300);if(cap.auto)q.push([t,[0xb0,CC,ccOf(k)]]);
+  for(const h of head(k,cap.m))for(const n of[36,42]){q.push([z+h*1e3,[0x90|CH,n,127]]);q.push([z+h*1e3+70,[0x80|CH,n,0]])}
+  for(const x of s.o){q.push([z+x.t*1e3,[0x90|CH,x.n,x.v],x]);q.push([z+(x.t+x.d*.9)*1e3,[0x80|CH,x.n,0]])}
+  q.sort((a,b)=>a[0]-b[0]);Object.assign(cap,{q,p:0,t0:t,t1:z+s.end*1e3+300,hold:false});
+}
+function pump(){
+  if(!cap||cap.hold)return;const now=performance.now();while(cap.p<cap.q.length&&cap.q[cap.p][0]<now+400){const[t,b]=cap.q[cap.p++];send(b,t)}
+  if(!port()){cap=null;fail='Le RC-500 s\'est débranché. Recommence ce kit.';return draw()}
+  if(now<cap.t1)return;cap.i++;
+  if(cap.i>=cap.l.length){cap=null;fail='';done=true;return draw()}
+  if(cap.auto)lead(100);else cap.hold=true;draw();
+}
+let done=false;
+function abort(){cap=null;hush();draw()}
+
+/* ---------- lecture des fichiers du RC-500 ---------- */
+async function openWav(f){
+  const v0=new DataView(await f.slice(0,12).arrayBuffer()),s=(v,o)=>String.fromCharCode(...[0,1,2,3].map(i=>v.getUint8(o+i)));
+  if(v0.byteLength<12||s(v0,0)!=='RIFF'||s(v0,8)!=='WAVE')return null;let o=12,F=null;
+  while(o+8<=f.size){
+    const c=new DataView(await f.slice(o,o+48).arrayBuffer());if(c.byteLength<8)break;const id=s(c,0),n=c.getUint32(4,true);
+    if(id==='fmt '){let t=c.getUint16(8,true);if(t===0xfffe&&c.byteLength>33)t=c.getUint16(32,true);F={t,ch:c.getUint16(10,true),sr:c.getUint32(12,true),bits:c.getUint16(22,true)}}
+    if(id==='data'){if(!F||![16,24,32].includes(F.bits)||!F.ch)return null;const ba=F.ch*F.bits/8;return{f,off:o+8,ba,len:Math.floor(Math.min(n||1e15,f.size-o-8)/ba),...F}}
+    o+=8+n+(n&1);
+  }
+  return null;
+}
+async function read(w,i,n){
+  n=Math.max(0,Math.min(n,w.len-i));const b=await w.f.slice(w.off+i*w.ba,w.off+(i+n)*w.ba).arrayBuffer(),l=new Float32Array(n),r=new Float32Array(n),c=w.ch,d=c>1?1:0;
+  if(w.bits===24){const x=new Uint8Array(b),g=j=>(x[j]<<8|x[j+1]<<16|x[j+2]<<24)/2147483648;for(let k=0,j=0;k<n;k++,j+=c*3){l[k]=g(j);r[k]=g(j+d*3)}}
+  else{const x=w.bits===16?new Int16Array(b):w.t===3?new Float32Array(b):new Int32Array(b),g=w.bits===16?1/32768:w.t===3?1:1/2147483648;for(let k=0,j=0;k<n;k++,j+=c){l[k]=x[j]*g;r[k]=x[j+d]*g}}
+  return[l,r];
+}
+/* les attaques du fichier, en secondes : là où l'aigu monte d'un coup */
+async function attacks(w,max,tell){
+  const hop=Math.round(w.sr/1e3),N=Math.floor(Math.min(w.len,max*w.sr)/hop),D=new Float32Array(N),B=hop*2048,ev=[];let p=0,k=0,top=0,last=-99;
+  for(let i=0;k<N;i+=B){const[l,r]=await read(w,i,B);for(let j=0;j+hop<=l.length&&k<N;k++){let e=0;for(const z=j+hop;j<z;j++){const v=l[j]+r[j],d=v-p;p=v;e+=d*d}D[k]=Math.sqrt(e/hop);if(D[k]>top)top=D[k]}tell?.(k/N);if(l.length<B)break}
+  for(k=0;k<N;k++){if(k-last<30)continue;let m=0;for(let i=Math.max(0,k-14);i<k;i++)if(D[i]>m)m=D[i];if(D[k]>m*1.6+4e-4&&D[k]>top*.003){last=k;ev.push(k*hop/w.sr)}}
+  return ev;
+}
+const mid=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
+/* cherche les codes de début de kit parmi les attaques */
+function heads(ev){
+  const near=t=>{let i=0,j=ev.length;while(i<j){const m=i+j>>1;ev[m]<t?i=m+1:j=m}const c=[ev[i-1],ev[i]].filter(x=>x!=null&&Math.abs(x-t)<.012);return c.length?c.reduce((a,b)=>Math.abs(a-t)<Math.abs(b-t)?a:b)-t:null},o=[];
+  for(let i=0;i<ev.length;i++){
+    const z=ev[i],R=[0];let ok=true,c=0;for(const p of PRE.slice(1)){const d=near(z+p);if(d==null){ok=false;break}R.push(d)}
+    for(let j=0;j<NB&&ok;j++){const a=near(z+BIT+j*STEP),b=near(z+BIT+j*STEP+.2);if((a==null)===(b==null))ok=false;else{if(b!=null)c|=1<<j;R.push(a??b)}}
+    if(!ok||code(c&15,c>>4&3)!==c)continue;o.push({k:c&15,m:c>>4&3,t:z+mid(R)});while(i+1<ev.length&&ev[i+1]<z+BIT+NB*STEP)i++;
+  }
+  return o;
+}
+/* découpe un kit : chaque son est pris à son attaque et s'arrête quand il s'éteint */
+async function slice(w,h,tell){
+  const s=seq(h.m),sr=w.sr,R=x=>Math.round(x*sr),sounds=[];let dr=0,cut=0,mute=0,top=0;
+  for(const[j,x]of s.o.entries()){
+    if(j%8===0)tell?.(j/s.o.length);
+    const a=R(h.t+x.t+dr)-R(.03),z=R(.03),[l,r]=await read(w,Math.max(0,a),R(x.d)+z-R(.008)),n=l.length;if(n<z+R(.1)){mute++;continue}
+    const A=(i,j)=>{let m=0;for(i=Math.max(0,i);i<Math.min(n,j);i++){const v=Math.max(Math.abs(l[i]),Math.abs(r[i]));if(v>m)m=v}return m};
+    const bg=A(0,z-R(.012)),pk=A(z-R(.012),n),pa=A(z-R(.012),z+R(.08));
+    if(pk<.0008||pa<bg*1.25&&pk<bg*1.25){mute++;continue}
+    const th=Math.max(4e-4,pa*.02,bg*1.3);let i=z-R(.012);while(i<n&&Math.max(Math.abs(l[i]),Math.abs(r[i]))<th)i++;
+    if(i>z+R(.06)&&i>=n-1){mute++;continue}
+    if(A(i,i+R(.004))>pa*.4&&Math.abs(i-z)<R(.01))dr+=(i-z)/sr*.15;
+    i=Math.max(0,i-R(.0005));let e=n;const fl=Math.max(2.5e-4,pk*.0012),st=R(.005);while(e>i+st&&A(e-st,e)<fl)e-=st;
+    const late=e>=n&&A(n-R(.05),n)>pk*.03;if(late)cut++;e=Math.min(n,e+(e<n?st:0));
+    const N=e-i,fo=Math.min(N>>1,R(late?.12:.008)),fi=Math.min(24,N),L=l.slice(i,e),Z=r.slice(i,e);let g=0,dif=0;
+    for(let k=0;k<N;k++){const q=(k<fi?k/fi:1)*(k>=N-fo?(N-1-k)/fo:1);L[k]*=q;Z[k]*=q;g=Math.max(g,Math.abs(L[k]),Math.abs(Z[k]));dif=Math.max(dif,Math.abs(L[k]-Z[k]))}
+    if(!g){mute++;continue}const q=f=>{const o=new Int16Array(N);for(let k=0;k<N;k++)o[k]=Math.round(f[k]/g*32767);return o};
+    sounds.push({n:x.n,v:x.v,l:q(L),r:dif>g*.003?q(Z):null,g});top=Math.max(top,g);
+  }
+  return{id:h.k,name:KITS[h.k],rate:sr,gain:top?.8/top:1,sounds,cut,mute};
+}
+/* deux kits qui sonnent pareil : le RC-500 n'a pas changé de kit */
+function alike(a,b){
+  const N=Math.min(1400,a.l.length,b.l.length)-40;if(N<200)return a.l.length===b.l.length;let best=0;
+  for(let d=-40;d<=40;d+=1){let z=0,p=1,q=1;for(let i=40;i<N;i++){const x=a.l[i],y=b.l[i+d]||0;z+=x*y;p+=x*x;q+=y*y}best=Math.max(best,z/Math.sqrt(p*q))}return best>.985;
+}
+function same(a,b){let n=0,s=0;for(const x of a.sounds){const y=b.sounds.find(y=>y.n===x.n&&y.v===x.v);if(y&&n<16){n++;if(alike(x,y))s++}}return n>3&&s/n>.75}
+const say=t=>{work=t;const w=E('dwork');if(w)w.textContent=t;else draw()};
+async function take(fs){
+  if(work)return;/* le compte rendu s'affiche là où l'on est */if(!kits.length)scr='cap';rep=null;fail='';say('Je regarde les fichiers…');const got=[],twin=[];let seen=0,z0=null;
+  try{
+    const z=fs.filter(f=>/\.zip$/i.test(f.name));for(const f of z)got.push(...await unzip(f));
+    let l=[];for(const f of fs)if(/\.wav$/i.test(f.name)&&!f.name.startsWith('.')){const w=await openWav(f).catch(()=>null);if(w){seen++;if(w.len/w.sr>=seq(0).end*.9)l.push(w)}}
+    const scan=async(max,l)=>{const o=[];for(const[i,w]of l.entries()){const T=l.length>1?`Fichier ${i+1} sur ${l.length}`:'Je cherche les kits';const h=heads(await attacks(w,max,p=>say(`${T} : ${Math.round(p*100)} %`)));if(h.length)o.push([w,h])}return o};
+    /* un code se trouve d'ordinaire au début : on ne lit en entier que les fichiers où il y en a un */
+    let o=l.length>1?await scan(120,l):[];o=await scan(1e9,o.length?o.map(x=>x[0]):l);
+    for(const[w,h]of o){let prev=null;for(const x of h){
+      const k=await slice(w,x,p=>say(`Je découpe ${KITS[x.k]} : ${Math.round(p*100)} %`));
+      if(!k.sounds.length){got.push({...k,bad:true});continue}
+      if(prev&&same(prev,k)){twin.push([k.name,prev.name]);continue}
+      prev=k;say(`Je range ${k.name}…`);await keepKit(k);got.push({name:k.name,id:k.id,n:k.sounds.length,cut:k.cut})}}
+    if(!got.length)fail=!seen&&!z.length?'Je n\'ai trouvé aucun fichier WAV ici.':'Je n\'ai reconnu aucun kit dans '+(seen>1?'ces fichiers':'ce fichier')+'. Vérifie que RHYTHM était bien sur LOOP pendant l\'enregistrement, et que la bonne mémoire est choisie.';
+    rep={got,twin};const f=got.filter(x=>!x.bad),me=f.some(x=>x.id===dc.kit);if(f.length&&(me||!snd||!has(dc.kit)))await choose(me?dc.kit:f[0].id);done=false;
+  }catch(e){console.error(e);fail=e?.name==='QuotaExceededError'?'Le navigateur manque de place pour garder les sons.':'La lecture s\'est arrêtée. Vérifie que le RC-500 est toujours relié, puis réessaie.'}
+  work='';draw();
+}
+async function disk(){
+  if(work)return;let d;try{d=await showDirectoryPicker({id:'rc500'})}catch(e){if(e.name!=='AbortError'){fail='Le navigateur refuse d\'ouvrir ce dossier. Choisis plutôt les fichiers WAV.';draw()}return}
+  say('Je parcours le disque…');const l=[];const walk=async(d,n)=>{for await(const x of d.values()){if(x.name.startsWith('.'))continue;if(x.kind==='directory'){if(n)await walk(x,n-1)}else if(/\.wav$/i.test(x.name))l.push(await x.getFile())}};
+  try{await walk(d,4)}catch(e){console.error(e)}work='';take(l);
+}
+
+/* ---------- emporter les sons ---------- */
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w .-]+/g,'-');
+async function exporter(ids){
+  if(work)return;const f=[];
+  try{for(const id of ids){const k=await idb('readonly',s=>s.get('k'+id));if(!k)continue;say(`Je prépare ${k.name}…`);await wait(0);const two=new Set(k.sounds.map(s=>s.v)).size>1;
+    for(const s of k.sounds)f.push([`${plain(k.name)}/${s.n} ${plain(nameN(s.n))}${two?' v'+s.v:''}.wav`,Loop.tools.wav({l:s.l,r:s.r||s.l,o:0},s.g/32767,k.rate)])}
+    const nm=ids.length>1?'batterie-RC500.zip':`batterie-${plain(kitName(ids[0]))}.zip`;Loop.tools.give(Loop.tools.zip(f),nm);tip=`Fichier enregistré : ${nm}, dans tes téléchargements.`}
+  catch(e){console.error(e);tip='Le fichier n\'a pas pu être créé. Réessaie avec un seul kit.'}work='';draw();
+}
+/* reprendre un export sur un autre ordinateur */
+async function unzip(f){
+  const b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer);let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)return[];
+  let o=v.getUint32(e+16,true);const K=new Map(),got=[];
+  for(let i=0,n=v.getUint16(e+10,true);i<n;i++){
+    const m=v.getUint16(o+10,true),z=v.getUint32(o+20,true),ln=v.getUint16(o+28,true),h=v.getUint32(o+42,true),name=new TextDecoder().decode(b.subarray(o+46,o+46+ln));o+=46+ln+v.getUint16(o+30,true)+v.getUint16(o+32,true);
+    const q=name.match(/(?:^|\/)([^/]+)\/(\d+)[^/]*?(?: v(\d+))?\.wav$/i);if(!q||/__MACOSX/.test(name)||+q[2]>127)continue;
+    const a=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true);let d=b.slice(a,a+z);if(m===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    const w=await openWav(new Blob([d]));if(!w)continue;const[l,r]=await read(w,0,w.len);let g=1e-6,dif=0;for(let i=0;i<l.length;i++){g=Math.max(g,Math.abs(l[i]),Math.abs(r[i]));dif=Math.max(dif,Math.abs(l[i]-r[i]))}
+    const c=x=>Int16Array.from(x,y=>Math.round(y/g*32767));if(!K.has(q[1]))K.set(q[1],{rate:w.sr,sounds:[]});K.get(q[1]).sounds.push({n:+q[2],v:+q[3]||127,l:c(l),r:dif>g*.003?c(r):null,g});
+  }
+  let nid=Math.max(99,...kits.map(k=>k.id))+1;
+  for(const[name,k]of K){const i=KITS.findIndex(x=>plain(x)===name),old=kits.find(x=>x.name===name),id=i>=0?i:old?old.id:nid++;await keepKit({id,name:i>=0?KITS[i]:name,rate:k.rate,gain:.8/Math.max(...k.sounds.map(s=>s.g)),sounds:k.sounds});got.push({name:i>=0?KITS[i]:name,id,n:k.sounds.length,cut:0})}
+  return got;
+}
+
+/* ---------- écran ---------- */
+let scr='',tip='',sure=0,raf=0;
+const nmP=()=>{const p=P();return p.name+(p.own&&!/^m\d/.test(p.id)?', modifié':'')};
+const label=()=>kits.length?dc.on?nmP():'Coupée':'À installer';
+const mn=s=>{s=Math.round(s);return s<60?`${s} s`:`${Math.floor(s/60)} min${s%60?' '+String(s%60).padStart(2,'0'):''}`};
+const range=(id,v,a,b,t,o)=>`<label class="lvol dsl"><span>${t} <output>${o}</output></span><input type="range" class="sl" id="${id}" min="${a}" max="${b}" value="${v}" style="--f:${(v-a)/(b-a)*100}%" aria-label="${t}"></label>`;
+const swT=s=>s<.515?'droit':Math.round(s*100)+' %';
+function player(){
+  const p=P(),n=p.nb*4*p.bars,go=going(),L=Loop.L,free=Loop.playing&&L&&!L.n;
+  const opts=(r,m)=>`<option value="">Aucun son</option>`+[...(snd?.m.keys()||[])].map(x=>`<option value="${x}" ${x===m?'selected':''}>${H(nameN(x))}</option>`).join('');
+  return`<div class="dhead"><button id="dplay" class="${go?'go':''}" ${snd?'':'disabled'}><span class="disp">${go?'Arrêter':'Jouer'}</span><small>Espace</small></button>
+   <div class="dnow"><b class="disp">${H(kitName(dc.kit))}</b><span>${H(nmP())}, <span id="dbpm"></span></span><p id="dtip" role="status">${H(tip||(free?'La boucle en cours est libre : compte ses temps dans le looper pour que la batterie la suive.':''))}</p></div>
+   <div class="dctl"><div class="lstep"><b>Tempo</b><div><button data-bp="-1" aria-label="Ralentir">−</button><button data-bp="1" aria-label="Accélérer">+</button></div></div>${range('dsw',Math.round(swOf()*100),50,70,'Swing',swT(swOf()))}${range('dvol',Math.round(dc.vol*100),0,150,'Volume',Math.round(dc.vol*100)+' %')}
+    <button class="ltog" id="don" aria-pressed="${dc.on}"><i></i><span>Avec le looper<small>${dc.on?'Suit les boucles':'Coupée'}</small></span></button></div></div>
+  <div class="dbar"><b>Kit</b><div class="lseg">${kits.map(k=>`<button data-kit="${k.id}" aria-pressed="${k.id===dc.kit}">${H(k.name)}</button>`).join('')}</div></div>
+  <div class="dbar"><b>Motif</b><div class="lseg">${PATS.map(x=>`<button data-pat="${x.id}" aria-pressed="${x.id===dc.pat}">${x.name}</button>`).join('')}</div></div>
+  <div class="dwrap"><div class="dgrid" style="--n:${n}">${ROWS.map(([r])=>{const m=noteFor(r),z=p.r[r]||'';return`<div class="drow ${m==null?'no':''}"><select class="field" data-row="${r}" aria-label="Son de la ligne ${ROLE[r].toLowerCase()}">${opts(r,m)}</select>${Array.from({length:n},(_,i)=>`<button class="dc ${'n'+Math.max(0,CYC.indexOf(z[i]||'.'))} ${(i>>2)%2?'alt':''} ${i%(p.nb*4)===0&&i?'bar':''}" data-c="${r}${i}" aria-label="${ROLE[r]}, temps ${(i>>2)%p.nb+1}, case ${i%4+1}"></button>`).join('')}</div>`}).join('')}</div></div>
+  <div class="dacts"><p class="soft">Touche une case : normal, accentué, léger, rien.</p><button class="ebtn" id="dbars">${p.bars>1?'Revenir à 1 mesure':'Passer à 2 mesures'}</button><button class="ebtn" id="dclr">Vider</button>${p.own&&!/^m\d/.test(p.id)?'<button class="ebtn" id="dorg">Remettre d\'origine</button>':''}</div>
+  <h2 class="dt">Tous les sons de ${H(kitName(dc.kit))}</h2><div class="dpads">${[...(snd?.m.keys()||[])].map(x=>`<button data-pad="${x}">${H(nameN(x))}<small>note ${x}</small></button>`).join('')||'<p class="soft">Je charge le kit…</p>'}</div>
+  <p class="soft dnote">Le RC-500 ne donne pas les noms de ses sons : ceux-ci suivent l'ordre habituel des batteries MIDI. Si une ligne de la grille ne joue pas le bon, choisis-en un autre dans sa liste.</p>
+  <div class="dacts"><button class="btn" id="dcap">Sortir d'autres kits du RC-500</button><button class="btn" id="dex1" ${work?'disabled':''}>Exporter ce kit en WAV</button><button class="btn" id="dexa" ${work?'disabled':''}>Exporter tous les kits</button><button class="btn" id="dzip">Reprendre un export</button><button class="btn" id="ddel">${sure?'Supprimer pour de bon':'Supprimer ce kit'}</button><input type="file" id="dzf" accept=".zip" hidden></div><p id="dwork" class="dwork" role="status">${H(work)}</p>`;
+}
+function capture(){
+  const o=outs(),p=port(),all=chosen(),n=all.length,no=cap||work?'disabled':'',x=cap&&cap.l[cap.i],nx=cap?.hold&&cap.l[cap.i];
+  const st=(i,t,h)=>`<section class="dstep"><b class="disp">${i}</b><div><h2>${t}</h2>${h}</div></section>`;
+  return`<div class="dcap"><header><h1 class="disp">Sortir les sons du RC-500</h1>${kits.length?'<button class="btn" id="dback">Retour à la batterie</button>':''}</header>
+  <p class="dintro">Le RC-500 ne donne pas ses sons de batterie par USB. Pupitre les lui fait donc jouer un par un pendant qu'il s'enregistre lui-même, puis découpe l'enregistrement. Tout reste numérique, sans carte son.</p>
+  ${st(1,'Relie-le',`<p>Branche le RC-500 en USB sur cet ordinateur. Pour l'instant, laisse MENU, STORAGE sur OFF.</p><div class="dline"><label>Prise MIDI <select class="field" id="dport"><option value="">${p?H(p.name):'Aucune trouvée'}</option>${o.filter(q=>q!==p).map(q=>`<option>${H(q.name)}</option>`).join('')}</select></label><button class="btn sm" id="dfind">Chercher</button><button class="btn main" id="dtest" ${p&&!no?'':'disabled'}>Écouter un rythme</button></div>
+   <details><summary>Je n'entends rien</summary><ul><li>MENU, MIDI : RX NOTE CH doit être sur 10.</li><li>INPUT, RHYTHM : mets OUT-A&amp;B pour cet essai. Tu passeras sur LOOP à l'étape 2.</li><li>Monte LEVEL dans les réglages du rythme (appui long sur RHYTHM).</li><li>Si le RC-500 n'accepte pas les notes par USB, passe par une interface MIDI et un câble mini-jack TRS vers sa prise MIDI IN, puis choisis cette interface dans la liste.</li></ul></details>`)}
+  ${st(2,'Prépare-le',`<ol><li>Choisis une mémoire dont les deux pistes sont vides.</li><li>Appui long sur <b>RHYTHM</b> : PATTERN sur <b>Blank</b>, REVERB sur <b>0</b>, KIT sur <b>Studio</b>.</li><li>Touche <b>MEMORY</b>, puis <b>ASSIGN1</b> : ON, SOURCE sur <b>CC#80</b>, TARGET sur <b>KIT</b>, TARGET MIN sur <b>Studio</b>, TARGET MAX sur <b>808+909</b>. Pupitre changera de kit tout seul.<br><button class="btn sm" id="dtour" ${p&&!no?'':'disabled'}>Écouter les 16 kits</button> <span class="soft">Le son doit changer à chaque fois.</span></li><li>Touche <b>INPUT</b> : RHYTHM sur <b>LOOP</b>. Les sons iront dans la piste.</li><li>Débranche l'instrument et le micro, et mets MIC LEVEL à zéro.</li></ol>`)}
+  ${st(3,'Fais-le s\'enregistrer',cap?`<div class="drun ${cap.hold?'hold':''}"><b class="disp">${H(KITS[x])}</b><div><p id="dsay"></p><div class="emeter"><i id="dprog"></i></div></div>${cap.hold?`<p class="dhold">Sur le RC-500, mets KIT sur <b>${H(KITS[nx])}</b>, en laissant l'enregistrement tourner. Puis touche Continuer.<br>S'il refuse de changer : arrête-le, garde la mémoire (EXIT et ENTER ensemble, puis WRITE), choisis une autre mémoire vide, relance REC, puis Continuer.</p><button class="btn main" id="dgo">Continuer</button>`:''}<button class="btn" id="dstop">Arrêter</button></div>`
+   :`<div class="lseg dkits">${KITS.map((k,i)=>`<button data-sel="${i}" aria-pressed="${all.includes(i)}">${H(k)}${has(i)?'<small>déjà là</small>':''}</button>`).join('')}</div>
+   <div class="dline"><div class="lseg"><button data-auto="1" aria-pressed="${!!dc.auto}">Tous à la suite</button><button data-auto="0" aria-pressed="${!dc.auto}">Kit par kit</button></div><div class="lseg"><button data-m="0" aria-pressed="${!(dc.m&1)}">Notes 35 à 81</button><button data-m="1" aria-pressed="${!!(dc.m&1)}">Notes 27 à 87</button></div><div class="lseg"><button data-v="0" aria-pressed="${!(dc.m&2)}">Une force</button><button data-v="1" aria-pressed="${!!(dc.m&2)}">Deux forces</button></div></div>
+   <p>${dc.auto?'Pupitre change de kit avec ASSIGN1, réglé à l\'étape 2.':'Pupitre s\'arrête après chaque kit, le temps que tu tournes KIT à la main. Pour commencer, mets KIT sur '+H(KITS[Math.min(...all)]||'Studio')+'.'} Compte ${mn(n*lenK())} pour ${n} kit${n>1?'s':''}, sans rien toucher.</p>
+   <p><b>Appuie sur REC/PLAY du RC-500, puis ici :</b></p><button class="btn main" id="dlaunch" ${p&&!no&&n?'':'disabled'}>Lancer</button>`)}
+  ${st(4,'Ouvre son disque',`${done?'<p class="dok"><b>Tous les sons sont passés.</b> Arrête maintenant l\'enregistrement sur le RC-500.</p>':''}<ol><li>Appuie sur <b>STOP</b>, puis sur <b>EXIT</b> et <b>ENTER</b> ensemble, choisis <b>WRITE</b> : sans cela, l'enregistrement est perdu.</li><li><b>MENU</b>, STORAGE sur <b>CONNECT</b>. Le disque BOSS RC-500 apparaît sur l'ordinateur.</li><li>Ouvre-le ici : Pupitre trouve les kits tout seul. Il lit le disque sans rien y écrire.</li></ol>
+   <div class="dline">${window.showDirectoryPicker?`<button class="btn main" id="ddisk" ${no}>Ouvrir le disque du RC-500</button>`:''}<button class="btn" id="dfiles" ${no}>Choisir des fichiers WAV</button><input type="file" id="dff" accept=".wav,.zip" multiple hidden></div><p class="soft">Les fichiers sont dans ROLAND, WAVE, puis le dossier au numéro de ta mémoire.</p><p id="dwork" class="dwork" role="status">${H(work)}</p>${report()}`)}</div>`;
+}
+function report(){
+  const f=fail?`<p class="dbad">${H(fail)}</p>`:'';if(!rep)return f;const g=rep.got.filter(x=>!x.bad),b=rep.got.filter(x=>x.bad),c=g.filter(x=>x.cut);
+  return f+(g.length?`<div class="dok"><p><b>${g.length>1?g.length+' kits rangés':'Un kit rangé'} dans Pupitre :</b> ${g.map(x=>`${H(x.name)} (${x.n} sons)`).join(', ')}.</p>${c.length?`<p>Quelques cymbales très longues finissent en fondu, dans ${c.map(x=>H(x.name)).join(', ')}.</p>`:''}<p>Éjecte le disque. Sur le RC-500, remets INPUT, RHYTHM sur OUT-A&amp;B pour réentendre ses rythmes.</p><button class="btn main" id="dback2">Jouer avec</button></div>`:'')
+   +(rep.twin.length?`<p class="dbad">${rep.twin.length>1?`${rep.twin.map(x=>H(x[0])).join(', ').replace(/, ([^,]*)$/,' et $1')} sonnent`:`${H(rep.twin[0][0])} sonne`} exactement comme ${H(rep.twin[0][1])} : le RC-500 n'a pas changé de kit, je ${rep.twin.length>1?'ne les ai pas gardés':'ne l\'ai pas gardé'}. Vérifie ASSIGN1 avec « Écouter les 16 kits », ou choisis « Kit par kit ».</p>`:'')
+   +(b.length?`<p class="dbad">Aucun son dans ${b.map(x=>H(x.name)).join(', ')}.</p>`:'');
+}
+function draw(){
+  if(Nord.conf.view!=='drum')return;const v=E('v-drum'),top=v.scrollTop,gx=v.querySelector('.dwrap')?.scrollLeft||0,cp=!kits.length||scr==='cap'||cap;
+  v.innerHTML=cp?capture():player();v.scrollTop=top;const w=v.querySelector('.dwrap');if(w)w.scrollLeft=gx;
+  const haut=()=>{v.scrollTop=0;if(scrollY)v.scrollIntoView()};
+  const on=(s,f)=>v.querySelectorAll(s).forEach(f),cl=(id,f)=>{const b=E(id);if(b)b.onclick=f};
+  const now=(b,f)=>{b.onpointerdown=e=>{if(e.button||b.disabled)return;e.preventDefault();f()};b.onclick=e=>{if(!e.detail)f()}};
+  if(cp){
+    cl('dback',()=>{scr='';draw();haut()});cl('dback2',()=>{scr='';rep=null;draw();haut()});cl('dfind',async()=>{await Nord.connect();fail=port()?'':fail;draw()});cl('dtest',essai);cl('dtour',tour);cl('dlaunch',launch);cl('dstop',abort);cl('dgo',()=>{lead(600);draw()});
+    cl('ddisk',disk);cl('dfiles',()=>E('dff').click());if(E('dff'))E('dff').onchange=e=>take([...e.target.files]);
+    if(E('dport'))E('dport').onchange=e=>{if(e.target.value)dc.port=e.target.value;saveD();draw()};
+    on('[data-sel]',b=>b.onclick=()=>{const i=+b.dataset.sel,l=chosen();dc.sel=l.includes(i)?l.filter(x=>x!==i):[...l,i];saveD();draw()});
+    on('[data-auto]',b=>b.onclick=()=>{dc.auto=+b.dataset.auto;saveD();draw()});on('[data-m]',b=>b.onclick=()=>{dc.m=dc.m&2|+b.dataset.m;saveD();draw()});on('[data-v]',b=>b.onclick=()=>{dc.m=dc.m&1|+b.dataset.v<<1;saveD();draw()});
+  }else{
+    if(E('dplay'))now(E('dplay'),play);cl('don',()=>setOn(!dc.on));cl('dcap',()=>{scr='cap';rep=null;fail='';done=false;draw();haut()});
+    on('[data-kit]',b=>b.onclick=async()=>{sure=0;tip='';await choose(+b.dataset.kit);draw();Loop.draw()});
+    on('[data-pat]',b=>b.onclick=()=>{dc.pat=b.dataset.pat;tip='';saveD();draw();Loop.draw()});
+    on('[data-bp]',b=>now(b,()=>{Loop.tempo(Math.round(bpm())+ +b.dataset.bp);paint()}));
+    const sl=(id,f)=>{const x=E(id);x.oninput=()=>{const t=f(+x.value);x.style.setProperty('--f',(x.value-x.min)/(x.max-x.min)*100+'%');x.closest('label').querySelector('output').textContent=t};x.onchange=saveD};
+    sl('dvol',n=>{dc.vol=n/100;if(out)out.gain.setTargetAtTime(dc.vol,outX.currentTime,.01);return n+' %'});sl('dsw',n=>{dc.sw[dc.pat]=n/100;return swT(n/100)});
+    on('[data-row]',s=>s.onchange=async()=>{const m=dc.map[dc.kit]??={};s.value?m[s.dataset.row]=+s.value:m[s.dataset.row]=-1;saveD();draw();if(s.value){await ready();hit(+s.value,110,outX.currentTime)}});
+    on('[data-c]',b=>now(b,()=>cell(b)));on('[data-pad]',b=>now(b,async()=>{await ready();hit(+b.dataset.pad,115,outX.currentTime)}));
+    cl('dbars',()=>edit(e=>{const n=P().nb*4;if(e.bars>1){e.bars=1;for(const r in e.r)e.r[r]=e.r[r].slice(0,n)}else{e.bars=2;for(const r in e.r)e.r[r]=e.r[r].repeat(2)}}));
+    cl('dclr',()=>edit(e=>{e.r={}}));cl('dorg',()=>{delete dc.ed[dc.pat];delete dc.sw[dc.pat];saveD();draw();Loop.draw()});
+    cl('dex1',()=>exporter([dc.kit]));cl('dexa',()=>exporter(kits.map(k=>k.id)));cl('dzip',()=>E('dzf').click());E('dzf').onchange=async e=>{await take([...e.target.files]);tip=rep?.got.length?`${rep.got.length} kit${rep.got.length>1?'s':''} repris.`:'Ce fichier ne contient pas de kit exporté par Pupitre.';rep=null;fail='';draw()};
+    cl('ddel',()=>{if(!sure){sure=1;return draw()}sure=0;dropKit(dc.kit)});
+  }
+  v.onpointerup=()=>setTimeout(()=>{const a=document.activeElement;if(a?.closest?.('#v-drum button,#v-drum [type=range]'))a.blur()});
+  v.ondragover=e=>e.preventDefault();v.ondrop=e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(x=>/\.(wav|zip)$/i.test(x.name));if(f.length&&!cap)take(f)};
+  paint();if(!raf&&(going()||cap))raf=requestAnimationFrame(frame);
+}
+function edit(f){const p=P(),n=p.nb*4*p.bars,e=dc.ed[p.id]={bars:p.bars,r:Object.fromEntries(ROWS.map(([r])=>[r,(p.r[r]||'').padEnd(n,'.')]))};f(e);if(e.r&&!Object.keys(e.r).length)for(const[r]of ROWS)e.r[r]='.'.repeat(p.nb*4*e.bars);saveD();draw();Loop.draw()}
+function cell(b){
+  const r=b.dataset.c[0],i=+b.dataset.c.slice(1),p=P(),was=p.own;if(!was){const n=p.nb*4*p.bars;dc.ed[p.id]={bars:p.bars,r:Object.fromEntries(ROWS.map(([r])=>[r,(p.r[r]||'').padEnd(n,'.')]))}}
+  const e=dc.ed[p.id],z=[...e.r[r]],k=(CYC.indexOf(z[i])+1)%4;z[i]=CYC[k];e.r[r]=z.join('');saveD();b.classList.remove('n0','n1','n2','n3');b.classList.add('n'+k);if(!was){draw();Loop.draw()}
+  const m=noteFor(r);if(k&&m!=null&&!going())ready().then(()=>hit(m,VEL[CYC[k]],outX.currentTime));
+}
+let shown=-1;
+function paint(){
+  const b=E('dbpm');if(b){const t=Clock.fmt(bpm())+' BPM';if(b.textContent!==t)b.textContent=t}
+  if(cap&&E('dsay')){const t=performance.now(),L=cap.t1-cap.t0,left=cap.hold?0:Math.max(0,(cap.t1-t)/1e3)+(cap.auto?(cap.l.length-cap.i-1)*lenK():0),c=cap.q.findLast?.(x=>x[2]&&x[0]<=t)?.[2],s=cap.hold?`Kit ${cap.i+1} sur ${cap.l.length}.`:`Kit ${cap.i+1} sur ${cap.l.length}. ${c?nameN(c.n)+'. ':''}Encore ${mn(left)}. Ne touche à rien.`;if(E('dsay').textContent!==s)E('dsay').textContent=s;E('dprog').style.width=(cap.hold?0:clamp((t-cap.t0)/L*100,0,100))+'%'}
+  if(outX){let i=-1;while(see.length&&see[0][0]<=outX.currentTime)i=see.shift()[1];if(!going())i=-2;
+    if(i!==-1&&i!==shown){shown=i;const v=E('v-drum');v?.querySelectorAll('.dc.now').forEach(x=>x.classList.remove('now'));if(i>=0)v?.querySelectorAll(`[data-c]`).forEach(x=>{if(+x.dataset.c.slice(1)===i)x.classList.add('now')})}}
+}
+function frame(){raf=0;if(see.length>200)see=see.slice(-64);if(Nord.conf.view==='drum')paint();if(going()||cap)raf=requestAnimationFrame(frame);else if(Nord.conf.view==='drum'&&E('dplay')?.classList.contains('go'))draw()}
+addEventListener('keydown',e=>{if(Nord.conf.view!=='drum'||e.key!==' '||e.repeat||e.metaKey||e.ctrlKey||e.altKey||E('stage')||e.target.closest?.('button,input,select,textarea,summary'))return;e.preventDefault();play()});
+addEventListener('beforeunload',e=>{if(cap||work)e.preventDefault()});
+/* les kits déjà rangés, et celui en cours, prêts dès l'ouverture */
+idb('readonly',s=>s.get('liste')).then(async l=>{kits=l||[];if(kits.length){if(!has(dc.kit))dc.kit=kits[0].id;await choose(dc.kit)}else dc.on=false;draw();Loop.draw()}).catch(()=>{});
+return{draw,sched,join,next,mix,hush,setOn,play,halt,ready,take,launch,abort,emit,seq,head,code,heads,openWav,attacks,slice,exporter,choose,get on(){return dc.on},get any(){return kits.length>0},get label(){return label()},get kits(){return kits},get cfg(){return dc},get solo(){return solo},get cap(){return cap},get rep(){return rep},get fail(){return fail},get work(){return work},get snd(){return snd}};
+})();
+
 
 (()=>{
 let tapT=0,tapI=null;
