@@ -1,0 +1,17 @@
+{
+  "version": "2.0",
+  "date": "26 décembre 2026",
+  "notes": [
+    "Looper : deux pistes A et B séparées, qu'on lance l'une ou l'autre.",
+    "Looper : tempo réglable en direct, et suivi de la musique en se fiant surtout à la batterie.",
+    "Looper : nombre de temps réglable, clic coupé, mémoire de sessions, export WAV et MP3.",
+    "Nord : couches A, B, C éteintes grisées, menus et effets corrigés.",
+    "Écrans tactiles et couleurs du Nord Stage."
+  ],
+  "versions": [
+    {
+      "v": "2.0",
+      "f": "pupitre-ns4.html"
+    }
+  ]
+}
