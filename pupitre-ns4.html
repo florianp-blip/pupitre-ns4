@@ -640,6 +640,15 @@ ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs l
 #stage.lo .big{flex-flow:row wrap;align-content:safe center;align-items:center;justify-content:flex-start;gap:0 24px}#stage.lo .big>:not(h1,.pline,.txt,.chg){flex:1 1 100%}#stage.lo:has(#sons) #sloop .lpads{height:clamp(226px,calc(31vh + (var(--nr,2) - 2)*6vh),62vh)}#stage.lo .big>.txt{flex:0 1 auto}#stage.lo .big>.chg{flex:1 1 auto;margin-top:8px}#stage.lo .pline{margin-top:0}
 #stage .pline{display:flex;flex-wrap:wrap;align-items:center;gap:0 .45em}.tn{display:inline-flex;gap:6px;align-items:stretch}.tn:not(:first-child){margin-left:.2em}.tn button{border:0;border-radius:6px;background:var(--cap);color:#fff;font:inherit;line-height:1;padding:.12em .34em;min-height:46px;min-width:52px;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 var(--rl3) 0 rgb(0 0 0/.35)}.tn button:disabled{opacity:.35}.tnb small{color:var(--v);margin-left:.3em;font-size:1em}.tnb[aria-expanded=true]{background:var(--h-4a5157)}#stage .tnr{color:var(--v);font-weight:650}#tnw:empty{display:none}
 .pton{position:absolute;right:10px;top:16px;z-index:2;margin:0;padding:7px 13px;border-radius:6px;background:var(--v);color:var(--dark);font-weight:700;pointer-events:none}
+#ssec{flex:1 1 100%;order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-radius:6px;padding:8px 14px;background:var(--v);color:var(--dark);font-weight:700;font-size:19px}#ssec[hidden]{display:none}#ssec span{flex:1 1 300px;font-size:inherit!important}#stage #ssec span::first-letter{text-transform:none}#ssec.mal{background:#a4161d;color:#fff}#stage .shead #ssec .btn{background:var(--dark);color:#fff;box-shadow:none;min-height:48px;padding:6px 18px}#ssec small{margin-left:10px;font-size:15px;font-weight:500}#stage:has(#spart.plein) #ssec:not([hidden]){position:fixed;z-index:40;top:8px;left:8px;right:8px}#srep{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--panel);border-radius:6px;border-left:8px solid var(--v);margin:10px 0 0;padding:10px 16px}#srep span{flex:1 1 260px;font-weight:650}
+/* paroles et repères */
+.stx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.stx span{flex:1 1 240px;color:var(--soft);font-size:15.5px}
+.txv{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--oled);color:#fff}.txh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 22px;padding:14px 20px 10px;background:var(--cap);min-height:84px}.txh b{font-size:52px;line-height:1;font-weight:400;color:var(--lcd)}.txh span{font-size:52px;line-height:1;margin-left:auto;font-variant-numeric:tabular-nums}.txh small{flex:1 1 100%;font-size:19px;font-weight:650;color:#dfe6ec;min-height:1.4em}.txh.bi small{color:var(--v)}
+.txs{overflow:hidden;position:relative;cursor:pointer;touch-action:manipulation;-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask:linear-gradient(transparent,#000 9%,#000 88%,transparent)}.txs>div{padding:0 22px;will-change:transform}.txs section{padding:0 0 1.1em;font-size:var(--tz)}.txs h3{margin:.35em 0 .2em;font-size:1.15em;line-height:1.05;font-weight:400;color:var(--lcd)}.txs h3 small{font:500 16px/1 "Libre Franklin",sans-serif;color:#aab6c1;margin-left:14px;letter-spacing:0}.txs p{margin:0;font-size:1em;line-height:1.38;font-weight:600;color:#aab6c1;overflow-wrap:anywhere}.txs p.bl{margin-top:.6em}.txs p em{font-style:normal;font-weight:700;color:var(--v);font-size:.68em;vertical-align:.42em;margin:0 .22em 0 .05em}.txs .acc_ em{font-size:.86em;vertical-align:0}.txs .acc_{line-height:1.25;white-space:pre-wrap}.txs .ici p{color:#e4eaef}.txs p{position:relative}.txs .ici p.ici{color:#fff}.txs .ici p.ici::before{content:"";position:absolute;left:-17px;width:7px;top:.12em;bottom:.12em;background:var(--led)}.txs .vu{opacity:.62}
+.txb{display:block;height:16px;border-radius:8px;background:var(--cap);overflow:hidden;margin:.3em 0 .6em}.txb u{display:block;height:100%;width:0;background:var(--led)}.txs .vu .txb u{width:100%!important}
+.txc{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--oled)}.txc button{flex:1 1 auto;border:0;border-radius:6px;background:var(--cap);color:#fff;font-weight:650;min-height:48px;padding:4px 12px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#txe{position:fixed;inset:0;z-index:70;background:var(--night);display:grid;grid-template-columns:minmax(0,1fr) 400px;color:var(--c-eef3f7)}.txg{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:18px 20px}.txg label{font-size:22px}#txt{width:100%;height:100%;resize:none;font-size:18px;line-height:1.5;padding:14px 16px}.txn{display:flex;flex-wrap:wrap;gap:6px}#txe .fop{color:var(--ink)}#txl ol{list-style:none;margin:0;padding:0}#txl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;min-height:50px;border-top:1px solid var(--line)}#txl li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#txl small{color:var(--soft)}#txl label{display:flex;gap:7px;align-items:center;font-size:15px}#txl .field{width:4.2em;min-height:42px;text-align:center}.txq{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-weight:650}.txf{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+@media (max-width:800px){#txe{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,46dvh)}.txg{padding:10px;gap:6px}#txe .fop h2{font-size:26px;margin:0}}
 #schr{display:inline-flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}#schr b{font-size:19px}#schr small{font-size:14.5px;font-weight:500;color:var(--c-c2ccd6)}#schr small:empty{display:none}#schr.trop small{color:#ff9d94;font-weight:650}#stage.av #schr{order:9}#srest:empty{display:none}#srest.trop{color:var(--v)}
 /* concert : beat, samples et partition */
 #stage{grid-template-rows:auto minmax(0,1fr) auto auto auto}#stage .shead{grid-row:1}#stage .big{grid-row:2}#sact{grid-row:3}#sloop{grid-row:4}#stage .sfoot{grid-row:5}
@@ -1992,7 +2001,7 @@ function wire(){
   if(i?.id!==inPort?.id||!i!==!inPort){dropNotes();seen={note:false,pc:false,cc:false};inPort=i}
   outPort=o;
   if(i){i.onmidimessage=onMidi;i.open?.().then(()=>{if(problem==='busy'){problem='';drawLink()}},()=>{problem='busy';drawLink()})}
-  drawLink();
+  drawLink();Secours.lien();
 }
 function dropNotes(){for(const[n,s]of held){for(const x of[...s])if(x!=='souris')s.delete(x);if(!s.size)held.delete(n)}liveSoon(0);draw()}
 async function connect(){
@@ -2018,7 +2027,7 @@ function onMidi(e){
   const d=e.data;if(!d||!d.length||d[0]>=0xf0)return;
   const type=d[0]&0xf0,ch=(d[0]&15)+1,src=(e.target?.id||'midi')+':'+ch,ts=e.timeStamp||performance.now(),raw=[...d].join(' ');
   const juste=!Filtre.on||ch!==conf.ch||Filtre.relay(d);
-  if(type===0x90&&d[2]>0){if(!seen.note){seen.note=true;drawSteps()}trace('in','n','Note '+note_(d[1])+', vélocité '+d[2],raw);/* tu joues : la démo te laisse la place */Son.tais();chPart();noteOn(d[1],src,ts);Ear.played(d[1],ts);Oreille.joue(d[1]);if(juste)Loop.note(true,d[1],d[2],ts);return}
+  if(type===0x90&&d[2]>0){if(!seen.note){seen.note=true;drawSteps()}trace('in','n','Note '+note_(d[1])+', vélocité '+d[2],raw);/* tu joues : la démo te laisse la place */Son.tais();chPart();if(at>=0)Texte.joue();noteOn(d[1],src,ts);Ear.played(d[1],ts);Oreille.joue(d[1]);if(juste)Loop.note(true,d[1],d[2],ts);return}
   if(type===0x80||type===0x90){noteOff(d[1],src,ts);Ear.refresh();Oreille.leve();Loop.note(false,d[1],0,ts);return}
   if(type===0xb0&&d[1]===64)Loop.pedal(d[2],ts);if(type===0xb0&&d[1]>63&&d[1]<70)pedale('cc'+d[1],d[2]>63,ts);
   if(type===0xb0&&(d[1]===120||d[1]===123)){for(const n of[...held.keys()])noteOff(n,src,ts);return}
@@ -2658,7 +2667,7 @@ const nomSon=(e,k)=>e.n||(e.p!=null?pname(e.p)||loc(e.p):k!=null?'Partie '+(k+1)
 /* « A:25 », « A25 » ou le nom entier d'un programme */
 const trouve=t=>{t=t.trim();const k=parseLoc(t);if(k!=null||!t)return k;const h=Object.keys(names).find(n=>names[n][0].toLowerCase()===t.toLowerCase());return h?+h:null};
 /* ---------- touches et pédale du concert ---------- */
-const ACTS=[['next','Page suivante de la partition, puis morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Page précédente, puis morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['c','Lancer la piste C',['c']],['d','Lancer la piste D',['d']],['e','Lancer la piste E',['e']],['f','Lancer la piste F',['f']],['alt','Passer à la piste suivante',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']],['pn','Partie suivante du morceau',['p']],['pp','Partie d\'avant du morceau',['o']],['pas','Partie suivante, puis morceau suivant',[]],['bt','Lancer ou arrêter Beat',['t']],['saut','Morceau suivant, même au milieu d\'une partition',['n']]];
+const ACTS=[['next','Page de partition ou repère suivant, puis morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Page ou repère précédent, puis morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['c','Lancer la piste C',['c']],['d','Lancer la piste D',['d']],['e','Lancer la piste E',['e']],['f','Lancer la piste F',['f']],['alt','Passer à la piste suivante',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']],['pn','Partie suivante du morceau',['p']],['pp','Partie d\'avant du morceau',['o']],['pas','Partie suivante, puis morceau suivant',[]],['bt','Lancer ou arrêter Beat',['t']],['saut','Morceau suivant, même au milieu d\'une partition',['n']],['rs','Repère suivant du texte',['v']],['rp','Repère précédent du texte',['x']]];
 const KN={ArrowRight:'→',ArrowLeft:'←',ArrowUp:'↑',ArrowDown:'↓',PageDown:'Page ↓',PageUp:'Page ↑',' ':'Espace',Enter:'Entrée',Backspace:'Retour arrière',Tab:'Tab',cc64:'Pédale de sustain',cc66:'Pédale du milieu',cc67:'Pédale douce'};
 const kn=k=>KN[k]||(/^cc/.test(k)?'Pédale '+k.slice(2):k.length===1?k.toUpperCase():k),kk=k=>k.length===1?k.toLowerCase():k;
 const keyAct=k=>conf.keys?.[k]??ACTS.find(a=>a[2].includes(k))?.[0];
@@ -2673,7 +2682,7 @@ function drawKeys(){
   QA('[data-key]',e).forEach(b=>b.onclick=()=>{attend=attend===b.dataset.key?'':b.dataset.key;dit='';b.blur();drawKeys()});
   if($('kraz'))$('kraz').onclick=()=>{conf.keys={};dit='';attend='';saveConf();drawKeys()};
 }
-const PIS=['a','b','c','d','e','f'],agir=(a,ts)=>a==='pn'?avancer():a==='pp'?pose(sk-1):a==='pas'?enAttente()?avancer():sk<sonsDe(curSet().songs[at]).length-1?pose(sk+1):stage(at+1):a==='next'?Partitions.tourne(1)&&stage(at+1):a==='prev'?Partitions.tourne(-1)&&stage(at-1):a==='saut'?stage(at+1):a==='bt'?Machine.toggle():PIS.includes(a)?Loop.cue(PIS.indexOf(a)):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
+const tourne_=d=>voitTexte(curSet().songs[at])?Texte.tourne(d):Partitions.tourne(d),PIS=['a','b','c','d','e','f'],agir=(a,ts)=>Secours.prend(a)?0:a==='pn'?avancer():a==='pp'?pose(sk-1):a==='pas'?enAttente()?avancer():sk<sonsDe(curSet().songs[at]).length-1?pose(sk+1):stage(at+1):a==='rs'?Texte.repere(1):a==='rp'?Texte.repere(-1):a==='next'?tourne_(1)&&stage(at+1):a==='prev'?tourne_(-1)&&stage(at-1):a==='saut'?stage(at+1):a==='bt'?Machine.toggle():PIS.includes(a)?Loop.cue(PIS.indexOf(a)):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
 /* une pédale du Nord : seul l'appui compte, pas le relâchement */
 const pdl={};
 function pedale(k,on,ts){const was=pdl[k];pdl[k]=on;if(!on||was)return;if(attend&&conf.view==='live')return assign(k);if(at>=0&&conf.keys?.[k])agir(conf.keys[k],ts)}
@@ -2683,7 +2692,7 @@ const pistesDe=x=>{const m=+x.ses&&(Loop.memo||[]).find(m=>m.id===+x.ses),l=m?[.
 /* ---------- la setlist ---------- */
 /* ouverts : les morceaux dépliés dans une vue courte ; ajoute : le volet d'ajout, avec ce qu'on y cherche */
 const ouverts=new Set();let ajoute=null,rcher='',ditL='';
-const dedans=x=>[x.ses&&'boucles',x.beat&&'beat',x.pads&&'samples',x.snap&&'instantané',x.pdf&&'partition',x.grid&&'grille',x.sons?.length&&`${x.sons.length+1} parties`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
+const dedans=x=>[x.ses&&'boucles',x.beat&&'beat',x.pads&&'samples',x.snap&&'instantané',x.pdf&&'partition',x.grid&&'grille',Texte.a(x)&&'paroles',x.sons?.length&&`${x.sons.length+1} parties`].filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase());
 const tonDit=x=>{const k=Ton.de(x),n=Ton.tr(x);return(k?Ton.nom(k,n):'')+(n?` ${Ton.signe(n)}`:'')};
 /* une ligne : de quoi reconnaître le morceau et le ranger */
 const court=(x,i,R,n)=>`<li class="court" data-n="${i}"><button class="disp num" data-go1 aria-label="${R?`Jouer « ${H(x.title)} » seul`:`Commencer le concert au morceau ${i+1}`}" title="${R?'Le jouer seul':'Commencer ici. Glisse pour déplacer'}">${R?'<i class="jou"></i>':i+1}</button><b class="ct">${H(x.title)||'Sans titre'}${R?`<small>${H(ou(x).join(', '))||'Dans aucune setlist'}</small>`:''}</b><span class="cp">${x.prog!=null?H((loc(x.prog)+' '+pname(x.prog)).trim()):''}</span><span class="ck">${esc(H(tonDit(x)))}</span><span class="cb">${H(x.bpm||'')}${x.bpm?'<small> BPM</small>':''}</span><span class="cd">${dureeDe(x)?ms(dureeDe(x)):''}</span><span class="cm">${H(dedans(x))}</span><button class="btn sm" data-ouvre>Modifier</button><div class="mv">${R?'':fleches(i,n)}</div></li>`;
@@ -2698,17 +2707,18 @@ function drawLive_(){
   const tot=total(s.songs),su=s.songs.filter(dureeDe).length;
   v.innerHTML=`<div class="bar1">${choixSet()}${R?`<input class="field" id="rche" type="search" placeholder="Chercher un morceau" aria-label="Chercher un morceau" value="${H(rcher)}"><button class="btn" id="radd">Nouveau morceau</button>`:`<input class="field" id="sname" value="${H(s.name)}" aria-label="Nom de la setlist"><button class="btn" id="sadd" aria-expanded="${ajoute!=null}">${ajoute!=null?'Fermer l\'ajout':'Ajouter un morceau'}</button>${s.songs.length?'<button class="btn" id="sver">Vérifier</button><button class="btn" id="sfeu">Feuille de scène</button>':''}<button class="btn main" id="sgo" style="margin-left:auto" ${s.songs.length?'':'disabled'}>Passer en concert</button>`}</div>
    <div class="binf"><p>${R?`Un morceau se règle une seule fois, ici ou dans une setlist : il change partout. Le triangle joue le morceau seul.`:`${s.songs.length} morceau${s.songs.length>1?'x':''}${s.songs.length&&su?`, ${su<s.songs.length?'environ ':''}${enMin(tot)}`:''}. <label>Durée du set <input class="field" id="smin" inputmode="numeric" maxlength="3" value="${H(s.min||'')}" placeholder="–"> min</label><b id="srest"></b>`}</p><p>${R?'':`<button class="mini" id="scou">${conf.court?'Vue complète':'Vue courte'}</button>`}<button class="mini" id="setnew">Nouvelle setlist</button>${R?'':'<button class="mini" id="sdup">Dupliquer</button><button class="mini" id="sdel">Supprimer la setlist</button>'}</p></div>
-   ${!R&&ajoute!=null?'<div id="sajo"></div>':''}<div id="verif" hidden></div><p id="sdl" role="status">${H(ditL)}</p>
+   ${!R&&ajoute!=null?'<div id="sajo"></div>':''}${Secours.vieux?`<div id="srep"><span>Le concert s'est interrompu à « ${H(Secours.vieux.x.title||'Sans titre')} », ${heure(Secours.vieux.t*1000)}.</span><button class="btn main" id="srok">Le reprendre</button><button class="btn sm" id="srno">Oublier</button></div>`:''}<div id="verif" hidden></div><p id="sdl" role="status">${H(ditL)}</p>
    ${vus.length?`<ol class="songs ${R?'rep':''}">${vus.map(x=>[x,s.songs.indexOf(x)]).map(([x,i])=>replie&&!ouverts.has(x.id)?court(x,i,R,s.songs.length):`<li data-n="${i}"><button class="disp num" data-go1 aria-label="${R?'Jouer ce morceau seul':`Commencer le concert au morceau ${i+1}`}" title="${R?'Le jouer seul':'Commencer ici. Glisse pour déplacer'}">${R?'<i class="jou"></i>':i+1}</button>
      <label class="w2"><b>Morceau</b><input class="field" data-f="title" value="${H(x.title)}"></label><label class="w2"><b>Programme</b><input class="field pr" data-f="prog" list="plist" value="${x.prog!=null?H((loc(x.prog)+' '+pname(x.prog)).trim()):''}" placeholder="A:11">${x.sons?.length?'':'<button type="button" class="mini sxa" data-sa title="Couplet, refrain, solo : chaque partie change le programme, le motif du beat et la piste du looper">+ Partie</button>'}</label><label><b>Scène</b><select class="field" data-f="scene"><option value="">Telle quelle</option><option value="1">I</option><option value="2">II</option></select></label><label><b>BPM</b><input class="field bpm" data-f="bpm" inputmode="decimal" value="${H(x.bpm||'')}" placeholder="–"></label>
      <label class="w2"><b>Boucles</b><select class="field" data-f="ses"><option value="">Telles quelles</option><option value="vide">Carrés vides</option>${opt(memo.map(m=>[m.id,m.name]),x.ses!=='vide'&&x.ses,'Session supprimée')}${here?'<option value="+">Garder la boucle en cours</option>':''}</select></label><label class="w2"><b>Beat</b><select class="field" data-f="beat"><option value="">Tel quel</option>${opt(Machine.beats.map(b=>[b.id,b.n]),x.beat,'Beat supprimé')}${Machine.change?'<option value="+">Garder le beat en cours</option>':''}</select></label><label><b>Samples</b><select class="field" data-f="pads"><option value="">Aucun</option>${Array.from({length:Pads.PAGES},(_,k)=>[k+1,Pads.compte(k)]).map(([k,n])=>`<option value="${k}">Page ${k}, ${n?`${n} son${n>1?'s':''}`:'vide'}</option>`).join('')}</select></label><label><b>Instantané</b><select class="field" data-f="snap"><option value="">Aucun</option>${opt(snaps.map(z=>[z.id,z.name]),x.snap,'Instantané supprimé')}${dirty.size?'<option value="+">Garder mes réglages du moment</option>':''}</select></label>
-     <label><b>Partition</b><select class="field" data-f="pdf"><option value="">Aucune</option>${opt((Partitions.list||[]).map(p=>[p.id,p.name]),x.pdf,Partitions.list?'Partition supprimée':'…')}${Partitions.list&&!Partitions.list.length?'<option disabled>Importe d\'abord un PDF, onglet Partitions</option>':''}</select></label><label><b>Grille</b><select class="field" data-f="grid"><option value="">Aucune</option>${grids.map(g=>`<option>${H(g.name)}</option>`).join('')}</select></label><label><b>Tonalité</b><select class="field" data-f="ton"><option value="">${Ton.grille(x)&&Ton.de({grid:x.grid})?H(Ton.nom(Ton.de({grid:x.grid})))+' (grille)':'–'}</option>${Ton.CLES.map(k=>`<option value="${k}">${H(Ton.nom(k))}</option>`).join('')}</select></label><label><b>Transposer</b><select class="field" data-f="tr"><option value="">Non</option>${Array.from({length:Ton.MAX*2+1},(_,k)=>Ton.MAX-k).filter(Boolean).map(n=>`<option value="${n}">${Ton.signe(n)}${Ton.de(x)?', en '+H(Ton.nom(Ton.de(x),n)):''}</option>`).join('')}</select></label><label><b>Durée</b><input class="field" data-f="dur" inputmode="decimal" maxlength="6" value="${H(x.dur||'')}" placeholder="${x.vu?ms(x.vu)+' mesurée':'4:10'}"></label><label><b>Pense-bête</b><input class="field" data-f="memo" value="${H(x.memo)}"></label>
+     <label><b>Partition</b><select class="field" data-f="pdf"><option value="">Aucune</option>${opt((Partitions.list||[]).map(p=>[p.id,p.name]),x.pdf,Partitions.list?'Partition supprimée':'…')}${Partitions.list&&!Partitions.list.length?'<option disabled>Importe d\'abord un PDF, onglet Partitions</option>':''}</select></label><label><b>Grille</b><select class="field" data-f="grid"><option value="">Aucune</option>${grids.map(g=>`<option>${H(g.name)}</option>`).join('')}</select></label><label><b>Tonalité</b><select class="field" data-f="ton"><option value="">${Ton.grille(x)&&Ton.de({grid:x.grid})?H(Ton.nom(Ton.de({grid:x.grid})))+' (grille)':'–'}</option>${Ton.CLES.map(k=>`<option value="${k}">${H(Ton.nom(k))}</option>`).join('')}</select></label><label><b>Transposer</b><select class="field" data-f="tr"><option value="">Non</option>${Array.from({length:Ton.MAX*2+1},(_,k)=>Ton.MAX-k).filter(Boolean).map(n=>`<option value="${n}">${Ton.signe(n)}${Ton.de(x)?', en '+H(Ton.nom(Ton.de(x),n)):''}</option>`).join('')}</select></label><label><b>Durée</b><input class="field" data-f="dur" inputmode="decimal" maxlength="6" value="${H(x.dur||'')}" placeholder="${x.vu?ms(x.vu)+' mesurée':'4:10'}"></label><label><b>Pense-bête</b><input class="field" data-f="memo" value="${H(x.memo)}">${Texte.a(x)?'':'<button type="button" class="mini sxa" data-tx title="Les paroles et la structure, qui défilent en concert">+ Paroles</button>'}</label>${Texte.a(x)?`<div class="sx stx"><b>Paroles et repères</b><span>${H(Texte.resume(x))}</span><button type="button" class="btn sm" data-tx>Modifier</button></div>`:''}
      ${x.sons?.length?`<div class="sx"><b>Parties du morceau, dans l'ordre. En concert, un appui change tout ce qui est choisi ici.</b>${sonsDe(x).map((e,k,l)=>`<div class="sxi" data-s="${k}"><em class="disp">${k+1}</em>${k?`<input class="field" data-sf="p" list="plist" value="${e.p!=null?H((loc(e.p)+' '+pname(e.p)).trim()):''}" placeholder="Même programme" aria-label="Programme de la partie ${k+1}">`:`<span class="sxn">${H(e.p!=null?(loc(e.p)+' '+pname(e.p)).trim():'Le programme choisi au-dessus')}</span>`}<input class="field" data-sf="n" maxlength="24" value="${H(e.n)}" placeholder="${['Intro','Couplet','Refrain','Solo','Pont','Final'][k]||'Nom'} (facultatif)" aria-label="Nom sur scène de la partie ${k+1}">${k?`<select class="field" data-sf="s" aria-label="Scène de la partie ${k+1}">${[['','Même scène'],['1','Scène I'],['2','Scène II']].map(([v,t])=>`<option value="${v}" ${v===e.s?'selected':''}>${t}</option>`).join('')}</select>`:'<i></i>'}<select class="field" data-sf="m" aria-label="Beat de la partie ${k+1}">${[['','Même beat'],...[0,1,2,3].map(m=>[String(m),'Motif '+'ABCD'[m]]),['x','Beat arrêté']].map(([v,t])=>`<option value="${v}" ${v===e.m?'selected':''}>${t}</option>`).join('')}</select><select class="field" data-sf="b" aria-label="Boucle de la partie ${k+1}">${[['','Même boucle'],...[...new Set([...pistesDe(x),...(PIS.includes(e.b)?[e.b]:[])])].sort().map(p=>[p,'Piste '+p.toUpperCase()]),['x','Boucle arrêtée']].map(([v,t])=>`<option value="${v}" ${v===e.b?'selected':''}>${t}</option>`).join('')}</select><button class="ic" data-sm="-1" aria-label="Monter cette partie" ${k?'':'disabled'}>↑</button><button class="ic" data-sm="0" aria-label="Retirer cette partie">✕</button></div>`).join('')}${x.sons.length<MAXS-1?'<button type="button" class="btn sm" data-sa>Ajouter une partie</button>':''}</div>`:''}
      ${replie?`<div class="cfin">${R?`<span>${H(ou(x).join(', '))?'Dans : '+H(ou(x).join(', ')):'Dans aucune setlist'}</span><button class="btn sm" data-dupm>Dupliquer</button><button class="btn sm" data-supm>Supprimer du répertoire</button>`:'<span></span>'}<button class="btn sm" data-ouvre>Replier</button></div>`:''}
      <div class="mv">${R?'':fleches(i,s.songs.length)}</div></li>`).join('')}</ol>`:`<p class="empty">${R?rcher?'Aucun morceau à ce nom.':'Aucun morceau pour l\'instant.':'Aucun morceau pour l\'instant. « Ajouter un morceau » pioche dans ton répertoire, ou en crée un avec le programme en cours sur le Nord et la session de boucles ouverte.'}</p>`}
    <datalist id="plist">${Object.keys(names).map(i=>`<option value="${H(loc(i)+' '+pname(i))}">`).join('')}</datalist><section id="lkeys"></section>${s.songs.length?`<section class="ltrp">${pli('ton','Transposer un morceau',`<p>Le chanteur veut plus haut ou plus bas ? Choisis « Transposer » sur le morceau, ou touche sa tonalité en concert. Dis d'abord comment tu fais au clavier :</p><div class="lseg"><button data-trn="" aria-pressed="${conf.trn!=='nord'}">Je joue dans le nouveau ton</button><button data-trn="nord" aria-pressed="${conf.trn==='nord'}">Je mets Transpose sur le Nord</button></div><p>${conf.trn==='nord'?'Tu gardes tes doigtés, et la grille reste dans le ton d\'origine. En concert, Norrbro te rappelle la valeur à mettre sur le Nord, qui transpose aussi les boucles enregistrées par le câble USB. Pour ça, « Transpose MIDI at » doit rester sur In, son réglage d\'usine (Shift + Program 7).':'Norrbro joue les boucles enregistrées par le câble USB dans le nouveau ton et affiche la grille transposée. Laisse Transpose à zéro sur le Nord : sinon, les boucles seraient transposées deux fois.'}</p><p>Dans les deux cas, les prises audio, la basse et le synthé de Beat suivent. Plus l'écart est grand, moins une prise audio est fidèle : deux ou trois demi-tons s'entendent peu. Les samples et les PDF gardent leur ton.</p>`)}</section>`:''}`;
   drawKeys();QA('[data-trn]',v).forEach(b=>b.onclick=()=>{conf.trn=b.dataset.trn;saveConf();const y=v.scrollTop;drawLive_();v.scrollTop=y});
   const redessine=()=>{const y=v.scrollTop;drawLive_();v.scrollTop=y},va=k=>{conf.set=k;ajoute=null;rcher='';ditL='';saveConf();drawLive_()};
+  if($('srok')){$('srok').onclick=()=>Secours.reprise(Secours.vieux);$('srno').onclick=()=>{Secours.oublie();redessine()}}
   $('ssel').value=R?-1:sets.indexOf(s);$('ssel').onchange=e=>va(+e.target.value);
   $('setnew').onclick=()=>{sets.push({name:'Setlist '+(sets.length+1),songs:[]});saveSets();conf.set=sets.length-1;rcher='';ditL='';ajoute=reper.length?'':null;saveConf();drawLive_();$('sname').select()};
   if(R){
@@ -2736,6 +2746,7 @@ function drawLive_(){
   }
   QA('li[data-n]',v).forEach(li=>{const i=+li.dataset.n,x=s.songs[i],bpm=async()=>{if(x.bpm||!+x.ses)return;const b=await Loop.tempoDe(+x.ses);if(b&&!x.bpm){x.bpm=Clock.fmt(b);saveSets();const e=li.querySelector('[data-f=bpm]');if(e)e.value=x.bpm}};
     QA('select[data-f]',li).forEach(e=>e.value=x[e.dataset.f]||'');if(li.querySelector('[data-f=tr]'))li.querySelector('[data-f=tr]').value=String(Ton.tr(x)||'');li.querySelector('[data-go1]').onclick=()=>{if(R)essai={name:'Répertoire',songs:[x]};stage(R?0:i)};
+    QA('[data-tx]',li).forEach(b=>b.onclick=e=>{e.preventDefault();Texte.ecris(x,()=>{redessine();$('v-live').querySelector(`li[data-n="${i}"] [data-tx]`)?.focus({preventScroll:true})})});
     QA('[data-ouvre]',li).forEach(b=>b.onclick=()=>{ouverts.has(x.id)?ouverts.delete(x.id):ouverts.add(x.id);redessine();v.querySelector(`li[data-n="${i}"] [data-ouvre]`)?.focus({preventScroll:true})});
     QA('[data-dupm]',li).forEach(b=>b.onclick=()=>{const y=structuredClone(x);y.id=numero();y.title=(x.title||'Sans titre')+' (copie)';delete y.vu;reper.push(y);ouverts.delete(x.id);ouverts.add(y.id);saveSets();redessine();v.querySelector(`li[data-n="${trie(reper).indexOf(y)}"]`)?.scrollIntoView({block:'center'})});
     QA('[data-supm]',li).forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent=ou(x).length?`Le retirer aussi de ${ou(x).length} setlist${ou(x).length>1?'s':''} ?`:'Confirmer';return}reper.splice(reper.indexOf(x),1);for(const s of sets)s.songs=s.songs.filter(y=>y!==x);saveSets();ditL=`« ${x.title||'Sans titre'} » est supprimé. Ses boucles, son beat et sa partition restent.`;redessine()});
@@ -2787,7 +2798,7 @@ async function joue(e){
   if(e.b==='x')Loop.finit();else if(v>=0&&Loop.vers!==v){await Loop.cue(v);if(!la())return}
   if(m!=null)await Machine.motif(m,Loop.passage);sons();
 }
-const avancer=()=>enAttente()?joue(sonsDe(curSet().songs[at])[sk]):pose(sk+1);
+const avancer=()=>{if(!enAttente())return pose(sk+1);const e=sonsDe(curSet().songs[at])[sk];joue(e);Texte.partie(e.n,true)};
 /* ---------- transposer ----------
    Le Nord ne se transpose pas par le câble. Soit tu joues dans le nouveau ton, et Norrbro transpose ce qu'il rejoue ; soit Transpose est mis sur le Nord,
    qui transpose alors lui-même les notes qu'il reçoit (réglage d'usine) : les boucles sont envoyées telles quelles. */
@@ -2805,32 +2816,222 @@ function pose(k,neuf){
   const x=curSet().songs[at];if(!x)return;const l=sonsDe(x);if(l.length<2&&!neuf)return;k=((k%l.length)+l.length)%l.length;if(!neuf&&k===sk&&enAttente())return avancer();const e=l[k],n=++tour,ici=()=>n===tour&&curSet().songs[at]===x,sn=k?null:snaps.find(z=>z.id===x.snap);
   const garde=!neuf&&k!==sk&&(e.s||e.m||e.b)&&!sn&&e.p!=null&&e.p===prog,charge=e.p!=null&&!garde&&!!outPort;sk=k;if(charge)load(e.p);
   setTimeout(()=>{if(!ici())return;if(e.s)setP(byId.scene,e.s==='2'?127:0);if(sn)setTimeout(()=>{if(ici())recall(sn,!!e.s,e.p!=null)},150)},charge?200:0);
-  if(neuf){jn++;att=l.length>1&&veut(e)}else joue(e);sons();
+  if(neuf){jn++;att=l.length>1&&veut(e)}else{joue(e);Texte.partie(e.n,veut(e)&&!Machine.on&&!Loop.playing)}sons();
 }
 /* un programme choisi sur le Nord lui-même allume aussi son bouton */
 function suitSon(){if(at<0)return;const l=sonsDe(curSet().songs[at]);if(l[sk]?.p!==prog){const k=l.findIndex(e=>e.p===prog);if(k>=0)sk=k}sons()}
 function sons(){const b=QA('#sons [data-son]'),t=keyOf('pn'),w=enAttente();b.forEach((x,k)=>{const on=k===sk&&(prog==null||!outPort||x.dataset.p===String(prog)||!x.dataset.p),d=x.querySelector('.dm');x.setAttribute('aria-pressed',on);x.classList.toggle('att',w&&k===sk);if(d)d.textContent=w&&k===sk?'Appuie pour lancer':d.dataset.d;x.querySelector('kbd').textContent=t&&b.length>1&&k===(w?sk:(sk+1)%b.length)?t:''})}
-function stage(i){
-  const s=curSet(),x=s.songs[i];if(!x)return;if(at<0)chOuvre();else if(i!==at)chPasse(i);
+function stage(i,r){
+  const s=curSet(),x=s.songs[i];if(!x)return;if(at<0){chOuvre();Secours.ouvre();if(r?.chr){chr={t0:r.chr,s:curSet(),q:0};tIn=r.tIn||Date.now()}}else if(i!==at)chPasse(i);
   /* en entrant en concert, ce qui joue continue, sauf si le morceau demande une autre session */
   const reste=at<0&&(!x.ses||+x.ses===Loop.cfg.ses&&Loop.takes.length>0);if(at>=0&&at!==i)Ear.neuf();at=i;attend='';
   if(!reste){Loop.halt();Machine.stop();Machine.rend();Pads.stop()}tonO=false;ton(Ton.tr(x));
   /* le beat s'ouvre avant le tempo, pour que celui du morceau, puis de la boucle, passe devant le sien. Il attend qu'on le lance. */
   const be=x.beat&&Machine.beats.find(b=>b.id===x.beat);if(be&&!(reste&&Machine.lib===be.id)){Machine.stop();Machine.ouvreB(be.id,true)}
   if(+x.pads)Pads.ouvre(x.pads-1);
-  sk=0;pose(0,true);
+  if(r){tour++;jn++;if(prog==null&&r.prog!=null)setProg(r.prog);sk=Math.min(r.sk||0,sonsDe(x).length-1);att=!!r.att}else{sk=0;pose(0,true)}
   const bp=parseFloat(String(x.bpm||'').replace(',','.'));if(bp&&outPort)Clock.set(bp);else if(!bp&&!Loop.playing)Clock.stop();
+  Texte.ouvre(x,r?.tx&&r.tx.id===x.id?{...r.tx,dt:r.age||0}:null);
   const e0=sonsDe(x)[0];if(att){if(motifDe(e0)>=0)Machine.vise(motifDe(e0))}
-  scenes();ouvert=Loop.ouvre(reste?'':x.ses,reste&&Loop.playing?0:bp).then(()=>{if(at===i&&att&&!Loop.playing&&pisteDe(e0)>=0)Loop.choisir(pisteDe(e0));etat();if(be&&!bp&&!+x.ses&&at===i&&!Loop.L&&!Loop.fol)Loop.tempo(be.bpm)});
+  scenes();ouvert=Loop.ouvre(reste?'':x.ses,reste&&(Loop.playing||r)?0:bp).then(()=>{if(at===i&&att&&!Loop.playing&&pisteDe(e0)>=0)Loop.choisir(pisteDe(e0));etat();if(!r&&be&&!bp&&!+x.ses&&at===i&&!Loop.L&&!Loop.fol)Loop.tempo(be.bpm)});
   Machine.prepare(s.songs[i+1]?.beat);
 }
-/* la partition : à côté des commandes, ou en pleine page. Le choix vaut pour tout le concert */
+/* ---------- mode secours ----------
+   Chaque seconde, l'écran de concert note où il en est, avec l'heure. Si la page se ferme sans qu'on ait quitté le concert, elle rouvre au même endroit.
+   La boucle et le beat repartent là où ils seraient sans la coupure : le groupe, lui, n'a pas arrêté de jouer. Le programme n'est pas renvoyé au Nord, qui l'a toujours.
+   rp : ce qui jouait, à relancer ; vieux : un concert interrompu depuis longtemps, proposé dans l'onglet Concert ; dit : ce que montre le bandeau. */
+const Secours=(()=>{
+const CLE='nord.scene',NOM='norrbro-scene',mur=()=>(performance.timeOrigin+performance.now())/1000,net=t=>t-performance.timeOrigin/1000,brut=t=>t+performance.timeOrigin/1000,oubli=()=>{try{localStorage.removeItem(CLE)}catch{}};
+let tm=0,dit=null,rp=null,vieux=null,verrou=null,autre=false,relie=null,perdu=0,notes=[],clk=0,rouvert=false;
+/* un seul onglet à la fois tient le concert */
+const tient=()=>{if(verrou)return;autre=false;try{navigator.locks?.request(NOM,{ifAvailable:true},l=>l?new Promise(r=>verrou=r):void(autre=true)).catch(()=>{})}catch{}},pris=async()=>{for(let k=0;k<4;k++){try{if(!(await navigator.locks.query()).held.some(l=>l.name===NOM))return false}catch{return false}await new Promise(r=>setTimeout(r,400))}return true};
+function note(){
+  if(at<0||autre)return;const s=curSet(),x=s.songs[at];if(!x)return;const m=Machine.on&&Machine.g,l=Loop.ou;
+  try{localStorage.setItem(CLE,JSON.stringify({v:1,t:mur(),set:essai?-1:sets.indexOf(s),nom:s.name,id:x.id,i:at,sk,att,prog,chr:essai?0:chr.t0,tIn,clk:Clock.on?Clock.bpm:0,pg:Partitions.place,tx:Texte.trace_(),lp:l&&{...l,t0:brut(l.t0)},be:m&&m.t0?{p:Machine.cur,t0:brut(m.t0),m:m.b*m.nb}:null}))}catch{}
+}
+function ouvre(){tient();clearInterval(tm);tm=setInterval(()=>{note();if(rp&&(Loop.playing||Machine.on))rp=null,dit=null;if(dit?.f&&Date.now()>dit.f)dit=null;peint()},1000)}
+function fini(){clearInterval(tm);tm=0;if(!autre)oubli();verrou?.();verrou=null;rp=dit=null}
+/* ---------- au démarrage ---------- */
+async function reveil(){
+  let r=null;try{r=JSON.parse(localStorage.getItem(CLE))}catch{}if(r?.v!==1)return;const age=mur()-r.t,x=reper.find(z=>z.id===r.id);if(!x||!(age>-60&&age<21600))return oubli();if(await pris())return;
+  const s=r.set<0?{name:'Répertoire',songs:[x]}:sets[r.set]?.name===r.nom?sets[r.set]:sets.find(s=>s.name===r.nom);if(!s)return oubli();r.i=s.songs[r.i]===x?r.i:s.songs.indexOf(x);if(r.i<0)return oubli();
+  r.s=s;r.x=x;r.age=Math.max(0,age);if(at>=0)return;if(age<900)reprise(r);else{vieux=r;if(conf.view==='live')drawLive_()}
+}
+function reprise(r){
+  vieux=null;rouvert=true;if(r.set<0)essai=r.s;else{conf.set=sets.indexOf(r.s);saveConf()}if(conf.view!=='live')go('live');clk=r.clk;Partitions.reprend(r.pg);stage(r.i,r);
+  if(r.age<900&&(r.lp||r.be)){rp=r;dit={t:`Concert repris au même endroit. ${r.lp?`La boucle${r.lp.v!=null&&Loop.np>1?' '+'ABCDEF'[r.lp.v]:''} jouait${r.be?', avec le beat':''}`:'Le beat jouait'}.`,b:'Relancer en place',a:relance,k:'ou la pédale'};
+    /* rouvert dans la foulée, et si le navigateur l'accepte sans qu'on touche l'écran : tout repart seul */
+    if(r.age<20)ouvert.then(async()=>{if(rp===r&&await son(600))relance()})}
+  else dit={t:'Concert repris au même endroit.',f:Date.now()+7000};
+  peint();
+}
+const son=async t=>{await Promise.race([Loop.sound().catch(()=>{}),new Promise(r=>setTimeout(r,t))]);return Loop.ctx?.state==='running'};
+async function relance(){
+  const r=rp;if(!r)return;rp=null;dit=null;peint();await ouvert;const audio=await son(1500);
+  if(r.lp)await Loop.reprend({...r.lp,t0:net(r.lp.t0)},audio);
+  if(r.be){Machine.vise(r.be.p);const n=performance.now()/1000+.12,t=net(r.be.t0);if(audio)await Machine.play(t+Math.ceil((n-t)/r.be.m-1e-6)*r.be.m)}
+  if(!audio&&(r.be||r.lp?.son)){dit={t:'Touche l\'écran une fois : le navigateur attend ça pour jouer du son.',b:'Jouer',a:()=>{rp=r;relance()}};peint()}
+}
+/* la première pression sur la pédale relance, elle ne tourne pas la page */
+const prend=a=>rp&&['next','pas','pn','stop','bt'].includes(a)?(relance(),true):false;
+/* ---------- le câble ---------- */
+function lien(){
+  const ok=linked()&&!!outPort;if(ok===relie)return;const av=relie;relie=ok;
+  if(!ok&&av){perdu=mur();notes=Loop.tenues()}
+  if(ok&&perdu){
+    /* les notes que le câble a laissées tenues, puis le programme, seulement s'il a changé pendant la coupure */
+    Loop.releve(notes);Filtre.releve();notes=[];perdu=0;
+    if(at>=0){const x=curSet().songs[at],e=sonsDe(x)[sk],bp=parseFloat(String(x.bpm||'').replace(',','.'));if(e?.p!=null&&e.p!==prog){renvoie();if(bp)Clock.set(bp);dit={t:`Nord retrouvé. J'ai envoyé ${pname(e.p)||loc(e.p)}.`,f:Date.now()+7000}}else dit={t:'Nord retrouvé. S\'il s\'est éteint, renvoie-lui le programme.',b:'Renvoyer',a:renvoie,f:Date.now()+45000}}
+  }
+  /* la page s'est fermée pendant une note de la boucle : elle tient peut-être encore dans le Nord */
+  if(ok&&rouvert){rouvert=false;if(!Loop.playing)Loop.releve(Loop.possibles())}
+  if(ok&&clk){if(at>=0)Clock.set(clk);clk=0}
+  peint();
+}
+function renvoie(){const a=att;dit=null;pose(sk,true);att=a;sons();peint()}
+/* ---------- le bandeau ---------- */
+function peint(){
+  const e=$('ssec');if(!e)return;const d=relie===false&&(perdu||midi)?{t:perdu?'Le Nord n\'est plus relié. Vérifie le câble USB : il sera retrouvé tout seul.':'Nord non connecté.',m:1}:relie==null&&!inPort?{t:'Nord non connecté.',m:1}:dit,k=d?d.t+(d.b||''):'';
+  if(e.dataset.k===k)return;e.dataset.k=k;e.hidden=!d;e.className=d?.m?'mal':'';if(!d)return e.innerHTML='';
+  e.innerHTML=`<span>${H(d.t)}</span>${d.b?`<button class="btn main">${H(d.b)}${d.k?`<small>${H(d.k)}</small>`:''}</button>`:''}`;const b=e.querySelector('button');if(b)b.onclick=()=>{b.blur();d.a()};
+}
+addEventListener('pagehide',()=>{note();Loop.releve(Loop.tenues())});
+/* fermer la page en plein concert demande une confirmation */
+addEventListener('beforeunload',e=>{note();if(at>=0)e.preventDefault()});
+return{note,ouvre,fini,reveil,reprise,relance,prend,lien,peint,dire(t,s=9){dit={t,f:Date.now()+s*1000};peint()},oublie(){vieux=null;oubli()},get vieux(){return vieux},get rp(){return rp}};
+})();
+/* ---------- paroles et repères ----------
+   x.txt : le texte du morceau. Une ligne entre crochets est un repère, avec son nombre de mesures : [Refrain, 16].
+   x.txm : les longueurs mesurées en jouant, quand le texte ne les dit pas ; x.txd : « m » pour ne partir qu'à la main.
+   En concert, la position se compte en mesures. Elle avance au tempo de ce qui mène : la boucle, le beat, le métronome, sinon le BPM du morceau. */
+const Texte=(()=>{
+const CONNUS='intro|couplet|refrain|pr[ée][- ]?refrain|pont|solo|break|interlude|instru(?:mental)?|outro|final?e?|coda|th[èe]me|riff|verse|pre[- ]?chorus|chorus|bridge|hook|ending|tag',NU=new RegExp(`^\\(?((?:${CONNUS})(?:\\s*\\d{1,2})?)\\)?\\s*:?$`,'i'),FIN=/\s*(?:[,:;]\s*(\d{1,3})(?:\s*(?:mesures?|mes\.?|bars?|m))?|\s(\d{1,3})\s*(?:mesures?|mes\.?|bars?))\s*$/i;
+const accord=w=>/^[A-G][b♭#♯]?/.test(w)&&!!specOf(w.replace(/^[A-G][b♭#♯]?/,'').replace(/\/[A-G][b♭#♯]?$/,'')),accords=l=>{const w=l.replace(/[|()]/g,' ').trim().split(/\s+/).filter(x=>!/^(%|x\d|\d+x|-|–)$/i.test(x));return w.length>0&&w.every(accord)};
+/* { n, le nom ; m, les mesures écrites, ou 0 ; i, la ligne du texte ; l : les lignes, c pour une ligne d'accords, v après un blanc } */
+function lis(t){
+  const o=[];let s=null,v=false;const neuf=(n,m,i)=>o.push(s={n,m,i,l:[]});
+  String(t||'').replace(/\r/g,'').split('\n').forEach((l,i)=>{
+    const x=l.trim();if(!x){v=true;return}let m=x.match(/^\[([^\]]*)\]$/);
+    if(m&&!accords(m[1])){const f=m[1].match(FIN),n=(f?m[1].slice(0,f.index):m[1]).trim();v=false;return neuf(n||'Repère',f?+(f[1]||f[2]):0,i)}
+    if(!m&&NU.test(x)){v=false;return neuf(x.match(NU)[1].replace(/^./,c=>c.toUpperCase()),0,i)}
+    if(!s)neuf('',0,-1);s.l.push({t:m?m[1]:x,c:!!m||accords(x),v});v=false;
+  });return o;
+}
+const cle=(s,k)=>k+':'+s.n,plat=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),bpmDe=x=>parseFloat(String(x.bpm||'').replace(',','.'))||0;
+/* la longueur de chaque repère : écrite, mesurée, sinon estimée d'après la durée du morceau ou le nombre de lignes */
+function plan(x){
+  const s=lis(x.txt),nb=Loop.bar||4,b=bpmDe(x),dur=secs(x.dur)||+x.vu||0;let su=0,po=0;
+  for(const[k,z]of s.entries()){z.lg=z.l.filter(l=>!l.c);if(!z.lg.length)z.lg=z.l;const y=+x.txm?.[cle(z,k)]||0;z.d=z.m||y;z.q=z.m?'':y?'m':'e';if(z.d)su+=z.d;else po+=z.poids=Math.max(1,z.lg.length*.25)}
+  const reste=dur&&b?dur*b/60/nb-su:0;for(const z of s)if(!z.d)z.d=reste>po*2?Math.max(1,Math.round(reste*z.poids/po)):Math.max(2,z.lg.length*2||8);
+  let a=0;for(const z of s){z.a=a;a+=z.d}return{s,tot:a};
+}
+const resume=x=>{const s=lis(x.txt);if(!s.length)return'';const r=s.filter(z=>z.n).map(z=>z.n),n=s.reduce((a,z)=>a+z.l.filter(l=>!l.c).length,0),m=s.every(z=>z.m)?s.reduce((a,z)=>a+z.m,0):0;return[r.length?r.slice(0,7).join(', ')+(r.length>7?'…':''):'',n?`${n} ligne${n>1?'s':''} de paroles`:'',m?`${m} mesures`:''].filter(Boolean).join(' ; ')};
+
+/* ---------- en concert ----------
+   pos : la position, en mesures ; va : ça défile ; bo : ce qu'on ne montre pas encore passé, quand un repère commence à la mesure suivante ;
+   vise : le repère demandé par une partie, en attendant que la boucle ou le beat change ; auto : arrivé dans ce repère sans qu'on le demande. */
+let x=null,P=null,pos=0,va=false,bo=0,vise=null,auto=false,cu=-1,av=0,menait=false,el=null,fait='',grand=false,raf=0,tm=0,anc=[],hv=0,bas=null;
+const T=()=>performance.now()/1000,tempsDe=()=>{const G=Pouls.mene(T());return G&&G.qui!=='clock'?G:null},mesure=G=>G?G.b*G.nb:60/(bpmDe(x)||Loop.bpmNow||100)*(Loop.bar||4);
+/* la place dans la mesure en cours, de 0 à 1 */
+const dans=(G,t)=>{const y=(t-G.t0)/G.b,k=Math.floor(y+1e-6),i=G.n&&k>=0?(k%G.n+G.n)%G.n%G.nb:(k%G.nb+G.nb)%G.nb;return(i+y-k)/G.nb};
+const ici=p=>{let k=0;P.s.forEach((s,i)=>{if(p>=s.a-1e-6)k=i});return k};
+/* aller au début du repère k : pile sur la mesure. Un peu en avance, il commence à la suivante. */
+function aller(p){const G=tempsDe();if(G&&!G.flou){const f=dans(G,T());pos=f<.35?p+f:p-(1-f)}else pos=p;bo=p;va=true;auto=false;cu=ici(p);trace()}
+function remesure(k){const s=P.s[k];if(!s||s.m)return;const n=Math.round(pos-s.a);if(n<1||n>200)return;(x.txm??={})[cle(s,k)]=n;saveSets();P=plan(x)}
+/* « Repère suivant » : si l'on vient d'y arriver tout seul, c'est qu'il commence maintenant */
+function repere(d){
+  if(!P?.s.length)return;const k=ici(Math.max(pos,bo)),s=P.s[k],vu=pos-s.a;
+  if(d>0){if(!va&&pos<=0)return aller(0);if(auto&&k&&vu<Math.min(4,s.d*.4)){const a=P.s[k-1];if(!a.m){(x.txm??={})[cle(a,k-1)]=Math.max(1,Math.round(pos-a.a));saveSets();P=plan(x)}return aller(P.s[k].a)}if(k+1>=P.s.length)return;remesure(k);return aller(P.s[k+1].a)}
+  aller(P.s[vu>1.2||!k?k:k-1].a);
+}
+/* une partie du morceau : le prochain repère du même nom. « Couplet » trouve « Couplet 2 ». */
+function partie(n,attend){
+  if(!P?.s.length)return;const m=plat(n||''),k=ici(Math.max(pos,bo)),va_=s=>{const y=plat(s.n);return m&&(y===m||y.replace(/\s*\d+$/,'')===m.replace(/\s*\d+$/,'')&&(!/\d$/.test(m)||y===m))};
+  let j=P.s.findIndex((s,i)=>(i>k||!va&&i>=k||i===k&&auto&&pos-s.a<Math.min(4,s.d*.4))&&va_(s));if(j<0&&!va&&pos<=0&&x.txd!=='m')j=0;if(j<0)return;vise={j,t:T(),attend};
+}
+function avance(){
+  const t=T(),dt=Math.min(3600,t-av);av=t;if(!x||!P)return;const G=tempsDe(),B=mesure(G),mene_=Loop.playing||Machine.on;
+  if(vise){
+    /* la boucle ne passe à l'autre piste qu'à la fin de son tour : le texte l'attend */
+    if(vise.attend&&!mene_){if(t-vise.t>4)vise=null}else if(t-vise.t>.14&&(Loop.passage==null||Loop.passage-t<.02||t-vise.t>20)){if(vise.j>0&&va)remesure(ici(Math.max(pos,bo)));const p=P.s[vise.j].a;if(vise.attend&&G){pos=p+Math.max(-1,(t-G.t0)/B);bo=p;va=true;auto=false;vise=null}else{vise=null;aller(p)}}
+  }else if(mene_&&!menait&&!va&&x.txd!=='m'&&pos<=0&&G){pos=Math.max(-1,(t-G.t0)/B);bo=0;va=true;auto=false}
+  menait=mene_;
+  if(va){
+    const k=ici(Math.max(pos,bo));pos+=dt/B;
+    if(G&&!G.flou&&!vise){let e=dans(G,t)-(pos-Math.floor(pos));e-=Math.round(e);if(Math.abs(e)<.35)pos+=e*Math.min(1,dt*4)}
+    if(pos>=P.tot){pos=P.tot;va=false}const q=ici(Math.max(pos,bo));if(q>k)auto=true;
+  }
+}
+/* le compte continue même quand le texte n'est pas à l'écran ; à l'écran, il suit chaque image */
+const pas=()=>{avance();if(el?.isConnected&&!raf)raf=requestAnimationFrame(image)},image=()=>{raf=0;avance();trace();if(va&&el?.isConnected)raf=requestAnimationFrame(image)};
+/* la première note lance le texte, si rien d'autre ne doit le faire */
+const joue=()=>{if(x&&P&&!va&&pos<=0&&x.txd!=='m'&&!x.ses&&!x.beat&&!sonsDe(x).some(veut)&&!Loop.playing&&!Machine.on){pos=0;bo=0;va=true}};
+function ouvre(y,r){
+  const n=y?.txt?.trim()?y:null;if(n!==x||r){x=n;pos=bo=0;va=false;vise=null;auto=false;fait='';P=x?plan(x):null;if(r&&P){va=!!r.va;pos=r.va?Math.min(P.tot,r.pos+r.dt/r.b):r.pos;bo=0}}
+  menait=Loop.playing||Machine.on;av=T();clearInterval(tm);tm=x?setInterval(pas,50):0;
+}
+function ferme(){x=P=null;va=false;clearInterval(tm);tm=0;cancelAnimationFrame(raf);raf=0;el=null;fait=''}
+/* ---------- l'affichage ---------- */
+const TAI=[22,27,33,40,50,62],mots=(l,n,k)=>{const f=a=>`<em>${esc(H(Ton.texte(a,k,n).replace(/(?<=[A-G])b/g,'♭').replace(/(?<=[A-G])#/g,'♯')))}</em>`;return l.c?f(l.t):l.t.split(/(\[[^\]]{1,12}\])/).map(w=>{const m=w.match(/^\[(.+)\]$/);return m&&accord(m[1])?f(m[1]):H(w)}).join('')};
+function monte(h,g,bascule){
+  grand=g;bas=bascule;const n=parNord()?0:Ton.tr(x),k=Ton.de(x)||'C maj',f=[x.id,x.txt,n,k,cfg.names,P.tot].join('|');
+  if(!el){el=document.createElement('div');el.className='txv'}
+  if(f!==fait){fait=f;
+    el.innerHTML=`<div class="txh"><b class="disp"></b><span class="disp"></span><small></small></div><div class="txs"><div>${P.s.map((s,i)=>`<section data-i="${i}">${s.n?`<h3 class="disp">${H(s.n)}<small>${s.q==='e'?'':s.d+' mes.'}</small></h3>`:''}${s.l.map((l,j)=>`<p data-j="${j}" class="${l.c?'acc_':''}${l.v?' bl':''}">${mots(l,n,k)}</p>`).join('')}${s.l.length?'':'<i class="txb"><u></u></i>'}</section>`).join('')}</div></div><div class="txc"><button data-t="va"></button><button data-t="av" aria-label="Repère précédent">‹ Repère</button><button data-t="ap" aria-label="Repère suivant">Repère ›</button><button data-t="-" aria-label="Texte plus petit">A−</button><button data-t="+" aria-label="Texte plus gros">A+</button><button data-t="g"></button></div>`;
+    el.querySelector('.txc').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();({va:()=>{va=!va;if(va&&pos>=P.tot)pos=bo=0;trace()},av:()=>repere(-1),ap:()=>repere(1),'-':()=>taille(-1),'+':()=>taille(1),g:()=>bas()})[b.dataset.t]()};
+    el.querySelector('.txs').onclick=e=>{const s=e.target.closest('section'),p=e.target.closest('p');if(!s)return;const z=P.s[s.dataset.i],j=p?z.lg.indexOf(z.l[p.dataset.j]):0;aller(z.a+(j>0?z.d*j/z.lg.length:0))}}
+  if(el.parentNode!==h)h.append(el);el.querySelector('[data-t=g]').textContent=g?'Réduire':'Pleine page';taille(0);
+}
+function taille(d){conf.txz=Math.max(0,Math.min(TAI.length-1,(conf.txz??2)+d));if(d)saveConf();el.style.setProperty('--tz',TAI[conf.txz]+'px');ancres();trace()}
+/* où se trouve chaque ligne, et à quelle mesure on la chante */
+function ancres(){
+  anc=[];if(!el?.isConnected)return;const f=el.querySelector('.txs>div'),y0=f.getBoundingClientRect().top;hv=el.querySelector('.txs').clientHeight;const mi=e=>{const r=e.getBoundingClientRect();return r.top-y0+r.height/2};
+  for(const s of f.children){const z=P.s[s.dataset.i],l=z.lg.map(q=>s.querySelector(`[data-j="${z.l.indexOf(q)}"]`)),h=s.querySelector('h3')||s;if(!l.length){anc.push([z.a,mi(h)],[z.a+z.d*.98,mi(s)]);continue}l.forEach((e,j)=>anc.push([z.a+z.d*j/l.length,mi(e)]))}
+}
+function trace(){
+  if(!el?.isConnected||!P||!hv&&(ancres(),!hv))return;const p=Math.max(pos,bo,0),k=ici(Math.min(p,P.tot-1e-3)),s=P.s[k],n=P.s[k+1],m=Math.min(s.d,Math.floor(p-s.a+1e-3)+1),r=Math.ceil(s.a+s.d-Math.max(pos,0)-1e-3),mets=(e,t)=>{if(e.textContent!==t)e.textContent=t},q=x=>el.querySelector(x),fin=pos>=P.tot;
+  mets(q('.txh b'),s.n||'Paroles');mets(q('.txh span'),va||pos>0?s.q==='e'?String(m):`${m} / ${s.d}`:'');mets(q('.txh small'),!va&&pos<=0?depart():fin?'Fin du texte':n?s.q==='e'?`Ensuite : ${n.n}`:r<=2?`${n.n} dans ${r} mesure${r>1?'s':''}`:`Ensuite : ${n.n}`:'Dernier repère');
+  q('.txh').classList.toggle('bi',va&&!!n&&s.q!=='e'&&r<=2);mets(q('[data-t=va]'),va?'Pause':'Défiler');
+  if(cu!==k||el.dataset.k!==String(k)){cu=k;el.dataset.k=k;el.querySelectorAll('section').forEach((e,i)=>{e.classList.toggle('ici',i===k);e.classList.toggle('vu',i<k)})}
+  const j=s.lg.length?Math.min(s.lg.length-1,Math.floor((p-s.a)/s.d*s.lg.length+1e-6)):-1,li=j<0?null:el.querySelector(`section[data-i="${k}"] [data-j="${s.l.indexOf(s.lg[j])}"]`);
+  if(li!==el.li||!li&&el.li){el.li?.classList.remove('ici');el.li=li;li?.classList.add('ici')}
+  const b=q(`section[data-i="${k}"] u`);if(b)b.style.width=Math.min(100,(p-s.a)/s.d*100)+'%';
+  /* le texte monte sans à-coups : entre deux lignes, il est entre les deux. Au début, il attend en haut de la page. */
+  let y=anc[0]?.[1]||0;for(let i=0;i<anc.length;i++)if(p>=anc[i][0]){const c=anc[i+1];y=c&&!calme_.matches?anc[i][1]+(c[1]-anc[i][1])*Math.min(1,(p-anc[i][0])/Math.max(1e-6,c[0]-anc[i][0])):anc[i][1]}
+  q('.txs>div').style.transform=`translateY(${Math.min(8,hv*.4-y).toFixed(1)}px)`;
+}
+const calme_=matchMedia('(prefers-reduced-motion: reduce)'),depart=()=>x.txd==='m'?'Touche « Défiler » pour partir':x.ses||x.beat||sonsDe(x).some(veut)?'Part avec la boucle ou le beat':'Part à la première note';
+addEventListener('resize',()=>{if(el?.isConnected){ancres();trace()}});document.fonts?.ready.then(()=>{if(el?.isConnected){ancres();trace()}});
+/* la touche « page suivante » : un repère de plus ; au dernier, le morceau peut changer */
+function tourne(d){if(!P||!el?.isConnected||el.offsetWidth<40)return true;const k=ici(Math.max(pos,bo));if(d>0?k>=P.s.length-1:!k&&pos<=1.2)return true;repere(d);return false}
+
+/* ---------- écrire ---------- */
+function ecris(y,retour){
+  const e=document.createElement('div');e.id='txe';e.setAttribute('role','dialog');e.setAttribute('aria-label','Paroles et repères');const noms=[...new Set([...sonsDe(y).map(z=>z.n).filter(Boolean),'Intro','Couplet','Refrain','Pont','Solo','Final'])].slice(0,9);
+  e.innerHTML=`<div class="txg"><label for="txt"><b>${H(y.title||'Sans titre')}</b></label><textarea class="field" id="txt" spellcheck="false" placeholder="[Intro, 4]&#10;&#10;[Couplet, 16]&#10;Colle ou écris les paroles ici.&#10;&#10;[Refrain, 8]"></textarea><div class="txn">${noms.map(n=>`<button class="btn sm" data-n="${H(n)}">+ ${H(n)}</button>`).join('')}</div></div>
+   <div class="fop"><h2 class="disp">Paroles et repères</h2><p class="soft">Une ligne entre crochets est un repère. Dis combien de mesures il dure, et le texte défilera juste. Sans paroles, les repères suffisent.</p><div id="txl"></div><label class="txq">En concert, il part <select class="field" id="txd"><option value="">avec la musique</option><option value="m">quand je le demande</option></select></label><p class="txf"><button class="btn main" id="txok">Terminé</button><button class="btn" id="txno">Tout effacer</button></p></div>`;
+  document.body.append(e);const t=$('txt');t.value=y.txt||'';$('txd').value=y.txd||'';
+  const garde=()=>{if(t.value.trim())y.txt=t.value;else{delete y.txt;delete y.txm}saveSets()},liste=()=>{
+    const p=plan({...y,txt:t.value}),b=bpmDe(y),foc=document.activeElement?.dataset?.m;$('txl').innerHTML=p.s.length?`<ol>${p.s.map((s,k)=>`<li><b>${H(s.n||'Début')}</b><small>${s.lg.length&&s.l.length?`${s.lg.length} ligne${s.lg.length>1?'s':''}`:''}</small><label><input class="field" data-m="${k}" inputmode="numeric" maxlength="3" value="${s.m||''}" placeholder="${s.q==='m'?s.d:'~'+s.d}" aria-label="Mesures, ${H(s.n||'début')}"> mes.</label></li>`).join('')}</ol><p class="soft">${p.s.every(s=>s.q!=='e')?`${p.tot} mesures${b?`, soit ${ms(p.tot*(Loop.bar||4)*60/b)} à ${H(y.bpm)} BPM`:''}.`:'Avec ~, la longueur est devinée. En jouant, la touche « Repère suivant » la mesure pour toi.'}</p>`:'';
+    $('txl').querySelectorAll('[data-m]').forEach(i=>{i.oninput=()=>{const s=lis(t.value)[i.dataset.m],n=parseInt(i.value)||0,L=t.value.split('\n'),l=`[${s.n||'Début'}${n?', '+n:''}]`;if(s.i<0)L.unshift(l);else L[s.i]=l;t.value=L.join('\n');garde()};i.onchange=liste});
+    if(foc!=null)$('txl').querySelector(`[data-m="${foc}"]`)?.focus()};
+  t.oninput=()=>{garde();liste()};$('txd').onchange=()=>{if($('txd').value)y.txd=$('txd').value;else delete y.txd;saveSets()};
+  e.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const v=t.value,a=t.selectionStart,g=v.slice(0,a).replace(/\s+$/,''),d=v.slice(a).replace(/^\s+/,''),l=`${g?g+'\n\n':''}[${b.dataset.n}]\n`;t.value=l+(d?'\n'+d:'');t.focus();t.setSelectionRange(l.length,l.length);garde();liste()});
+  const fin=()=>{removeEventListener('keydown',k_,true);e.remove();if(x===y)ouvre(y,{pos,va,dt:0,b:1});retour()},k_=z=>{if(z.key==='Escape'){z.preventDefault();z.stopImmediatePropagation();fin()}else if(z.target.closest?.('#txe'))z.stopPropagation()};addEventListener('keydown',k_,true);
+  $('txok').onclick=fin;$('txno').onclick=z=>{if(!z.target.dataset.sure&&t.value.trim()){z.target.dataset.sure=1;z.target.textContent='Effacer pour de bon';return}t.value='';garde();fin()};liste();t.focus();
+}
+return{lis,plan,resume,ouvre,ferme,monte,repere,partie,tourne,joue,ecris,a:y=>!!y?.txt?.trim(),get pos(){return pos},get va(){return va},get k(){return P?ici(Math.max(pos,bo,0)):-1},get P(){return P},trace_(){return x?{id:x.id,pos,va,b:mesure(tempsDe())}:null}};
+})();
+/* la partition ou le texte : à côté des commandes, ou en pleine page. Le choix vaut pour tout le concert */
 function page_(){
   const s=curSet(),x=s.songs[at],h=$('spart'),g=!!conf.spl;if(!x)return;if(!h)return Partitions.finir(s.songs[at+1]?.pdf);
-  h.classList.toggle('plein',g);$('spg').textContent=g?'Réduire la partition':'Partition en grand';
+  const tx=voitTexte(x);h.classList.toggle('plein',g);$('spg').textContent=tx?g?'Réduire le texte':'Texte en grand':g?'Réduire la partition':'Partition en grand';
+  if(tx){Partitions.finir(s.songs[at+1]?.pdf);return Texte.monte(h,g,bascule)}
   Partitions.scene(h,x.pdf,s.songs[at+1]?.pdf,g,bascule);
 }
 function bascule(){conf.spl=!conf.spl;saveConf();page_()}
+/* les deux existent : on montre ce qui a été choisi en dernier */
+const aPdf=x=>!!x.pdf&&!!Partitions.list?.some(p=>p.id===x.pdf),voitTexte=x=>Texte.a(x)&&(!aPdf(x)||!!conf.stx);
 /* le bouton du beat : allumé quand il joue */
 function beatScene(){if(at<0)return;sons();const b=$('sbeat');if(!b)return;b.setAttribute('aria-pressed',Machine.on);b.querySelector('b').textContent=Machine.name;b.querySelector('small').textContent=sonsDe(curSet().songs[at]).some(e=>e.m)?'Beat, motif '+'ABCD'[Machine.cur]:'Beat'}
 const dansSetlist=(k,id)=>[...new Set([...reper,...sets.flatMap(s=>s.songs)].filter(x=>String(x[k]||'')===id).map(x=>x.title||'Sans titre'))];
@@ -2839,23 +3040,23 @@ function scenes(){
   Ral.arret();let o=$('stage');if(!o){o=document.createElement('div');o.id='stage';document.body.append(o);wake()}
   const g=x.grid&&grids.find(g=>g.name===x.grid),nx=s.songs[i+1],pv=s.songs[i-1];
   if((x.pdf||nx?.pdf)&&!Partitions.list)Partitions.charge().then(()=>{if(at===i)scenes()});
-  const pa=!!x.pdf&&!!Partitions.list?.some(p=>p.id===x.pdf),bt=!!x.beat&&Machine.lib===x.beat||Machine.on&&!bo||pls&&l.some(e=>e.m),sa=+x.pads>0;o.className=(bo?'lo':'')+(pa?' av':'');
-  const tn=Ton.tr(x),cle=Ton.de(x),dmd=pls&&l.some(demande);o.innerHTML=`<div class="shead"><span><i class="snom">${H(s.name)}, </i>morceau ${i+1} sur ${s.songs.length}</span>${essai?'':'<button class="btn sm" id="schr" aria-label="Chrono du concert. Toucher deux fois pour le remettre à zéro"><b></b><small></small></button>'}${linked()&&outPort?'':'<b style="color:#ff9d94">Nord non connecté</b>'}<button class="btn sm" id="slo" aria-pressed="${bo}" style="margin-left:auto">${bo?'Cacher les boucles':'Montrer les boucles'}</button>${pa?'<button class="btn sm" id="spg"></button>':''}<button class="btn sm" data-pouls>Métronome</button><button class="btn sm tonb" data-ton aria-expanded="false"><i aria-hidden="true"></i><b></b></button><button class="btn sm" id="sfs">Plein écran</button><button class="btn sm" id="sx">Quitter</button></div>
+  const pp=aPdf(x),pt=Texte.a(x),pa=pp||pt,bt=!!x.beat&&Machine.lib===x.beat||Machine.on&&!bo||pls&&l.some(e=>e.m),sa=+x.pads>0;o.className=(bo?'lo':'')+(pa?' av':'');
+  const tn=Ton.tr(x),cle=Ton.de(x),dmd=pls&&l.some(demande);o.innerHTML=`<div class="shead"><span><i class="snom">${H(s.name)}, </i>morceau ${i+1} sur ${s.songs.length}</span><div id="ssec" role="alert" hidden></div>${essai?'':'<button class="btn sm" id="schr" aria-label="Chrono du concert. Toucher deux fois pour le remettre à zéro"><b></b><small></small></button>'}<button class="btn sm" id="slo" aria-pressed="${bo}" style="margin-left:auto">${bo?'Cacher les boucles':'Montrer les boucles'}</button>${pa?'<button class="btn sm" id="spg"></button>':''}${pp&&pt?`<button class="btn sm" id="stx">${voitTexte(x)?'Voir la partition':'Voir les paroles'}</button>`:''}<button class="btn sm" data-pouls>Métronome</button><button class="btn sm tonb" data-ton aria-expanded="false"><i aria-hidden="true"></i><b></b></button><button class="btn sm" id="sfs">Plein écran</button><button class="btn sm" id="sx">Quitter</button></div>
    <div class="big"><h1 class="disp">${H(x.title||'Sans titre')}</h1>${`<div class="pline disp">${[x.prog!=null&&!pls?H(loc(x.prog)+' '+pname(x.prog))+(x.scene?', scène '+(x.scene==='2'?'II':'I'):''):'',bp?`<span style="color:#f1f5f8">${Clock.fmt(bp)} BPM</span>`:''].filter(Boolean).join(' &nbsp; ')}<span class="tn"><button class="tnb ${tn?'oui':''}" aria-expanded="${tonO}" aria-label="Tonalité : ${cle?H(Ton.nom(cle,tn)):'inconnue'}${tn?', transposé de '+Ton.signe(tn):''}. Transposer">${cle?esc(H(Ton.nom(cle,tn))):'Ton'}${tn?`<small>${Ton.signe(tn)}</small>`:''}</button>${tonO?`<button data-tr="-1" aria-label="Un demi-ton plus bas" ${tn>-Ton.MAX?'':'disabled'}>−</button><button data-tr="1" aria-label="Un demi-ton plus haut" ${tn<Ton.MAX?'':'disabled'}>+</button>`:''}</span></div>${tn&&parNord()?`<div class="sin tnr">Sur le Nord : Transpose à ${Ton.signe(tn)}</div>`:''}<div class="sin tnr" id="tnw"></div>`}${pls?`<div id="sons">${l.map((e,k)=>`<button data-son="${k}" data-p="${e.p??''}" aria-pressed="false"><b class="disp">${H(nomSon(e,k))}</b><small>${H(ditSon(e))||'&nbsp;'}</small>${dmd?`<small class="dm" data-d="${H(demande(e))}"></small>`:''}<kbd></kbd></button>`).join('')}</div>`:''}${sn?`<div class="sin">Instantané : ${H(sn.name)}</div>`:''}${x.memo?`<div class="txt">${H(x.memo)}</div>`:''}${g?`<div class="chg disp">${esc(H(Ton.texte(g.text,g.key,parNord()?0:tn).replace(/(?<=[A-G])b/g,'♭').replace(/(?<=[A-G])#/g,'♯')))}</div>`:''}</div>
    ${bt||sa?`<div id="sact">${bt?`<button id="sbeat" aria-pressed="false"><i></i><span><b class="disp"></b><small>Beat</small></span><kbd>${H(keyOf('bt'))}</kbd></button>`:''}${sa?'<div id="sbande"></div>':''}<p id="sdit" role="status"></p></div>`:''}
-   ${bo?'<div id="sloop"></div>':''}${pa?`<div id="spart">${tn&&!parNord()?`<p class="pton">Joue ${Math.abs(tn)} demi-ton${Math.abs(tn)>1?'s':''} plus ${tn>0?'haut':'bas'}</p>`:''}</div>`:''}
+   ${bo?'<div id="sloop"></div>':''}${pa?`<div id="spart">${tn&&!parNord()&&!voitTexte(x)?`<p class="pton">Joue ${Math.abs(tn)} demi-ton${Math.abs(tn)>1?'s':''} plus ${tn>0?'haut':'bas'}</p>`:''}</div>`:''}
    <div class="sfoot"><button id="sp" class="disp" ${pv?'':'disabled'}><small>Précédent</small>${H(pv?pv.title||'Sans titre':'Début')}</button><button id="sn" class="disp" ${nx?'':'disabled'}><small>Suivant</small>${H(nx?nx.title||'Sans titre':'Fin de la setlist')}</button></div>`;
-  if($('schr')){$('schr').onclick=e=>{e.currentTarget.blur();chTouche()};chDit()}$('sx').onclick=leave;$('sp').onclick=()=>stage(at-1);$('sn').onclick=()=>stage(at+1);$('slo').onclick=()=>{conf.sloop=!bo;saveConf();scenes()};
+  if($('schr')){$('schr').onclick=e=>{e.currentTarget.blur();chTouche()};chDit()}Secours.peint();$('sx').onclick=leave;$('sp').onclick=()=>stage(at-1);$('sn').onclick=()=>stage(at+1);$('slo').onclick=()=>{conf.sloop=!bo;saveConf();scenes()};
   $('sfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
   /* au doigt, le son part dès que le bouton est touché */
   QA('#sons [data-son]').forEach(b=>{const f=()=>pose(+b.dataset.son);b.onpointerdown=e=>{if(!e.button){e.preventDefault();f()}};b.onclick=e=>{if(!e.detail)f();b.blur()}});etat();Ear.haut();
   o.querySelector('.tnb').onclick=()=>{tonO=!tonO;scenes()};QA('[data-tr]',o).forEach(b=>b.onclick=()=>transpose(tn+ +b.dataset.tr));
   if(sa)Pads.bande($('sbande'));if(bt){const b=$('sbeat');b.onpointerdown=e=>{if(!e.button){e.preventDefault();Machine.toggle()}};b.onclick=e=>{if(!e.detail)Machine.toggle();b.blur()};beatScene()}
-  if(pa)$('spg').onclick=e=>{e.currentTarget.blur();bascule()};page_();
+  if(pa)$('spg').onclick=e=>{e.currentTarget.blur();bascule()};if($('stx'))$('stx').onclick=()=>{conf.stx=!conf.stx;saveConf();scenes()};page_();
   Loop.draw();
 }
 /* en quittant, la boucle continue : on la retrouve dans l'onglet Looper */
-function leave(){Partitions.finir();Pads.left();$('stage')?.remove();clearInterval(chT);chr.q=Date.now();at=-1;tour++;jn++;att=false;Machine.rend();finTon();essai=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});lock?.release?.().catch(()=>{});lock=null;Loop.draw();if(conf.view==='live')drawLive_()}
+function leave(){Partitions.finir();Pads.left();$('stage')?.remove();clearInterval(chT);chr.q=Date.now();Secours.fini();Texte.ferme();at=-1;tour++;jn++;att=false;Machine.rend();finTon();essai=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});lock?.release?.().catch(()=>{});lock=null;Loop.draw();if(conf.view==='live')drawLive_()}
 addEventListener('keydown',e=>{
   const k=kk(e.key);
   if(attend&&conf.view==='live'&&at<0){if(['Shift','Control','Alt','Meta','CapsLock','Dead','Unidentified'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(k==='Escape'){attend='';drawKeys()}else if(!e.repeat)assign(k);return}
@@ -3018,8 +3219,8 @@ return{cherche,ouvre(x){s=x;lance();$('verif').scrollIntoView({block:'nearest'})
  suit(x){if(!s)return;if(x!==s){s=null;return peint()}peint();const k=++n;cherche(x).then(r=>{if(k===n&&s===x){res=r;peint()}})}};
 })();
 const Version=(()=>{
-const V='2.8',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['2.8',D,['Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d\'un glissement.','« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d\'autre.','Chrono du concert, avec l\'heure de fin prévue.','Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.','Transposer un morceau change aussi le ton des prises audio du looper.','Exercices : « Ralentir » fait tourner un passage d\'un MP3 aussi lentement que tu veux, sans changer de ton.','Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages.']],['2.7','27 décembre 2026',['Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d\'un seul appui.','Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.','Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.','Partitions : « Annoter » pour surligner, écrire et effacer.','Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.','Beat : un son importé se garde avec son beat.','Style : quatre apparences au choix, juste ici dans Réglages.']],['2.6','27 décembre 2026',['Concert : un morceau ouvre aussi son beat, sa page de samples et sa partition. La partition s\'affiche à côté des commandes, ou en pleine page. La même pédale tourne les pages, puis passe au morceau suivant.','Beat : « Mes beats ». Garde autant de beats que tu veux et ouvre-les d\'un choix. Les cinq derniers remplacés sans être gardés restent à portée. En concert, la touche T lance ou arrête le beat.','Samples : en concert, les carrés de la page se jouent au doigt, ou avec Maj et leur touche.','Sans Internet : la version en ligne s\'ouvre maintenant même sans réseau, avec toutes tes données. Elle peut aussi s\'installer comme une appli (Réglages).']],['2.5','27 décembre 2026',['Concert : un morceau peut avoir jusqu\'à huit programmes. Sur scène, un gros bouton pour chacun. La touche P passe au suivant, O revient au précédent, et une pédale peut enchaîner programmes et morceaux.','Looper : A et B au départ, et jusqu\'à six pistes si tu en ajoutes. « Pistes », avec − et +, en ajoute ou en retire une, même pendant que la boucle tourne. Sur scène, les touches C à F lancent les nouvelles.','La tonalité est toujours en haut, à côté du tempo, et sur scène. Un appui ouvre l\'écoute : carte son, micro ou ce que tu joues. Elle continue d\'un onglet à l\'autre jusqu\'à « Arrêter ».']],['2.4.1','27 décembre 2026',['Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.','Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
+const V='2.9',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
+const NEWS=[['2.9',D,['Concert : les paroles et les repères défilent tout seuls, avec la boucle, le beat ou le tempo du morceau. Une partie, la pédale ou un doigt sur une ligne les recalent.','Mode secours : si la page se ferme en plein concert, elle rouvre au même endroit, et la boucle et le beat reprennent à leur place.','Câble USB débranché : un bandeau prévient, et Norrbro retrouve le Nord tout seul. Pareil pour une carte son.','Fermer la page pendant un concert demande maintenant une confirmation.']],['2.8','27 décembre 2026',['Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d\'un glissement.','« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d\'autre.','Chrono du concert, avec l\'heure de fin prévue.','Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.','Transposer un morceau change aussi le ton des prises audio du looper.','Exercices : « Ralentir » fait tourner un passage d\'un MP3 aussi lentement que tu veux, sans changer de ton.','Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages.']],['2.7','27 décembre 2026',['Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d\'un seul appui.','Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.','Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.','Partitions : « Annoter » pour surligner, écrire et effacer.','Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.','Beat : un son importé se garde avec son beat.','Style : quatre apparences au choix, juste ici dans Réglages.']],['2.6','27 décembre 2026',['Concert : un morceau ouvre aussi son beat, sa page de samples et sa partition. La partition s\'affiche à côté des commandes, ou en pleine page. La même pédale tourne les pages, puis passe au morceau suivant.','Beat : « Mes beats ». Garde autant de beats que tu veux et ouvre-les d\'un choix. Les cinq derniers remplacés sans être gardés restent à portée. En concert, la touche T lance ou arrête le beat.','Samples : en concert, les carrés de la page se jouent au doigt, ou avec Maj et leur touche.','Sans Internet : la version en ligne s\'ouvre maintenant même sans réseau, avec toutes tes données. Elle peut aussi s\'installer comme une appli (Réglages).']],['2.5','27 décembre 2026',['Concert : un morceau peut avoir jusqu\'à huit programmes. Sur scène, un gros bouton pour chacun. La touche P passe au suivant, O revient au précédent, et une pédale peut enchaîner programmes et morceaux.','Looper : A et B au départ, et jusqu\'à six pistes si tu en ajoutes. « Pistes », avec − et +, en ajoute ou en retire une, même pendant que la boucle tourne. Sur scène, les touches C à F lancent les nouvelles.','La tonalité est toujours en haut, à côté du tempo, et sur scène. Un appui ouvre l\'écoute : carte son, micro ou ce que tu joues. Elle continue d\'un onglet à l\'autre jusqu\'à « Arrêter ».']],['2.4.1','27 décembre 2026',['Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.','Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
 let info=null,state='',att=null;const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
   if(say){state='Je regarde…';paint()}
@@ -3096,8 +3297,9 @@ function boot(){
   go(VIEWS[conf.view]||conf.view==='prog'?conf.view:'nord');drawProg();
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
+  Secours.reveil();
 }
-return{Son,Feuille,keyOf,dansSetlist,beatScene,etat,ton,finTon,sonsDe_:sonsDe,demande,loc_:loc,pname,sonsDe,nomSon,ditSon,/* le chrono, reculé de n secondes : pour les essais */recule(n){chr.t0-=n*1000;tIn-=n*1000;chDit()},get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get reper(){return reper},saveSets,saveConf,get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},};
+return{Son,Feuille,Secours,Texte,keyOf,dansSetlist,beatScene,etat,ton,finTon,sonsDe_:sonsDe,demande,loc_:loc,pname,sonsDe,nomSon,ditSon,/* le chrono, reculé de n secondes : pour les essais */recule(n){chr.t0-=n*1000;tIn-=n*1000;chDit()},get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get reper(){return reper},saveSets,saveConf,get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},};
 })();
 /* ==================================================================
    Relevé : écrire la grille de ce qu'Écoute entend, mesure par mesure.
@@ -3586,6 +3788,7 @@ function relay(d){
   send(d);return true;
 }
 function clear(){live.clear();cut.clear()}
+const releve=()=>{const c=Nord.conf.ch-1;for(const n of live)send([0x80|c,n,0]);live.clear()};
 function set(v){
   if(v===on)return;const c=Nord.conf.ch-1;if(!v){for(const n of live)send([0x80|c,n,0]);send([0xb0|c,64,0])}
   clear();on=v;left=!v;try{sessionStorage.setItem('nord.filtre',v?'1':'0')}catch{}paint();
@@ -3593,7 +3796,7 @@ function set(v){
 const help=()=>on?`<div class="efh"><p><b>À faire sur le Nord :</b> maintiens <b>Shift</b> et appuie sur <b>Program 7</b>. À la page 1, « Local Control », mets <b>Off</b>, puis <b>Exit</b>. À refaire à chaque allumage du Nord.</p><p>Si tes notes sonnent en double ou si les fausses notes passent encore, Local Control est resté sur On. Garde cette page ouverte : sans elle, le clavier du Nord est muet.</p></div>`
   :left?'<div class="efh"><p><b>Remets « Local Control » sur On</b> à la page 1 du menu MIDI (Shift + Program 7), ou éteins et rallume le Nord. Sinon son clavier reste muet.</p></div>':'';
 function paint(){const c=document.getElementById('fchip');if(!c)return;const k=Ear.keyName();c.hidden=!on||Nord.conf.view==='ear';c.textContent=free()?'Filtre en pause ici':k?'Filtre en marche':'Filtre : choisis un ton'}
-return{relay,set,clear,help,paint,get on(){return on}};
+return{relay,set,clear,releve,help,paint,get on(){return on}};
 })();
 /* ---------- horloge MIDI : le Nord s'y cale à la place de son Master Clock ----------
    24 tops par noire, envoyés en avance avec leur heure exacte pour rester réguliers. */
@@ -4633,7 +4836,7 @@ async function input(id){
     if(!id){const cu=s.getAudioTracks()[0].getSettings().deviceId,w=devs.i.find(d=>d.deviceId===lc.dev)||devs.i.find(isUsb);if(w&&w.deviceId!==cu){const z=await ask(w.deviceId).catch(()=>null);if(z){s.getTracks().forEach(t=>t.stop());s=z}}}
     await engine();
     srcN?.disconnect();stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=s;srcN=ctx.createMediaStreamSource(s);srcN.connect(node);
-    const t=cur_();t.onended=()=>{closeIn();err='L\'entrée audio a été débranchée.';draw()};if(id)lc.dev=id;chk=null;saveC();conf();if(L)snap();anchor();geo();
+    const t=cur_();t.onended=()=>{closeIn();sansIn=true;err='L\'entrée audio a été débranchée.';draw()};if(id)lc.dev=id;chk=null;saveC();conf();if(L)snap();anchor();geo();
   }catch(e){err=e.name==='NotAllowedError'?'L\'entrée audio est bloquée. Autorise le micro avec l\'icône à gauche de l\'adresse. Sur Mac, vérifie aussi Réglages Système, Confidentialité et sécurité, Micro : Chrome doit être coché.':e.name==='NotFoundError'?'Aucune entrée audio sur cet ordinateur.':'L\'entrée audio n\'a pas pu s\'ouvrir. Vérifie qu\'elle est branchée, puis réessaie.'}
   busy='';draw();
 }
@@ -5577,12 +5780,27 @@ addEventListener('keydown',e=>{
 });
 document.addEventListener('fullscreenchange',()=>{if(vu()){tk().forEach(t=>t.dirty=true);draw()}});
 addEventListener('resize',()=>{if(vu()){tk().forEach(t=>t.dirty=true);paint()}});
-navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ctx)list().then(()=>{if(lc.src==='son'&&!take)draw()})});
+let sansOut=false,sansIn=false;
+navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ctx)list().then(async()=>{
+  if(lc.out&&ctx.setSinkId){const la=devs.o.some(d=>d.deviceId===lc.out);
+    if(!la&&!sansOut){sansOut=true;await ctx.setSinkId('').catch(()=>{});await ctx.resume().catch(()=>{});offN=0;Nord.Secours.dire('La carte son est débranchée. Le son sort par l\'ordinateur en attendant.',20)}
+    else if(la&&sansOut){sansOut=false;await ctx.setSinkId(lc.out).catch(()=>{});offN=0;Nord.Secours.dire('Carte son retrouvée.')}}
+  if(sansIn&&!stream&&devs.i.some(d=>d.deviceId===lc.dev)){sansIn=false;await input(lc.dev)}
+  if(lc.src==='son'&&!take)draw()})});
 document.addEventListener('visibilitychange',()=>{if(playing())tick()});
 load();
 /* les sons d'une session qui ne sont plus là ; -1 si elle ne s'ouvre plus */
 async function manquent(id){try{const x=await idb('readonly',s=>s.get('ses:'+id));if(!x)return-1;const l=[...idsOf(x)].filter(Boolean);if(!l.length)return 0;const a=new Set(await idb('readonly',s=>s.getAllKeys()));return l.filter(p=>!a.has(p)).length}catch{return-1}}
-return{ton,manquent,/* une prise ou un traitement en cours */get occupe(){return!!(take||frz||busy||going||sw||mode==='arm'||mode==='count')},get node(){return node},get tr(){return tr},finit,get accorde(){return!!acc},get trA(){return trA},get notees(){return tk().some(t=>t.kind==='midi')},choisir(v){if(v<np())pick(v)},get vers(){return playing()&&bout==null?sw?ov:lc.v:-1},get passage(){return sw?t0+sw.at:bout!=null?t0+bout:playing()&&t0>now()?t0:null},tools:{wav,zip,give},aller:()=>lat(),async pret(){await settle();save();await idb('readwrite',s=>s.put(snapshot(),'boucle'))},ouvre,cue,toggle,memoIn,tempoDe,inMemo,get carres(){return squares()},redo,revert,copy,memorize,recallS,forget,get memo(){return memo},get wants(){return fol||lc.kb||Nord.conf.view==='loop'&&sheet==='tempo'},left(k){sheet='';if(!fol&&k!=='ear')Ear.lache()},beats,launch,align,cale,retard,mesure:bars_,audio,mixer,pistes,get np(){return np()},clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}Machine.pull();chip()},sound,clock,ear,onBeat,say,
+/* où en est la boucle qui joue, pour la retrouver après une coupure */
+function ou_(){if(mode!=='play'&&mode!=='dub'||!L?.len||bout!=null)return null;return{v:lc.v,t0,len:L.len,bpm:L.n?L.bpm:0,son:audioTakes().length>0}}
+/* o.t0 : quand elle avait commencé. Elle repart à la place où elle serait. */
+async function reprend(o,son){
+  if(playing()||take||frz||busy)return false;if(two()&&o.v!==lc.v)pick(o.v);if(!has(L))return false;if(o.bpm&&L.n&&Math.abs(L.bpm-o.bpm)>.04)tempo(o.bpm);
+  if(son){await warm();/* l'heure du son demande un quart de seconde pour être juste */for(let k=0;k<12&&offN<12;k++){clock();await nap(20)}}if(playing()||!has(L))return false;const d=L.len,n=now()+.05,z=Math.floor((n-o.t0)/d)*d+o.t0;begin(z,'play');/* une note trop proche partirait en retard : mieux vaut commencer à la suivante */cur=now()+.12-t0;cc=L.n?Math.ceil(cur/beat()-1e-6):0;geo();draw();return true;
+}
+/* le câble est débranché : les notes en cours restent tenues dans le Nord, qu'il faut relâcher à son retour */
+const tenues=()=>[...act.keys()],possibles=()=>[...new Set(tk().filter(t=>t.kind==='midi').flatMap(t=>t.notes.map(n=>chOf(t.dst)<<7|Math.max(0,Math.min(127,n.n+tr)))))],releve=l=>{for(const k of l)tx([0x80|(k>>7)-1,k&127,0],now())};
+return{ton,get ou(){return ou_()},reprend,tenues,possibles,releve,manquent,/* une prise ou un traitement en cours */get occupe(){return!!(take||frz||busy||going||sw||mode==='arm'||mode==='count')},get node(){return node},get tr(){return tr},finit,get accorde(){return!!acc},get trA(){return trA},get notees(){return tk().some(t=>t.kind==='midi')},choisir(v){if(v<np())pick(v)},get vers(){return playing()&&bout==null?sw?ov:lc.v:-1},get passage(){return sw?t0+sw.at:bout!=null?t0+bout:playing()&&t0>now()?t0:null},tools:{wav,zip,give},aller:()=>lat(),async pret(){await settle();save();await idb('readwrite',s=>s.put(snapshot(),'boucle'))},ouvre,cue,toggle,memoIn,tempoDe,inMemo,get carres(){return squares()},redo,revert,copy,memorize,recallS,forget,get memo(){return memo},get wants(){return fol||lc.kb||Nord.conf.view==='loop'&&sheet==='tempo'},left(k){sheet='';if(!fol&&k!=='ear')Ear.lache()},beats,launch,align,cale,retard,mesure:bars_,audio,mixer,pistes,get np(){return np()},clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}Machine.pull();chip()},sound,clock,ear,onBeat,say,
 /* pour la boîte à rythmes : la grille de la piste qui joue à l'instant t, et le tempo partagé */
 grid(t){if(!playing()||!L?.n||!L.len)return null;return sw&&O.L?.n&&t>=t0+sw.at-1e-4?{t0:t0+sw.at,b:beat(O.L),n:O.L.n,nb:O.L.nb,key:O.L}:{t0,b:beat(),n:L.n,nb:L.nb,key:L}},
 get bpmNow(){return L?L.n?L.bpm:0:fol&&ear()?.bpm||lc.bpm||(Clock.on?Clock.bpm:0)},get libre(){return!!L&&!L.n},get holding(){return holds()},get bar(){return L?.nb||lc.nb},get playing(){return playing()},get mode(){return mode},get L(){return L},get u(){return U()},get cfg(){return lc},get lat(){return lat()},get ctx(){return ctx},get stream(){return stream},get frz(){return frz},get t0(){return t0},get off(){return off},get msg(){return msg}};
@@ -5753,7 +5971,7 @@ function emballe(v){
   return{val:f(v),b};
 }
 function deballe(v,l){const f=x=>{if(Array.isArray(x))return x.map(f);if(x&&typeof x==='object'){if(Array.isArray(x.$b)){const[i,t]=x.$b,a=l[i];return t&&TA[t]?new TA[t](a):a}return Object.fromEntries(Object.entries(x).map(([k,y])=>[k,f(y)]))}return x};return f(v)}
-const local=id=>{const o={},mien=part(id)[4],autres=PARTS.flatMap(p=>p[4]);for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(CLE.test(k)&&k!=='nord.sauve'&&k!=='nord.auto'&&(id==='reglages'?!autres.includes(k):mien.includes(k)))o[k]=localStorage.getItem(k)}return o};
+const local=id=>{const o={},mien=part(id)[4],autres=PARTS.flatMap(p=>p[4]);for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(CLE.test(k)&&k!=='nord.sauve'&&k!=='nord.auto'&&k!=='nord.scene'&&(id==='reglages'?!autres.includes(k):mien.includes(k)))o[k]=localStorage.getItem(k)}return o};
 /* tout ce qu'une partie contient, un enregistrement après l'autre : la mémoire n'est jamais pleine de tous les PDF à la fois */
 async function* contenu(p){if(!p[2])return;const d=await ouvre(p);try{for(const st of p[3])for(const key of await fais(d,st,'readonly',s=>s.getAllKeys()))yield{st,key,val:await fais(d,st,'readonly',s=>s.get(key))}}finally{d.close()}}
 
@@ -5984,7 +6202,7 @@ let dir=null,perm='',occ=false,err='',st={};try{st=JSON.parse(localStorage.getIt
 const poser=Storage.prototype.setItem,ecrit=()=>{try{poser.call(localStorage,'nord.auto',JSON.stringify(st))}catch{}};
 /* ---------- savoir que quelque chose a changé ----------
    Tout passe par ces trois portes. Ce qui bouge sans cesse, et la vue affichée, ne comptent pas. */
-const marque=()=>{if(!st.s){st.s=1;if(st.nom)ecrit()}},SANS=/^nord\.(sauve|auto|live|version)$/,pur=s=>{try{const{view,sec,set,...o}=JSON.parse(s);return JSON.stringify(o)}catch{return s}},DB=new Set(Sauve.PARTS.map(p=>p[2]));
+const marque=()=>{if(!st.s){st.s=1;if(st.nom)ecrit()}},SANS=/^nord\.(sauve|auto|live|version|scene)$/,pur=s=>{try{const{view,sec,set,...o}=JSON.parse(s);return JSON.stringify(o)}catch{return s}},DB=new Set(Sauve.PARTS.map(p=>p[2]));
 Storage.prototype.setItem=function(k,v){if(!st.s&&this===localStorage&&Sauve.CLE.test(k)&&!SANS.test(k)){const a=this.getItem(k);if(k==='nord.cfg'?pur(a)!==pur(v):a!==String(v))marque()}return poser.apply(this,arguments)};
 for(const f of['put','delete']){const o=IDBObjectStore.prototype[f];IDBObjectStore.prototype[f]=function(a,b){if(!st.s&&(f==='put'?b:a)!=='boucle'&&DB.has(this.transaction.db.name))marque();return o.apply(this,arguments)}}
 /* ---------- écrire ---------- */
@@ -6397,7 +6615,7 @@ async function open(x,hote,bascule){
   (hote||document.body).append(el);const v=vue={el,x,hote,n:1,d:null,c:new Map(),z:'',an:null,co:{s:0,c:0,t:0},hist:[]};if(!hote)el.focus();bulle();
   el.querySelector('.sd').onclick=()=>va(1);el.querySelector('.sg').onclick=()=>va(-1);el.querySelector('[data-d]').onclick=e=>{e.currentTarget.blur();demi()};for(const b of el.querySelectorAll('.sg,.sd'))b.onmousedown=e=>e.preventDefault();if(!hote){el.querySelector('[data-x]').onclick=close;el.querySelector('[data-an]').onclick=()=>annoter(true)}
   el.querySelector('[data-f]').onclick=e=>{if(hote){e.currentTarget.blur();return bascule()}document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};el.onpointermove=e=>{if(e.pointerType==='mouse')bulle()};
-  try{let d;if(hote)d=await pret(x.id);else{const raw=await box.get('pdf',x.id);if(!raw)throw Error('absent');d=await ouvrir(raw)}if(vue!==v)return hote?0:d.destroy();v.d=d;voir(1)}
+  try{let d;if(hote)d=await pret(x.id);else{const raw=await box.get('pdf',x.id);if(!raw)throw Error('absent');d=await ouvrir(raw)}if(vue!==v)return hote?0:d.destroy();v.d=d;const z=hote&&suite_?.[0]===x.id&&suite_[1]<=d.numPages?suite_:null;suite_=null;z?voir(z[1],'',!!z[2]):voir(1)}
   catch(e){console.warn(e);v.ko=true;if(vue===v)el.querySelector('.sv').innerHTML=`<p>Cette partition n'a pas pu s'ouvrir. Supprime-la, puis importe-la à nouveau${hote?', dans l\'onglet Partitions':''}.</p>`}
 }
 function close(){const v=vue;if(!v)return;if(!v.hote){v.el.querySelector('.atx')?.blur();if(v.st)range(v)}vue=null;clearTimeout(bt);for(const j of v.c.values())j.t?.cancel();if(!v.hote)v.d?.destroy();v.el.remove();if(!v.hote)draw();E('v-pdf').querySelector(`[data-id="${v.x.id}"] .so`)?.focus()}
@@ -6415,6 +6633,8 @@ function tourne(s){
   const v=vue;if(!v?.hote||v.ko||cadre()[0]<40)return true;if(!v.d)return false;const[n,d]=pas(s);if(n>=1&&n<=v.d.numPages){bord=0;voir(n,'',d);return false}
   if(v.d.numPages===1)return true;const t=performance.now();if(s===bordS&&t-bord<5000){bord=0;return true}bord=t;bordS=s;bulle(s>0?'Dernière page. Encore une fois : morceau suivant':'Première page. Encore une fois : morceau précédent',5000);return false;
 }
+/* id, page et demi-page, pour rouvrir au même endroit */
+let suite_=null;const place=()=>vue?.hote&&vue.d?[vue.x.id,vue.n,vue.dm?1:0]:suite_;
 const avance=id=>{if(id&&(list||[]).some(p=>p.id===id))pret(id).catch(()=>{})};
 /* plus de partition à l'écran ; suiv : celle à préparer pour le morceau d'après */
 function finir(suiv){if(vue?.hote)close();garde([suiv]);avance(suiv)}
@@ -6426,7 +6646,7 @@ addEventListener('keydown',e=>{
 },true);
 addEventListener('pagehide',()=>{if(vue?.st)range(vue)});let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(vue?.d)voir(vue.n,'',vue.dm)},120)});
 document.addEventListener('fullscreenchange',()=>{const b=!vue?.hote&&vue?.el.querySelector('[data-f]');if(b)b.textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran'});
-return{async show(){msg='';sure=ren='';draw();if(!list){await load();draw()}},async charge(){if(!list)await load();return list},/* le fichier est-il bien là ? */async tient(id){return!!await box.get('pdf',id).catch(()=>null)},scene,tourne,finir,imports,isPdf,open,close,voir,get vue(){return vue},get list(){return list}};
+return{get place(){return place()},reprend(p){suite_=Array.isArray(p)?p:null},async show(){msg='';sure=ren='';draw();if(!list){await load();draw()}},async charge(){if(!list)await load();return list},/* le fichier est-il bien là ? */async tient(id){return!!await box.get('pdf',id).catch(()=>null)},scene,tourne,finir,imports,isPdf,open,close,voir,get vue(){return vue},get list(){return list}};
 })();
 
 /* ==================================================================

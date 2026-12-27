@@ -1,13 +1,10 @@
 {
-  "version": "2.8",
+  "version": "2.9",
   "date": "27 décembre 2026",
   "notes": [
-    "Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d'un glissement.",
-    "« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d'autre.",
-    "Chrono du concert, avec l'heure de fin prévue.",
-    "Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.",
-    "Transposer un morceau change aussi le ton des prises audio du looper.",
-    "Exercices : « Ralentir » fait tourner un passage d'un MP3 aussi lentement que tu veux, sans changer de ton.",
-    "Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages."
+    "Concert : les paroles et les repères défilent tout seuls, avec la boucle, le beat ou le tempo du morceau. Une partie, la pédale ou un doigt sur une ligne les recalent.",
+    "Mode secours : si la page se ferme en plein concert, elle rouvre au même endroit, et la boucle et le beat reprennent à leur place.",
+    "Câble USB débranché : un bandeau prévient, et Norrbro retrouve le Nord tout seul. Pareil pour une carte son.",
+    "Fermer la page pendant un concert demande maintenant une confirmation."
   ]
 }

@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 2.8, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.9, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -15,7 +15,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Ce qu'elle fait
 
 - **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo. « Mon ordre » range les programmes à ta façon.
-- **Concert** : un répertoire et des setlists qui y piochent. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». « Vérifier » dit ce qui manque avant de jouer, et un chrono donne l'heure de fin. Les pistes du looper restent à l'écran.
+- **Concert** : un répertoire et des setlists qui y piochent. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». « Vérifier » dit ce qui manque avant de jouer, et un chrono donne l'heure de fin. Les paroles et les repères défilent avec la musique. Après une coupure, le concert reprend au même endroit. Les pistes du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
 - **Looper** : jusqu'à six pistes de boucles, en notes ou en audio.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500. « Mes beats » garde ceux que tu fais.
@@ -201,6 +201,26 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - « Corriger » mène au réglage en cause.
 - Norrbro connaît les programmes par sa dernière lecture : relis ton Nord si tu l'as rangé depuis.
 
+## Paroles et repères
+
+- **Où** : onglet Concert, dans un morceau, « + Paroles ». Écris ou colle le texte.
+- **Un repère** est une ligne entre crochets, avec sa longueur : `[Refrain, 16]`. « Refrain » seul sur une ligne marche aussi. Sans paroles, les repères suffisent.
+- **Des accords** : `[Am7]` au milieu d'une ligne, ou une ligne d'accords entière. Ils suivent la transposition du morceau.
+- **Longueur inconnue** : elle est devinée d'après la durée du morceau. En jouant, « Repère suivant » la mesure et la retient. Si tu l'écris, c'est elle qui compte.
+- **En concert**, le repère en cours, la mesure et le suivant restent en haut. Le texte part avec la boucle ou le beat du morceau. S'il n'en a pas, il part à la première note, au BPM du morceau. Tu peux aussi choisir de le lancer toi-même.
+- **Il se recale** : sur les mesures de la boucle et du beat, à chaque partie du même nom (« Couplet » trouve « Couplet 2 »), avec la touche V, ou en touchant une ligne. X revient en arrière. « Page suivante » avance d'un repère, puis change de morceau au dernier.
+- Avec un batteur, sans boucle ni beat, le texte compte au BPM écrit : un appui sur V au bon moment le remet en place.
+- Si le morceau a aussi une partition : « Voir les paroles », « Voir la partition ».
+
+## Si quelque chose lâche en concert
+
+- **La page se ferme ou se recharge** : rouvre Norrbro. Il revient au même morceau, à la même partie, à la même page et au même endroit du texte. Le chrono a continué. Le programme n'est pas renvoyé au Nord : le son ne se coupe pas.
+- **La boucle et le beat** reprennent là où ils seraient sans la coupure. Tout de suite si le navigateur l'accepte, sinon avec « Relancer en place » ou un appui sur la pédale.
+- **Le câble USB lâche** : un bandeau rouge prévient. Au retour du câble, Norrbro retrouve le Nord, relâche les notes restées tenues, et envoie le programme seulement s'il a changé entre-temps. Si le Nord s'est éteint : « Renvoyer ».
+- **La carte son est débranchée** : le son passe par l'ordinateur, puis y revient.
+- Au-delà d'un quart d'heure, le concert interrompu est proposé dans l'onglet Concert. « Quitter » met fin au concert : rien ne se rouvre.
+- Ce qui n'est pas gardé : une prise en cours d'enregistrement au moment de la coupure, l'écoute de la tonalité et le métronome.
+
 ## En concert
 
 - **Le chrono** part à la première note, au premier beat ou à la première boucle. Il affiche l'heure de fin prévue, et l'écart avec la « Durée du set » si tu l'as donnée. Deux touchers le remettent à zéro.
@@ -224,7 +244,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
   - Changer de ton pendant qu'une prise joue : l'ancienne continue, une seconde environ, le temps que la nouvelle soit prête.
 - **Feuille de scène** : un PDF de la setlist, avec les tonalités, les tempos et les pense-bêtes. En option : les parties, les programmes et les grilles d'accords.
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
-- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant.
+- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant, V et X pour le repère suivant ou précédent du texte.
 - Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale.
 
 ## À savoir
