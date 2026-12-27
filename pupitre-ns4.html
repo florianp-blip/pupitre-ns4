@@ -590,6 +590,9 @@ body{background:var(--red);color:var(--ink)}
 @media (min-width:801px){#link{min-width:40px;justify-content:center}}@media (max-width:800px){.now-prog .mclk button{padding:0 8px;min-width:42px}.now-prog .mclk input{width:3.6em}}
 /* ---------- setlist : une carte par morceau ---------- */
 ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs li{display:grid;grid-template-columns:52px repeat(6,minmax(0,1fr)) 50px;gap:6px 10px;background:var(--panel);border-radius:6px;padding:8px 10px 10px 6px;align-items:end}.songs label{display:block;min-width:0}.songs label b{display:block;font-size:13.5px;font-weight:600;color:#c2ccd6;margin:0 0 2px}.songs .w2{grid-column:span 2}.songs .num{grid-row:1/3;grid-column:1;align-self:stretch;border:0;background:none;color:#eef3f7;font-size:40px;cursor:pointer;border-radius:5px}.songs .num:hover{background:var(--led);color:var(--dark)}.songs .mv{grid-column:8;grid-row:1/3;align-self:stretch;width:auto;display:grid;align-content:space-between;justify-items:end}.songs .bpm{width:100%;text-align:left}.songs .ic{min-height:36px;color:#eef3f7}.songs .ic:disabled{opacity:.3;cursor:default}.songs li.bad .pr{border-color:var(--bad)}
+.songs label:has(.sxa){position:relative}.songs .sxa{position:absolute;right:0;top:-6px;min-height:28px;padding:0 2px;color:var(--lcd);background:none;border:0;font-size:14px;font-weight:650;cursor:pointer}.songs .sxa:hover{color:#fff}
+.sx{grid-column:2/8;display:grid;gap:5px;border-top:1px solid var(--line);margin-top:4px;padding-top:8px;justify-items:start}.sx>b{font-size:13.5px;font-weight:600;color:#c2ccd6}.sxi{display:grid;grid-template-columns:26px minmax(0,1.7fr) minmax(0,1.3fr) minmax(0,170px) 44px 44px;gap:8px;align-items:center;width:100%}.sxi em{font-style:normal;font-size:26px;line-height:1;text-align:center;color:var(--lcd)}.sxn{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:12px}.sxi .field{width:100%;min-width:0}.sxi .non{border-color:var(--v)}
+#sons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px;max-width:1400px}#sons button{position:relative;border:0;border-radius:7px;background:var(--cap);color:#fff;text-align:left;padding:10px 16px 9px;min-height:clamp(74px,12vh,118px);display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;box-shadow:inset 0 -4px 0 rgb(0 0 0/.35)}#sons b{font-size:clamp(28px,4.6vh,46px);line-height:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sons small{font-size:15px;color:#c2ccd6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sons [aria-pressed=true]{background:var(--led);color:var(--dark);box-shadow:none}#sons [aria-pressed=true] small{color:#28330c}#sons kbd{position:absolute;right:9px;top:9px}#sons kbd:empty{display:none}#stage.lo #sons{margin-top:8px}#stage.lo #sons button{min-height:clamp(62px,9vh,92px);padding:7px 14px}#stage.lo #sons b{font-size:clamp(24px,3.7vh,38px)}
 #lkeys{margin-top:26px;max-width:1000px}#lkeys summary{font-size:19px;padding:8px 0}#lkeys p{max-width:78ch;margin:0 0 12px}.krs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:6px 18px}.kr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:50px;border-bottom:1px solid rgb(255 255 255/.16)}.kr span{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.kr i{font-style:normal;color:#aebac6}.kr kbd,#stage kbd{font:650 13.5px/1 "Libre Franklin",sans-serif;background:var(--oled);color:var(--lcd);border-radius:4px;padding:5px 7px;white-space:nowrap}.kr.att{background:var(--red2);border-radius:5px;padding:0 8px}#lkeys .kdit{min-height:1.4em;margin-top:10px;font-weight:650}
 /* ---------- le looper sur l'écran de concert ---------- */
 #stage{grid-template-rows:auto minmax(0,1fr) auto auto}#stage .sfoot{grid-row:4}#stage .shead{flex-wrap:wrap;gap:6px 14px;padding:8px 16px}#stage .shead .btn{min-height:42px}#stage .sin{font-size:19px;color:#c2ccd6;margin-top:6px}
@@ -597,8 +600,8 @@ ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs l
 #sloop{background:var(--paper);padding:8px 10px 10px;min-width:0}.shd{display:flex;align-items:center;gap:16px;min-height:52px;padding:0 4px}.shd .lpos{font-size:48px;line-height:1;min-width:2.1em;color:var(--lcd)}.shd p{flex:1;margin:0;font-size:17px;font-weight:600;min-width:0}.shd .lbeats{display:flex;gap:6px}.shd .lbeats i{width:26px;height:26px}
 #sloop .lpads{container-type:size;margin:6px 0 0;height:clamp(236px,37vh,400px);overflow:auto;--g:8px}#sloop .lgrid{width:100%;min-width:0;--hh:max(108px,calc((100cqh - (var(--r) - 1)*var(--g))/var(--r)));--s:var(--hh);--w:clamp(170px,22cqw,300px)}#sloop .lsqs{flex:1;grid-template-columns:repeat(4,minmax(0,1fr))}#sloop .lgrid.two .lsqs{grid-template-columns:var(--w) repeat(4,minmax(0,1fr))}#sloop .lcol{grid-template-columns:clamp(110px,12cqw,170px);grid-auto-rows:var(--hh)}#sloop .lcol button{position:relative}
 #sloop .lvn kbd,#sloop .lcol kbd{position:absolute;right:8px;bottom:9px;background:rgb(0 0 0/.35);color:#fff}#sloop .lvoie.go .lvn kbd,#sloop .lcol .go kbd{background:var(--dark);color:#fff}
-@media (max-width:1000px) and (min-width:801px){.songs li{grid-template-columns:44px repeat(4,minmax(0,1fr)) 48px}.songs .mv{grid-column:6;grid-row:1/4}.songs .num{grid-row:1/4}}
-@media (max-width:800px){.songs li{grid-template-columns:40px repeat(2,minmax(0,1fr));padding:8px}.songs .num{grid-row:1/7}.songs .mv{grid-column:2/4;grid-row:auto;display:flex;justify-content:flex-end}.krs{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr) auto}.kr span{grid-column:1/-1;grid-row:2;justify-content:flex-start;padding-bottom:6px}
+@media (max-width:1000px) and (min-width:801px){.songs li{grid-template-columns:44px repeat(4,minmax(0,1fr)) 48px}.songs .mv{grid-column:6;grid-row:1/4}.songs .num{grid-row:1/4}.sx{grid-column:2/6}}
+@media (max-width:800px){.sx{grid-column:2/4}.sxi{grid-template-columns:22px minmax(0,1fr) 40px 40px;gap:5px 6px;padding-bottom:7px;border-bottom:1px solid var(--line)}.sxi>:nth-child(3){grid-column:2/5;grid-row:2}.sxi>:nth-child(4){grid-column:2/5;grid-row:3}.sxi>i{display:none}.sxi>[data-sm]{grid-row:1}#sons{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.songs li{grid-template-columns:40px repeat(2,minmax(0,1fr));padding:8px}.songs .num{grid-row:1/7}.songs .mv{grid-column:2/4;grid-row:auto;display:flex;justify-content:flex-end}.krs{grid-template-columns:minmax(0,1fr)}.kr{grid-template-columns:minmax(0,1fr) auto}.kr span{grid-column:1/-1;grid-row:2;justify-content:flex-start;padding-bottom:6px}
  #stage .shead span{flex:1 1 100%}#stage #slo{margin-left:0!important}#stage.lo h1{font-size:44px}#stage.lo .sfoot button{min-height:64px;font-size:21px;padding:6px 12px}#sloop{padding:4px 6px 6px}.shd{gap:8px;flex-wrap:wrap}.shd .lpos{font-size:36px}.shd .lbeats i{width:16px;height:16px}.shd p{font-size:14.5px}#sloop .lpads{container-type:normal;height:auto;margin:4px 0 0;overflow:visible;--g:5px}#sloop .lgrid,#sloop .lgrid.two{flex-direction:column;--hh:74px;--s:74px}#sloop .lsqs,#sloop .lgrid.two .lsqs{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;width:100%;flex:none}#sloop .lsq{height:74px}#sloop .lvn{min-height:56px}#sloop .lvn b{font-size:40px}#sloop .lcol{grid-template-columns:1fr 1fr;grid-auto-rows:50px;width:100%}#sloop .sqk,#sloop .lsq .lcv{display:none}#sloop .sqs{font-size:12px}}
 #v-live .bar1{margin:0}.bar1 .mini{color:#38434d}
 #sloop .lvoie{grid-template-rows:minmax(0,1fr) 38px;gap:0}#sloop .lvol{display:block;height:38px;overflow:hidden;padding:0 4px}#sloop .lvol span{display:none}#sloop .lvol .sl{display:block;height:38px;margin:0}#sloop .lvn{grid-template-columns:auto minmax(0,1fr);column-gap:14px;padding:4px 10px 6px 24px}#sloop .lvn b{grid-row:1/3;font-size:clamp(60px,calc(var(--hh)*.56),104px);line-height:.9}#sloop .lvn .lvs{font-size:19px;align-self:end}#sloop .lvn small{font-size:15px;align-self:start}#sloop .lvn em{font-size:46px;top:4px}#sloop .lcol .disp{font-size:36px;line-height:1}#sloop .lcol button{font-size:15.5px}#sloop .sqs{font-size:clamp(13px,1.5cqw,17px);white-space:nowrap}
@@ -1925,7 +1928,7 @@ function gotPC(n,raw){
   else if(m===1){trace('in','pc','Mode Live '+(n+1),raw);seen.pc=true;live=n+1;prog=null;forget();drawProg()}
   else trace('in','pc','Préréglage '+({2:'synthé',3:'piano',4:'orgue'}[m]||m)+' '+(l*128+n+1),raw);
 }
-function setProg(i){prog=i;live=null;forget();drawProg()}
+function setProg(i){prog=i;live=null;forget();drawProg();suitSon()}
 /* un nouveau programme apporte ses propres réglages : ceux de la sauvegarde si on l'a, sinon on ne sait pas */
 function forget(){
   const k=S_.g;S_={g:{}};for(const i of['vol','ped','wheel','swell'])if(k[i]!=null)S_.g[i]=k[i];TX={};dirty.clear();let tp=null;
@@ -2474,8 +2477,15 @@ addEventListener('drop',e=>{if(!e.dataTransfer.files.length)return;e.preventDefa
 /* ---------- vue Concert ---------- */
 const curSet=()=>sets[conf.set]||sets[0];
 const saveSets=()=>st.set('sets',sets);
+/* ---------- les programmes d'un morceau : le premier, puis ceux qu'on appelle en jouant ----------
+   p : le programme ; n : son nom sur scène, facultatif ; s : la scène. Le premier reste dans prog et scene, comme avant. */
+const MAXS=8,sonsDe=x=>[{p:x.prog??null,n:x.pn||'',s:x.scene||''},...(Array.isArray(x.sons)?x.sons:[])].slice(0,MAXS);
+const range=(x,l)=>{x.prog=l[0].p;x.pn=l[0].n;x.scene=l[0].s;x.sons=l.slice(1)};
+const nomSon=e=>e.n||(e.p!=null?pname(e.p)||loc(e.p):'Aucun programme'),ditSon=e=>[e.p!=null?loc(e.p)+(e.n&&pname(e.p)?' '+pname(e.p):''):'',e.s?'scène '+(e.s==='2'?'II':'I'):''].filter(Boolean).join(', ');
+/* « A:25 », « A25 » ou le nom entier d'un programme */
+const trouve=t=>{t=t.trim();const k=parseLoc(t);if(k!=null||!t)return k;const h=Object.keys(names).find(n=>names[n][0].toLowerCase()===t.toLowerCase());return h?+h:null};
 /* ---------- touches et pédale du concert ---------- */
-const ACTS=[['next','Morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['alt','Passer à l\'autre piste',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']]];
+const ACTS=[['next','Morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['alt','Passer à l\'autre piste',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']],['pn','Programme suivant du morceau',['p']],['pp','Programme d\'avant du morceau',['o']],['pas','Programme suivant, puis morceau suivant',[]]];
 const KN={ArrowRight:'→',ArrowLeft:'←',ArrowUp:'↑',ArrowDown:'↓',PageDown:'Page ↓',PageUp:'Page ↑',' ':'Espace',Enter:'Entrée',Backspace:'Retour arrière',Tab:'Tab',cc64:'Pédale de sustain',cc66:'Pédale du milieu',cc67:'Pédale douce'};
 const kn=k=>KN[k]||(/^cc/.test(k)?'Pédale '+k.slice(2):k.length===1?k.toUpperCase():k),kk=k=>k.length===1?k.toLowerCase():k;
 const keyAct=k=>conf.keys?.[k]??ACTS.find(a=>a[2].includes(k))?.[0];
@@ -2490,7 +2500,7 @@ function drawKeys(){
   QA('[data-key]',e).forEach(b=>b.onclick=()=>{attend=attend===b.dataset.key?'':b.dataset.key;dit='';b.blur();drawKeys()});
   if($('kraz'))$('kraz').onclick=()=>{conf.keys={};dit='';attend='';saveConf();drawKeys()};
 }
-const agir=(a,ts)=>a==='next'?stage(at+1):a==='prev'?stage(at-1):a==='a'?Loop.cue(0):a==='b'?Loop.cue(1):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
+const agir=(a,ts)=>a==='pn'?pose(sk+1):a==='pp'?pose(sk-1):a==='pas'?sk<sonsDe(curSet().songs[at]).length-1?pose(sk+1):stage(at+1):a==='next'?stage(at+1):a==='prev'?stage(at-1):a==='a'?Loop.cue(0):a==='b'?Loop.cue(1):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
 /* une pédale du Nord : seul l'appui compte, pas le relâchement */
 const pdl={};
 function pedale(k,on,ts){const was=pdl[k];pdl[k]=on;if(!on||was)return;if(attend&&conf.view==='live')return assign(k);if(at>=0&&conf.keys?.[k])agir(conf.keys[k],ts)}
@@ -2498,14 +2508,15 @@ function pedale(k,on,ts){const was=pdl[k];pdl[k]=on;if(!on||was)return;if(attend
 /* ---------- la setlist ---------- */
 function drawLive_(){
   const v=$('v-live');
-  if(!sets.length){v.innerHTML=`<div class="empty"><h1 class="disp" style="font-size:72px;line-height:.9;margin:0 0 14px;font-weight:400">Prépare ta setlist</h1><p>Chaque morceau appelle son programme, son tempo, sa session de boucles et son instantané du Nord. En concert, une seule touche passe au suivant : flèche droite, espace, ou une pédale Bluetooth qui tourne les pages. Les pistes A et B du looper restent à l'écran.</p><p style="margin-top:18px"><button class="btn main" id="setnew">Créer une setlist</button></p></div>`;
+  if(!sets.length){v.innerHTML=`<div class="empty"><h1 class="disp" style="font-size:72px;line-height:.9;margin:0 0 14px;font-weight:400">Prépare ta setlist</h1><p>Chaque morceau appelle son programme, son tempo, sa session de boucles et son instantané du Nord. En concert, une seule touche passe au suivant : flèche droite, espace, ou une pédale Bluetooth qui tourne les pages. Un morceau peut avoir plusieurs programmes, à changer en jouant. Les pistes A et B du looper restent à l'écran.</p><p style="margin-top:18px"><button class="btn main" id="setnew">Créer une setlist</button></p></div>`;
     $('setnew').onclick=()=>{sets.push({name:'Ma setlist',songs:[]});conf.set=0;saveSets();saveConf();drawLive_()};return}
   if(!Loop.memo)Loop.memoIn().then(()=>{if(conf.view==='live'&&at<0)drawLive_()}).catch(()=>{});
   const s=curSet(),memo=Loop.memo||[],here=Loop.takes.length&&!Loop.inMemo(),opt=(l,x,gone)=>(x&&!l.some(m=>String(m[0])===String(x))?`<option value="${H(x)}">${gone}</option>`:'')+l.map(([k,n])=>`<option value="${H(k)}">${H(n)}</option>`).join('');
   v.innerHTML=`<div class="bar1">${sets.length>1?`<select class="field" id="ssel" aria-label="Setlist">${sets.map((x,i)=>`<option value="${i}">${H(x.name||'Sans nom')}</option>`).join('')}</select>`:''}<input class="field" id="sname" value="${H(s.name)}" aria-label="Nom de la setlist"><button class="btn" id="sadd">Ajouter un morceau</button><button class="btn" id="setnew">Nouvelle setlist</button><button class="mini" id="sdel">Supprimer la setlist</button><button class="btn main" id="sgo" style="margin-left:auto" ${s.songs.length?'':'disabled'}>Passer en concert</button></div>
    ${s.songs.length?`<ol class="songs">${s.songs.map((x,i)=>`<li data-n="${i}"><button class="disp num" data-go1 aria-label="Commencer le concert au morceau ${i+1}" title="Commencer ici">${i+1}</button>
-     <label class="w2"><b>Morceau</b><input class="field" data-f="title" value="${H(x.title)}"></label><label class="w2"><b>Programme</b><input class="field pr" data-f="prog" list="plist" value="${x.prog!=null?H((loc(x.prog)+' '+pname(x.prog)).trim()):''}" placeholder="A:11"></label><label><b>Scène</b><select class="field" data-f="scene"><option value="">Telle quelle</option><option value="1">I</option><option value="2">II</option></select></label><label><b>BPM</b><input class="field bpm" data-f="bpm" inputmode="decimal" value="${H(x.bpm||'')}" placeholder="–"></label>
+     <label class="w2"><b>Morceau</b><input class="field" data-f="title" value="${H(x.title)}"></label><label class="w2"><b>Programme</b><input class="field pr" data-f="prog" list="plist" value="${x.prog!=null?H((loc(x.prog)+' '+pname(x.prog)).trim()):''}" placeholder="A:11">${x.sons?.length?'':'<button type="button" class="mini sxa" data-sa title="Ajouter un autre programme à ce morceau">+ Autre</button>'}</label><label><b>Scène</b><select class="field" data-f="scene"><option value="">Telle quelle</option><option value="1">I</option><option value="2">II</option></select></label><label><b>BPM</b><input class="field bpm" data-f="bpm" inputmode="decimal" value="${H(x.bpm||'')}" placeholder="–"></label>
      <label class="w2"><b>Boucles</b><select class="field" data-f="ses"><option value="">Telles quelles</option><option value="vide">Carrés vides</option>${opt(memo.map(m=>[m.id,m.name]),x.ses!=='vide'&&x.ses,'Session supprimée')}${here?'<option value="+">Garder la boucle en cours</option>':''}</select></label><label class="w2"><b>Instantané du Nord</b><select class="field" data-f="snap"><option value="">Aucun</option>${opt(snaps.map(z=>[z.id,z.name]),x.snap,'Instantané supprimé')}${dirty.size?'<option value="+">Garder mes réglages du moment</option>':''}</select></label><label><b>Grille</b><select class="field" data-f="grid"><option value="">Aucune</option>${grids.map(g=>`<option>${H(g.name)}</option>`).join('')}</select></label><label><b>Pense-bête</b><input class="field" data-f="memo" value="${H(x.memo)}"></label>
+     ${x.sons?.length?`<div class="sx"><b>Programmes du morceau, dans l'ordre</b>${sonsDe(x).map((e,k,l)=>`<div class="sxi" data-s="${k}"><em class="disp">${k+1}</em>${k?`<input class="field" data-sf="p" list="plist" value="${e.p!=null?H((loc(e.p)+' '+pname(e.p)).trim()):''}" placeholder="A:11" aria-label="Programme ${k+1}">`:`<span class="sxn">${H(e.p!=null?(loc(e.p)+' '+pname(e.p)).trim():'Le programme choisi au-dessus')}</span>`}<input class="field" data-sf="n" maxlength="24" value="${H(e.n)}" placeholder="${['Intro','Couplet','Refrain','Solo','Pont','Final'][k]||'Nom'} (facultatif)" aria-label="Nom sur scène du programme ${k+1}">${k?`<select class="field" data-sf="s" aria-label="Scène du programme ${k+1}">${[['','Telle quelle'],['1','Scène I'],['2','Scène II']].map(([v,t])=>`<option value="${v}" ${v===e.s?'selected':''}>${t}</option>`).join('')}</select>`:'<i></i>'}<button class="ic" data-sm="-1" aria-label="Monter ce programme" ${k?'':'disabled'}>↑</button><button class="ic" data-sm="0" aria-label="Retirer ce programme">✕</button></div>`).join('')}${x.sons.length<MAXS-1?'<button type="button" class="btn sm" data-sa>Ajouter un programme</button>':''}</div>`:''}
      <div class="mv"><button class="ic" data-m="-1" aria-label="Monter" ${i?'':'disabled'}>↑</button><button class="ic" data-m="1" aria-label="Descendre" ${i<s.songs.length-1?'':'disabled'}>↓</button><button class="ic" data-m="0" aria-label="Retirer">✕</button></div></li>`).join('')}</ol>`:'<p class="empty">Aucun morceau pour l\'instant. « Ajouter un morceau » reprend le programme en cours sur le Nord, et la session de boucles ouverte.</p>'}
    <datalist id="plist">${Object.keys(names).map(i=>`<option value="${H(loc(i)+' '+pname(i))}">`).join('')}</datalist><section id="lkeys"></section>`;
   drawKeys();
@@ -2516,39 +2527,58 @@ function drawLive_(){
   $('sdel').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Confirmer la suppression';return}sets.splice(sets.indexOf(s),1);conf.set=0;saveSets();saveConf();drawLive_()};
   $('sgo').onclick=()=>stage(0);
   QA('li[data-n]',v).forEach(li=>{const i=+li.dataset.n,x=s.songs[i],bpm=async()=>{if(x.bpm||!+x.ses)return;const b=await Loop.tempoDe(+x.ses);if(b&&!x.bpm){x.bpm=Clock.fmt(b);saveSets();const e=li.querySelector('[data-f=bpm]');if(e)e.value=x.bpm}};
-    QA('select',li).forEach(e=>e.value=x[e.dataset.f]||'');li.querySelector('[data-go1]').onclick=()=>stage(i);
+    QA('select[data-f]',li).forEach(e=>e.value=x[e.dataset.f]||'');li.querySelector('[data-go1]').onclick=()=>stage(i);
     QA('[data-f]',li).forEach(e=>e.oninput=async()=>{const f=e.dataset.f;
-      if(f==='prog'){const t=e.value.trim();let k=parseLoc(t);if(k==null&&t){const h=Object.keys(names).find(n=>names[n][0].toLowerCase()===t.toLowerCase());if(h)k=+h}x.prog=k;li.classList.toggle('bad',!!t&&k==null)}
+      if(f==='prog'){x.prog=trouve(e.value);li.classList.toggle('bad',!!e.value.trim()&&x.prog==null);const d=li.querySelector('.sxn');if(d)d.textContent=x.prog!=null?(loc(x.prog)+' '+pname(x.prog)).trim():'Le programme choisi au-dessus'}
       /* « Garder… » range ce qui est en place, sous le nom du morceau, et l'attache au morceau */
       else if(f==='ses'&&e.value==='+'){const id=await Loop.memorize(x.title||'');if(id){x.ses=String(id);await bpm()}saveSets();return drawLive_()}
       else if(f==='snap'){const z=e.value==='+'?newSnap(x.title):snaps.find(z=>z.id===e.value);x.snap=z?.id||'';if(z?.prog!=null)x.prog=z.prog;saveSets();return drawLive_()}
       else x[f]=e.value;
       saveSets();if(f==='ses')bpm()});
+    /* les autres programmes du morceau ; en ajouter un reprend celui du Nord, s'il n'y est pas déjà */
+    const li_=k=>$('v-live').querySelector(`li[data-n="${i}"] [data-s="${k}"] [data-sf]`),refait=l=>{range(x,l);saveSets();const y=v.scrollTop;drawLive_();v.scrollTop=y};
+    QA('[data-sa]',li).forEach(b=>b.onclick=e=>{e.preventDefault();const l=sonsDe(x),p=prog!=null&&!l.some(q=>q.p===prog)?prog:null;refait([...l,{p,n:'',s:''}]);li_(l.length)?.focus()});
+    QA('[data-s]',li).forEach(d=>{const k=+d.dataset.s;
+      QA('[data-sf]',d).forEach(e=>e.oninput=()=>{const l=sonsDe(x),f=e.dataset.sf;if(f==='p'){l[k].p=trouve(e.value);e.classList.toggle('non',!!e.value.trim()&&l[k].p==null)}else l[k][f]=e.value;range(x,l);saveSets()});
+      /* « A:24 » tapé à la main se complète avec le nom du programme */
+      QA('[data-sf=p]',d).forEach(e=>e.onchange=()=>{const q=sonsDe(x)[k].p;if(q!=null)e.value=(loc(q)+' '+pname(q)).trim()});
+      QA('[data-sm]',d).forEach(b=>b.onclick=()=>{const l=sonsDe(x);if(b.dataset.sm==='0')l.splice(k,1);else[l[k-1],l[k]]=[l[k],l[k-1]];refait(l)})});
     QA('[data-m]',li).forEach(b=>b.onclick=()=>{const d=+b.dataset.m;if(!d)s.songs.splice(i,1);else if(s.songs[i+d]){s.songs.splice(i,1);s.songs.splice(i+d,0,x)}saveSets();drawLive_()})});
 }
 /* ---------- l'écran de concert ---------- */
-let at=-1,tour=0;
+let at=-1,tour=0,sk=0;
+/* appelle le programme k du morceau : le programme, puis sa scène, puis l'instantané, qui ne concerne que le premier.
+   Deux parties sur le même programme ne changent que la scène : le son ne se coupe pas. */
+function pose(k,neuf){
+  const x=curSet().songs[at];if(!x)return;const l=sonsDe(x);if(l.length<2&&!neuf)return;k=((k%l.length)+l.length)%l.length;const e=l[k],n=++tour,ici=()=>n===tour&&curSet().songs[at]===x,sn=k?null:snaps.find(z=>z.id===x.snap);
+  const garde=!neuf&&k!==sk&&e.s&&!sn&&e.p!=null&&e.p===prog,charge=e.p!=null&&!garde&&!!outPort;sk=k;if(charge)load(e.p);
+  setTimeout(()=>{if(!ici())return;if(e.s)setP(byId.scene,e.s==='2'?127:0);if(sn)setTimeout(()=>{if(ici())recall(sn,!!e.s,e.p!=null)},150)},charge?200:0);
+  sons();
+}
+/* un programme choisi sur le Nord lui-même allume aussi son bouton */
+function suitSon(){if(at<0)return;const l=sonsDe(curSet().songs[at]);if(l[sk]?.p!==prog){const k=l.findIndex(e=>e.p===prog);if(k>=0)sk=k}sons()}
+function sons(){const b=QA('#sons [data-son]'),t=keyOf('pn');b.forEach((x,k)=>{const on=k===sk&&(prog==null||!outPort||x.dataset.p===String(prog)||!x.dataset.p);x.setAttribute('aria-pressed',on);x.querySelector('kbd').textContent=t&&b.length>1&&k===(sk+1)%b.length?t:''})}
 function stage(i){
-  const s=curSet(),x=s.songs[i];if(!x)return;const n=++tour,ici=()=>n===tour&&at===i,sn=snaps.find(z=>z.id===x.snap);
+  const s=curSet(),x=s.songs[i];if(!x)return;
   /* en entrant en concert, ce qui joue continue, sauf si le morceau demande une autre session */
   const reste=at<0&&(!x.ses||+x.ses===Loop.cfg.ses&&Loop.takes.length>0);at=i;attend='';
   if(!reste){Loop.halt();Machine.stop();Pads.stop()}
-  if(x.prog!=null)load(x.prog);
+  sk=0;pose(0,true);
   const bp=parseFloat(String(x.bpm||'').replace(',','.'));if(bp&&outPort)Clock.set(bp);else if(!bp&&!Loop.playing)Clock.stop();
-  /* dans l'ordre : le programme, la scène, puis les réglages de l'instantané */
-  setTimeout(()=>{if(!ici())return;if(x.scene)setP(byId.scene,x.scene==='2'?127:0);if(sn)setTimeout(()=>{if(ici())recall(sn,!!x.scene,x.prog!=null)},150)},x.prog!=null?200:0);
   scenes();Loop.ouvre(reste?'':x.ses,reste&&Loop.playing?0:bp);
 }
 function scenes(){
-  const s=curSet(),i=at,x=s.songs[i];if(!x)return;const bp=parseFloat(String(x.bpm||'').replace(',','.')),sn=snaps.find(z=>z.id===x.snap),bo=conf.sloop!==false;
+  const s=curSet(),i=at,x=s.songs[i];if(!x)return;const bp=parseFloat(String(x.bpm||'').replace(',','.')),sn=snaps.find(z=>z.id===x.snap),bo=conf.sloop!==false,l=sonsDe(x),pls=l.length>1;
   let o=$('stage');if(!o){o=document.createElement('div');o.id='stage';document.body.append(o);wake()}
   const g=x.grid&&grids.find(g=>g.name===x.grid),nx=s.songs[i+1],pv=s.songs[i-1];o.className=bo?'lo':'';
   o.innerHTML=`<div class="shead"><span>${H(s.name)}, morceau ${i+1} sur ${s.songs.length}</span>${linked()&&outPort?'':'<b style="color:#ff9d94">Nord non connecté</b>'}<button class="btn sm" id="slo" aria-pressed="${bo}" style="margin-left:auto">${bo?'Cacher les boucles':'Montrer les boucles'}</button><button class="btn sm" data-pouls>Métronome</button><button class="btn sm" id="sfs">Plein écran</button><button class="btn sm" id="sx">Quitter</button></div>
-   <div class="big"><h1 class="disp">${H(x.title||'Sans titre')}</h1>${x.prog!=null||bp?`<div class="pline disp">${[x.prog!=null?H(loc(x.prog)+' '+pname(x.prog))+(x.scene?', scène '+(x.scene==='2'?'II':'I'):''):'',bp?`<span style="color:#f1f5f8">${Clock.fmt(bp)} BPM</span>`:''].filter(Boolean).join(' &nbsp; ')}</div>`:''}${sn?`<div class="sin">Instantané : ${H(sn.name)}</div>`:''}${x.memo?`<div class="txt">${H(x.memo)}</div>`:''}${g?`<div class="chg disp">${esc(H(g.text.replace(/(?<=[A-G])b/g,'♭').replace(/(?<=[A-G])#/g,'♯')))}</div>`:''}</div>
+   <div class="big"><h1 class="disp">${H(x.title||'Sans titre')}</h1>${x.prog!=null&&!pls||bp?`<div class="pline disp">${[x.prog!=null&&!pls?H(loc(x.prog)+' '+pname(x.prog))+(x.scene?', scène '+(x.scene==='2'?'II':'I'):''):'',bp?`<span style="color:#f1f5f8">${Clock.fmt(bp)} BPM</span>`:''].filter(Boolean).join(' &nbsp; ')}</div>`:''}${pls?`<div id="sons">${l.map((e,k)=>`<button data-son="${k}" data-p="${e.p??''}" aria-pressed="false"><b class="disp">${H(nomSon(e))}</b><small>${H(ditSon(e))||'&nbsp;'}</small><kbd></kbd></button>`).join('')}</div>`:''}${sn?`<div class="sin">Instantané : ${H(sn.name)}</div>`:''}${x.memo?`<div class="txt">${H(x.memo)}</div>`:''}${g?`<div class="chg disp">${esc(H(g.text.replace(/(?<=[A-G])b/g,'♭').replace(/(?<=[A-G])#/g,'♯')))}</div>`:''}</div>
    ${bo?'<div id="sloop"></div>':''}
    <div class="sfoot"><button id="sp" class="disp" ${pv?'':'disabled'}><small>Précédent</small>${H(pv?pv.title||'Sans titre':'Début')}</button><button id="sn" class="disp" ${nx?'':'disabled'}><small>Suivant</small>${H(nx?nx.title||'Sans titre':'Fin de la setlist')}</button></div>`;
   $('sx').onclick=leave;$('sp').onclick=()=>stage(at-1);$('sn').onclick=()=>stage(at+1);$('slo').onclick=()=>{conf.sloop=!bo;saveConf();scenes()};
   $('sfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+  /* au doigt, le son part dès que le bouton est touché */
+  QA('#sons [data-son]').forEach(b=>{const f=()=>pose(+b.dataset.son);b.onpointerdown=e=>{if(!e.button){e.preventDefault();f()}};b.onclick=e=>{if(!e.detail)f();b.blur()}});sons();
   Loop.draw();
 }
 /* en quittant, la boucle continue : on la retrouve dans l'onglet Looper */
@@ -2641,7 +2671,7 @@ function boot(){
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }
-return{Son,keyOf,get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},};
+return{Son,keyOf,sonsDe,nomSon,ditSon,get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},};
 })();
 /* ==================================================================
    Relevé : écrire la grille de ce qu'Écoute entend, mesure par mesure.
@@ -5998,7 +6028,7 @@ function ecran(){
   if(s.ph==='avis')return`<div class="pec"><p class="pn">${H(titre(b))}</p><h1 class="disp">C'était comment ?</h1><p class="pgo"><button class="btn" data-c="1">À revoir</button><button class="btn" data-c="2">Ça va</button><button class="btn main" data-c="3">Je l'ai</button></p><p class="pd">Un morceau à revoir revient dès la prochaine séance. Un morceau que tu as revient plus tard.</p></div>`;
   if(joue()&&b.ty==='imp')return`<div class="pec pimp"><div id="pim"><div class="pik disp">Quatre temps, et c'est parti</div></div></div><div class="ekb pkb"></div>`;
   if(joue()&&b.ty==='mor'){const x=morceaux().find(z=>cleM(z)===b.x)||{title:b.t},g=x.grid&&grids.find(z=>z.name===x.grid),bp=bpmDe(x);
-    return`<div class="pec"><h1 class="disp">${H(x.title)}</h1><p class="pd">${[x.prog!=null?`Programme ${Nord.loc(x.prog)}${Nord.names[x.prog]?' '+H(Nord.names[x.prog]):''}`:'',bp?`Tempo ${String(bp).replace('.',',')}`:''].filter(Boolean).join('. ')}</p>${x.memo?`<p class="pme">${H(x.memo)}</p>`:''}${g?`<p class="pgr disp">${H(g.text).replace(/\n/g,'<br>')}</p>`:''}<p class="pgo"><button class="btn main" data-pl="avis">J'ai fini</button>${bp?`<button class="btn" data-pl="metro">${Pouls.on?'Arrêter le métronome':'Métronome'}</button>`:''}</p></div>`}
+    return`<div class="pec"><h1 class="disp">${H(x.title)}</h1><p class="pd">${[x.prog!=null&&!x.sons?.length?`Programme ${Nord.loc(x.prog)}${Nord.names[x.prog]?' '+H(Nord.names[x.prog]):''}`:'',bp?`Tempo ${String(bp).replace('.',',')}`:''].filter(Boolean).join('. ')}</p>${x.sons?.length?`<p class="pgo">${Nord.sonsDe(x).map(e=>`<button class="btn" data-pl="pgm" data-p="${e.p??''}" title="${H(Nord.ditSon(e))}">${H(Nord.nomSon(e))}</button>`).join('')}</p>`:''}${x.memo?`<p class="pme">${H(x.memo)}</p>`:''}${g?`<p class="pgr disp">${H(g.text).replace(/\n/g,'<br>')}</p>`:''}<p class="pgo"><button class="btn main" data-pl="avis">J'ai fini</button>${bp?`<button class="btn" data-pl="metro">${Pouls.on?'Arrêter le métronome':'Métronome'}</button>`:''}</p></div>`}
   const P=b.pas&&pas(b.pas),q=s.bl[s.i-1];
   return`<div class="pec">${q?.r?`<p class="pre ${q.win?'win':''}"><b>${H(titre(q))}</b> ${H(q.r)}</p>`:''}<p class="pn">Exercice ${s.i+1} sur ${s.bl.length}, ${pl(b.min,'minute')}</p><h1 class="disp">${H(titre(b))}</h1><p class="pd">${H(explique(b))}</p>${b.ty==='acc'?points(P):''}<p class="pgo"><button class="btn main" data-pl="lance">Commencer</button><span>ou joue une note</span></p></div>`;
 }
@@ -6067,6 +6097,7 @@ function redessine(b){const v=E('v-plan'),y=[...v.querySelectorAll('section')].m
 const GESTE={ouvre:()=>ouvre(),lance,passer,arrete,reprend,avis,cree,annule(){forme=null;draw()},modifie(){const f={but:p.but,jours:[...p.jours],min:p.min,sem:p.sem,date:p.date,set:p.set,h:p.h,dep:1};if(jour()>=p.fin&&f.but==='concert')f.but='tout';forme=f;draw()},
  efface(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer la suppression';return}p=null;forme=null;auj=0;garde();draw()},moins(b){const n=+b.dataset.n,l=[...p.jours].sort((a,c)=>(a+6)%7-(c+6)%7);p.jours=Array.from({length:n},(_,i)=>l[Math.floor(i*l.length/n)]);p.cree=Date.now();garde();draw()},
  test(){const P=enCours();ouvre([{ty:'test',pas:P.id,min:6,saut:!etat(P.id).min}])},encours(){const e=p.en;ouvre(e.bl);s.i=e.i;pret()},retour(){s=null;barre();draw()},
+ pgm(b){if(b.dataset.p!==''&&Nord.out)Nord.load(+b.dataset.p)},
  metro(b){const x=morceaux().find(z=>cleM(z)===bl().x),t=x&&bpmDe(x);if(!Pouls.on&&t&&Loop.pace.can)Loop.adopt(t);Promise.resolve(Pouls.bascule(!Pouls.on)).then(()=>{if(joue())b.textContent=Pouls.on?'Arrêter le métronome':'Métronome'})},
  ics(){const n='norrbro-seances.ics';Loop.tools.give(new Blob([agenda()],{type:'text/calendar'}),n);E('pmsg').textContent=`Ouvre le fichier ${n}, dans tes téléchargements : ton agenda te proposera d'ajouter les séances.`}};
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pl]');if(b){b.blur();GESTE[b.dataset.pl](b)}});
