@@ -64,7 +64,7 @@ input[type=range].sl{appearance:none;-webkit-appearance:none;background:none;mar
 .unk output{color:var(--soft)}
 
 /* ===== Nord ===== */
-#v-nord{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#v-nord{display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}#v-nord:has(>.note){grid-template-rows:auto minmax(0,1fr)}
 .now-prog{background:var(--night);color:#f1f5f8;display:flex;align-items:center;gap:20px;padding:6px 28px 14px;min-height:150px}
 .now-prog .loc{font-size:148px;line-height:.86;min-width:1.32em;text-align:center}
 .now-prog .nm{font-size:62px;line-height:1.06;padding-bottom:.06em;margin-left:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -85,7 +85,7 @@ input[type=range].sl{appearance:none;-webkit-appearance:none;background:none;mar
 .strip b{font-size:15px;line-height:1.15;height:2.4em}
 .strip output{font-weight:700;font-variant-numeric:tabular-nums;padding-top:4px}
 .strip .sl{min-height:0;height:100%}
-.sect{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.desk.dp{grid-template-columns:minmax(0,1fr)!important}.dp>.mix,.dp>.groups,.desk:not(.dp)>#progs{display:none!important}#progs{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
 .tabs{display:flex;padding:0 28px 0 20px;border-bottom:2px solid var(--sheet)}
 .tabs button{border:0;background:none;padding:12px 14px 9px;font-weight:650;color:var(--soft);cursor:pointer;border-bottom:5px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--col)}
@@ -110,7 +110,6 @@ input[type=range].sl{appearance:none;-webkit-appearance:none;background:none;mar
 .snap .field{flex:1}
 
 /* ===== programmes ===== */
-#v-prog{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .bar1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 28px}
 .banks{display:flex;gap:3px}
 .banks button{border:0;background:var(--sheet);font-size:30px;width:52px;height:46px;cursor:pointer;line-height:46px}
@@ -401,8 +400,8 @@ body{background:var(--red);color:var(--ink)}
 .mclk{color:var(--lcd)}.mclk button{border:0;background:#2b2f33;min-height:44px;min-width:46px;border-radius:5px;color:#fff}.mclk input{background:#000;border-color:#4d5964;min-height:44px;color:var(--lcd)}.mclk span{color:#b8c4d0}
 .note{margin:8px 10px 0;border-radius:5px;background:var(--v);color:var(--dark);padding:8px 16px}.note .btn{color:#fff}.note .btn:hover{background:#3f4448}
 .mix{border:0;gap:4px;padding:10px 4px 10px 10px}.mix .strip{background:var(--panel);border-radius:5px;padding:8px 4px 6px;border-top:7px solid var(--col)}.strip output{color:var(--lcd);background:var(--oled);border-radius:3px;padding:3px 6px;min-width:3.4em;margin-top:6px}.strip b{font-size:15px}
-.tabs{background:var(--strip);border:0;border-radius:6px 6px 0 0;margin:10px 10px 0 4px;padding:0 6px}.tabs button{color:#333c45;min-height:50px;padding:10px 18px 8px;touch-action:manipulation}.tabs button[aria-selected=true]{color:#101417;border-bottom-color:var(--ledr);background:#dbe3eb}
-.groups{margin:0 10px 10px 4px;padding:14px 16px 22px;background:var(--panel);border-radius:0 0 6px 6px;gap:18px 26px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.grp h3{background:var(--strip);color:#1d2329;border-radius:3px;padding:2px 9px;font-size:15px;margin-bottom:8px}
+.tabs{background:var(--strip);border:0;border-radius:6px;margin:10px 10px 0;padding:0 6px;overflow:hidden}.tabs button{color:#333c45;min-height:50px;padding:10px 18px 8px;touch-action:manipulation}.tabs button[aria-selected=true]{color:#101417;border-bottom-color:var(--ledr);background:#dbe3eb}
+.groups{margin:10px 10px 10px 4px;padding:14px 16px 22px;background:var(--panel);border-radius:6px;gap:18px 26px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.grp h3{background:var(--strip);color:#1d2329;border-radius:3px;padding:2px 9px;font-size:15px;margin-bottom:8px}
 .ctl{min-height:50px}.ctl .sl{height:44px}.ctl output{color:var(--lcd)}.bars .strip{background:none}.bars{grid-template-columns:repeat(9,minmax(0,64px))}.mini{min-height:42px;padding:2px 6px;color:#d5dde5}
 .ctl.lays{grid-template-columns:6.8em minmax(0,1fr) auto}.lays .lfx{grid-column:1/-1;margin:0;font-weight:600;color:var(--v)}.lays .lfx:empty{display:none}.lays [data-lb]{min-width:50px;padding:7px 10px}.lays.unk [data-lb]{color:#c2ccd6;box-shadow:inset 0 0 0 2px #69757f}.lays [data-lb][aria-pressed=true]{background:#1f2224;color:#fff;box-shadow:inset 0 5px 0 var(--led)}.lays.fix [data-lb]{outline:2px dashed var(--v)}
 .ctl.pos{grid-template-columns:6.8em minmax(0,1fr) auto auto}.ctl.pos output{min-width:2.4em}
@@ -411,7 +410,7 @@ body{background:var(--red);color:var(--ink)}
 .mix .strip.off,.groups.off .strip,.groups.off .ctl{color:#aab5c0}.mix .strip.off{background:#36404a;border-top-color:#5b6771}.mix .strip.off .sl,.groups.off .sl,.loff .sl{opacity:.4;filter:grayscale(1)}.mix .strip.off output{color:#aab5c0}.mix .strip.off b::after{content:"éteint";display:block;font-size:12.5px;font-weight:600}.groups.off .ctl select,.groups.off .sw{opacity:.62}.loff{color:#aab5c0}.tabs button.off{color:#5a6671;text-decoration:line-through}
 .snap{border-color:#69757f}
 /* programmes */
-.bar1,.ebar{background:var(--strip);color:#1d2329;margin:10px 10px 0;border-radius:6px;padding:10px 14px}.bar1 .soft,.ebar .soft{color:#38434d}.banks button{line-height:44px;width:54px;height:46px}#pgrid{padding:10px 10px 12px;gap:6px}.pg{background:var(--panel);border-radius:5px;touch-action:manipulation}.pg .l{color:#c2ccd6}.pg:hover{outline-color:#c2ccd6}.pg.cur{background:var(--oled);color:var(--lcd);box-shadow:inset 0 5px 0 var(--ledr)}.pg.cur .l{color:var(--lcd)}
+.bar1,.ebar{background:var(--strip);color:#1d2329;margin:10px 10px 0;border-radius:6px;padding:10px 14px}.bar1 .soft,.ebar .soft{color:#38434d}.banks button{line-height:44px;width:54px;height:46px}#pgrid{padding:8px 10px 10px;gap:5px;grid-auto-rows:minmax(50px,1fr)}#pgrid.list{grid-auto-rows:62px}@media (min-width:1241px){#pgrid:not(.list) .pg{padding:5px 10px}#pgrid:not(.list) .n{display:block;white-space:nowrap;text-overflow:ellipsis}}@media (max-width:1240px){#pgrid{grid-auto-rows:minmax(68px,1fr)}}.pg{background:var(--panel);border-radius:5px;touch-action:manipulation}.pg .l{color:#c2ccd6}.pg:hover{outline-color:#c2ccd6}.pg.cur{background:var(--oled);color:var(--lcd);box-shadow:inset 0 5px 0 var(--ledr)}.pg.cur .l{color:var(--lcd)}
 /* concert */
 #stage{background:var(--oled);color:#eef3f7}#stage .shead{color:#b8c4d0}#stage .shead .btn{color:#fff}#stage .pline{color:var(--lcd)}#stage .sfoot button{background:var(--red);color:#fff}#stage .sfoot button:last-child{background:var(--led);color:var(--dark)}#stage .sfoot button:last-child small{color:#28330c}#stage .sfoot small{color:#ffe3e1}.songs .ic{min-width:44px;min-height:44px}.songs .ic:hover{background:var(--panel)}
 /* écoute */
@@ -573,7 +572,7 @@ body{background:var(--red);color:var(--ink)}
 .sg,.sd{position:absolute;top:0;bottom:0;width:50%;border:0;background:none;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.sg{left:0;cursor:w-resize}.sd{right:0;cursor:e-resize}.sg:focus-visible,.sd:focus-visible,#spage:focus-visible{outline:0}
 .sb{position:absolute;left:50%;top:8px;translate:-50% 0;display:flex;align-items:center;gap:4px;background:var(--oled);color:var(--lcd);border-radius:8px;padding:4px;opacity:.32;transition:opacity .25s;box-shadow:0 1px 8px rgb(0 0 0/.5)}.vu .sb,.sb:hover,.sb:focus-within:has(:focus-visible){opacity:1}.sb button{border:0;background:var(--cap);color:#fff;border-radius:5px;min-height:44px;padding:0 14px;font-weight:650;cursor:pointer;white-space:nowrap}.sb output{min-width:5.4em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
 @media (max-width:800px){.pgrid{min-height:0;grid-template-rows:repeat(4,minmax(96px,1fr));gap:6px;padding:6px}.pbar,.pset{margin:6px 6px 0;padding:8px;gap:8px}.pset{margin-bottom:8px}.pad .pn{left:7px;right:7px;bottom:9px;font-size:13.5px}.pad kbd{left:8px;font-size:24px}.pad small{right:7px;top:9px;font-size:12px}.pad canvas{left:7px;right:7px;width:calc(100% - 14px);top:34px;bottom:32px;height:calc(100% - 66px)}.pvl,.pset label{flex:1 1 100%}.pvl .sl,.pset .sl{flex:1;width:auto}.pbt{width:100%}.pbt .btn{flex:1;padding:5px 6px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 6px}.so{height:190px}.so img{max-height:190px}.sc>div{flex-wrap:wrap}}
-/* dix onglets : tout tient sur une ligne, du grand écran à la tablette */
+/* neuf onglets : tout tient sur une ligne, du grand écran à la tablette */
 #top .brand{white-space:nowrap;flex:none}#top nav{min-width:0}#top nav button{white-space:nowrap}#top nav button.rec::after{background:#fff;box-shadow:0 0 0 2px var(--rec)}
 @media (min-width:801px) and (max-width:1580px){#top{padding:0 10px 0 16px}#top .brand{display:block;margin-right:10px}#top nav button{padding:0 9px 4px;font-size:16px}#top nav button[aria-current=page]::before{left:9px;right:9px}#chip,#lchip{display:none}#top .right{gap:8px}#link.on{font-size:0;gap:0;padding:0 6px}#link.on::before{width:14px;height:14px}#link:not(.on),#full,#vup,#fchip,#clk{white-space:normal;line-height:1.12;text-align:left;font-size:14.5px}#link:not(.on){width:6.9em;padding:0}#full{width:min-content;padding:0 10px}#vup{width:min-content;padding:0 9px}#fchip{width:min-content}}
 @media (min-width:801px) and (max-width:1140px){#top nav button{font-size:15px;padding:0 6px 4px}#top nav button[aria-current=page]::before{left:6px;right:6px}#link:not(.on){font-size:0;width:auto;gap:0;padding:0 6px}}
@@ -664,18 +663,17 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 .sparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 26px;margin:8px 0 4px}.spart h4{margin:0 0 4px;font-size:16px}.spart dl{margin:0}.spart dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line)}.spart dd{margin:0;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
 .snap .sn{flex:1;font-weight:650;overflow-wrap:anywhere}.sdem textarea{width:100%;font-size:14px;line-height:1.4;margin-top:8px}
 @media (max-width:1180px){.dson{grid-template-columns:minmax(0,1fr)}.srep{border-left:0;border-top:3px solid var(--col);padding:14px 0 0}.sgoes .btn.main{flex:1 1 100%}}
-@media (max-width:800px){.sect .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.sect .tabs button{padding:0 4px;min-height:46px}}
+@media (max-width:800px){#v-nord .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:8px 6px 0}#v-nord .tabs button{padding:0 4px;min-height:46px}#v-nord .tabs button:first-child{grid-column:1/-1}#progs{display:block}}
 /* le bandeau et les réglages ne débordent jamais de la fenêtre, même avec un programme inconnu */
 #v-nord{grid-template-columns:minmax(0,1fr)}#v-nord>*{min-width:0}
-.desk>*{min-width:0}.sect{grid-template-columns:minmax(0,1fr)}@media (min-width:1001px) and (max-width:1180px){.desk{grid-template-columns:480px minmax(0,1fr)}.sect .tabs{padding:0 2px}.sect .tabs button{padding-left:8px;padding-right:8px;white-space:nowrap}}
+.desk>*{min-width:0}@media (min-width:1001px) and (max-width:1180px){.desk{grid-template-columns:480px minmax(0,1fr)}}@media (min-width:801px){#v-nord .tabs button{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div id="pband" aria-hidden="true"></div><div id="ppan" role="dialog" aria-label="Métronome" hidden></div>
-<div id="top"><div class="brand disp">Norrbro</div><nav aria-label="Vues"><button data-go="nord">Mon Nord</button><button data-go="prog">Programmes</button><button data-go="live">Concert</button><button data-go="ear">Écoute</button><button data-go="loop">Looper</button><button data-go="beat">Beat</button><button data-go="pads">Samples</button><button data-go="pdf">Partitions</button><button data-go="acc">Exercices</button><button data-go="set">Réglages</button></nav><div class="right"><button id="pbtn" data-pouls aria-expanded="false" aria-label="Métronome et tempo"><i aria-hidden="true"></i><b></b></button><button id="lchip" data-go="loop" hidden></button><button id="fchip" data-go="ear" hidden></button><span id="clk" hidden></span><span id="chip"></span><button id="vup" hidden></button><button id="link">Nord non connecté</button><button id="full">Plein écran</button></div></div>
+<div id="top"><div class="brand disp">Norrbro</div><nav aria-label="Vues"><button data-go="nord">Mon Nord</button><button data-go="live">Concert</button><button data-go="ear">Écoute</button><button data-go="loop">Looper</button><button data-go="beat">Beat</button><button data-go="pads">Samples</button><button data-go="pdf">Partitions</button><button data-go="acc">Exercices</button><button data-go="set">Réglages</button></nav><div class="right"><button id="pbtn" data-pouls aria-expanded="false" aria-label="Métronome et tempo"><i aria-hidden="true"></i><b></b></button><button id="lchip" data-go="loop" hidden></button><button id="fchip" data-go="ear" hidden></button><span id="clk" hidden></span><span id="chip"></span><button id="vup" hidden></button><button id="link">Nord non connecté</button><button id="full">Plein écran</button></div></div>
 <div id="seance" hidden></div>
 <section class="view" id="v-nord" hidden></section>
-<section class="view" id="v-prog" hidden></section>
 <section class="view" id="v-live" hidden></section>
 <section class="view" id="v-ear" hidden></section>
 <section class="view" id="v-loop" hidden></section>
@@ -1755,7 +1753,7 @@ add('de','fx','Delay','Delay',[2,88],'switch');add('dp','fx','Delay','Ping-pong'
 add('re','fx','Réverbe','Réverbe',[2,104],'switch');add('ret','fx','Réverbe','Type',[2,105],'choice');add('rea','fx','Réverbe','Quantité',113);
 add('am','fx','Ampli et égaliseur','Ampli / EQ',[2,80],'switch');add('amt','fx','Ampli et égaliseur','Type',[2,81],'choice');add('amd','fx','Ampli et égaliseur','Saturation',101);add('amb','fx','Ampli et égaliseur','Graves',102,'knob',{mid:1});add('amm','fx','Ampli et égaliseur','Médiums',103,'knob',{mid:1});add('amf','fx','Ampli et égaliseur','Fréq. médiums',107);add('amh','fx','Ampli et égaliseur','Aigus',104,'knob',{mid:1});
 add('co','fx','Compresseur','Compresseur',[2,96],'switch');add('cof','fx','Compresseur','Rapide',[2,97],'switch');add('coa','fx','Compresseur','Quantité',117);
-const SEC={org:{n:'Orgue',c:'var(--v)',o:'#15181b'},pia:{n:'Piano',c:'var(--s-pia)',o:'var(--s-on)'},syn:{n:'Synthé',c:'var(--s-syn)',o:'var(--s-on)'},fx:{n:'Effets',c:'var(--fx)',o:'var(--s-on)'},snap:{n:'Instantanés',c:'var(--ink)',o:'#15181b'}};
+const SEC={org:{n:'Orgue',c:'var(--v)',o:'#15181b'},pia:{n:'Piano',c:'var(--s-pia)',o:'var(--s-on)'},syn:{n:'Synthé',c:'var(--s-syn)',o:'var(--s-on)'},fx:{n:'Effets',c:'var(--fx)',o:'var(--s-on)'},snap:{n:'Instantanés',c:'var(--ink)',o:'#15181b'}},PROG={n:'Programmes',c:'var(--lcd)',o:'#15181b'};
 
 Object.entries({...NS4.EN,ovibt:['V1','C1','V2','C2','V3','C3'],oph:['2e','3e'],ops:['Lent','Rapide'],opl:['Normal','Doux']}).forEach(([k,v])=>byId[k].en=v);
 /* oscillateur : type, puis famille, puis onde. Catalogue relevé sur un Stage 4 par ns4mcp (licence MIT). */
@@ -2031,25 +2029,28 @@ document.addEventListener('click',e=>{
 
 /* ---------- vue Nord ---------- */
 function drawNord(){
-  const v=$('v-nord');
-  if(!linked()){v.innerHTML=`<div class="cta"><h1 class="disp">Relie ton Nord Stage 4</h1><p>${H(why())}</p><p><button class="btn main" id="cbtn">${midi||problem?'Réessayer':'Connecter le Nord'}</button></p><p class="soft">Sans clavier, l'onglet Exercices marche déjà : clique sur les touches à l'écran.</p></div>`;$('cbtn').onclick=connect;return}
+  const v=$('v-nord'),lien=`<button class="btn main" id="cbtn">${midi||problem?'Réessayer':'Connecter le Nord'}</button>`;
+  /* sans clavier relié, les programmes déjà lus se consultent quand même */
+  if(!linked()&&(conf.sec==='prog'||Object.keys(names).length)){v.innerHTML=`<div class="note">${H(why())}${lien.replace(' main','')}</div><div class="desk dp"><div id="progs"></div></div>`;$('cbtn').onclick=connect;return drawProgs()}
+  if(!linked()){v.innerHTML=`<div class="cta"><h1 class="disp">Relie ton Nord Stage 4</h1><p>${H(why())}</p><p class="vb">${lien}<button class="btn" data-go="prog">Voir les programmes</button></p><p class="soft">Sans clavier, l'onglet Exercices marche déjà : clique sur les touches à l'écran.</p></div>`;$('cbtn').onclick=connect;return}
   v.innerHTML=`<div class="now-prog"><button class="step disp" id="pv" aria-label="Programme précédent">‹</button><div class="loc disp"></div><button class="step disp" id="nx" aria-label="Programme suivant">›</button><div class="np"><div class="nm disp"></div><div class="cat"></div></div>${Clock.html()}
    <div class="acts"><div><span>Scène</span><div class="seg" data-w="scene"><button data-seg="scene" data-v="0">I</button><button data-seg="scene" data-v="127">II</button></div></div><div><span>Rotor</span><div class="seg" data-w="rotor"><button data-seg="rotor" data-v="0">Lent</button><button data-seg="rotor" data-v="127">Rapide</button></div></div></div></div>
    <div id="hint"></div>
+   <div class="tabs" role="tablist">${[['prog',PROG],...Object.entries(SEC)].map(([k,s])=>`<button role="tab" data-sec="${k}" style="--col:${s.c}">${s.n}</button>`).join('')}</div>
    <div class="desk"><div class="mix">${['orgA','orgB','piaA','piaB','synA','synB','synC','vol'].map(i=>strip(byId[i])).join('')}</div>
-   <div class="sect"><div class="tabs" role="tablist">${Object.entries(SEC).map(([k,s])=>`<button role="tab" data-sec="${k}" style="--col:${s.c}">${s.n}</button>`).join('')}</div><div class="groups"></div></div></div>`;
+   <div class="groups"></div><div id="progs"></div></div>`;
   $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
-  QA('.tabs button',v).forEach(b=>b.onclick=()=>{conf.sec=b.dataset.sec;saveConf();drawSec()});
-  drawNote();drawProg();drawSec();P.forEach(paint);Clock.paint();
+  QA('.tabs button',v).forEach(b=>b.onclick=()=>{conf.sec=b.dataset.sec;if(conf.sec==='prog')Son.tais();saveConf();drawSec()});
+  drawProg();drawSec();P.forEach(paint);Clock.paint();
 }
 function drawNote(){const h=$('hint');if(!h)return;
   h.innerHTML=!outPort?'<div class="note">Le Nord est lu, mais aucune sortie MIDI n\'est choisie pour le piloter.<button class="btn sm" data-go="set">Choisir la sortie</button></div>'
-   :!Object.keys(raws).length?'<div class="note">Pour voir tous les réglages sans toucher aux boutons, laisse l\'appli lire les programmes de ton Nord.<button class="btn sm" data-go="prog">Lire mon Nord</button></div>'
+   :!Object.keys(raws).length?conf.sec==='prog'?'':'<div class="note">Pour voir tous les réglages sans toucher aux boutons, laisse l\'appli lire les programmes de ton Nord.<button class="btn sm" data-go="prog">Lire mon Nord</button></div>'
    :!seen.cc?'<div class="note">Tourne un bouton du Nord : il doit bouger ici. S\'il ne se passe rien, active ses contrôleurs MIDI, éteints d\'usine.<button class="btn sm" data-go="set">Voir comment</button></div>':''}
 function drawSec(){
-  const g=Q('#v-nord .groups');if(!g)return;const k=conf.sec,s=SEC[k];g.style.setProperty('--col',s.c);g.style.setProperty('--on',s.o);
+  const g=Q('#v-nord .groups');if(!g)return;const k=conf.sec==='prog'||SEC[conf.sec]?conf.sec:'org',s=SEC[k]||PROG,pr=k==='prog';drawNote();Q('#v-nord .desk').classList.toggle('dp',pr);g.style.setProperty('--col',s.c);g.style.setProperty('--on',s.o);
   QA('#v-nord .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===k));
-  if(k==='snap'){dim();return drawSnaps(g)}if(k==='son'){dim();return Son.draw(g)}
+  if(!pr)$('progs').innerHTML='';if(pr){g.innerHTML='';dim();return drawProgs()}if(k==='snap'){dim();return drawSnaps(g)}if(k==='son'){dim();return Son.draw(g)}
   const gs=[...new Set(P.filter(p=>p.sec===k&&p.grp!=='mix').map(p=>p.grp))];
   g.innerHTML=`<div class="grp full layrow"><span>${k==='fx'?'Effets de':'Couche'}</span><div class="lseg" data-lay="${k}">${LAY[k].map((n,i)=>`<button data-foc="${i}">${n}</button>`).join('')}</div><span class="soft">Avant de modifier, vérifie que cette couche est aussi sélectionnée sur le Nord.</span></div>`+(nrok?'':'<p class="nrpn">Un effet, un type ou un modèle ne répond pas ? Sur le Nord : <b>Shift + Program 7</b>, page 7, mets <b>Type</b> sur <b>CC &amp; NRPN</b> et <b>Ctrl</b> sur <b>Send &amp; Receive</b>.</p>')+gs.map(n=>{const ps=P.filter(p=>p.sec===k&&p.grp===n);
     if(n==='Tirettes')return`<div class="grp full"><h3>Tirettes</h3><div class="bars">${ps.map(p=>strip(p,1)).join('')}</div></div>`;
@@ -2381,10 +2382,11 @@ function drawProg(){
   QA('.pg').forEach(b=>b.classList.toggle('cur',+b.dataset.k===prog));
 }
 
-/* ---------- vue Programmes ---------- */
+/* ---------- les programmes, dans Mon Nord ---------- */
 let editing=false,busy='';
+const ditP=t=>{const e=$('pmsg');if(e&&$('progs'))e.textContent=t};
 function drawProgs(){
-  const v=$('v-prog');
+  const v=$('progs');if(!v||conf.view!=='nord')return;
   v.innerHTML=`<div class="bar1"><div class="banks">${[...'ABCDEFGH'].map((c,i)=>`<button class="disp" data-b="${i}" aria-label="Banque ${c}">${c}</button>`).join('')}</div>
    <input class="field" id="psearch" type="search" placeholder="Chercher un programme" aria-label="Chercher un programme" style="flex:1 1 200px;max-width:340px">
    <button class="btn" id="pusb">${Object.keys(raws).length?'Relire mon Nord':'Lire mon Nord'}</button>${Object.keys(raws).length?'<button class="btn" id="pzip">Enregistrer une copie</button>':''}<button class="btn" id="pimp">Ouvrir un fichier</button><input type="file" id="pfile" multiple hidden accept=".ns4b,.ns4p,.ns4pbundle,.zip">
@@ -2399,7 +2401,7 @@ function drawGrid(){
   const q=$('psearch').value.trim().toLowerCase(),g=$('pgrid');let list;
   if(q){list=Object.keys(names).map(Number).filter(i=>(names[i][0]+' '+loc(i)+' '+loc(i).replace(':','')+' '+(CAT[names[i][1]]||'')).toLowerCase().includes(q)).sort((a,b)=>a-b)}
   else list=Array.from({length:64},(_,i)=>conf.bank*64+i);
-  g.className=q?'list':'';QA('#v-prog [data-b]').forEach(b=>b.setAttribute('aria-pressed',!q&&+b.dataset.b===conf.bank));
+  g.className=q?'list':'';QA('#progs [data-b]').forEach(b=>b.setAttribute('aria-pressed',!q&&+b.dataset.b===conf.bank));
   g.innerHTML=list.map(i=>editing?`<div class="pg" data-k="${i}"><span class="l">${loc(i)}</span><input value="${H(pname(i))}" maxlength="32" data-e="${i}" aria-label="Nom de ${loc(i)}"></div>`:`<button class="pg" data-k="${i}" data-load="${i}"><span class="l">${loc(i)}</span><span class="n">${H(pname(i))}</span></button>`).join('')||'<p>Aucun programme de ce nom.</p>';
   QA('[data-e]',g).forEach(x=>x.oninput=()=>{const i=x.dataset.e,t=x.value.trim();if(t)names[i]=[t,names[i]?.[1]??-1];else delete names[i];st.set('progs',names);drawProg()});
   drawProg();
@@ -2431,7 +2433,7 @@ function fromHead(path,b8){
 }
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=4096)s+=String.fromCharCode(...u.subarray(i,i+4096));return btoa(s)};
 async function pull(){
-  if(busy)return;const say=x=>{busy=x;if($('pmsg'))$('pmsg').textContent=x};say('Choisis ton Nord dans la fenêtre du navigateur.');
+  if(busy)return;const say=x=>{busy=x;ditP(x)};say('Choisis ton Nord dans la fenêtre du navigateur.');
   let msg;
   try{
     const f=await NordUSB.readAll(say),P_=f.filter(x=>x.type==='ns4p'&&x.bank<8&&x.slot<64);
@@ -2441,16 +2443,16 @@ async function pull(){
       st.set('progs',names);st.set('raw',raws);st.set('live',lives);if(!dirty.size)forget();
       msg=`${P_.length} programme${P_.length>1?'s':''} lu${P_.length>1?'s':''} dans ton Nord, avec leurs réglages.`}
   }catch(e){msg=e instanceof NordUSB.Stop?e.message:'La lecture s\'est interrompue. Débranche et rebranche le Nord, puis recommence.'}
-  busy='';if(conf.view==='prog'){drawProgs();$('pmsg').textContent=msg}drawProg();return msg;
+  busy='';if($('pgrid')){drawProgs();ditP(msg)}drawNote();drawProg();return msg;
 }
 function saveZip(){
   const f=pulled||Object.keys(raws).filter(k=>/^\d+$/.test(k)).map(k=>({dir:'Program',type:'ns4p',bank:k>>6,slot:k&63,name:pname(k)||loc(+k),file:bytes(k)}));
   const d=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(NordUSB.zip(f));a.download=`Nord Stage 4 programmes ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.zip`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
-  $('pmsg').textContent=`Copie de ${f.length} fichiers enregistrée. Elle ne contient ni les pianos ni les échantillons.`;
+  ditP(`Copie de ${f.length} fichiers enregistrée. Elle ne contient ni les pianos ni les échantillons.`);
 }
 async function imp(files){
   let got=0,full_=false,bad='';const next={},nraw={};
-  const say=t=>{busy=t;if($('pmsg'))$('pmsg').textContent=t};
+  const say=t=>{busy=t;ditP(t)};
   for(const f of files){
     try{
       if(/\.ns4p$/i.test(f.name)){const r=fromHead(f.name,new Uint8Array(await f.slice(0,4096).arrayBuffer()));if(r){next[r[0]]=r[1];if(r[2])nraw[r[0]]=r[2];got++}continue}
@@ -2459,12 +2461,12 @@ async function imp(files){
     }catch{bad=f.name}
   }
   if(got){names=full_?next:{...names,...next};raws=full_?nraw:{...raws,...nraw};pulled=null;st.set('progs',names);st.set('raw',raws);if(prog!=null&&!dirty.size)forget();conf.bank=(prog??+Object.keys(next)[0])>>6;saveConf()}
-  busy='';drawProgs();drawProg();
-  $('pmsg').textContent=got?`${got} programme${got>1?'s':''} lu${got>1?'s':''}, avec ${got>1?'leurs':'ses'} réglages.`:bad?`${bad} n'est pas lisible. Choisis un fichier .ns4b, .ns4pbundle ou .ns4p.`:'Aucun programme de Stage 4 dans ce fichier.';
+  busy='';if($('pgrid'))drawProgs();drawNote();drawProg();
+  ditP(got?`${got} programme${got>1?'s':''} lu${got>1?'s':''}, avec ${got>1?'leurs':'ses'} réglages.`:bad?`${bad} n'est pas lisible. Choisis un fichier .ns4b, .ns4pbundle ou .ns4p.`:'Aucun programme de Stage 4 dans ce fichier.');
   return got;
 }
 const DROP={pads:'v-pads',pdf:'v-pdf'},undrop=()=>QA('.view.drop').forEach(v=>v.classList.remove('drop'));
-addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();$(DROP[conf.view]||'v-prog').classList.add('drop')}});
+addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();$(DROP[conf.view]||'v-nord').classList.add('drop')}});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)undrop()});
 addEventListener('drop',e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();undrop();const l=[...e.dataTransfer.files],i=e.target.closest?.('[data-pad]');
   if(l.every(Partitions.isPdf)){if(conf.view!=='pdf')go('pdf');return Partitions.imports(l)}if(l.every(Pads.isAudio)){if(conf.view!=='pads')go('pads');return Pads.imports(l,i&&conf.view==='pads'?+i.dataset.pad:-1)}go('prog');imp(l)});
@@ -2594,7 +2596,7 @@ function drawMon(){const m=$('mon');if(m)m.innerHTML=log.map(l=>`<div><span clas
 /* ---------- navigation ---------- */
 const Version=(()=>{
 const V='2.4.1',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['2.4.1',D,['Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
+const NEWS=[['2.4.1',D,['Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.','Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
 let info=null,state='';const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
   if(say){state='Je regarde…';paint()}
@@ -2614,9 +2616,11 @@ setTimeout(()=>check(),1500);setInterval(()=>check(),36e5);
 return{V,check,get newer(){return newer()},wire(){paint();$('vchk').onclick=()=>check(true)},
  html:()=>`<section id="vsec"><h2 class="disp">Version ${V}</h2><p>Du ${D}.</p><div id="vst" role="status"></div><p class="vb"><button class="btn" id="vchk">Chercher une mise à jour</button></p><h3>Nouveautés</h3>${liste(NEWS[0][2])}${pli('avant','Versions d\'avant',NEWS.slice(1).map(([v,d,l])=>`<h3>${v}, ${d}</h3>${liste(l)}`).join(''))}</section>`};
 })();
-const VIEWS={nord:drawNord,prog:drawProgs,live:drawLive_,ear:()=>{Ear.draw();Ear.entre()},loop:()=>Loop.draw(),beat:()=>Machine.show(),rc:()=>RC.draw(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),ori:()=>Oreille.draw(),plan:()=>Plan.draw(),set:drawSet};
+const VIEWS={nord:drawNord,live:drawLive_,ear:()=>{Ear.draw();Ear.entre()},loop:()=>Loop.draw(),beat:()=>Machine.show(),rc:()=>RC.draw(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),ori:()=>Oreille.draw(),plan:()=>Plan.draw(),set:drawSet};
 const el=k=>$(k==='acc'?'v-accords':'v-'+k);
+/* « prog » n'est plus un onglet : c'est la première partie de Mon Nord */
 function go(k){
+  if(k==='prog'){conf.sec='prog';k='nord'}
   Son.tais();Plan.quitte(k);if(k!=='acc'&&run)stop();if(conf.view==='loop'&&k!=='loop')Loop.left(k);if(k!=='ear')Ear.leave(k);if(k!=='pads')Pads.left();if(k!=='pdf')Partitions.close();conf.view=k;if(k!=='ori')Oreille.arret();saveConf();
   for(const x in VIEWS){el(x).hidden=x!==k;if(x!==k&&x!=='acc')el(x).innerHTML=''}
   QA('#top nav button').forEach(b=>b.dataset.go===(k==='rc'?'beat':k==='ori'||k==='plan'?'acc':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -2633,7 +2637,7 @@ document.addEventListener('fullscreenchange',()=>$('full').textContent=document.
 /* sur scène, l'écran ne doit pas s'éteindre */
 let awk=null;const awake=()=>{if(!document.hidden&&(!awk||awk.released))navigator.wakeLock?.request('screen').then(w=>awk=w).catch(()=>{})};document.addEventListener('visibilitychange',awake);document.addEventListener('pointerdown',awake,{once:true});awake();
 function boot(){
-  go(VIEWS[conf.view]?conf.view:'nord');drawProg();
+  go(VIEWS[conf.view]||conf.view==='prog'?conf.view:'nord');drawProg();
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }

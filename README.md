@@ -14,8 +14,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Ce qu'elle fait
 
-- **Mon Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
-- **Programmes** : lecture des programmes du Nord.
+- **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
 - **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes A et B du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
 - **Looper** : deux pistes de boucles, en notes ou en audio.
@@ -32,7 +31,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 2. Claude répond avec un bloc de réglages. Copie-le.
 3. Reviens dans Norrbro, « Coller et régler le Nord ». « Avant » et « Ce son » comparent les deux. « Garder en instantané » le range.
 
-- Lis d'abord ton Nord (onglet Programmes) : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
+- Lis d'abord ton Nord (onglet Mon Nord, « Programmes ») : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
 - Pour ajuster : « Retoucher le son actuel », ou continue la discussion avec Claude et copie sa nouvelle réponse.
 - « Écouter une démo » joue une phrase sur le Nord : celle que Claude a composée pour ce son, ou une autre au choix. « Avant » et « Ce son » reprennent la même phrase. Dès que tu joues, elle s'arrête.
 - L'octave, la hauteur de l'oscillateur et le partage du clavier ne se règlent pas ainsi. Un modèle de piano précis ou un échantillon vient du programme de départ.

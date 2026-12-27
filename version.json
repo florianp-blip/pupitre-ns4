@@ -2,6 +2,7 @@
   "version": "2.4.1",
   "date": "27 décembre 2026",
   "notes": [
+    "Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.",
     "Beat : l'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.",
     "Ménage : ce qui ne se règle qu'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s'ouvrent d'un clic.",
     "« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l'appli.",
