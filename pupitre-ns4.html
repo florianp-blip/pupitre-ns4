@@ -612,6 +612,20 @@ ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs l
 .drun{background:var(--oled);border-radius:6px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;align-items:center}.drun>b{font-size:58px;line-height:1;color:var(--lcd)}.drun p{margin:0 0 8px;font-weight:600;font-variant-numeric:tabular-nums}.drun .emeter{height:12px;width:100%;background:#2b2f33}.drun .emeter i{display:block;height:100%}.drun .dhold{grid-column:1/-1;color:var(--v);margin:0}.drun.hold .btn.main{grid-column:1/3;justify-self:start}
 .dok{background:var(--oled);border-left:7px solid var(--led);border-radius:4px;padding:10px 14px;margin:0 0 12px}.dok p{margin:0 0 8px}p.dok{margin:0 0 12px}.dbad{background:var(--v);color:var(--dark);font-weight:600;border-radius:4px;padding:9px 13px}
 @media (max-width:700px){.dbar{display:block;padding:8px 10px}.dbar>b{display:block;margin-bottom:6px}.dcap{padding:14px 10px 30px}.dcap h1{font-size:44px}.dstep{grid-template-columns:minmax(0,1fr);padding:12px 14px}.dstep>b{text-align:left;font-size:44px}.drun{grid-template-columns:minmax(0,1fr)}.drun.hold .btn.main{grid-column:auto}}
+/* ---------- décrire un son à Claude ---------- */
+.dson{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 28px}.dson textarea{width:100%;font:inherit;resize:vertical;line-height:1.35}.dson #stxt{font-size:18px;margin:6px 0 10px;min-height:92px}
+.sask>.lseg{margin-bottom:12px}.sgoes{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.sgoes .btn.main{font-size:18px;padding:11px 22px}.snote{margin:12px 0 0;max-width:70ch}.snote .btn{margin-left:4px}
+.srep{border-left:3px solid var(--col);padding-left:18px}.srep p{margin:4px 0 12px;max-width:52ch}.srep #scol{margin-top:10px;min-height:44px}.srep .smsg{background:var(--v);color:#14213d;font-weight:600;padding:8px 12px;margin:10px 0 0;border-radius:3px}
+#sres{display:block;margin-top:0}#sres[hidden]{display:none}.shead2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}#sres .shead2 h3{font-size:26px;margin:0}.shead2 p{margin:0;font-weight:600}
+.sgo{height:6px;background:var(--line);margin:10px 0 12px;border-radius:3px;overflow:hidden}.sgo i{display:block;height:100%;width:0;background:var(--col);transition:width .12s linear}.sgo.off{visibility:hidden}
+.sbtn{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.sbtn .lseg button{padding-left:18px;padding-right:18px}.slay{margin:12px 0 0}.srate,.sdet{margin-top:12px}.srate summary,.sdet summary,.sdem summary{cursor:pointer;font-weight:650;min-height:32px}.srate p{margin:4px 0 0}
+.sparts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 26px;margin:8px 0 4px}.spart h4{margin:0 0 4px;font-size:16px}.spart dl{margin:0}.spart dl div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--line)}.spart dd{margin:0;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}
+.snap .sn{flex:1;font-weight:650;overflow-wrap:anywhere}.sdem textarea{width:100%;font-size:14px;line-height:1.4;margin-top:8px}
+@media (max-width:1180px){.dson{grid-template-columns:minmax(0,1fr)}.srep{border-left:0;border-top:3px solid var(--col);padding:14px 0 0}.sgoes .btn.main{flex:1 1 100%}}
+@media (max-width:800px){.sect .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}.sect .tabs button{padding:0 4px;min-height:46px}}
+/* le bandeau et les réglages ne débordent jamais de la fenêtre, même avec un programme inconnu */
+#v-nord{grid-template-columns:minmax(0,1fr)}#v-nord>*{min-width:0}
+.desk>*{min-width:0}.sect{grid-template-columns:minmax(0,1fr)}@media (min-width:1001px) and (max-width:1180px){.desk{grid-template-columns:480px minmax(0,1fr)}.sect .tabs{padding:0 2px}.sect .tabs button{padding-left:8px;padding-right:8px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -1801,7 +1815,7 @@ function forget(){
   const k=S_.g;S_={g:{}};for(const i of['vol','ped','wheel','swell'])if(k[i]!=null)S_.g[i]=k[i];TX={};dirty.clear();let tp=null;
   const b=bytes(prog!=null?prog:live?'L'+(live-1):-1);if(b)try{const u=unpack(b);Object.assign(S_.g,u.S.g);for(const s in u.S)if(s!=='g')S_[s]=u.S[s];TX=u.T;tp=u.tempo>=30&&u.tempo<=240?u.tempo:null;aim(b)}catch{}
   Clock.fromProgram(tp);
-  P.forEach(paint);['org','pia','syn','fx'].forEach(relay);if(conf.sec==='snap')drawSec();
+  P.forEach(paint);['org','pia','syn','fx'].forEach(relay);if(conf.sec==='snap')drawSec();Son.change();
 }
 
 /* ---------- envoi ---------- */
@@ -1917,7 +1931,7 @@ function drawNote(){const h=$('hint');if(!h)return;
 function drawSec(){
   const g=Q('#v-nord .groups');if(!g)return;const k=conf.sec,s=SEC[k];g.style.setProperty('--col',s.c);g.style.setProperty('--on',s.o);
   QA('#v-nord .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===k));
-  if(k==='snap'){dim();return drawSnaps(g)}
+  if(k==='snap'){dim();return drawSnaps(g)}if(k==='son'){dim();return Son.draw(g)}
   const gs=[...new Set(P.filter(p=>p.sec===k&&p.grp!=='mix').map(p=>p.grp))];
   g.innerHTML=`<div class="grp full layrow"><span>${k==='fx'?'Effets de':'Couche'}</span><div class="lseg" data-lay="${k}">${LAY[k].map((n,i)=>`<button data-foc="${i}">${n}</button>`).join('')}</div><span class="soft">Avant de modifier, vérifie que cette couche est aussi sélectionnée sur le Nord.</span></div>`+(nrok?'':'<p class="nrpn">Un effet, un type ou un modèle ne répond pas ? Sur le Nord : <b>Shift + Program 7</b>, page 7, mets <b>Type</b> sur <b>CC &amp; NRPN</b> et <b>Ctrl</b> sur <b>Send &amp; Receive</b>.</p>')+gs.map(n=>{const ps=P.filter(p=>p.sec===k&&p.grp===n);
     if(n==='Tirettes')return`<div class="grp full"><h3>Tirettes</h3><div class="bars">${ps.map(p=>strip(p,1)).join('')}</div></div>`;
@@ -1925,6 +1939,261 @@ function drawSec(){
     return`<div class="grp"><h3>${H(n==='Section'?'Section et couches':n)}</h3>${sw.length?`<div class="sws">${sw.map(swb).join('')}</div>`:''}${ps.filter(p=>p.kind!=='switch').map(ctl).join('')}</div>`}).join('');
   P.filter(p=>p.sec===k).forEach(paint);relay(k);dim();
 }
+/* ---------- décrire un son à Claude ----------
+   L'appli écrit la demande : le son décrit, la liste des réglages du Nord et les sons présents dans ce Nord.
+   Claude répond par un bloc de lignes « partie.réglage = valeur », dans les unités affichées à l'écran.
+   Rien ne part tout seul : c'est l'utilisateur qui envoie la demande et qui rapporte la réponse. */
+SEC.son={n:'Décrire un son',c:'#d97757',o:'#15181b'};
+const Son=(()=>{
+const TETE='Tu règles mon Nord Stage 4.',MARQUE='NORRBRO';
+const PART={orgA:['org',0,0],orgB:['org',1,0],piaA:['pia',0,1],piaB:['pia',1,2],synA:['syn',0,3],synB:['syn',1,4],synC:['syn',2,5]};
+const NOM={orgA:'Orgue A',orgB:'Orgue B',piaA:'Piano A',piaB:'Piano B',synA:'Synthé A',synB:'Synthé B',synC:'Synthé C'},PAN={synA:'pa',synB:'pb',synC:'pc'};
+/* ce que le MIDI ne permet pas de viser à coup sûr : octave, hauteur, modèle de piano, échantillon. Seul le programme de départ les apporte. */
+const HORS=new Set(['opc','pmodel','pvar','pac']);
+const jeu=sec=>P.filter(p=>p.sec===sec&&!p.g&&p.kind!=='pos'&&p.kind!=='layers'&&!HORS.has(p.id));
+const minus={};for(const p of P)minus[p.id.toLowerCase()]=p;const petit=s=>String(s).toLowerCase(),partOf=s=>Object.keys(PART).find(k=>petit(k)===petit(s).replace(/[^a-z]/g,''));
+const plat=s=>petit(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/−|–/g,'-').replace(/(\d),(\d)/g,'$1.$2').replace(/\.(?!\d)/g,'').replace(/[\s_]+/g,'');
+/* nombre et unité, ramenés à la plus petite unité : Hz, ms, dB, bpm */
+const mesure=s=>{const m=petit(s).replace(/−|–/g,'-').replace(',','.').match(/([-+]?\s*\d+(?:\.\d+)?)\s*([a-z%]*)/);if(!m)return null;const x=parseFloat(m[1].replace(/\s/g,''));return{x:/^khz|^s$|^sec/.test(m[2])?x*1000:x,u:m[2]}};
+const born=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* un texte devient la valeur du réglage ; null s'il n'a pas de sens pour lui */
+function lire(p,s){
+  const t=plat(s),n=mesure(s);
+  if(p.kind==='switch')return/^(marche|on|oui|allum|active)|^1$/.test(t)?1:/^(arret|off|non|etein|coupe)|^0$/.test(t)?0:null;
+  if(p.kind==='rotor')return/^(rapide|fast)/.test(t)?127:/^(lent|slow)/.test(t)?0:null;
+  if(p.en){const l=p.en.map(plat);let i=l.indexOf(t);if(i<0){const c=l.map((x,k)=>x.startsWith(t)||t.startsWith(x)?k:-1).filter(k=>k>=0);if(t.length>2&&c.length===1)i=c[0]}return i<0?null:i}
+  if(p.kind==='bar')return n?clamp(born(n.x,0,8)*127/8):null;
+  if(p.u){const l=p.u.map(plat),i=l.indexOf(t);if(i>=0)return i;if(!n)return null;const db=l.some(x=>x.endsWith('db')),bar=/bar|mesure/.test(petit(s));let k=null,d=1/0;p.u.forEach((x,j)=>{const y=mesure(x);if(!y||(petit(x).includes('bar')!==bar))return;const e=db?Math.abs(y.x-n.x):Math.abs(Math.log(Math.max(y.x,1e-3)/Math.max(n.x,1e-3)));if(e<d-1e-9){d=e;k=j}});return k}
+  if(['pa','pb','pc'].includes(p.id)){if(/^c/.test(t))return 64;if(!n)return null;const x=/^(g|l)/.test(t)?-Math.abs(n.x):/^(d|r)/.test(t)?Math.abs(n.x):n.x;return clamp(64+born(x,-10,10)*6.3)}
+  if(!n)return null;if(['amb','amm','amh'].includes(p.id))return clamp(64+born(n.x,-15,15)*4);if(p.id==='opf')return clamp(64+n.x);
+  if(p.mid){const x=born(n.x,-10,10);return clamp(x<0?64+x*6.4:Math.ceil(64+x*6.3-1e-9))}
+  return clamp(Math.ceil(born(n.x,0,10)*12.7-1e-9));
+}
+const dire=(p,v)=>show(p,v).replace(/−/g,'-');
+/* ce que contient le programme de départ, s'il a été lu ; sinon, ce qui est sur le Nord */
+const socle=s=>{if(s.dep!=null){const b=bytes(s.dep);if(b)try{return unpack(b).S}catch{}return s.dep===prog?S_:{}}return S_};
+/* la réponse de Claude : le dernier bloc du texte collé. {nom, dep, joue, l:[[portée, réglage, valeur]], rate:[lignes non comprises]} */
+function comprendre(txt){
+  txt=String(txt||'').replace(/\r/g,'');if(!txt.trim()||txt.includes(TETE))return null;
+  const L=txt.split('\n');let a=-1;L.forEach((x,i)=>{if(plat(x).replace(/[^a-z]/g,'')===petit(MARQUE))a=i});
+  const s={nom:'',dep:null,joue:null,l:[],rate:[]},vu=new Map();let n=0;
+  const depuis=L.slice(a+1),fin=a<0?-1:depuis.findIndex((x,i)=>/^\s*(```|~~~)/.test(x)&&i>0);
+  /* rangés dans l'ordre du Nord : la forme d'onde après son type */
+  for(const brut of fin<0?depuis:depuis.slice(0,fin)){
+    const m=brut.replace(/[*`>]/g,'').match(/^\s*(?:[-•]\s*)?([A-Za-zéÉ]+)(?:\s*\.\s*([A-Za-z0-9]+))?\s*[=:]\s*(.+?)\s*$/);if(!m)continue;
+    let[,k,id,v]=m;v=v.replace(/\s*(#|\/\/).*$/,'').trim();const q=plat(k);
+    if(!id){
+      if(q==='nom'){s.nom=v.slice(0,60);n++;continue}
+      if(q==='depart'){n++;if(/^(aucun|actuel|rien|-)/.test(plat(v)))continue;const i=parseLoc(v);if(i==null)s.rate.push(brut.trim());else s.dep=i;continue}
+      if(q==='joue'){n++;const l=v.split(/[\s,;+]+/).filter(Boolean),ok=l.map(partOf);s.joue=[...new Set(ok.filter(Boolean))];l.forEach((x,i)=>{if(!ok[i]&&x.length>2)s.rate.push('joue : '+x)});continue}
+      if(q==='rotor'||q==='rdrive'){const p=byId[q],x=lire(p,v);if(x==null)s.rate.push(brut.trim());else{vu.set('g|'+q,['g',q,x]);n++}continue}
+      if(a>=0)s.rate.push(brut.trim());continue}
+    const part=partOf(k);if(!part){if(a>=0)s.rate.push(brut.trim());continue}
+    const[sec,i,fx]=PART[part],c=petit(id);let p,sc;
+    if(sec==='org'&&(c==='tirettes'||c==='db')){const z=v.replace(/\D/g,'');if(!/^[0-8]{9}$/.test(z)){s.rate.push(brut.trim());continue}[...z].forEach((x,j)=>vu.set(`org${i}|db${j+1}`,['org'+i,'db'+(j+1),clamp(x*127/8)]));n++;continue}
+    if(c==='vol'||c==='niveau'){p=byId[part];sc='g'}else if(c==='pan'&&PAN[part]){p=byId[PAN[part]];sc='g'}
+    else{p=minus[c];if(p?.sec===sec)sc=sec+i;else if(p?.sec==='fx')sc='fx'+fx;else p=null;if(p&&(p.g||p.kind==='pos'||p.kind==='layers'||HORS.has(p.id)))p=null}
+    if(p?.id==='owf'||p?.id==='owv'){vu.set(sc+'|'+p.id,[sc,p.id,v,brut.trim()]);n++;continue}
+    const x=p?lire(p,v):null;if(x==null){s.rate.push(brut.trim());continue}vu.set(sc+'|'+p.id,[sc,p.id,x]);n++;
+  }
+  /* l'oscillateur : la famille dépend du type, et l'onde de la famille */
+  const Z=socle(s);
+  for(const sc of['syn0','syn1','syn2']){
+    const g=k=>vu.get(sc+'|'+k),f=g('owf'),w=g('owv');if(!f&&!w)continue;const t=g('owt')?.[2]??Z[sc]?.owt,F=OSC[t]||[],
+      trouve=(l,x)=>{const q=l.map(plat),y=plat(x);let i=q.indexOf(y);if(i<0){const c=q.map((z,j)=>z.startsWith(y)||y.startsWith(z)?j:-1).filter(j=>j>=0);if(c.length===1)i=c[0]}return i};
+    let i=f?trouve(F.map(x=>x[0]),f[2]):Z[sc]?.owf??-1;if(f){if(i<0){s.rate.push(f[3]);vu.delete(sc+'|owf')}else vu.set(sc+'|owf',[sc,'owf',i])}
+    if(w){const j=F[i]?trouve(F[i][1],w[2]):-1;if(j<0){s.rate.push(w[3]);vu.delete(sc+'|owv')}else vu.set(sc+'|owv',[sc,'owv',j])}
+  }
+  s.l=[...vu.values()].sort((x,y)=>P.indexOf(byId[x[1]])-P.indexOf(byId[y[1]]));
+  if(!(a>=0?n>0:n>=3)||(!s.l.length&&s.dep==null&&!s.joue))return null;s.nom||='Son sans nom';s.txt=ecrire(s);return s;
+}
+/* le même son, réécrit au propre : gardé dans les derniers sons, et relu tel quel */
+const cle=sc=>Object.entries(PART).find(([,[sec,i]])=>sc===sec+i)?.[0],cleFx=n=>['orgA','piaA','piaB','synA','synB','synC'][n];
+const ligne=([sc,id,v])=>{const p=byId[id];if(id==='rotor'||id==='rdrive')return id+' = '+dire(p,v);if(sc==='g')return PART[id]?id+'.vol = '+dire(p,v):Object.keys(PAN).find(k=>PAN[k]===id)+'.pan = '+dire(p,v);
+  const w=sc.startsWith('fx')?cleFx(+sc[2]):cle(sc),t=id==='owf'||id==='owv'?null:dire(p,v);return[w,id,t]};
+function ecrire(s){
+  const Z=socle(s),val2=(sc,k)=>s.l.find(x=>x[0]===sc&&x[1]===k)?.[2]??Z[sc]?.[k];
+  const out=s.l.map(x=>{const r=ligne(x);if(typeof r==='string')return r;let[w,id,t]=r;if(id==='owf')t=OSC[val2(x[0],'owt')]?.[x[2]]?.[0];if(id==='owv')t=OSC[val2(x[0],'owt')]?.[val2(x[0],'owf')]?.[1][x[2]];return`${w}.${id} = ${t}`});
+  for(const w of['orgA','orgB']){const d=out.map((x,i)=>x.startsWith(w+'.db')?i:-1).filter(i=>i>=0);if(d.length===9){const z=d.map(i=>out[i].split(' = ')[1]).join('');out.splice(d[0],9,`${w}.tirettes = ${z}`)}}
+  return[MARQUE,'nom = '+s.nom,'depart = '+(s.dep!=null?loc(s.dep):'actuel'),...(s.joue?['joue = '+s.joue.join(', ')]:[]),...out].join('\n');
+}
+
+/* ---------- ce que ce Nord contient ---------- */
+let inv=null,invN=-1;
+function inventaire(){
+  const ids=Object.keys(raws).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>a-b);if(inv&&invN===ids.length)return inv;
+  const pia=new Map(),syn=new Map(),osc=[];
+  for(const i of ids){let u;try{u=unpack(bytes(i))}catch{continue}const z=u.S.g.scene>=64?2:1,act=[];
+    for(const[k,[sec,j]]of Object.entries(PART))if(u.S.g[SW[sec]+'on'+z]>0&&(u.T.g[SW[sec]+'l'+z]||'').includes('ABC'[j]))act.push(k);
+    const mets=(m,nom,x)=>{nom=nom.replace(/_.*$/,'').replace(/\s+(Sml|Med|Lrg|XL|XM)$/,'').trim();const o=m.get(nom);if(!o||x.n<o.n)m.set(nom,x)};
+    for(const k of act){const[sec,j]=PART[k],T=u.T[sec+j],S=u.S[sec+j],x={i,k,n:act.length};
+      if(sec==='pia'&&T.pmodel&&!/^Emplacement/.test(T.pmodel))mets(pia,T.pmodel,{...x,t:byId.ptype.en[S.ptype]||'Autres'});
+      if(sec==='syn'){if(S.owt==null){if(T.owt&&T.owt!=='Échantillon')mets(syn,T.owt,x)}else osc.push(x)}}}
+  osc.sort((a,b)=>a.n-b.n||a.i-b.i);invN=ids.length;return inv={pia,syn,osc:osc.slice(0,4),ids};
+}
+const court=i=>loc(i).replace(':','')+' ';
+
+/* ---------- la demande ---------- */
+const gamme=p=>p.kind==='switch'?'marche ou arrêt':p.id==='rotor'?'lent ou rapide':p.en&&p.id!=='owf'&&p.id!=='owv'?p.en.join(' | '):p.kind==='bar'?'0 à 8':p.u?`${dire(p,0)} à ${dire(p,127)}`:['amb','amm','amh'].includes(p.id)?'-15 à +15 dB':p.id==='opf'?'-64 à +63 cents':p.mid?'-10 à +10':'0 à 10';
+const liste=sec=>{let g='';const o=[];for(const p of jeu(sec)){if(p.id==='owf'||p.id==='owv')continue;const t=`${p.id} ${petit(p.label)} (${gamme(p)})`;if(p.grp!==g){g=p.grp;o.push(`- ${g} : ${t}`)}else o[o.length-1]+=' ; '+t}return o.join('\n')};
+const ondes=()=>'- Ondes, à écrire avec owt, puis owf (famille), puis owv (onde) :\n'+OSC.map((f,i)=>{const t=byId.owt.en[i];return i===1?`  ${t}. familles FM harm. A à E, ondes 0,5 ou 1 à 24`:i===2?`  ${t}. familles FM inharm. A à E, ondes -12 à +48`:`  ${t}. `+f.map(([n,w])=>`${n} : ${w.join(', ')}`).join(' / ')}).join('\n');
+const bloc=lu=>'```\n'+`${MARQUE}\nnom = Rhodes feutré\ndepart = ${lu?'B:34':'actuel'}\njoue = piaA, synB\npiaA.vol = -3 dB\npiaA.ptim = Soft\npiaA.m1 = marche\npiaA.m1t = TREM\npiaA.m1a = 3,5\npiaA.re = marche\npiaA.ret = HALL\npiaA.rea = 3\nsynB.vol = -14 dB\nsynB.fc = 900 Hz\nsynB.aa = 400 ms\n`+'```';
+function actuel(){
+  const z=val.scene>=64?2:1,act=Object.keys(PART).filter(k=>{const[sec,j]=PART[k];return!layOff(sec,j)&&maskOf(byId[SW[sec]+'l'+z])!=null});
+  const l=[];for(const k of act){const[sec,i,fx]=PART[k];if(S_.g[k]!=null)l.push(['g',k,S_.g[k]]);for(const p of[...jeu(sec),...jeu('fx')]){const sc=p.sec==='fx'?'fx'+fx:sec+i,v=S_[sc]?.[p.id];if(v!=null&&!l.some(x=>x[0]===sc&&x[1]===p.id))l.push([sc,p.id,v])}}
+  return{act,s:{nom:etat==='fait'&&cur?cur.nom:prog!=null?pname(prog)||loc(prog):'Son actuel',dep:prog,joue:act.length?act:null,l}};
+}
+function demande(txt,garder,max=13000){
+  const I=inventaire(),lu=I.ids.length>0,H=[];
+  H.push(`${TETE} Je décris un son, tu choisis les réglages qui s'en approchent le plus. Mon appli, Norrbro, lit ta réponse et les envoie au clavier.`,'',`LE SON QUE JE VEUX : ${txt.trim()||'(à décrire)'}`,'');
+  if(garder){const a=actuel();H.push('Je veux retoucher le son qui est sur le Nord en ce moment. Garde ce que je ne demande pas de changer. Le voici, dans le même format que ta réponse :','```',ecrire(a.s),'```','')}
+  H.push(`TA RÉPONSE
+D'abord deux ou trois phrases simples : le son dont il s'agit, ce que tu as choisi, ce que le Nord ne saura pas imiter et ce que je dois régler à la main. Si le son vient d'un disque, dis quel instrument tu penses qu'on y entend.
+Ensuite un seul bloc de code, complet, comme cet exemple :
+${bloc(lu)}
+Quand je demande une retouche, redonne le bloc entier.
+
+LES LIGNES DU BLOC
+- ${MARQUE} : toujours la première ligne.
+- depart : le programme chargé avant les réglages${lu?', à choisir plus bas. Lui seul peut apporter un modèle de piano précis ou un échantillon de synthé':'. Écris « actuel » : je n\'ai pas encore la liste de mes programmes. Tu ne peux donc pas choisir un modèle de piano précis, seulement son type'}.
+- joue : toutes les parties qui sonnent, parmi ${Object.keys(PART).join(', ')}. Les autres sont éteintes.
+- partie.réglage = valeur, avec les noms et les unités ci-dessous. Une valeur entre 0 et 10 est la position du bouton.
+- Ce que tu n'écris pas reste comme dans le programme de départ. Pour chaque partie qui sonne, écris donc son niveau et la marche ou l'arrêt de m1, m2, de, re, am et co. Pour un synthé à oscillateur, écris aussi l'onde, le filtre et les enveloppes.
+- L'octave, la hauteur de l'oscillateur et le partage du clavier ne se règlent pas ainsi : dis-le-moi en phrase si c'est nécessaire.
+
+TOUTES LES PARTIES
+- vol niveau (${dire(byId.piaA,1)} à ${dire(byId.piaA,127)}, un son seul entre -6 dB et 0 dB)
+EFFETS, un jeu par partie (orgA et orgB partagent le même, à écrire avec orgA)
+${liste('fx')}
+ORGUE (orgA, orgB)
+- tirettes : les neuf d'un coup, de 16' à 1', chacune de 0 à 8, par exemple 888000000
+${liste('org').replace(/^- Tirettes.*\n/,'')}
+- Cabine rotative, commune à tout le Nord, sans nom de partie : rotor (lent ou rapide) ; rdrive saturation (0 à 10). L'orgue n'y passe que si am = marche et amt = TO ROTARY.
+PIANO (piaA, piaB)
+${liste('pia')}
+SYNTHÉ (synA, synB, synC)
+- pan panoramique (-10 gauche à +10 droite)
+${liste('syn')}
+${ondes()}
+- N'écris owt, owf et owv que si le programme de départ joue déjà un oscillateur interne sur cette partie : je ne suis pas sûr que le Nord quitte un échantillon sur commande.`);
+  if(lu){
+    const par={};for(const[n,x]of I.pia)(par[x.t]??=[]).push(court(x.i)+x.k+' '+n);
+    const bouts=['','LES SONS DE MON NORD : programme, partie qui porte le son, nom'];
+    for(const[t,l]of Object.entries(par))bouts.push(`Pianos ${t} : ${l.join(' ; ')}`);
+    if(I.osc.length)bouts.push('Synthé à oscillateur interne : '+I.osc.map(x=>court(x.i)+x.k).join(' ; '));
+    if(I.syn.size)bouts.push('Échantillons de synthé : '+[...I.syn].map(([n,x])=>court(x.i)+x.k+' '+n).join(' ; '));
+    H.push(...bouts);
+  }
+  let t=H.join('\n');if(t.length>max)t=t.slice(0,t.lastIndexOf(' ; ',max))+' ; (liste coupée)';
+  if(lu){const reste=I.ids.filter(i=>pname(i)).map(i=>court(i)+pname(i));let q='\nMes programmes, pour t\'inspirer : ',n=0;for(const x of reste){if(t.length+q.length+x.length+20>max)break;q+=(n++?' ; ':'')+x}if(n>3)t+=q+(n<reste.length?' ; et d\'autres':'')}
+  return t;
+}
+
+/* ---------- régler le Nord, revenir en arrière ---------- */
+let cur=null,av=null,etat='',tot=0,suivi=0,tour=0;
+/* ce qu'il faut pour revenir : le programme, et ce qui y avait été changé */
+function photo(s){
+  const l=[...dirty].map(x=>{const[sc,k]=x.split('|');return[sc,k,S_[sc]?.[k]]}).filter(x=>x[2]!=null&&!['vol','ped','wheel','swell'].includes(x[1])),connu=new Set(l.map(x=>x[0]+'|'+x[1]));
+  const z=val.scene==null?[1,2]:[val.scene>=64?2:1],touche=[...s.l,...(s.joue?['org','pia','syn'].flatMap(k=>z.flatMap(n=>[['g',SW[k]+'on'+n],['g',SW[k]+'l'+n]])):[])];let trous=0;
+  if(prog==null)for(const[sc,k]of touche)if(!connu.has(sc+'|'+k)){const v=S_[sc]?.[k];if(v!=null)l.push([sc,k,v]);else if(byId[k].kind==='layers'&&maskOf(byId[k])!=null)l.push([sc,k,codeL(byId[k],maskOf(byId[k]))]);else trous++}
+  return{prog,l,trous,foc:{...foc}};
+}
+function regler(s){
+  const n=++tour,part=()=>{if(n!==tour)return;
+    const z=val.scene==null?[1,2]:[val.scene>=64?2:1];
+    if(s.joue)for(const sec of['org','pia','syn'])for(const k of z){const m=s.joue.filter(x=>PART[x][0]===sec).reduce((a,x)=>a|1<<PART[x][1],0),on=byId[SW[sec]+'on'+k],la=byId[SW[sec]+'l'+k];
+      /* le code des couches n'est pas dans le manuel : il n'est envoyé que s'il faut vraiment changer quelque chose */
+      if(m&&maskOf(la)!==m)setP(la,codeL(la,m));const v=val[on.id];if(v==null||v>0!==m>0)setP(on,m?learn[on.id]?.on||127:0)}
+    const mets=x=>{const p=byId[x[1]];setP(p,p.kind==='switch'&&x[2]?learn[p.id]?.on||127:x[2])};
+    s.l.filter(x=>x[0]==='g').forEach(mets);
+    for(const sc of[...new Set(s.l.map(x=>x[0]))].filter(x=>x!=='g').sort()){setFoc(sc.slice(0,-1),+sc.slice(-1));s.l.filter(x=>x[0]===sc).forEach(mets)}
+    const un=s.joue?.[0]||cle(s.l.find(x=>x[0]!=='g'&&!x[0].startsWith('fx'))?.[0]);if(un){setFoc('fx',PART[un][2]);setFoc(PART[un][0],PART[un][1])}
+    tot=file.length;etat='envoi';avance();
+  };
+  etat='envoi';if(s.dep!=null){if(!load(s.dep)){etat='';return}tot=0;avance();setTimeout(part,350)}else part();
+}
+function avant(){
+  const n=++tour,f=()=>{if(n!==tour)return;recall({l:av.l},false,true);for(const k in av.foc)if(foc[k]!==av.foc[k])setFoc(k,av.foc[k]);tot=file.length;avance()};etat='retour';
+  if(av.prog!=null){if(!load(av.prog))return;tot=0;avance();setTimeout(f,350)}else f();
+}
+function avance(){clearTimeout(suivi);const n=tour;const f=()=>{if(n!==tour)return;if(file.length||ft||!tot&&performance.now()-t0<450)suivi=setTimeout(f,120);else etat=etat==='retour'?'avant':prog===(cur.dep??av?.prog??prog)?'fait':'';if(!$('sres'))return;if(etat==='envoi'||etat==='retour'){const i=Q('#sres .sgo i');if(i)i.style.width=(tot?100*(1-file.length/tot):0)+'%'}else voir()},t0=performance.now();voir();f()}
+/* une réponse collée : la lire, puis régler tout de suite si le Nord est là */
+let recu='',msg='';
+function recevoir(t){
+  const s=comprendre(t);if(!s){msg=String(t||'').includes(TETE)?'Tu as collé la demande, pas la réponse. Dans Claude, copie le bloc de réglages, puis reviens.':String(t||'').trim()?'Je ne trouve pas de réglages dans ce texte. Dans Claude, copie le bloc entier, qui commence par NORRBRO.':'Rien à coller : copie d\'abord le bloc de réglages dans Claude.';dessine();return false}
+  recu=t;msg='';attend=true;poser(s);
+  sons=[{t:Date.now(),nom:s.nom,txt:s.txt},...sons.filter(x=>x.txt!==s.txt)].slice(0,30);st.set('sons',sons);dessine();return true;
+}
+function poser(s){
+  /* une retouche se compare au son d'avant la première demande tant que rien d'autre n'a été chargé */
+  if(!cur||!av||!etat||etat==='avant'||prog!==(cur.dep??av.prog))av=photo(s);
+  else if(av.prog==null){const k=x=>x[0]+'|'+x[1],vu=new Set([...av.l,...cur.l].map(k)),q=photo(s);av.l.push(...q.l.filter(x=>!vu.has(k(x))));av.trous=Math.max(av.trous,q.trous)}
+  cur=s;etat='';if(outPort)regler(s);
+}
+let sons=st.get('sons',[]),attend=false,mode='neuf',texte='';
+const lien=t=>'claude://claude.ai/new?q='+encodeURIComponent(t);
+const copie=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+async function demander(ou){
+  if(!texte.trim()){msg='Décris d\'abord le son que tu veux.';dessine();$('stxt')?.focus();return}
+  const t=demande(texte,mode==='garde');msg='';const ok=await copie(t);attend=true;
+  if(ou==='appli')Son.ouvrir(lien(t));else if(ou==='web')Son.ouvrir('https://claude.ai/new');
+  etape=ou==='appli'?'Claude s\'ouvre avec ta demande déjà écrite.'+(ok?' Si le message est vide, colle-le (Cmd + V).':''):ok?(ou==='web'?'Dans la page de Claude, colle ta demande (Cmd + V).':'Demande copiée. Colle-la dans Claude (Cmd + V).'):'La copie a été refusée. Ouvre « Voir la demande » plus bas et copie le texte à la main.';dessine();
+}
+let etape='';
+async function coller(){try{const t=await navigator.clipboard.readText();recevoir(t)}catch{msg='Chrome n\'a pas donné accès au presse-papiers. Colle la réponse dans la case juste en dessous (Cmd + V).';dessine();$('scol')?.focus()}}
+/* de retour de Claude : si Chrome autorise déjà la lecture du presse-papiers, la réponse est prise toute seule */
+addEventListener('focus',()=>{if(!attend||conf.view!=='nord'||conf.sec!=='son'||!navigator.permissions)return;navigator.permissions.query({name:'clipboard-read'}).then(async p=>{if(p.state!=='granted')return;const t=await navigator.clipboard.readText();if(t!==recu&&comprendre(t))recevoir(t)}).catch(()=>{})});
+addEventListener('paste',e=>{if(conf.view!=='nord'||conf.sec!=='son'||!$('stxt'))return;const t=e.clipboardData?.getData('text')||'',ici=e.target?.id;if(ici==='scol'||(ici!=='stxt'&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||''))||(ici==='stxt'&&comprendre(t))){e.preventDefault();recevoir(t)}});
+
+/* ---------- à l'écran ---------- */
+const dessine=()=>{const g=Q('#v-nord .groups');if(g&&conf.sec==='son')draw(g)};
+function detail(s){
+  const par={},org=s.joue?.includes('orgB')?null:NOM.orgA,nom=([sc,id])=>sc==='g'?(PART[id]?NOM[id]:NOM[Object.keys(PAN).find(k=>PAN[k]===id)]||'Cabine rotative'):sc==='fx0'?org||'Orgue':sc.startsWith('fx')?NOM[cleFx(+sc[2])]:NOM[cle(sc)];
+  /* les lignes du texte gardent les mots de Claude et de l'appli : une seule façon d'écrire une valeur */
+  const w=new Map(s.txt.split('\n').map(l=>l.split(' = '))),dit=x=>{const r=ligne(x);return typeof r==='string'?r.split(' = ')[1]:w.get(r[0]+'.'+r[1])??r[2]};
+  for(const x of s.l){const p=byId[x[1]],l=par[nom(x)]??=[];if(p.kind==='bar'){const z=x[0]+'t',o=l.find(y=>y[2]===z);if(o)o[1]+=dit(x)??'';else l.push(['Tirettes',dit(x)??w.get(cle(x[0])+'.tirettes'),z]);continue}
+    l.push([x[0]==='g'?(PART[x[1]]?'Niveau':p.grp==='Panoramique'?'Panoramique':p.id==='rotor'?'Vitesse':p.label):p.kind==='switch'?p.label:p.grp===p.label?p.label:p.grp+', '+petit(p.label),dit(x)])}
+  return Object.entries(par).map(([k,l])=>`<div class="spart"><h4>${H(k)}</h4><dl>${l.map(([a,b])=>`<div><dt>${H(a)}</dt><dd>${H(b)}</dd></div>`).join('')}</dl></div>`).join('');
+}
+function voir(){
+  const r=$('sres');if(!r)return;if(!cur){r.innerHTML='';r.hidden=true;return}r.hidden=false;
+  const s=cur,go=etat==='envoi'||etat==='retour',pose=etat==='envoi'||etat==='fait';
+  r.innerHTML=`<div class="shead2"><h3>${H(s.nom)}</h3><p role="status">${!outPort?'Relie le Nord pour l\'envoyer.':etat==='envoi'?'Envoi au Nord…':etat==='retour'?'Retour au son d\'avant…':etat==='fait'?'Le Nord est réglé. Joue pour écouter.':etat==='avant'?'C\'est le son d\'avant.':'Ce son n\'est plus en place sur le Nord.'}</p></div><div class="sgo${go?'':' off'}"><i></i></div>
+   <div class="sbtn"><div class="lseg"><button data-sv="0" aria-pressed="${!pose}" ${av?'':'disabled'}>Avant</button><button data-sv="1" aria-pressed="${pose}">Ce son</button></div><button class="btn" id="skeep" ${etat==='fait'?'':'disabled'}>Garder en instantané</button></div>
+   ${etat==='avant'&&av.trous?`<p class="snote">${av.trous} réglage${av.trous>1?'s':''} d'avant n'étai${av.trous>1?'ent':'t'} pas connu${av.trous>1?'s':''} de l'appli. Pour tout retrouver, recharge ton programme sur le Nord.</p>`:''}
+   ${s.joue?.length&&pose?`<p class="slay">Sur le Nord, doivent être allumés : <b>${s.joue.map(k=>NOM[k]).join(', ')}</b>${s.dep!=null?`, à partir du programme <b>${loc(s.dep)} ${H(pname(s.dep))}</b>`:''}.</p>`:''}
+   ${s.rate.length?`<details class="srate" open><summary>${s.rate.length} ligne${s.rate.length>1?'s':''} laissée${s.rate.length>1?'s':''} de côté</summary><p>L'appli ne sait pas les envoyer au Nord : ${s.rate.map(H).join(' ; ')}.</p></details>`:''}
+   <details class="sdet"><summary>${s.l.length} réglages envoyés</summary><div class="sparts">${detail(s)}</div></details>
+   <p class="soft">Pour garder ce son dans le Nord lui-même, enregistre-le avec son bouton Store.</p>`;
+  QA('[data-sv]',r).forEach(b=>b.onclick=()=>{if(b.dataset.sv==='1')regler(cur);else if(av)avant()});
+  $('skeep').onclick=e=>{const z=newSnap(cur.nom);z.name=cur.nom;st.set('snaps',snaps);e.target.textContent='Gardé dans Instantanés';e.target.disabled=true};
+}
+function draw(g){
+  const n=Object.keys(raws).filter(k=>/^\d+$/.test(k)).length;
+  g.innerHTML=`<div class="grp full dson"><div class="sask"><label for="stxt"><b>Décris le son que tu veux</b></label>
+   <textarea class="field" id="stxt" rows="3" placeholder="Un piano électrique doux des années 70, un léger trémolo, beaucoup d'espace. Ou : l'orgue de tel morceau, au moment du solo.">${H(texte)}</textarea>
+   <div class="lseg" id="smode"><button data-m="neuf" aria-pressed="${mode==='neuf'}">Nouveau son</button><button data-m="garde" aria-pressed="${mode==='garde'}">Retoucher le son actuel</button></div>
+   <div class="sgoes"><button class="btn main" id="sask1">Demander à Claude</button><button class="mini" id="sask2">Ouvrir claude.ai à la place</button><button class="mini" id="sask3">Copier la demande</button></div>
+   ${n?'':'<p class="snote">Pour que Claude choisisse parmi tes vrais pianos et tes vrais sons, laisse l\'appli lire ton Nord. <button class="btn sm" data-go="prog">Lire mon Nord</button></p>'}
+   ${nrok?'':'<p class="snote">Le Nord doit accepter les effets et les types : <b>Shift + Program 7</b>, page 7, <b>Type</b> sur <b>CC &amp; NRPN</b> et <b>Ctrl</b> sur <b>Send &amp; Receive</b>.</p>'}</div>
+   <div class="srep"><b>La réponse de Claude</b><p>${etape?H(etape)+' ':''}Copie le bloc de réglages, puis reviens ici.</p>
+   <button class="btn" id="spaste">Coller et régler le Nord</button><textarea class="field" id="scol" rows="1" aria-label="Coller la réponse de Claude" placeholder="ou colle ici (Cmd + V)"></textarea>${msg?`<p class="smsg" role="alert">${H(msg)}</p>`:''}</div></div>
+   <div class="grp full dson" id="sres" hidden></div>
+   ${sons.length?`<div class="grp full"><h3>Derniers sons</h3>${sons.map((x,i)=>`<div class="snap"><span class="sn">${H(x.nom)}</span><span class="soft">${new Date(x.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span><button class="btn sm" data-sr="${i}">Remettre</button><button class="mini" data-sd="${i}">Supprimer</button></div>`).join('')}</div>`:''}
+   <div class="grp full"><details class="sdem"><summary>Voir la demande envoyée à Claude</summary><p class="soft">Elle contient ta description, la liste des réglages du Nord et les noms de tes programmes. Elle ne part que quand tu l'envoies toi-même dans Claude, avec ton compte.</p><textarea class="field" id="stout" rows="12" readonly></textarea></details></div>`;
+  const T=$('stxt');T.oninput=()=>{texte=T.value};T.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();demander('appli')}};
+  QA('[data-m]',g).forEach(b=>b.onclick=()=>{mode=b.dataset.m;QA('[data-m]',g).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('sask1').onclick=()=>demander('appli');$('sask2').onclick=()=>demander('web');$('sask3').onclick=()=>demander('');$('spaste').onclick=coller;
+  $('scol').oninput=e=>{if(e.target.value.trim())recevoir(e.target.value)};$('scol').onkeydown=e=>e.stopPropagation();
+  Q('.sdem',g).ontoggle=e=>{if(e.target.open)$('stout').value=demande(texte,mode==='garde')};
+  QA('[data-sr]',g).forEach(b=>b.onclick=()=>{const s=comprendre(sons[b.dataset.sr].txt);if(s){msg='';poser(s);dessine();$('sres').scrollIntoView({block:'nearest'})}});
+  QA('[data-sd]',g).forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer';return}sons.splice(b.dataset.sd,1);st.set('sons',sons);dessine()});
+  voir();
+}
+/* un autre programme arrive, du Nord ou de l'appli : ce son n'est plus en place */
+const change=()=>{if(etat==='fait'||etat==='avant'){etat='';voir()}};
+return{draw,change,comprendre,ecrire,demande,lire,dire,inventaire,actuel,recevoir,jeu,ouvrir:u=>{if(/^claude:/.test(u)){const f=document.createElement('iframe');f.hidden=true;f.src=u;document.body.append(f);setTimeout(()=>f.remove(),4000)}else open(u,'_blank','noopener')},get etat(){return etat},get cur(){return cur},get avant(){return av},set texte(v){texte=v}};
+})();
 /* chaque instantané a un numéro : un morceau de la setlist peut le retrouver, même renommé ou déplacé */
 snaps.forEach((s,i)=>s.id??='i'+Date.now()+i);
 function newSnap(n){const l=[...dirty].map(x=>{const[s,k]=x.split('|');return[s,k,S_[s]?.[k]]}).filter(x=>x[2]!=null&&!['vol','ped','wheel','swell'].includes(x[1]));const s={id:'i'+Date.now(),name:n||(prog!=null&&pname(prog)||'Instantané')+' '+(snaps.length+1),prog,l};snaps.unshift(s);st.set('snaps',snaps);return s}
@@ -2158,8 +2427,8 @@ function drawMon(){const m=$('mon');if(m)m.innerHTML=log.map(l=>`<div><span clas
 
 /* ---------- navigation ---------- */
 const Version=(()=>{
-const V='2.2',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['2.2',D,['Accords : « Oreille vers main ». Norrbro joue une courte phrase, tu la rejoues à l\'oreille. Douze niveaux, de deux notes voisines au II-V-I en croches : il monte quand tu réussis, redescend quand tu bloques, et ramène les intervalles qui te résistent.','Écoute : « Relevé de grille ». Les accords entendus s\'écrivent mesure par mesure, au bon tempo. Touche une mesure pour la corriger, puis envoie la grille dans Accords.','Écoute : quand le morceau tourne, le relevé le voit et compare les tours pour n\'en garder qu\'un, plus juste.']],['2.1.2','26 décembre 2026',['Beat : dans la grille basse et synthé, les lignes de la tonique sont de nouveau alignées avec les autres.']],['2.1.1','26 décembre 2026',['Beat : sors les kits de batterie de ton Boss RC-500, un son après l\'autre, sans carte son. Ils s\'ajoutent à la liste des kits.','Beat : avec un kit du RC-500, chaque piste peut jouer n\'importe lequel de ses sons, et changer de style garde ton kit.','Samples : seize sons d\'un kit du RC-500 se placent d\'un coup dans une page vide.','Les kits du RC-500 s\'exportent en WAV, pour Logic Pro ou un autre ordinateur.']],['2.1','26 décembre 2026',['Nouvel onglet Beat : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé. Même tempo et même départ que le looper.','Nouvel onglet Samples : importe tes sons et lance-les au doigt, à la souris ou au clavier, tout de suite, au temps ou à la mesure.','Nouvel onglet Partitions : importe tes PDF et lis-les en pleine page. Un clic à droite pour la page d\'après, un clic à gauche pour celle d\'avant.','Concert et Looper réunis : la boucle continue quand tu passes en concert, et les pistes A et B restent à l\'écran.','Concert : chaque morceau peut ouvrir sa session de boucles et son instantané du Nord, en plus du programme et du tempo.','Concert : touches et pédale au choix pour lancer A ou B, changer de morceau, arrêter ou enregistrer.','Looper : un carré plein peut être complété (Overdub), refait (Remplacer) ou copié ailleurs (Copier).','Looper : la tonalité entendue s\'affiche, et un clavier sort en bas avec ses touches allumées.','Nord : bandeau plus fin, pour laisser la place aux réglages.','L\'appli s\'appelle maintenant « Norrbro ». Le lecteur de partitions est pdf.js, de Mozilla, licence Apache 2.0.']],['2.0','26 décembre 2026',['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
+const V='2.3',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
+const NEWS=[['2.3',D,['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']],['2.2','27 décembre 2026',['Accords : « Oreille vers main ». Norrbro joue une courte phrase, tu la rejoues à l\'oreille. Douze niveaux, de deux notes voisines au II-V-I en croches : il monte quand tu réussis, redescend quand tu bloques, et ramène les intervalles qui te résistent.','Écoute : « Relevé de grille ». Les accords entendus s\'écrivent mesure par mesure, au bon tempo. Touche une mesure pour la corriger, puis envoie la grille dans Accords.','Écoute : quand le morceau tourne, le relevé le voit et compare les tours pour n\'en garder qu\'un, plus juste.']],['2.1.2','26 décembre 2026',['Beat : dans la grille basse et synthé, les lignes de la tonique sont de nouveau alignées avec les autres.']],['2.1.1','26 décembre 2026',['Beat : sors les kits de batterie de ton Boss RC-500, un son après l\'autre, sans carte son. Ils s\'ajoutent à la liste des kits.','Beat : avec un kit du RC-500, chaque piste peut jouer n\'importe lequel de ses sons, et changer de style garde ton kit.','Samples : seize sons d\'un kit du RC-500 se placent d\'un coup dans une page vide.','Les kits du RC-500 s\'exportent en WAV, pour Logic Pro ou un autre ordinateur.']],['2.1','26 décembre 2026',['Nouvel onglet Beat : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé. Même tempo et même départ que le looper.','Nouvel onglet Samples : importe tes sons et lance-les au doigt, à la souris ou au clavier, tout de suite, au temps ou à la mesure.','Nouvel onglet Partitions : importe tes PDF et lis-les en pleine page. Un clic à droite pour la page d\'après, un clic à gauche pour celle d\'avant.','Concert et Looper réunis : la boucle continue quand tu passes en concert, et les pistes A et B restent à l\'écran.','Concert : chaque morceau peut ouvrir sa session de boucles et son instantané du Nord, en plus du programme et du tempo.','Concert : touches et pédale au choix pour lancer A ou B, changer de morceau, arrêter ou enregistrer.','Looper : un carré plein peut être complété (Overdub), refait (Remplacer) ou copié ailleurs (Copier).','Looper : la tonalité entendue s\'affiche, et un clavier sort en bas avec ses touches allumées.','Nord : bandeau plus fin, pour laisser la place aux réglages.','L\'appli s\'appelle maintenant « Norrbro ». Le lecteur de partitions est pdf.js, de Mozilla, licence Apache 2.0.']],['2.0','26 décembre 2026',['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
  ['1.2','26 décembre 2026',['Looper : volume par prise, deux voies de boucles.']],['1.1','26 décembre 2026',['Looper : vue live en carrés.','Écoute : règle le tempo du looper.']],['1.0','26 décembre 2026',['Première version en ligne.']]];
 let info=null,state='';const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
@@ -2204,7 +2473,7 @@ function boot(){
   if(!navigator.requestMIDIAccess)connect();
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }
-return{keyOf,get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},outs:()=>ports('outputs')};
+return{Son,keyOf,get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},outs:()=>ports('outputs')};
 })();
 /* ==================================================================
    Relevé : écrire la grille de ce qu'Écoute entend, mesure par mesure.

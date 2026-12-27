@@ -1,14 +1,14 @@
 {
-  "version": "2.2",
+  "version": "2.3",
   "date": "27 décembre 2026",
   "notes": [
-    "Accords : « Oreille vers main ». Norrbro joue une courte phrase, tu la rejoues à l'oreille, et le niveau suit tes réussites.",
-    "Écoute : « Relevé de grille ». Les accords entendus s'écrivent mesure par mesure, à corriger puis à travailler dans Accords.",
-    "Écoute : quand le morceau tourne, le relevé compare les tours pour n'en garder qu'un, plus juste."
+    "Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l'appli les envoie au Nord.",
+    "Claude part de tes vrais programmes et de tes vrais pianos, si l'appli a lu ton Nord.",
+    "Compare avec le son d'avant, retouche en discutant avec Claude, et garde le résultat en instantané."
   ],
   "versions": [
     {
-      "v": "2.2",
+      "v": "2.3",
       "f": "pupitre-ns4.html"
     }
   ]

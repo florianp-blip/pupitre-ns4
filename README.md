@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`.
 
-Version 2.2, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.3, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -14,7 +14,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Ce qu'elle fait
 
-- **Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable.
+- **Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages.
 - **Programmes** : lecture des programmes du Nord.
 - **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes A et B du looper restent à l'écran.
 - **Écoute** : trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
@@ -24,6 +24,18 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
 - **Accords** : exercices d'accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
 - **Réglages** : liaison avec le Nord, copie des données, numéro de version et mises à jour.
+
+## Décrire un son
+
+1. Onglet Nord, « Décrire un son » : écris le son que tu veux, puis « Demander à Claude ». L'application Claude s'ouvre avec la demande déjà écrite. Envoie-la. Sans l'application, passe par claude.ai et colle la demande.
+2. Claude répond avec un bloc de réglages. Copie-le.
+3. Reviens dans Norrbro, « Coller et régler le Nord ». « Avant » et « Ce son » comparent les deux. « Garder en instantané » le range.
+
+- Lis d'abord ton Nord (onglet Programmes) : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
+- Pour ajuster : « Retoucher le son actuel », ou continue la discussion avec Claude et copie sa nouvelle réponse.
+- L'octave, la hauteur de l'oscillateur et le partage du clavier ne se règlent pas ainsi. Un modèle de piano précis ou un échantillon vient du programme de départ.
+- Pour garder le son dans le Nord lui-même, utilise son bouton Store.
+- La demande contient ta description et les noms de tes programmes et de tes sons. Elle part chez Claude quand tu l'envoies.
 
 ## Le looper
 
@@ -82,7 +94,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Pour « Suivre », place le micro près de la batterie et écoute la boucle au casque.
 - Un MP3 est plus léger, un WAV tourne plus proprement en boucle.
 - Les notes muettes demandent « Local Control » sur Off (Shift + Program 7, page 1), à chaque allumage du Nord.
-- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne. La copie des données (Réglages) ne contient ni les boucles, ni les samples, ni les kits, ni les partitions.
+- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne, sauf la demande que tu envoies toi-même à Claude dans « Décrire un son ». La copie des données (Réglages) ne contient ni les boucles, ni les samples, ni les kits, ni les partitions.
 
 ## Merci
 
