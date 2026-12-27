@@ -1,7 +1,8 @@
 {
-  "version": "2.4",
+  "version": "2.4.1",
   "date": "27 décembre 2026",
   "notes": [
+    "Beat : l'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.",
     "Exercices (l'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l'enchaîne, t'écoute jouer et avance à ton rythme.",
     "Écoute : « Carte son » prend ta carte directement, d'un clic. Plus besoin de partager un onglet.",
     "Métronome : « C'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l'écran bat le tempo, dans tous les onglets.",
@@ -13,7 +14,7 @@
   ],
   "versions": [
     {
-      "v": "2.4",
+      "v": "2.4.1",
       "f": "pupitre-ns4.html"
     }
   ]
