@@ -1,0 +1,18 @@
+{
+  "id": "/pupitre-ns4/",
+  "name": "Norrbro",
+  "short_name": "Norrbro",
+  "description": "Lire et piloter un Nord Stage 4 : concert, looper, beat, samples, partitions, exercices.",
+  "lang": "fr",
+  "start_url": "pupitre-ns4.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3a444f",
+  "theme_color": "#9e303a",
+  "categories": ["music"],
+  "icons": [
+    { "src": "icones/norrbro-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/norrbro-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/norrbro-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
