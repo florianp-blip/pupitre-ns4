@@ -1,10 +1,12 @@
 {
-  "version": "2.9",
+  "version": "3.0",
   "date": "27 décembre 2026",
   "notes": [
-    "Concert : les paroles et les repères défilent tout seuls, avec la boucle, le beat ou le tempo du morceau. Une partie, la pédale ou un doigt sur une ligne les recalent.",
-    "Mode secours : si la page se ferme en plein concert, elle rouvre au même endroit, et la boucle et le beat reprennent à leur place.",
-    "Câble USB débranché : un bandeau prévient, et Norrbro retrouve le Nord tout seul. Pareil pour une carte son.",
-    "Fermer la page pendant un concert demande maintenant une confirmation."
+    "Beat : de vrais breaks de batteur, écrits un par un pour chaque famille de styles. Trois toms, une crash à l'arrivée, courts ou longs selon la phrase, jamais deux fois le même de suite. « Écouter un break » les fait entendre.",
+    "Looper : « Joué par » se change aussi après l'enregistrement, carré par carré ou pour toute la piste, même pendant que ça tourne.",
+    "Looper : « Vue détaillée » est de retour, à gauche de « Mémoire ».",
+    "Concert : tape le début du nom d'un programme, la liste ne garde que ceux qui commencent ainsi.",
+    "Concert : un morceau peut n'avoir aucun beat ou aucune boucle.",
+    "Écran tactile : des touches plus grandes, et une mise en page pensée pour l'iPad, debout et couché."
   ]
 }

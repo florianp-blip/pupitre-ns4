@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 2.9, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 3.0, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -10,7 +10,7 @@ En ligne, avec Google Chrome : https://florianp-blip.github.io/pupitre-ns4/
 
 Ouverte une fois en ligne, cette adresse marche ensuite **sans Internet**, avec toutes tes données : voir « Sans Internet » plus bas.
 
-Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tactile marche sur un ordinateur ou une tablette Android ou Windows avec Chrome. Safari sur iPad et iPhone ne donne pas accès au MIDI.
+Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tactile marche sur un ordinateur ou une tablette Android ou Windows avec Chrome. Sur un écran tactile, les touches sont plus grandes, et la mise en page tient compte de l'iPad, debout et couché. Mais Safari sur iPad et iPhone ne donne pas accès au MIDI : là, Norrbro ne peut pas piloter le Nord.
 
 ## Ce qu'elle fait
 
@@ -84,7 +84,10 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Beat : le jeu et le son d'ensemble
 
 - **Jeu** : glisse le point. À droite plus de coups, en haut plus fort. Au centre, le motif est joué comme il est écrit. « Écrire dans le motif » garde le résultat.
-- **Breaks** (longueur et fréquence), **Swing** et **Humain** s'ajoutent sans toucher au motif.
+- **Breaks** : toutes les 8, 4 ou 2 mesures. Ils sont écrits un par un, pour chaque famille de styles : caisse claire, trois toms, puis la crash et la grosse caisse sur le 1. Courts au milieu d'une phrase, longs à la fin, et jamais deux fois le même de suite. Le jeu « Simple » les raccourcit, « Fort » les appuie.
+- **Écouter un break** : à chaque appui, le suivant. Pendant la lecture, il tombe à la fin de la mesure.
+- Avec un kit du RC-500, les breaks prennent ses toms et sa crash, s'il en a.
+- **Swing** et **Humain** s'ajoutent sans toucher au motif.
 - **Toute la batterie** : volume, hauteur, durée, grave, aigu, saturation, réverbe et écho pour l'ensemble, en plus des réglages de chaque ligne. L'export WAV les garde.
 
 ## Enregistrer un sample
@@ -130,6 +133,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Ajouter ou retirer une piste** : « Pistes », − et +, même pendant que ça joue. Seule la dernière piste se retire, et seulement si elle est vide. Les carrés changent alors de numéro, pas de contenu. Une session en mémoire garde son nombre de pistes.
 - Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
 - **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise) ou Copier (vers un autre carré, sur la même piste ou une autre).
+- **Joué par** : le son du Nord qui joue une prise faite par le câble USB. La touche « Joué par » du haut vaut pour la prochaine prise. Celle qui est dans un carré plein change une prise déjà enregistrée, même pendant qu'elle tourne. « Toute la piste » change toutes ses prises d'un coup. Une couche doit d'abord avoir son canal sur le Nord : « Régler les couches du Nord ». Une prise audio garde le son enregistré. À partir de trois pistes, les carrés sont trop petits pour cette touche : passe par « Joué par » en haut, puis choisis le carré.
+- **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
 - **Tonalité** : affiche la tonalité entendue, et sort un clavier en bas avec ses touches allumées.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie.
@@ -190,6 +195,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Où** : onglet Concert. La liste en haut à gauche passe du répertoire à une setlist.
 - **Un morceau se règle une seule fois** : le changer dans une setlist ou dans le répertoire le change partout. L'ordre et la liste, eux, sont propres à chaque setlist.
 - « Ajouter un morceau » cherche dans le répertoire. Un titre inconnu crée un nouveau morceau, avec le programme en cours sur le Nord et la session de boucles ouverte.
+- **Programme** : tape le début de son nom, la liste ne garde que ceux qui commencent ainsi. Sa place marche aussi, par exemple « A:2 ».
+- **Beat « Aucun », Boucles « Aucune »** : pour un morceau sans beat ou sans boucle. Leurs touches disparaissent de l'écran de concert, et rien ne peut partir par erreur. « Tel quel » et « Telles quelles » laissent ce qui est déjà en place.
 - ✕ retire le morceau de la setlist, pas du répertoire. Pour l'effacer partout : dans le répertoire, « Modifier », « Supprimer du répertoire ».
 - **« Vue courte »** : une ligne par morceau, à glisser pour changer l'ordre. En vue complète, glisse par le numéro.
 - **Une autre version d'un morceau** pour un seul concert : dans le répertoire, « Dupliquer ».
