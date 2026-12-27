@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`.
 
-Version 2.3, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.4, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -14,28 +14,70 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Ce qu'elle fait
 
-- **Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages.
+- **Mon Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
 - **Programmes** : lecture des programmes du Nord.
 - **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes A et B du looper restent à l'écran.
-- **Écoute** : trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
+- **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
 - **Looper** : deux pistes de boucles, en notes ou en audio.
-- **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Elle peut aussi jouer les kits de ton Boss RC-500.
-- **Samples** : seize carrés par page, quatre pages, pour lancer tes propres sons au doigt, à la souris ou au clavier.
+- **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500.
+- **Samples** : seize carrés par page, quatre pages, pour enregistrer un instrument ou importer tes sons, puis les lancer au doigt, à la souris ou au clavier.
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
-- **Accords** : exercices d'accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
-- **Réglages** : liaison avec le Nord, copie des données, numéro de version et mises à jour.
+- **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
+- **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
+- **Réglages** : liaison avec le Nord, sauvegarde complète, numéro de version et mises à jour.
 
 ## Décrire un son
 
-1. Onglet Nord, « Décrire un son » : écris le son que tu veux, puis « Demander à Claude ». L'application Claude s'ouvre avec la demande déjà écrite. Envoie-la. Sans l'application, passe par claude.ai et colle la demande.
+1. Onglet Mon Nord, « Décrire un son » : écris le son que tu veux, puis « Demander à Claude ». L'application Claude s'ouvre avec la demande déjà écrite. Envoie-la. Sans l'application, passe par claude.ai et colle la demande.
 2. Claude répond avec un bloc de réglages. Copie-le.
 3. Reviens dans Norrbro, « Coller et régler le Nord ». « Avant » et « Ce son » comparent les deux. « Garder en instantané » le range.
 
 - Lis d'abord ton Nord (onglet Programmes) : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
 - Pour ajuster : « Retoucher le son actuel », ou continue la discussion avec Claude et copie sa nouvelle réponse.
+- « Écouter une démo » joue une phrase sur le Nord : celle que Claude a composée pour ce son, ou une autre au choix. « Avant » et « Ce son » reprennent la même phrase. Dès que tu joues, elle s'arrête.
 - L'octave, la hauteur de l'oscillateur et le partage du clavier ne se règlent pas ainsi. Un modèle de piano précis ou un échantillon vient du programme de départ.
 - Pour garder le son dans le Nord lui-même, utilise son bouton Store.
 - La demande contient ta description et les noms de tes programmes et de tes sons. Elle part chez Claude quand tu l'envoies.
+
+## Mon plan
+
+- **Où** : onglet Exercices, « Mon plan ».
+- **Le créer** : ton but (les accords, l'impro, un concert, un peu de tout), tes jours, la durée d'une séance, et jusqu'à quand. L'estimation « semaine par semaine » se corrige avec ton vrai rythme.
+- **La séance** s'enchaîne toute seule. Une note jouée lance l'exercice suivant : les mains restent au clavier. « J'ai 10 minutes » raccourcit celle du jour.
+- **Le parcours** : seize étapes, du II-V-I à deux notes à l'anatole sans fondamentale à 144. Les tonalités arrivent quatre par quatre. Une tonalité est acquise après deux passages justes au tempo de l'étape. Si c'est trop dur, le tempo baisse, puis remonte.
+- **Ce qui est acquis** revient en révision après 2, 5, 10, 21 puis 45 jours.
+- **Déjà au point ?** « Passer le test » : quatre tonalités au hasard valident l'étape.
+- **Improviser** : l'ordinateur joue la basse et les accords. Norrbro compte combien de fois tu tombes sur une note de l'accord quand il change.
+- **Préparer un concert** : les morceaux de ta setlist. Tu notes chacun, les moins sûrs reviennent d'abord. La dernière semaine suit l'ordre du concert.
+- **Rappels** : « Mettre dans mon agenda » crée un fichier pour Calendrier ou Google Agenda.
+
+## Le métronome et le 1
+
+- Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps.
+- Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
+- **« C'est le 1 »**, ou la touche U : appuie sur le premier temps, le métronome, la boucle et Beat s'y calent. −1 et +1 décalent d'un temps.
+- Norrbro cherche aussi le 1 tout seul, d'après les changements d'accords et la batterie. Avec une batterie seule il se trompe souvent : il demande alors de vérifier.
+
+## Beat : le jeu et le son d'ensemble
+
+- **Jeu** : glisse le point. À droite plus de coups, en haut plus fort. Au centre, le motif est joué comme il est écrit. « Écrire dans le motif » garde le résultat.
+- **Breaks** (longueur et fréquence), **Swing** et **Humain** s'ajoutent sans toucher au motif.
+- **Toute la batterie** : volume, hauteur, durée, grave, aigu, saturation, réverbe et écho pour l'ensemble, en plus des réglages de chaque ligne. L'export WAV les garde.
+
+## Enregistrer un sample
+
+- **Où** : onglet Samples, « Enregistrer », ou touche un carré vide.
+- Joue : l'entrée où l'instrument est branché bouge. Choisis-la.
+- **Début** : au premier son, tout de suite, ou sur le 1 pour une boucle d'une à huit mesures, à la bonne longueur.
+- **Ensuite** : glisse le début et la fin, écoute, choisis le carré.
+- Sur Mac, Chrome n'entend que les entrées 1 et 2 d'une carte.
+
+## Sauvegarde complète
+
+- **Où** : onglet Réglages, « Tes données ».
+- Un seul fichier contient tout : réglages, setlists, plan, boucles et sessions, samples, kits du RC-500, partitions. La taille de chaque partie est affichée, et tu peux en décocher.
+- « Reprendre une sauvegarde » remplace ce qui est là, ici ou sur un autre ordinateur. Rien n'est effacé avant que tout soit copié.
+- Range le fichier ailleurs que sur l'ordinateur : effacer les données de Chrome efface aussi celles de Norrbro.
 
 ## Le looper
 
@@ -52,7 +94,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Oreille vers main
 
-- **Où** : onglet Accords, bouton « Oreille vers main ».
+- **Où** : onglet Exercices, bouton « Oreille vers main ».
 - Norrbro joue une courte phrase, sur le Nord ou sur l'ordinateur. Rejoue-la dans l'octave que tu veux et à ton rythme : seules les notes comptent.
 - Douze niveaux, de deux notes voisines au II-V-I en croches avec du chromatisme. Trois phrases justes du premier coup font monter, deux ratées de suite font redescendre.
 - Une phrase ratée revient une fois. Les intervalles qui te résistent reviennent plus souvent.
@@ -67,7 +109,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Mesures mal coupées** : « Regrouper par 2 », « Couper en 2 », ou décale les barres d'un temps.
 - **Quand le morceau tourne** : « garder un tour » compare tous les tours entendus et n'en garde qu'un, plus juste.
 - Si le looper ou Beat tourne, le relevé prend leurs mesures.
-- « Travailler dans Accords » ajoute la grille à tes grilles. Elle est aussi disponible dans les setlists.
+- « Travailler dans Exercices » ajoute la grille à tes grilles. Elle est aussi disponible dans les setlists.
 - C'est un point de départ à vérifier à l'oreille, surtout sur un morceau chargé ou une basse qui se promène.
 
 ## Les kits du RC-500
@@ -94,7 +136,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Pour « Suivre », place le micro près de la batterie et écoute la boucle au casque.
 - Un MP3 est plus léger, un WAV tourne plus proprement en boucle.
 - Les notes muettes demandent « Local Control » sur Off (Shift + Program 7, page 1), à chaque allumage du Nord.
-- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne, sauf la demande que tu envoies toi-même à Claude dans « Décrire un son ». La copie des données (Réglages) ne contient ni les boucles, ni les samples, ni les kits, ni les partitions.
+- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne, sauf la demande que tu envoies toi-même à Claude dans « Décrire un son ». Pense à la sauvegarde complète (Réglages).
 
 ## Merci
 
