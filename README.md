@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 2.6, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.7, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -14,16 +14,23 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Ce qu'elle fait
 
-- **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
-- **Concert** : setlists. Chaque morceau ouvre son programme, ou plusieurs à changer en jouant, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Les pistes du looper restent à l'écran.
+- **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo. « Mon ordre » range les programmes à ta façon.
+- **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». Les pistes du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
 - **Looper** : jusqu'à six pistes de boucles, en notes ou en audio.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500. « Mes beats » garde ceux que tu fais.
 - **Samples** : seize carrés par page, quatre pages, pour enregistrer un instrument ou importer tes sons, puis les lancer au doigt, à la souris ou au clavier.
-- **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
+- **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi. « Annoter » pour surligner et écrire dessus.
 - **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
 - **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
-- **Réglages** : liaison avec le Nord, noms des notes (do ré mi ou C D E), sauvegarde complète, numéro de version et mises à jour.
+- **Réglages** : liaison avec le Nord, style de l'appli (Nord, Graphite, Piano noir, Studio clair), noms des notes (do ré mi ou C D E), sauvegarde complète, numéro de version et mises à jour.
+
+## Ranger les programmes
+
+- **Où** : onglet Mon Nord, « Programmes », « Réorganiser ».
+- Glisse un programme à sa place, ou touche « 1er » pour le mettre en tête. Au doigt, appuie un peu longtemps avant de glisser. Les flèches du clavier marchent aussi.
+- L'onglet « Mon ordre » garde cette liste, et les flèches ‹ › la suivent. Le Nord, lui, ne change pas : Norrbro ne fait que le lire.
+- **Déplacer vraiment un programme** : utilise le menu Organize du Nord, puis « Relire mon Nord ». Les setlists, les parties et les instantanés suivent leur programme à sa nouvelle place, d'après son nom. Si deux programmes portent le même nom, vérifie-les toi-même.
 
 ## Décrire un son
 
@@ -72,7 +79,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Donne un nom, « Garder ce beat ». Il garde tout : motifs, kit, sons, réglages, basse, synthé et tempo.
 - **« Garder les changements »** remplace le beat gardé. **« Garder à part »** en fait un deuxième.
 - Un beat modifié que tu remplaces sans le garder reste dans « Non gardés », en bas de la liste. Les cinq derniers y sont.
-- Un son importé sur une ligne de batterie n'est pas gardé avec le beat : il ne reste que jusqu'à la fermeture de la page.
+- Un son importé sur une ligne de batterie est gardé avec le beat. Il part aussi dans la sauvegarde complète et dans « Sauver le projet ».
 
 ## Beat : le jeu et le son d'ensemble
 
@@ -87,6 +94,13 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Début** : au premier son, tout de suite, ou sur le 1 pour une boucle d'une à huit mesures, à la bonne longueur.
 - **Ensuite** : glisse le début et la fin, écoute, choisis le carré.
 - Sur Mac, Chrome n'entend que les entrées 1 et 2 d'une carte.
+
+## Annoter une partition
+
+- **Où** : onglet Partitions, ouvre une partition, puis « Annoter ».
+- Surligneur, crayon, texte et gomme, quatre couleurs. « Annuler » revient en arrière.
+- Avec un stylet, la main posée sur l'écran ne dessine pas.
+- Les annotations s'affichent aussi en concert. Le PDF d'origine n'est jamais modifié.
 
 ## Sauvegarde complète
 
@@ -154,11 +168,18 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Les samples du morceau** : les carrés de sa page se jouent au doigt, ou avec Maj et leur touche.
 - **La partition du morceau** s'affiche à côté des commandes, ou en pleine page (« Pleine page »). Sur un écran étroit, elle s'ouvre avec « Partition en grand ». Le choix reste le même d'un morceau à l'autre.
 - **Tourner les pages** : la même touche ou pédale que pour le morceau suivant. À la dernière page, appuie une deuxième fois pour passer au morceau suivant. N y passe tout de suite.
-- **Plusieurs programmes dans un morceau** : dans la setlist, « + Autre » à côté de Programme, jusqu'à huit. Donne-leur un nom de scène (couplet, solo). En concert, un gros bouton pour chacun ; celui du Nord s'allume aussi si tu changes de programme sur le clavier. Deux parties sur le même programme peuvent ne changer que la scène, sans rien recharger.
-- L'instantané du Nord et la scène choisis en haut du morceau ne concernent que son premier programme.
+- **Les parties d'un morceau** : dans la setlist, « + Partie » à côté de Programme, jusqu'à huit. Donne-leur un nom (couplet, solo), puis choisis pour chacune le programme, la scène, le motif du beat (A à D, ou arrêté) et la piste du looper (ou arrêtée). « Même… » ne change rien.
+- **En concert**, un gros bouton par partie. Le programme change tout de suite. Le motif et la boucle changent ensemble, au moment où la boucle passe le relais, sinon au prochain 1. Deux parties sur le même programme ne le rechargent pas : le son ne se coupe pas.
+- **À l'ouverture du morceau**, rien ne part tout seul : la première partie affiche « Appuie pour lancer ». La touche P la lance, puis passe à la suivante.
+- L'instantané du Nord et la scène choisis en haut du morceau ne concernent que sa première partie.
+- **Transposer** : choisis « Transposer » dans la setlist, ou touche la tonalité en concert. En bas de l'onglet Concert, dis comment tu fais au clavier :
+  - « Je joue dans le nouveau ton » : Norrbro transpose les boucles du câble USB et la grille. Laisse Transpose à zéro sur le Nord.
+  - « Je mets Transpose sur le Nord » : tu gardes tes doigtés, et Norrbro te rappelle la valeur à mettre. Le Nord transpose lui-même les boucles USB, si « Transpose MIDI at » est sur In, son réglage d'usine.
+  - Dans les deux cas, la basse et le synthé de Beat suivent. Les prises audio, les samples et les PDF gardent leur ton.
+- **Feuille de scène** : un PDF de la setlist, avec les tonalités, les tempos et les pense-bêtes. En option : les parties, les programmes et les grilles d'accords.
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
-- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour le programme suivant ou précédent du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant.
-- Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Programme suivant, puis morceau suivant » suffit pour tout le concert avec une seule pédale.
+- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant.
+- Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale.
 
 ## À savoir
 
@@ -172,4 +193,4 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Merci
 
-Application personnelle, sans lien avec Clavia ni Boss. Numéros de contrôleurs : midi.guide (CC BY-SA 4.0). Valeurs des sélecteurs et liste des ondes : ns4mcp de gbulfon (licence MIT). Lecture des programmes : ns4decode de Randy et guyd789 (licence MIT), via OpenNord. Lecteur de partitions : pdf.js 4.10.38 de Mozilla (licence Apache 2.0, voir `LICENSE-pdfjs.txt`).
+Application personnelle, sans lien avec Clavia ni Boss. Numéros de contrôleurs : midi.guide (CC BY-SA 4.0). Valeurs des sélecteurs et liste des ondes : ns4mcp de gbulfon (licence MIT). Lecture des programmes : ns4decode de Randy et guyd789 (licence MIT), via OpenNord. Titres des styles Graphite, Piano noir et Studio clair : Sofia Sans Extra Condensed (licence SIL Open Font 1.1). Lecteur de partitions : pdf.js 4.10.38 de Mozilla (licence Apache 2.0, voir `LICENSE-pdfjs.txt`).

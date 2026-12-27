@@ -1,10 +1,13 @@
 {
-  "version": "2.6",
+  "version": "2.7",
   "date": "27 décembre 2026",
   "notes": [
-    "Concert : un morceau ouvre aussi son beat, sa page de samples et sa partition. La partition s'affiche à côté des commandes, ou en pleine page. La même pédale tourne les pages, puis passe au morceau suivant.",
-    "Beat : « Mes beats ». Garde autant de beats que tu veux et ouvre-les d'un choix. Les cinq derniers remplacés sans être gardés restent à portée. En concert, la touche T lance ou arrête le beat.",
-    "Samples : en concert, les carrés de la page se jouent au doigt, ou avec Maj et leur touche.",
-    "Sans Internet : la version en ligne s'ouvre maintenant même sans réseau, avec toutes tes données. Elle peut aussi s'installer comme une appli (Réglages)."
+    "Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d'un seul appui.",
+    "Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.",
+    "Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.",
+    "Partitions : « Annoter » pour surligner, écrire et effacer.",
+    "Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.",
+    "Beat : un son importé se garde avec son beat.",
+    "Style : quatre apparences au choix, juste ici dans Réglages."
   ]
 }
