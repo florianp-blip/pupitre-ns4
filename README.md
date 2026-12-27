@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`.
 
-Version 2.4, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.4.1, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -14,8 +14,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Ce qu'elle fait
 
-- **Mon Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
-- **Programmes** : lecture des programmes du Nord.
+- **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
 - **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes A et B du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
 - **Looper** : deux pistes de boucles, en notes ou en audio.
@@ -24,7 +23,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
 - **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
 - **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
-- **Réglages** : liaison avec le Nord, sauvegarde complète, numéro de version et mises à jour.
+- **Réglages** : liaison avec le Nord, noms des notes (do ré mi ou C D E), sauvegarde complète, numéro de version et mises à jour.
 
 ## Décrire un son
 
@@ -32,7 +31,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 2. Claude répond avec un bloc de réglages. Copie-le.
 3. Reviens dans Norrbro, « Coller et régler le Nord ». « Avant » et « Ce son » comparent les deux. « Garder en instantané » le range.
 
-- Lis d'abord ton Nord (onglet Programmes) : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
+- Lis d'abord ton Nord (onglet Mon Nord, « Programmes ») : Claude choisit alors parmi tes vrais programmes, tes pianos et tes échantillons.
 - Pour ajuster : « Retoucher le son actuel », ou continue la discussion avec Claude et copie sa nouvelle réponse.
 - « Écouter une démo » joue une phrase sur le Nord : celle que Claude a composée pour ce son, ou une autre au choix. « Avant » et « Ce son » reprennent la même phrase. Dès que tu joues, elle s'arrête.
 - L'octave, la hauteur de l'oscillateur et le partage du clavier ne se règlent pas ainsi. Un modèle de piano précis ou un échantillon vient du programme de départ.
@@ -114,12 +113,11 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Les kits du RC-500
 
-- **Où** : onglet Beat, « Kits RC-500 », ou en bas de la liste « Kit ».
-- **Sortir les sons** : le RC-500 ne donne pas ses sons de batterie par USB. Norrbro les lui fait jouer un par un en MIDI pendant qu'il s'enregistre lui-même, puis ouvre son disque, reconnaît chaque kit, découpe et range les sons. La page guide pas à pas. Compte 26 minutes pour les 16 kits, sans carte son.
-- **Changer de kit** : tout seul si ASSIGN1 relie CC#80 à KIT sur le RC-500, sinon à la main avec « Kit par kit ». Si le RC-500 n'a pas changé de kit, Norrbro le voit et le dit.
+- Les kits déjà sortis du RC-500 restent dans Norrbro. **Où** : onglet Beat, « Kits RC-500 », ou en bas de la liste « Kit ».
+- L'extraction a été retirée en 2.4.1. Son code reste dans l'historique de ce dépôt, dans la version 2.4.
 - **Dans Beat** : les kits s'ajoutent à la liste. Touche le nom d'une piste pour lui donner un autre son du kit. Changer de style garde ton kit.
 - **Dans Samples** : seize sons d'un kit se placent d'un coup dans une page vide.
-- **Emporter** : les kits s'exportent en WAV, pour Logic Pro ou pour les reprendre sur un autre ordinateur.
+- **Emporter** : les kits s'exportent en WAV, pour Logic Pro. « Reprendre un export » les remet dans Norrbro, ici ou sur un autre ordinateur. La sauvegarde complète les contient aussi.
 
 ## En concert
 
