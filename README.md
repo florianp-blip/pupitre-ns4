@@ -16,7 +16,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo.
 - **Concert** : setlists. Chaque morceau ouvre son programme, ou plusieurs à changer en jouant, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes du looper restent à l'écran.
-- **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
+- **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
 - **Looper** : jusqu'à six pistes de boucles, en notes ou en audio.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500.
 - **Samples** : seize carrés par page, quatre pages, pour enregistrer un instrument ou importer tes sons, puis les lancer au doigt, à la souris ou au clavier.
@@ -100,6 +100,15 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Une phrase ratée revient une fois. Les intervalles qui te résistent reviennent plus souvent.
 - Sans réponse, la phrase est rejouée toute seule : les mains restent au clavier.
 - Au clavier de l'ordinateur : Espace ou une pédale tourne-page pour réécouter, N pour passer, Échap pour arrêter.
+
+## La tonalité, toujours en haut
+
+- **Le bouton** : à côté du tempo, dans tous les onglets, et en haut de l'écran en concert. Il montre la tonalité trouvée. Son voyant est vert quand l'appli écoute.
+- **Écouter** : appuie dessus, puis choisis « Carte son », « Micro » ou « Ce que je joue ». Il faut quelques secondes. Le volet montre aussi les notes à jouer et l'accord entendu.
+- **Jusqu'à quand** : l'écoute continue d'un onglet à l'autre et en concert, jusqu'à « Arrêter ». Lancée depuis Écoute, elle continue aussi. Elle fait une pause pendant l'enregistrement d'un sample.
+- **Le tempo** : cette écoute ne change ni le métronome, ni le looper. Pour qu'ils suivent la musique, il y a toujours le bouton du tempo et « Suivre ».
+- **Garder, corriger** : « Garder cette tonalité » la fixe, « ou plutôt » propose les plus proches, « Choisir moi-même » donne toute la liste.
+- En concert, la recherche repart de zéro à chaque morceau.
 
 ## Relevé de grille
 
