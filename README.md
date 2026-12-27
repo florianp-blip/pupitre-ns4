@@ -24,7 +24,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
 - **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
 - **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
-- **Réglages** : liaison avec le Nord, sauvegarde complète, numéro de version et mises à jour.
+- **Réglages** : liaison avec le Nord, noms des notes (do ré mi ou C D E), sauvegarde complète, numéro de version et mises à jour.
 
 ## Décrire un son
 
