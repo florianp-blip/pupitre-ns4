@@ -1,18 +1,9 @@
 {
-  "version": "2.4.1",
+  "version": "2.5",
   "date": "27 décembre 2026",
   "notes": [
-    "Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.",
-    "Beat : l'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.",
-    "Ménage : ce qui ne se règle qu'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s'ouvrent d'un clic.",
-    "« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l'appli.",
-    "Exercices (l'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l'enchaîne, t'écoute jouer et avance à ton rythme.",
-    "Écoute : « Carte son » prend ta carte directement, d'un clic. Plus besoin de partager un onglet.",
-    "Métronome : « C'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l'écran bat le tempo, dans tous les onglets.",
-    "Beat : « Jeu » règle la complexité et la force d'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l'ensemble : réverbe, écho, grave, aigu, saturation.",
-    "Samples : « Enregistrer » prend le son d'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.",
-    "Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.",
-    "Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.",
-    "L'onglet Nord s'appelle maintenant Mon Nord."
+    "Concert : un morceau peut avoir jusqu'à huit programmes. Sur scène, un gros bouton pour chacun. La touche P passe au suivant, O revient au précédent, et une pédale peut enchaîner programmes et morceaux.",
+    "Looper : A et B au départ, et jusqu'à six pistes si tu en ajoutes. « Pistes », avec − et +, en ajoute ou en retire une, même pendant que la boucle tourne. Sur scène, les touches C à F lancent les nouvelles.",
+    "La tonalité est toujours en haut, à côté du tempo, et sur scène. Un appui ouvre l'écoute : carte son, micro ou ce que tu joues. Elle continue d'un onglet à l'autre jusqu'à « Arrêter »."
   ]
 }
