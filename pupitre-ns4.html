@@ -423,6 +423,42 @@ body{background:var(--red);color:var(--ink)}
 .ek.safe,.ek.w.safe{background:#a5dc3a;color:#1b2405}.ek.b.safe{background:#7fb01f;color:#111a02}.ek.pass{background:#dcefb3;color:#1b2405}.ek.b.pass{background:#5d7431;color:#fff}.ek.hit{background:#2f86c4;color:#fff}.ek.out{background:#c62f36;color:#fff}
 /* réglages */
 #v-set .cols>section{background:var(--panel);border-radius:6px;padding:16px 20px}#v-set{padding:10px}.cols{gap:10px}.steps li,#mon,#mon div{border-color:#5b6771}.steps li.ok::after{border-color:var(--dark)}#v-set details{margin:8px 0}#v-set summary{cursor:pointer;font-weight:650;min-height:32px}#v-set details ul{margin:4px 0 10px;padding-left:20px}#v-set h3{margin:18px 0 4px}.vb{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#vst:not(:empty){margin:10px 0}
+/* écoute : relevé de grille */
+.emain{display:flex;flex-direction:column;min-height:0;min-width:0}.etabs{padding:10px 28px 6px}.emain .escale{flex:1}.erel{display:none;flex:1;min-height:0;padding:2px 20px 10px 28px;flex-direction:column;gap:8px}
+#v-ear.gr{grid-template-rows:auto auto minmax(0,1fr)}#v-ear.gr .emid{grid-template-rows:minmax(0,1fr)}
+#v-ear.gr .escale,#v-ear.gr .ekb{display:none}#v-ear.gr .erel{display:flex}#v-ear.gr .etempo{align-content:start;padding-top:14px}
+.rtop,.redit,.rfoot,.rct,.ralt,.rmen{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.rst{margin:0;font-weight:600;flex:1 1 240px}.rct{gap:6px 18px}.rct>span{display:flex;gap:8px;align-items:center}
+.rct .lseg button{padding:7px 13px}.redit{background:var(--panel);border-radius:6px;padding:8px 12px}.redit label{display:flex;gap:10px;align-items:center}.redit #rtxt{width:9.5em;font-size:20px;font-weight:700}
+.redit .btn.main{font-size:17px;padding:8px 18px}.rmen{margin-left:auto}.rerr{margin:0;flex-basis:100%;color:var(--v);font-weight:650}.rerr:empty{display:none}.ralt .btn{font-size:17px}
+.rgrid{flex:1;min-height:120px;overflow-y:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(58px,74px);gap:4px;align-content:start;scrollbar-color:#7d8c9b transparent}
+.rbar{container-type:size;position:relative;border:0;border-radius:4px;background:var(--oled);color:var(--lcd);display:flex;align-items:center;justify-content:space-evenly;gap:4px;padding:0 6px 0 22px;cursor:pointer;min-width:0;overflow:hidden;touch-action:manipulation}
+.rbar small{position:absolute;left:7px;top:4px;font-size:13px;color:#b8c4d0}.rbar .sy{font:400 min(30cqw,50px,72cqh)/1 "League Gothic","Signes",sans-serif;white-space:nowrap}.rbar .sy:nth-last-child(n+2 of .sy),.rbar .sy:nth-child(n+3){font-size:min(17cqw,42px,66cqh)}.rbar .sy i{font-style:normal;font-size:.66em;margin-left:.04em}
+.rbar .pc{font-size:26px;color:#8a9aa8}.rbar:hover{background:#1f2529}.rbar.fix::after{content:"";position:absolute;left:7px;bottom:7px;width:9px;height:9px;border-radius:50%;background:var(--led)}
+.rbar.sel{box-shadow:inset 0 0 0 4px var(--v)}.rbar.hors{opacity:.38}.rbar.cours{background:#26323a}
+.rfoot label{display:flex;gap:8px;align-items:center;font-weight:650}.rfoot .field{width:3.6em;text-align:center}.rnom{flex:1 1 220px}.rfoot .rnom .field{flex:1;width:auto;text-align:left}.rfoot .btn.main{font-size:17px;padding:10px 18px}
+@media (max-width:1000px){.erel{padding:2px 14px 12px}.etabs{padding:10px 14px 6px}.rgrid{max-height:60vh}.rmen{margin-left:0}}
+@media (max-width:620px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rct>span{flex-wrap:wrap}.rfoot .btn{flex:1 1 100%}}
+/* oreille vers main */
+#v-ori{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.obar{background:var(--strip);color:#1d2329;margin:10px 10px 0;border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.obar label{display:flex;gap:8px;align-items:center;font-weight:650}
+.osel{--col:var(--ink);--on:var(--paper)}.lead .osel{margin:4px 0 16px}.oniv{display:flex;gap:6px;align-items:center}.oniv output{font-size:38px;line-height:1;min-width:1.2em;text-align:center}
+.oecr{background:var(--oled);color:#eef3f7;margin:10px 10px 0;border-radius:6px;padding:14px 26px 16px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0;overflow:hidden}
+.ohaut{display:flex;flex-wrap:wrap;gap:6px 34px;align-items:center}.oton{font-size:clamp(46px,6.2vw,84px);line-height:.95;color:var(--lcd);white-space:nowrap}.oinf b{font-size:19px;display:block}
+.osui{display:flex;gap:7px;align-items:center;margin-top:5px;color:#b8c4d0}.osui i{width:16px;height:16px;border-radius:50%;border:2.5px solid #69757f}.osui i.on{background:var(--led);border-color:var(--led)}.osui small{font-size:15px;margin-left:4px}
+.oacc{margin-left:auto;display:flex;gap:28px;font-size:50px;line-height:1;color:var(--v)}.oacc i{font-style:normal;font-size:.62em}
+.oacc_{align-self:start;padding-top:6px;max-width:64ch;font-size:19px}.oacc_ p{margin:0 0 12px}
+.onotes{display:grid;grid-template-columns:repeat(var(--n),minmax(0,118px));justify-content:center;gap:10px;min-height:150px}
+.on_{--t:min(84px,100%);position:relative;width:var(--t);aspect-ratio:1;justify-self:center;align-self:start;border-radius:50%;border:4px solid #69757f;display:grid;place-content:center;text-align:center;margin-top:calc(var(--y)*(min(24vh,190px) - 84px));transition:margin-top .22s ease-out}
+.on_ b{font-size:clamp(17px,2vw,25px);line-height:1.05}.on_ small{font-size:15px;color:#b8c4d0;line-height:1}.on_.son{background:#eef3f7;border-color:#eef3f7}.on_.ici{border-color:var(--v)}.on_.ind{border-style:dashed}
+.on_.vu{background:var(--led);border-color:var(--led);color:var(--dark)}.on_.vu small{color:#2b3a05}.on_.faux{border-color:#ff7470;background:#4a1d20}.on_.son.ind{color:var(--dark)}.on_.son small{color:#38434d}
+.omsg{margin:0;font-size:clamp(20px,2vw,26px);font-weight:650;min-height:1.4em;text-align:center}[data-ph=""] .omsg{text-align:left}[data-ph=fini] .omsg{color:var(--led)}
+.obtn{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 14px}.obtn .btn.main{padding:12px 28px}.obtn span{color:var(--soft);margin-left:8px}
+#v-ori .okb{height:clamp(120px,24vh,230px)}.oton .acc{font-size:.96em;top:-.12em}
+.ek.bon{background:var(--led);color:#1b2405}.okb .ek{cursor:pointer;touch-action:manipulation}.okb .ek.w{background:var(--ivory)}.okb .ek.w.hit{background:#2f86c4}.okb .ek.w.out{background:#c62f36}.okb .ek.w.bon{background:#a5dc3a}
+@media (max-height:760px) and (min-width:801px){.oecr{padding:8px 22px 10px}.oton{font-size:50px}.onotes{min-height:110px}.on_{--t:min(66px,100%);margin-top:calc(var(--y)*(min(20vh,130px) - 66px))}#v-ori .okb{height:112px}.obtn{padding:8px 14px}}
+@media (max-width:1000px){#v-ori{display:block}.okb{min-width:680px}#v-ori{overflow-x:auto}.oacc{margin-left:0;font-size:38px}.obar,.oecr,.obtn{max-width:calc(100vw - 30px)}}
+@media (max-width:620px){.obar label{flex:1 1 44%;flex-direction:column;align-items:stretch;gap:2px}.osel{flex-basis:100%}.osel button{flex:1}.oecr{padding:10px 12px}.onotes{gap:5px}.on_{--t:min(56px,100%)}.obtn .btn{flex:1 1 40%}.obtn span{display:none}}
+@media (prefers-reduced-motion:reduce){.on_{transition:none}}
 /* accords */
 .panel{border-radius:0}.key,.cell{border-radius:4px}.key{background:var(--panel);min-height:46px;touch-action:manipulation}.key.off{background:none}.opt{min-height:36px;align-items:center}.opt input{width:22px;height:22px;top:0;accent-color:#7fb63a}#v-accords #setup{padding:14px 20px 20px}
 
@@ -590,6 +626,7 @@ ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs l
 <section class="view" id="v-pads" hidden></section>
 <section class="view" id="v-pdf" hidden></section>
 <section class="view" id="v-set" hidden></section>
+<section class="view" id="v-ori" hidden></section>
 <section class="view idle" id="v-accords" hidden>
 <header>
   <div id="where" class="where" hidden></div>
@@ -601,6 +638,7 @@ ol.songs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.songs l
 
 <main id="setup">
   <section class="lead">
+    <div class="lseg osel"><button type="button" data-go="acc" aria-pressed="true">Accords</button><button type="button" data-go="ori" aria-pressed="false">Oreille vers main</button></div>
     <h1>Tes accords en douze tons</h1>
     <p id="intro">La page affiche un accord, tu en joues les notes ensemble, elle vérifie et passe au suivant. Les tonalités où tu bloques reviennent plus souvent.</p>
     <p id="summary" class="summary" hidden></p>
@@ -1351,7 +1389,14 @@ function chord(c,scale){
   for(let t=0;t<12;t++)for(const[q,iv]of CH){let s=0;for(const i of iv)s+=c[(t+i)%12];s/=tot*Math.sqrt(iv.length);if(iv.length===4)s-=.035;s+=.12*c[t]/tot;if(scale&&iv.every(i=>scale.has((t+i)%12)))s+=.05;if(!best||s>best.s)best={t,q,iv,s}}
   return best;
 }
-return{N,chroma,keys,chord,PROF,SET,cen,reset(){tune=0},get tune(){return tune}};
+/* la basse seule : force des douze notes du mi grave au la, dans le son qui vient d'être analysé */
+function basse(sr){
+  const df=sr/N,a=Math.floor(36/df),b=Math.ceil(220/df),o=new Float32Array(12);let top=0;for(let i=a;i<b;i++)top=Math.max(top,mag[i]);if(!top)return o;
+  for(let i=a;i<b;i++){const m=mag[i];if(m<top*.12||m<=mag[i-1]||m<mag[i+1])continue;
+    const f=(i+.5*(mag[i-1]-mag[i+1])/(mag[i-1]-2*m+mag[i+1]))*df,q=69+12*Math.log2(f/440)-tune,n=Math.round(q);if(Math.abs(q-n)<.42)o[(n%12+12)%12]+=Math.sqrt(m/top)*(f<130?1:f<175?.7:.4)}
+  return o;
+}
+return{N,chroma,basse,keys,chord,PROF,SET,cen,reset(){tune=0},get tune(){return tune}};
 })();
 /* ---------- tempo : attaques du son, puis période la plus régulière ---------- */
 const Beat=(()=>{
@@ -1443,7 +1488,7 @@ function track(now,secs){
 }
 /* l'attaque est vue une quinzaine de millisecondes après avoir commencé */
 const out=now=>({bpm:tr.b,at:tr.t-15,sure:tr.lost>2?0:tr.c>.16?2:1});
-return{reset(){tr=null;reset()},feed,note,fromNotes,estimate,follow,track,get drums(){return drums()},free(){tr=null},get env(){return env}};
+return{reset(){tr=null;reset()},feed,note,fromNotes,estimate,follow,track,get drums(){return drums()},free(){tr=null},get env(){return env},get pos(){return pos}};
 })();
 /* ---------- lecture directe du Nord par USB ----------
    Échange décrit par le projet OpenNord. Lecture seule : la liste ci-dessous est la seule
@@ -1720,8 +1765,8 @@ function onMidi(e){
   const d=e.data;if(!d||!d.length||d[0]>=0xf0)return;
   const type=d[0]&0xf0,ch=(d[0]&15)+1,src=(e.target?.id||'midi')+':'+ch,ts=e.timeStamp||performance.now(),raw=[...d].join(' ');
   const juste=!Filtre.on||ch!==conf.ch||Filtre.relay(d);
-  if(type===0x90&&d[2]>0){if(!seen.note){seen.note=true;drawSteps()}trace('in','n','Note '+note_(d[1])+', vélocité '+d[2],raw);noteOn(d[1],src,ts);Ear.played(d[1],ts);if(juste)Loop.note(true,d[1],d[2],ts);return}
-  if(type===0x80||type===0x90){noteOff(d[1],src,ts);Ear.refresh();Loop.note(false,d[1],0,ts);return}
+  if(type===0x90&&d[2]>0){if(!seen.note){seen.note=true;drawSteps()}trace('in','n','Note '+note_(d[1])+', vélocité '+d[2],raw);noteOn(d[1],src,ts);Ear.played(d[1],ts);Oreille.joue(d[1]);if(juste)Loop.note(true,d[1],d[2],ts);return}
+  if(type===0x80||type===0x90){noteOff(d[1],src,ts);Ear.refresh();Oreille.leve();Loop.note(false,d[1],0,ts);return}
   if(type===0xb0&&d[1]===64)Loop.pedal(d[2],ts);if(type===0xb0&&d[1]>63&&d[1]<70)pedale('cc'+d[1],d[2]>63,ts);
   if(type===0xb0&&(d[1]===120||d[1]===123)){for(const n of[...held.keys()])noteOff(n,src,ts);return}
   if(type!==0xb0&&type!==0xc0)return;
@@ -2113,8 +2158,8 @@ function drawMon(){const m=$('mon');if(m)m.innerHTML=log.map(l=>`<div><span clas
 
 /* ---------- navigation ---------- */
 const Version=(()=>{
-const V='2.1.2',D='26 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['2.1.2',D,['Beat : dans la grille basse et synthé, les lignes de la tonique sont de nouveau alignées avec les autres.']],['2.1.1','26 décembre 2026',['Beat : sors les kits de batterie de ton Boss RC-500, un son après l\'autre, sans carte son. Ils s\'ajoutent à la liste des kits.','Beat : avec un kit du RC-500, chaque piste peut jouer n\'importe lequel de ses sons, et changer de style garde ton kit.','Samples : seize sons d\'un kit du RC-500 se placent d\'un coup dans une page vide.','Les kits du RC-500 s\'exportent en WAV, pour Logic Pro ou un autre ordinateur.']],['2.1','26 décembre 2026',['Nouvel onglet Beat : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé. Même tempo et même départ que le looper.','Nouvel onglet Samples : importe tes sons et lance-les au doigt, à la souris ou au clavier, tout de suite, au temps ou à la mesure.','Nouvel onglet Partitions : importe tes PDF et lis-les en pleine page. Un clic à droite pour la page d\'après, un clic à gauche pour celle d\'avant.','Concert et Looper réunis : la boucle continue quand tu passes en concert, et les pistes A et B restent à l\'écran.','Concert : chaque morceau peut ouvrir sa session de boucles et son instantané du Nord, en plus du programme et du tempo.','Concert : touches et pédale au choix pour lancer A ou B, changer de morceau, arrêter ou enregistrer.','Looper : un carré plein peut être complété (Overdub), refait (Remplacer) ou copié ailleurs (Copier).','Looper : la tonalité entendue s\'affiche, et un clavier sort en bas avec ses touches allumées.','Nord : bandeau plus fin, pour laisser la place aux réglages.','L\'appli s\'appelle maintenant « Norrbro ». Le lecteur de partitions est pdf.js, de Mozilla, licence Apache 2.0.']],['2.0','26 décembre 2026',['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
+const V='2.2',D='27 décembre 2026',SITE='https://florianp-blip.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
+const NEWS=[['2.2',D,['Accords : « Oreille vers main ». Norrbro joue une courte phrase, tu la rejoues à l\'oreille. Douze niveaux, de deux notes voisines au II-V-I en croches : il monte quand tu réussis, redescend quand tu bloques, et ramène les intervalles qui te résistent.','Écoute : « Relevé de grille ». Les accords entendus s\'écrivent mesure par mesure, au bon tempo. Touche une mesure pour la corriger, puis envoie la grille dans Accords.','Écoute : quand le morceau tourne, le relevé le voit et compare les tours pour n\'en garder qu\'un, plus juste.']],['2.1.2','26 décembre 2026',['Beat : dans la grille basse et synthé, les lignes de la tonique sont de nouveau alignées avec les autres.']],['2.1.1','26 décembre 2026',['Beat : sors les kits de batterie de ton Boss RC-500, un son après l\'autre, sans carte son. Ils s\'ajoutent à la liste des kits.','Beat : avec un kit du RC-500, chaque piste peut jouer n\'importe lequel de ses sons, et changer de style garde ton kit.','Samples : seize sons d\'un kit du RC-500 se placent d\'un coup dans une page vide.','Les kits du RC-500 s\'exportent en WAV, pour Logic Pro ou un autre ordinateur.']],['2.1','26 décembre 2026',['Nouvel onglet Beat : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé. Même tempo et même départ que le looper.','Nouvel onglet Samples : importe tes sons et lance-les au doigt, à la souris ou au clavier, tout de suite, au temps ou à la mesure.','Nouvel onglet Partitions : importe tes PDF et lis-les en pleine page. Un clic à droite pour la page d\'après, un clic à gauche pour celle d\'avant.','Concert et Looper réunis : la boucle continue quand tu passes en concert, et les pistes A et B restent à l\'écran.','Concert : chaque morceau peut ouvrir sa session de boucles et son instantané du Nord, en plus du programme et du tempo.','Concert : touches et pédale au choix pour lancer A ou B, changer de morceau, arrêter ou enregistrer.','Looper : un carré plein peut être complété (Overdub), refait (Remplacer) ou copié ailleurs (Copier).','Looper : la tonalité entendue s\'affiche, et un clavier sort en bas avec ses touches allumées.','Nord : bandeau plus fin, pour laisser la place aux réglages.','L\'appli s\'appelle maintenant « Norrbro ». Le lecteur de partitions est pdf.js, de Mozilla, licence Apache 2.0.']],['2.0','26 décembre 2026',['Looper : deux pistes A et B séparées, chacune avec sa boucle. En lancer une arrête l\'autre, au bon moment.','Looper : le tempo se change même avec des prises audio, sans changer la hauteur du son.','Looper : la boucle se cale sur la musique, une fois ou en continu, en suivant surtout la batterie.','Looper : une mémoire garde plusieurs sessions de boucles.','Looper : un temps de plus ou de moins, moitié, double.','Looper : le clic se coupe complètement.','Looper : export d\'une boucle en WAV ou en MP3.','Nord : les menus et les effets (dont la réverbe) sont envoyés dans le format que le Nord attend. Il doit être réglé sur « CC & NRPN ».','Nord : une couche A, B ou C éteinte est grisée.','Écrans repensés pour la scène et le tactile, aux couleurs du Nord Stage.']],
  ['1.2','26 décembre 2026',['Looper : volume par prise, deux voies de boucles.']],['1.1','26 décembre 2026',['Looper : vue live en carrés.','Écoute : règle le tempo du looper.']],['1.0','26 décembre 2026',['Première version en ligne.']]];
 let info=null,state='';const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
@@ -2136,18 +2181,18 @@ setTimeout(()=>check(),1500);setInterval(()=>check(),36e5);
 return{V,check,get newer(){return newer()},wire(){paint();$('vchk').onclick=()=>check(true)},
  html:()=>`<section id="vsec"><h2 class="disp">Version ${V}</h2><p>Du ${D}.</p><div id="vst" role="status"></div><p class="vb"><button class="btn" id="vchk">Chercher une mise à jour</button></p>${NEWS.map(([v,d,l],i)=>`<details ${i?'':'open'}><summary>Nouveautés de la ${v}</summary><ul>${l.map(x=>`<li>${H(x)}</li>`).join('')}</ul></details>`).join('')}<div id="voldb" hidden><h3>Revenir à une ancienne version</h3><p>Elle s'ouvre à côté, sans toucher à celle-ci. Les boucles faites ici n'y apparaissent pas.</p><p class="vb" id="vold"></p></div></section>`};
 })();
-const VIEWS={nord:drawNord,prog:drawProgs,live:drawLive_,ear:()=>Ear.draw(),loop:()=>Loop.draw(),beat:()=>Machine.show(),rc:()=>RC.draw(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),set:drawSet};
+const VIEWS={nord:drawNord,prog:drawProgs,live:drawLive_,ear:()=>Ear.draw(),loop:()=>Loop.draw(),beat:()=>Machine.show(),rc:()=>RC.draw(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),ori:()=>Oreille.draw(),set:drawSet};
 const el=k=>$(k==='acc'?'v-accords':'v-'+k);
 function go(k){
-  if(k!=='acc'&&run)stop();if(conf.view==='loop'&&k!=='loop')Loop.left(k);if(k!=='ear')Ear.leave(k);if(k!=='pads')Pads.left();if(k!=='pdf')Partitions.close();conf.view=k;saveConf();
+  if(k!=='acc'&&run)stop();if(conf.view==='loop'&&k!=='loop')Loop.left(k);if(k!=='ear')Ear.leave(k);if(k!=='pads')Pads.left();if(k!=='pdf')Partitions.close();conf.view=k;if(k!=='ori')Oreille.arret();saveConf();
   for(const x in VIEWS){el(x).hidden=x!==k;if(x!==k&&x!=='acc')el(x).innerHTML=''}
-  QA('#top nav button').forEach(b=>b.dataset.go===(k==='rc'?'beat':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  QA('#top nav button').forEach(b=>b.dataset.go===(k==='rc'?'beat':k==='ori'?'acc':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   VIEWS[k]();Filtre.paint();
 }
 const toSet=()=>go('set');
 function drawLink(){
   const l=$('link');l.className=linked()?'on':'';l.textContent=linked()?clean(inPort.name):'Nord non connecté';
-  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();if(conf.view==='rc')RC.draw();
+  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();if(conf.view==='rc')RC.draw();if(conf.view==='ori')Oreille.draw();
 }
 $('link').onclick=()=>linked()?go('set'):connect();
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -2160,6 +2205,246 @@ function boot(){
   else navigator.permissions?.query({name:'midi'}).then(p=>{if(p.state==='granted')connect()}).catch(()=>{});
 }
 return{keyOf,get song(){return at>=0?curSet().songs[at]?.title||'Sans titre':''},Version,boot,connect,go,trace,load,step,setP,val,byId,byCC,byN,P,conf,imp,loc,parseLoc,stage,recall,panic,get prog(){return prog},get names(){return names},get learn(){return learn},get sets(){return sets},get foc(){return foc},get raws(){return raws},get dirty(){return dirty},unpack,show,txt,setFoc,pull,get lives(){return lives},get snaps(){return snaps},get log(){return log},get out(){return outPort},get inp(){return inPort},outs:()=>ports('outputs')};
+})();
+/* ==================================================================
+   Relevé : écrire la grille de ce qu'Écoute entend, mesure par mesure.
+   Écoute donne dix fois par seconde les douze notes entendues, la basse et les attaques. On garde tout, et on relit
+   l'ensemble à chaque passage : une mesure mal comprise au début se corrige d'elle-même quand la suite arrive.
+   ================================================================== */
+const Releve=(()=>{
+const H=s=>String(s??'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+/* accords cherchés : nom, notes, et un handicap pour les plus rares */
+const TY=[['',[0,4,7],0],['m',[0,3,7],0],['7',[0,4,7,10],.02],['m7',[0,3,7,10],.02],['maj7',[0,4,7,11],.02],['m7♭5',[0,3,6,10],.05],['dim7',[0,3,6,9],.1]];
+const ET=[],moules=()=>{ET.length=0;for(let t=0;t<12;t++)for(const[q,iv,m]of TY)ET.push({t,q,pcs:iv.map(i=>(t+i)%12),v:DSP.cen(Array.from({length:12},(_,i)=>{const k=iv.indexOf((i-t+12)%12);return k<0?0:[REG.f1,1,REG.f5,REG.f7][k]})),m})};
+const GAM={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10,11]},MAX=9000,REG={ton:.02,mes:.05,mi:.42,rythme:1.4,tempo:.16,contre:.42,harm:.16,f1:.8,f5:1.05,f7:1.05,un:.26,lis:.52,sept:.12,tour:.86};moules();
+/* REG : poids réglés sur une trentaine de morceaux d'essai. lis : une note qui dure compte plus qu'une note forte et brève. */
+/* tr : l'heure de chaque écoute ; cum : la somme des notes, des basses et du volume jusque-là ; at_ : les attaques, une par centième de seconde depuis e0.
+   ex : la grille exacte du looper ou du beat. P : durée d'un temps ; pf : la même, imposée à la main ; un : heure d'un premier temps, posé à la main. */
+let tr,cum,at_,e0,ps,ex,bt,P,pf,un,mes,rows,sel,de,a_,nom,msg,avant=null,nb=4,sig='',lu=0,fin=0,hyp=0;
+function reset(){
+  if(mes&&(rows||mes.length>=4))avant={l:textes(),nom};
+  tr=[];cum=[new Float64Array(25)];at_=[];e0=ps=null;ex=null;bt=[];P=0;pf=0;un=null;cle=null;mes=[];rows=null;sel=-1;de=1;a_=0;nom=null;msg='';sig='';lu=0;fin=0;hyp=0;
+}
+/* ---------- ce qui arrive d'Écoute ---------- */
+/* t : l'heure du milieu du son analysé, en millisecondes, sur l'horloge de l'écoute */
+function son(t,c,b,v=1){
+  if(tr.length>=MAX)return;const z=Float64Array.from(cum.at(-1));for(let i=0;i<12;i++){z[i]+=c[i]**REG.lis;if(b)z[12+i]+=b[i]}z[24]+=v;tr.push(t);cum.push(z);
+}
+/* les attaques nouvelles, prises au bout de celles que le tempo utilise ; pos : le numéro du dernier centième de seconde */
+function attaques(env,pos){
+  if(ps==null){ps=pos-1;e0=pos*10}const k=Math.min(env.length,pos-ps);if(k<=0||at_.length>=MAX*10)return;for(let i=pos-ps;i>k;i--)at_.push(0);for(let i=env.length-k;i<env.length;i++)at_.push(env[i]);ps=pos;
+}
+/* une note jouée au clavier est une attaque à l'heure exacte */
+function note_(t){if(e0==null)e0=t;const x=(t-e0)/10,i=Math.floor(x);if(i<0||i>MAX*10)return;while(at_.length<=i+1)at_.push(0);at_[i]+=1-(x-i);at_[i+1]+=x-i}
+/* ---------- les temps ---------- */
+/* attaques débarrassées du fond et ramenées à la même force d'un bout à l'autre du morceau */
+function relief(){
+  const n=at_.length,g=new Float32Array(n),R=25;let s=0;for(let i=0;i<Math.min(R,n);i++)s+=at_[i];
+  for(let i=0;i<n;i++){if(i+R<n)s+=at_[i+R];if(i-R-1>=0)s-=at_[i-R-1];g[i]=Math.max(0,at_[i]-s/(2*R+1))}
+  const h=300,o=new Float32Array(n);for(let a=0;a<n;a+=h){let m=0;for(let i=Math.max(0,a-h);i<Math.min(n,a+2*h);i++)m=Math.max(m,g[i]);if(m)for(let i=a;i<Math.min(n,a+h);i++)o[i]=Math.sqrt(g[i]/m)}
+  const l=new Float32Array(n);for(let i=1;i<n-1;i++)l[i]=(o[i-1]+2*o[i]+o[i+1])/4;return l;
+}
+/* les tempos possibles : ceux dont les attaques se répètent, et leurs voisins de moitié, double et triolet */
+function tempos(g){
+  const n=Math.min(g.length,6000),K=260,ac=new Float64Array(K+1);let m=0;for(let i=0;i<n;i++)m+=g[i]/n;
+  for(let k=15;k<=K;k++){let z=0;for(let i=k;i<n;i++)z+=(g[i]-m)*(g[i-k]-m);ac[k]=z/(n-k)}
+  const v=x=>{const i=Math.floor(x);return i+1<=K?ac[i]+(ac[i+1]-ac[i])*(x-i):0},f=p=>{let z=0,q=0;for(let k=1;k<=4&&k*p<K;k++){z+=v(k*p)/k;q+=1/k}return q?z/q:0};
+  let b=0,s=-1;for(let p=30;p<=110;p+=.25){const z=f(p)*Math.exp(-.5*(Math.log2(p/52)/.9)**2);if(z>s){s=z;b=p}}if(s<=0)return[];
+  return[1,2,.5,1.5,2/3].map(k=>b*k).filter(p=>p>=27&&p<=112).map(p=>{let q=p,z=-1;for(let x=p*.96;x<=p*1.04;x+=.1){const w=f(x);if(w>z){z=w;q=x}}return q});
+}
+/* la meilleure suite de temps pour un tempo : sur les attaques, et à peu près réguliers */
+function battre(g,p){
+  const n=g.length,D=new Float32Array(n),F=new Int32Array(n).fill(-1),a=Math.round(p*.6),b=Math.round(p*1.6),pen=[];for(let k=a;k<=b;k++)pen[k]=22*Math.log(k/p)**2;
+  for(let i=0;i<n;i++){let m=0,f=-1;for(let k=a;k<=b&&k<=i;k++){const z=D[i-k]-pen[k];if(z>m){m=z;f=i-k}}D[i]=g[i]+m;F[i]=f}
+  let i=n-1;for(let k=Math.max(0,n-Math.ceil(p*1.2));k<n;k++)if(D[k]>D[i])i=k;const o=[];for(;i>=0;i=F[i])o.unshift(i);
+  /* force des temps, moins celle des contretemps : à la moitié du vrai tempo, un temps sur deux passe pour un contretemps */
+  const fort=x=>{x=Math.round(x);let m=0;for(let k=x-2;k<=x+2;k++)m=Math.max(m,g[k]||0);return m};let s=0,c=0;o.forEach((x,k)=>{s+=fort(x);if(k)c+=fort((x+o[k-1])/2)});
+  return{b:o.map(x=>e0+x*10),r:o.length?(s-REG.contre*c)/o.length:0};
+}
+/* ---------- lecture ---------- */
+/* la tonalité du morceau entier, sans les silences ; celle que tu as choisie dans Écoute passe d'abord */
+let cle=null;
+function tonalite(seuil){
+  const st=Ear.state;if(st.lock&&st.key)return cle={t:st.key.t,mode:st.key.mode};const z=new Float64Array(12);for(let i=0;i<tr.length;i++)if(cum[i+1][24]-cum[i][24]>=seuil)for(let n=0;n<12;n++)z[n]+=cum[i+1][n]-cum[i][n];
+  const k=DSP.keys(z)[0];return cle=z.some(Boolean)?{t:k.t,mode:k.mode}:null;
+}
+const at=(B,x)=>{const i=Math.max(0,Math.min(B.length-2,Math.floor(x)));return B[i]+(B[i+1]-B[i])*(x-i)};
+const rang=t=>{let a=0,b=tr.length;while(a<b){const m=a+b>>1;tr[m]<t?a=m+1:b=m}return a};
+/* ressemblance d'un bout de musique avec chaque accord ; null si c'est un silence */
+function voir(x,y,gam,seuil,pas,deb,sept){
+  const d=(y-x)*.09,i=rang(x+d),j=rang(y-d);if(j<=i)return null;const u=cum[i],w=cum[j],c=[];let s=0;if((w[24]-u[24])/(j-i)<seuil)return null;
+  for(let n=0;n<12;n++){c[n]=w[n]-u[n];s+=c[n]}if(!s)return null;
+  /* la basse du premier temps dit souvent la fondamentale ; après, elle se promène */
+  const f=cum[Math.max(i,rang(x+pas*.12))],h=cum[rang(x+pas*1.05)],p=[];let mp=0;for(let n=0;n<12;n++){p[n]=h[12+n]-f[12+n];mp=Math.max(mp,p[n])}
+  const v=DSP.cen(c);return Float64Array.from(ET,e=>{let z=-e.m;for(let n=0;n<12;n++)z+=v[n]*e.v[n];if(mp>0)z+=REG.un*(deb?1:.6)*p[e.t]/mp;if(sept&&e.pcs.length<4)z-=REG.sept;if(gam&&e.pcs.every(n=>gam.has(n)))z+=REG.ton;return z});
+}
+/* la suite d'accords la plus vraisemblable : changer coûte, et moins au début d'une mesure. w : le poids d'une unité, d'après sa durée */
+function chemin(L,u,w){
+  const S=ET.length,F=[];let a=new Float64Array(S);const haut=()=>{let m=0;for(let s=1;s<S;s++)if(a[s]>a[m])m=s;return m};
+  L.forEach((e,k)=>{const m=haut(),x=a[m]-(k?k%u?REG.mi:REG.mes:0),z=new Float64Array(S),f=new Int16Array(S);
+    for(let s=0;s<S;s++){const garde=a[s]>=x;z[s]=(garde?a[s]:x)+(e?e[s]*w:0);f[s]=garde?s:m}a=z;F.push(f)});
+  let s=haut();const pts=a[s],p=[];for(let k=F.length-1;k>=0;k--){p[k]=s;s=F[k][s]}return{p,pts};
+}
+function lire(){
+  const st=Ear.state;lu=performance.now();if(!tr.length||tr.at(-1)-tr[0]<4000){mes=[];return}
+  const u=unites(),per=nb/u,bout=tr.at(-1)+(st.src?150:350);
+  /* le volume habituel du morceau : bien en dessous, c'est le souffle d'avant ou d'après */
+  const V=tr.map((_,i)=>cum[i+1][24]-cum[i][24]).sort((a,b)=>a-b),seuil=V[Math.floor(V.length*.6)]*.12,ck=tonalite(seuil),gam=ck&&new Set(GAM[ck.mode].map(i=>(i+ck.t)%12));
+  const essai=(B,p,o,f)=>{const L=[],w=Math.min(1.6,per*p/100);for(let k=0;k<6000;k++){const x=at(B,o+k*per),y=at(B,o+(k+1)*per);if(y>f+(y-x)*.4)break;L.push(voir(x,y,gam,seuil,(y-x)/per,!(k%u),sept))}const z=chemin(L,u,w);return{o,L,p:z.p,v:z.pts/Math.max(1,L.filter(Boolean).length*per*p/100)}};
+  const cale=d=>d>=nb/2?d-nb:d,tous=(B,p,f)=>Array.from({length:nb},(_,d)=>essai(B,p,cale(d),f)).reduce((a,x)=>x.v>a.v?x:a);
+  let r,sept=false;
+  if(ex){P=ex.b/10;bt=[];const k=Math.floor((tr[0]-ex.t)/ex.b);for(let i=k;;i++){const t=ex.t+i*ex.b;bt.push(t);if(t>bout)break}r=essai(bt,P,((-k%nb)+nb)%nb,bout)}
+  else{
+    const g=relief();
+    /* quel tempo ? pour chacun, on bat la mesure et on lit les accords : le bon est celui où tout tombe en place */
+    if(pf)P=pf;else if(!P||lu-hyp>3500&&g.length<9000){hyp=lu;const f=Math.min(bout,tr[0]+75000),h=g.subarray(0,7500),l=tempos(h).map(p=>{const z=battre(h,p);if(z.b.length<nb+1)return{v:-9};const a=tous(z.b,p,f);/* le plus souvent, l'accord change une fois par mesure : ni toutes les deux mesures, ni deux fois dans chacune */
+      let ch=0;a.p.forEach((k,i)=>{if(i&&k!==a.p[i-1])ch++});const parm=Math.max(.2,ch/Math.max(1,a.p.length/u));
+      return{p,v:a.v+REG.rythme*z.r-REG.tempo*Math.log2(p/52)**2-REG.harm*Math.abs(Math.log2(parm))}});
+      if(!l.length){mes=[];return}const b=l.reduce((a,x)=>x.v>a.v?x:a),c=P&&l.find(x=>Math.abs(x.p/P-1)<.05);/* plus on a écouté, plus il faut de raisons pour changer d'avis */
+      P=c&&b.v-c.v<.015+.05*Math.min(1,(bout-tr[0])/40000)?c.p:b.p||0}
+    if(!P){mes=[];return}bt=battre(g,P).b;if(bt.length<3){mes=[];return}
+    if(un!=null){let i=0;bt.forEach((t,k)=>{if(Math.abs(t-un)<Math.abs(bt[i]-un))i=k});const d=i%nb;r=essai(bt,P,cale(d),bout)}else r=tous(bt,P,bout);
+  }
+  /* un morceau où presque tout est à quatre sons l'est sans doute partout : on relit en le sachant */
+  if(r.p.filter(k=>ET[k].pcs.length>3).length>r.p.length*.5){sept=true;r=essai(bt,P,r.o,bout)}
+  /* ni le souffle d'avant, ni le silence de la fin */
+  let n=r.L.length,k0=0;if(!st.src||st.quiet>2)while(n&&!r.L[n-1])n--;while(k0+u<=n&&r.L.slice(k0,k0+u).every(x=>!x))k0+=u;
+  mes=[];for(let k=k0;k<n;k+=u)mes.push({id:r.p.slice(k,Math.min(n,k+u)),L:r.L.slice(k,Math.min(n,k+u))});mes.o=r.o+k0*per;
+  /* les noms s'écrivent dans la tonalité que les accords eux-mêmes confirment */
+  if(mes.length&&!st.lock){const[t,m]=ton(plein(mes.map(mesure)).join('|')).split(' ');cle={t:pcOf(note(t)),mode:m}}
+  if(rows){const m=rows.reduce((a,x)=>Math.max(a,x.a??-1),rows.haut??-1);for(let i=m+1;i<mes.length;i++)rows.push({a:i})}
+}
+/* l'heure du début de la première mesure affichée */
+const debut=()=>at(bt,mes.o);
+/* ---------- écrire ---------- */
+/* sans barre, parseGrid prendrait chaque accord pour une mesure */
+const une=t=>parseGrid(t+'|');
+/* la note s'écrit d'après la tonalité ; un accord diminué de passage prend un dièse */
+const NOM=[[0,0],[1,1],[1,2],[2,3],[2,4],[3,5],[3,6],[4,7],[5,8],[5,9],[6,10],[6,11]],DIM={1:[0,1],3:[1,3],8:[4,8]};
+function ecrit(id){
+  const e=ET[id],k=cle;let n;
+  if(k){const T=note(TONICS[k.mode].find(x=>pcOf(note(x))===k.t)),i=(e.t-k.t+12)%12,[s,h]=e.q==='dim7'&&DIM[i]||NOM[i];n=tame(up(T,s,h))}
+  else n=note(DEFAULTS[e.t]);
+  return noteName(n,'en')+e.q;
+}
+const mesure=m=>m.L.every(x=>!x)?'':new Set(m.id).size===1?ecrit(m.id[0]):m.id.map(ecrit).join(' ');
+const ligne=()=>rows||mes.map((_,i)=>({a:i}));
+const texte=r=>r.t??(mes[r.a]?mesure(mes[r.a]):'');
+/* le texte de chaque mesure ; vide : comme la précédente */
+const textes=()=>ligne().map(texte);
+const plein=l=>{let d='';return l.map(t=>{t=t.trim();if(!t||t==='%')return d;return d=t})};
+/* combien de mesures avant que tout recommence ? On relit chaque mesure avec les accords trouvés un tour plus tôt : si le morceau
+   tourne, ils lui vont presque aussi bien que les siens. 0 si rien ne se répète nettement. */
+const unites=()=>nb===4||nb===6?2:1,LONG=[4,8,12,16,20,24,32,36,40,48,64];
+function tour(){
+  const n=mes.length,u=unites();if(rows||n<7)return 0;const X=mes.map(m=>m.L.map(e=>{if(!e)return null;let h=-9,s=0;for(const v of e){h=Math.max(h,v);s+=v}return[h,s/e.length]}));
+  for(const L of LONG){if(n<L*1.75)break;let z=0,q=0;for(let i=0;i+L<n;i++)for(let k=0;k<u;k++)for(const[a,b]of[[i,i+L],[i+L,i]]){const e=mes[b].L[k],x=X[b][k],p=mes[a].id[k];if(!e||p==null)continue;z+=(e[p]-x[1])/(x[0]-x[1]);q++}
+    if(q&&z/q>=REG.tour)return L}return 0;
+}
+/* un seul tour, d'après tous ceux qu'on a entendus : ce qu'une mesure cache, une autre le montre */
+function unTour(L){
+  const u=unites(),S=ET.length,l=[];for(let j=0;j<L;j++)for(let k=0;k<u;k++){const e=new Float64Array(S);let q=0;for(let i=j;i<mes.length;i+=L){const x=mes[i].L[k];if(x){q++;for(let s=0;s<S;s++)e[s]+=x[s]}}l.push(q?e.map(v=>v/Math.sqrt(q)):null)}
+  const w=Math.min(1.6,nb/u*P/100),{p}=chemin([...l,...l,...l],u,w),o=[];for(let j=0;j<L;j++)o.push(mesure({id:p.slice((L+j)*u,(L+j+1)*u),L:l.slice(j*u,(j+1)*u)}));return o;
+}
+/* changer le tempo ou la mesure redécoupe tout : on prévient avant d'effacer des corrections */
+const faites=()=>rows?rows.filter(r=>r.t!=null&&(!rows.tour||r.m)).length:0;
+function libre(b){
+  const n=faites();if(!n){if(rows)sel=-1;rows=null;msg='';return true}
+  if(b&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirmer';msg=`Ta${n>1?'s '+n:''} correction${n>1?'s seront effacées':' sera effacée'}.`;etat();return false}
+  rows=null;msg='';sel=-1;return true;
+}
+/* ---------- affichage ---------- */
+let el=null;const Q=s=>el.querySelector(s);
+function dessine(x){
+  el=x;sig='';
+  el.innerHTML=`<div class="rtop"><p class="rst" role="status"></p><div class="rct"><span><b>Temps par mesure</b><div class="lseg">${[2,3,4,6].map(n=>`<button data-rnb="${n}" aria-pressed="${n===nb}">${n}</button>`).join('')}</div></span><span><b>Mesures</b><div class="lseg"><button data-rmul="2">Regrouper par 2</button><button data-rmul=".5">Couper en 2</button></div></span><span><b>Barres</b><div class="lseg"><button data-rdec="-1">Un temps plus tôt</button><button data-rdec="1">Plus tard</button></div></span></div></div>
+   <div class="redit" hidden></div><div class="rgrid"></div><div class="rfoot"></div>`;
+  el.querySelectorAll('[data-rnb]').forEach(b=>b.onclick=()=>{const n=+b.dataset.rnb;if(n===nb||!libre(b))return;nb=n;un=null;lire();dessine(el)});
+  el.querySelectorAll('[data-rmul]').forEach(b=>b.onclick=()=>{const p=P*b.dataset.rmul;if(!P||ex||p<20||p>220||!libre(b))return;pf=p;un=null;lire();dessine(el)});
+  el.querySelectorAll('[data-rdec]').forEach(b=>b.onclick=()=>{if(!mes.length||ex)return;un=at(bt,mes.o+ +b.dataset.rdec);msg='';lire();paint(true)});
+  lire();if(sel>=ligne().length)sel=-1;corrige();paint(true);
+}
+function etat(){
+  if(!el)return;const st=Ear.state,n=ligne().length,lib=!ex&&!!P;el.querySelectorAll('[data-rmul],[data-rdec]').forEach(b=>b.disabled=!lib||!mes.length);
+  Q('.rst').textContent=msg||(!n?st.src?'J\'écoute. Les premières mesures arrivent dans quelques secondes.':'Lance la musique et choisis d\'où l\'écouter : la grille s\'écrit ici, mesure par mesure.'
+    :`${n} mesure${n>1?'s':''}${P?` à ${Math.round(6000/P)} BPM`:''}${cle?`, en ${TONICS[cle.mode].find(x=>pcOf(note(x))===cle.t)} ${cle.mode==='maj'?'majeur':'mineur'}`:''}. Touche une mesure pour la corriger.`);
+}
+/* une grille plus courte que tout ce qui a été entendu : de la mesure « de » à la mesure « a_ » (0 : jusqu'au bout) */
+const bornes=n=>{const b=Math.max(1,Math.min(n,a_||n)),a=Math.max(1,Math.min(b,de));return[a,b]};
+function paint(force){
+  if(!el?.isConnected||Nord.conf.view!=='ear')return;if(!force&&performance.now()-lu>900&&Ear.state.src)lire();
+  etat();const l=textes(),src=!!Ear.state.src,n=l.length,[a,b]=bornes(n),L=tour(),s=JSON.stringify([l,sel,a,b,src,L,faites(),!!avant]);
+  if(!force&&s===sig)return;sig=s;
+  const g=Q('.rgrid'),bas=g.scrollHeight-g.scrollTop-g.clientHeight<60,p=plein(l),R=ligne();
+  g.innerHTML=l.map((t,i)=>{const rep=i>0&&p[i]===p[i-1]&&p[i],{bars}=une(p[i]||''),x=bars[0];
+    return`<button class="rbar${rep?' rep':''}${R[i].t!=null&&(!rows?.tour||R[i].m)?' fix':''}${i===sel?' sel':''}${i+1<a||i+1>b?' hors':''}${src&&i===n-1&&!rows?.haut?' cours':''}" data-rb="${i}" aria-label="Mesure ${i+1} : ${H(p[i]||'rien')}"><small>${i+1}</small>${rep?'<span class="pc">%</span>':x&&x!=='%'?x.map(c=>symb({root:c.root,q:c.q})).join(''):'<span class="pc">–</span>'}</button>`}).join('');
+  g.querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{sel=+b.dataset.rb;corrige();paint(true)});
+  if(src&&bas&&sel<0)g.scrollTop=g.scrollHeight;pied(n,L);
+}
+const jour=()=>'Relevé du '+new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+function pied(n,L){
+  const f=Q('.rfoot'),[a,b]=bornes(n),act=document.activeElement?.dataset?.rk;if(act&&f.contains(document.activeElement))return;
+  const plus=avant&&n<4?`<button class="btn" data-rk="avant">Reprendre la grille d'avant (${avant.l.length} mesures)</button>`:'';
+  if(!n){f.innerHTML=plus;const x=f.querySelector('button');if(x)x.onclick=reprend;return}
+  f.innerHTML=`${plus}${L?`<button class="btn" data-rk="tour">Ça tourne sur ${L} mesures : garder un tour</button>`:''}
+   <label>De <input class="field" data-rk="de" inputmode="numeric" value="${a}" aria-label="Première mesure à garder"></label><label>à <input class="field" data-rk="a" inputmode="numeric" value="${b}" aria-label="Dernière mesure à garder"></label>
+   <label class="rnom">Nom <input class="field" data-rk="nom" maxlength="60" value="${H(nom??jour())}"></label><button class="btn main" data-rk="go">Travailler dans Accords</button>`;
+  const k=x=>f.querySelector(`[data-rk="${x}"]`),num=e=>parseInt(e.target.value,10)||0;
+  if(k('avant'))k('avant').onclick=reprend;if(k('tour'))k('tour').onclick=()=>{const t=unTour(L);rows=t.map(t=>({t}));rows.haut=1e9;rows.tour=1;de=1;a_=0;sel=-1;msg=`Un tour de ${L} mesures, d'après ${Math.floor(mes.length/L)>1?'les '+Math.floor(mes.length/L)+' tours entendus':'tout ce que j\'ai entendu'}. Touche une mesure pour la corriger.`;corrige();paint(true)};
+  k('de').onchange=e=>{de=Math.max(1,num(e));e.target.blur();paint(true)};k('a').onchange=e=>{const x=num(e);a_=x>=n?0:x;e.target.blur();paint(true)};
+  k('nom').oninput=e=>nom=e.target.value;for(const x of['de','a','nom'])k(x).onkeydown=e=>{if(e.key==='Enter')e.target.blur()};k('go').onclick=()=>envoie();
+}
+function reprend(){Ear.stop();const z=avant;avant=null;reset();avant=null;rows=z.l.map(t=>({t}));rows.haut=1e9;nom=z.nom;Ear.draw()}
+/* ---------- corriger une mesure ---------- */
+function propose(i){
+  const m=mes[ligne()[i]?.a];if(!m)return[];const L=m.L.filter(Boolean);if(!L.length)return[];
+  const s=ET.map((_,k)=>L.reduce((a,x)=>a+x[k],0)/L.length),top=(v,n)=>[...v.keys()].sort((a,b)=>v[b]-v[a]).slice(0,n),o=top(s,5).map(ecrit);
+  if(L.length===2){const[a,b]=L.map(x=>top(x,1)[0]);if(a!==b)o.splice(1,0,ecrit(a)+' '+ecrit(b))}
+  return[...new Set(o)];
+}
+function corrige(){
+  if(!el)return;const x=Q('.redit'),R=ligne(),r=R[sel];x.hidden=!r;Q('.rtop').hidden=!!r;if(!r){x.innerHTML='';return}
+  const t=plein(textes())[sel]||'',alt=propose(sel).filter(z=>z!==t).slice(0,5);
+  x.innerHTML=`<label><b>Mesure ${sel+1}</b><input class="field" id="rtxt" value="${H(t)}" spellcheck="false" autocapitalize="off" placeholder="Dm7 G7" aria-label="Accords de la mesure ${sel+1}"></label><button class="btn main" data-e="ok">Valider</button>
+   ${alt.length?`<span class="ralt"><b>ou</b>${alt.map(z=>`<button class="btn sm" data-ralt="${H(z)}">${esc(H(z))}</button>`).join('')}</span>`:''}
+   <span class="rmen"><button class="btn sm" data-e="plus">Ajouter après</button><button class="btn sm" data-e="moins" ${R.length<2?'disabled':''}>Supprimer</button>${r.t!=null&&r.a!=null?'<button class="btn sm" data-e="auto">Rétablir</button>':''}<button class="btn sm" data-e="fin">Fermer</button></span><p class="rerr" role="status"></p>`;
+  const i=x.querySelector('#rtxt'),ferme=()=>{sel=-1;corrige();paint(true)};
+  /* « b » et « # » deviennent des altérations ; la mesure suivante s'ouvre, pour corriger à la file */
+  const pose=t=>{t=t.trim().replace(/\s+/g,' ');const p=une(t==='%'?'':t);
+    if(t&&t!=='%'&&(p.bad.length||p.bars.length!==1)){x.querySelector('.rerr').textContent=p.bars.length>1?'Une seule mesure ici : enlève la barre.':p.bad.includes('trop')?'Quatre accords au plus dans une mesure.':`Accord non compris : ${p.bad.join(', ')}. Écris par exemple Dm7, G7, Cmaj7, F#m7b5.`;return}
+    fige();rows[sel]={...rows[sel],m:1,t:t.replace(/(?<=[A-G])b/g,'♭').replace(/(?<=[A-G])#/g,'♯')};msg='';if(sel<rows.length-1)sel++;else sel=-1;corrige();paint(true);voirSel()};
+  x.querySelector('[data-e=ok]').onclick=()=>pose(i.value);x.querySelectorAll('[data-ralt]').forEach(b=>b.onclick=()=>pose(b.dataset.ralt));
+  i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();pose(i.value)}else if(e.key==='Escape')ferme()};
+  x.querySelector('[data-e=fin]').onclick=ferme;
+  x.querySelector('[data-e=plus]').onclick=()=>{fige();rows.splice(sel+1,0,{t:'%',m:1});sel++;corrige();paint(true);voirSel()};
+  x.querySelector('[data-e=moins]').onclick=()=>{fige();const suite=plein(textes())[sel+1];rows.splice(sel,1);
+    /* la mesure d'après disait peut-être « comme avant » : elle garde ses accords */
+    if(rows[sel]?.t==='%'&&suite)rows[sel].t=suite;if(sel>=rows.length)sel=rows.length-1;corrige();paint(true)};
+  const o=x.querySelector('[data-e=auto]');if(o)o.onclick=()=>{fige();rows[sel]={a:rows[sel].a};corrige();paint(true)};
+  if(matchMedia('(pointer:fine)').matches){i.focus();i.select()}
+}
+/* à la première correction, la liste des mesures devient la nôtre ; ce qui s'écoute encore s'ajoute au bout */
+function fige(){if(!rows)rows=mes.map((_,i)=>({a:i}));rows.haut=Math.max(rows.haut??-1,mes.length-1)}
+function voirSel(){Q('.rgrid').querySelector('.sel')?.scrollIntoView({block:'nearest'})}
+/* ---------- vers Accords ---------- */
+/* la tonalité du morceau : celle que tu as choisie, sinon, de celle d'Écoute et de celle des accords, la mieux confirmée par le premier et le dernier */
+function ton(txt){
+  const k=cle,B=parseGrid(txt).bars,g=guessKey(B);if(!k)return g;const e=TONICS[k.mode].find(x=>pcOf(note(x))===k.t)+' '+k.mode;if(Ear.state.lock||e===g)return e;
+  const l=B.filter(b=>b!=='%').flat();if(!l.length)return e;const v=c=>{const[t,m]=c.split(' '),T=pcOf(note(t));return[l[0],l.at(-1)].reduce((s,c)=>s+(c&&pcOf(c.root)===T&&(c.sp.t===T3.m)===(m==='min')?1:0),0)};return v(e)>=v(g)&&v(e)?e:g;
+}
+function envoie(){
+  const l=plein(textes()),[a,b]=bornes(l.length),k=l.slice(a-1,b);while(k.length&&!k[0])k.shift();
+  if(!k.length){msg='Il n\'y a pas encore d\'accord à garder.';return etat()}
+  const t=k.map((x,i)=>i&&x===k[i-1]?'%':x),txt=t.reduce((s,x,i)=>s+(i?i%4?' | ':' |\n':'')+x,'')+(t.length<2?' |':''),st=Ear.state;
+  const cle=ton(txt);
+  let base=(nom??jour()).trim()||jour(),nm=base;for(let i=2;grids.some(g=>g.name===nm);i++)nm=base+' ('+i+')';
+  grids.push({name:nm,text:txt,key:cle,auto:false});
+  if(cfg.prog!=='grid'){cfg.orderBefore=cfg.order;if(cfg.order!=='loop')cfg.prevOrder=cfg.order}
+  cfg.prog='grid';cfg.order='loop';cfg.grid=grids.length-1;cfg.loopPc=gridPc();saveGrids();save();fill();drawKeys();Nord.go('acc');$('gridBox').scrollIntoView({block:'nearest'});
+  return grids.at(-1);
+}
+reset();
+return{ton,get cle(){return cle},reset,son,attaques,note:note_,exacte(z){ex=z},lire,dessine,paint,envoie,textes,REG,moules,get plein(){return plein(textes())},tour,unTour,get etat(){return{bt,P,mes,rows,o:mes.o,t0:mes.length?debut():null,tr,nb,sel}},set nb(n){nb=n}};
 })();
 /* ==================================================================
    Écoute : trouver la tonalité et les notes à jouer
@@ -2185,7 +2470,7 @@ async function openMac(){
   return navigator.mediaDevices.getUserMedia({audio:{...RAW,deviceId:{exact:dev},channelCount:{ideal:2}}});
 }
 let src=null,stream=null,ctx=null,an=null,buf=null,timer=0,last=0,L,C,sound,quiet,level,key=null,lock=false,cand=null,since=0,sure=0,alts=[],ch=null,chN=0,scale='full',err='',tempo=null,live=null,mult=1,tn=0,flashAt=0;
-function reset(){L=new Float32Array(12);C=new Float32Array(12);sound=0;quiet=0;level=0;key=null;lock=false;cand=null;sure=0;alts=[];ch=null;DSP.reset();Beat.reset();tempo=null;mult=1}
+function reset(){L=new Float32Array(12);C=new Float32Array(12);sound=0;quiet=0;level=0;key=null;lock=false;cand=null;sure=0;alts=[];ch=null;DSP.reset();Beat.reset();Releve.reset();tempo=null;mult=1}
 reset();
 const scaleOf=()=>{if(!key)return[];const s=SC[key.mode][scale]||SC[key.mode].full,r=note(tonic(key));return s[1].map(([st,se,safe])=>({n:up(r,st,se),pc:(key.t+se)%12,safe}))};
 
@@ -2215,12 +2500,14 @@ const ready=()=>sound>=(src==='midi'?5:7);
 function tick(){
   const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;let play=false;
   if(src==='midi'){
-    const h=[...held.keys()];if(h.length){const c=new Float32Array(12),lo=Math.min(...h);h.forEach(n=>c[n%12]=Math.max(c[n%12],n===lo?1:.65));feed(c,dt);play=true}
+    const h=[...held.keys()];if(h.length){const c=new Float32Array(12),lo=Math.min(...h);h.forEach(n=>c[n%12]=Math.max(c[n%12],n===lo?1:.65));feed(c,dt);play=true;const b=new Float32Array(12);b[lo%12]=1;Releve.son(now,c,b)}
     const c=h.length>2?identify(h.sort((a,b)=>a-b),key?tonic(key):null):null;setChord(c&&c.kind==='chord'?{t:pcOf(c.root),q:c.q,iv:c.notes.map(x=>(pcOf(x[0])-pcOf(c.root)+12)%12)}:null,true);
   }else{
-    an.getFloatTimeDomainData(buf);Beat.feed(buf,ctx.currentTime*ctx.sampleRate,ctx.sampleRate);const r=DSP.chroma(buf,ctx.sampleRate);level=Math.max(r.rms,level*.8);
-    if(r.c){feed(r.c,dt);play=true;if(sound>.8)setChord(DSP.chord(C,key&&new Set(scaleOf().map(x=>x.pc))))}else if(quiet>1)setChord(null,true);
+    an.getFloatTimeDomainData(buf);const ici=ctx.currentTime*1000;Beat.feed(buf,ici*ctx.sampleRate/1000,ctx.sampleRate);Releve.attaques(Beat.env,Beat.pos);const r=DSP.chroma(buf,ctx.sampleRate);level=Math.max(r.rms,level*.8);
+    if(r.c){feed(r.c,dt);play=true;Releve.son(ici-DSP.N/2/ctx.sampleRate*1000,r.c,DSP.basse(ctx.sampleRate),r.rms);if(sound>.8)setChord(DSP.chord(C,key&&new Set(scaleOf().map(x=>x.pc))))}else if(quiet>1)setChord(null,true);
   }
+  /* une boucle ou un beat qui tourne donne les vraies mesures */
+  const g=!Loop.fol&&(Loop.grid(now/1000)||Machine.on&&Machine.g);Releve.exacte(g?{t:g.t0*1000+(ctx?ctx.currentTime*1000-now:0),b:g.b*1000}:null);
   if(Loop.fol){if(tn%2===0){if(src==='midi')Beat.fromNotes(now);live=Beat.track(now,sound+quiet);if(live&&Loop.fol)Loop.follow({bpm:live.bpm*mult,at:live.at,sure:live.sure})}}else live=null;
   if(++tn%5===0)findTempo(now);
   quiet=play?0:quiet+dt;if(ready()&&!lock)think(now);
@@ -2247,7 +2534,7 @@ function think(now){
 }
 function choose(k){key={t:k.t,mode:k.mode};lock=true;if(!SC[key.mode][scale])scale='full';alts=[rel(key),...alts.filter(z=>!same(z,key)&&!isRel(z,key))].slice(0,3);paint(true)}
 /* la note jouée vient d'arriver : elle pèse tout de suite */
-function played(n,t){if(src==='midi'){Beat.note(t);L[n%12]+=.4;sound+=.3}if(Nord.conf.view==='ear')paint()}
+function played(n,t){if(src==='midi'){Beat.note(t);Releve.note(t);L[n%12]+=.4;sound+=.3}if(Nord.conf.view==='ear')paint()}
 
 /* ---------- affichage ---------- */
 const keyOpts=()=>`<option value="">Trouvée à l'écoute</option>${['maj','min'].flatMap(m=>TONICS[m].map(t=>`<option value="${pcOf(note(t))} ${m}">${t} ${m==='maj'?'majeur':'mineur'}</option>`)).join('')}`;
@@ -2265,7 +2552,7 @@ function clavier(v){
   const kb=v.querySelector('.ekb');if(!kb.firstChild)touches(kb);const by={};scaleOf().forEach(x=>by[x.pc]=x);
   colorie(v,by,new Set(ch?ch.iv.map(i=>(ch.t+i)%12):[]));
 }
-let sig='';
+let sig='',vue='notes';try{if(localStorage.getItem('nord.earvue')==='grille')vue='grille'}catch{}
 function draw_(){
   if(Nord.conf.view==='loop')return Loop.draw();if(Nord.conf.view!=='ear')return;const v=E('v-ear');sig='';
   const b=(k,t)=>`<button data-src="${k}" aria-pressed="${src===k}">${t}</button>`;
@@ -2273,17 +2560,18 @@ function draw_(){
    <div class="ebar"><div class="lseg esrc">${b('mac','Ce que j\'écoute')}${b('mic','Micro')}${b('tab','Onglet Chrome')}${b('midi','Ce que je joue')}</div>${src==='mac'?`<select class="field" id="edev" aria-label="Entrée qui reçoit le son de l'ordinateur">${ins.map(d=>`<option value="${hx(d.deviceId)}" ${d.deviceId===dev?'selected':''}>${hx(nice(d))}</option>`).join('')}</select>`:''}${src?'<button class="btn sm" id="estop">Arrêter</button><button class="btn sm" id="eagain">Recommencer</button>':''}<div class="emeter" ${src&&src!=='midi'?'':'hidden'}><i></i></div><p id="estat" role="status"></p>
     <label class="epick">Tonalité <select class="field" id="epick">${keyOpts()}</select></label>
     <label class="opt efl"><input type="checkbox" id="efil" ${Filtre.on?'checked':''} ${Nord.out&&Nord.inp||Filtre.on?'':'disabled'}> Rendre muettes les notes hors tonalité</label>${Filtre.help()}</div>
-   <div class="emid"><div class="escale"></div><div class="etempo"><div class="etl"><b>Tempo</b><i class="ebeat"></i></div><div class="etv disp"></div><p class="ets"></p><div class="etb"><button class="btn sm" data-mul=".5">÷ 2</button><button class="btn sm" data-mul="2">× 2</button><button class="btn sm" data-cktap>Tap</button></div><div class="esend"><button class="btn main" id="eset"></button><button class="btn main" id="elset"></button></div><button class="btn sm" id="eoff">Rendre la main au programme</button><div class="eloop"><b>Looper</b><button class="btn sm" data-lp="-1" aria-label="Ralentir le looper">−</button><input class="field" id="elbpm" type="text" inputmode="decimal" aria-label="Tempo du looper en BPM"><button class="btn sm" data-lp="1" aria-label="Accélérer le looper">+</button><p></p></div></div></div><div class="ekb"></div>`;
+   <div class="emid"><div class="emain"><div class="lseg etabs"><button data-ev="notes" aria-pressed="${vue==='notes'}">Notes à jouer</button><button data-ev="grille" aria-pressed="${vue==='grille'}">Relevé de grille</button></div><div class="escale"></div><div class="erel"></div></div><div class="etempo"><div class="etl"><b>Tempo</b><i class="ebeat"></i></div><div class="etv disp"></div><p class="ets"></p><div class="etb"><button class="btn sm" data-mul=".5">÷ 2</button><button class="btn sm" data-mul="2">× 2</button><button class="btn sm" data-cktap>Tap</button></div><div class="esend"><button class="btn main" id="eset"></button><button class="btn main" id="elset"></button></div><button class="btn sm" id="eoff">Rendre la main au programme</button><div class="eloop"><b>Looper</b><button class="btn sm" data-lp="-1" aria-label="Ralentir le looper">−</button><input class="field" id="elbpm" type="text" inputmode="decimal" aria-label="Tempo du looper en BPM"><button class="btn sm" data-lp="1" aria-label="Accélérer le looper">+</button><p></p></div></div></div><div class="ekb"></div>`;
   v.querySelectorAll('[data-src]').forEach(x=>x.onclick=()=>listen(x.dataset.src));
   if(E('edev'))E('edev').onchange=e=>{try{localStorage.setItem('nord.eardev',e.target.value)}catch{}listen('mac')};
   E('efil').onchange=e=>{Filtre.set(e.target.checked);draw_()};
   if(E('estop'))E('estop').onclick=()=>{halt();draw_()};if(E('eagain'))E('eagain').onclick=()=>{reset();draw_()};
+  v.classList.toggle('gr',vue==='grille');v.querySelectorAll('[data-ev]').forEach(x=>x.onclick=()=>{vue=x.dataset.ev;try{localStorage.setItem('nord.earvue',vue)}catch{}draw_()});
   v.querySelectorAll('[data-mul]').forEach(x=>x.onclick=()=>{mult*=+x.dataset.mul;if(tempo&&(tempo.bpm*mult<30||tempo.bpm*mult>300))mult/=+x.dataset.mul;paint()});
   E('eset').onclick=()=>{const b=shown();if(b)Clock.set(b)};E('eoff').onclick=()=>Clock.stop();
   E('elset').onclick=()=>{Loop.adopt(shown());paint()};v.querySelectorAll('[data-lp]').forEach(x=>x.onclick=()=>{Loop.adopt(Math.round(Loop.pace.bpm)+ +x.dataset.lp);paint()});
   E('elbpm').onchange=e=>{const x=parseFloat(e.target.value.replace(',','.'));e.target.blur();if(x)Loop.adopt(x);paint()};E('elbpm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
   E('epick').onchange=e=>{if(!e.target.value){lock=false;if(!src||!ready())key=null;paint(true);return}const[t,m]=e.target.value.split(' ');choose({t:+t,mode:m})};
-  touches(v.querySelector('.ekb'));
+  touches(v.querySelector('.ekb'));if(vue==='grille')Releve.dessine(v.querySelector('.erel'));
   paint(true);
 }
 function status(){
@@ -2319,16 +2607,16 @@ function paint(force){
     const wk=Q('[data-work]');if(wk)wk.onclick=()=>{cfg.prog='iivi';cfg.mode=key.mode;if(cfg.order!=='loop')cfg.prevOrder=cfg.order;cfg.order='loop';cfg.loopPc=key.t;save();fill();drawKeys();Nord.go('acc')};
   }
   v.querySelectorAll('.enotes [data-pc]').forEach(x=>x.classList.toggle('ct',tones.has(+x.dataset.pc)));
-  colorie(v,by,tones);
+  colorie(v,by,tones);if(vue==='grille')Releve.paint();
 }
-return{draw:draw_,played,pcs:()=>key?new Set(scaleOf().map(x=>x.pc)):null,keyName:()=>key?kname(key):'',refresh:()=>paint(),leave(k){if(src&&!(Loop.fol||k==='loop'&&Loop.wants))halt()},clavier,status,sources:()=>['mac','mic','tab','midi'].map((k,i)=>[k,['Ce que j\'écoute','Micro','Onglet Chrome','Ce que je joue'][i]]),keep(){lock=!lock;if(!lock&&!src)key=null},pick(x){if(!x){lock=false;if(!src||!ready())key=null;return}const[t,m]=x.split(' ');choose({t:+t,mode:m})},options:()=>keyOpts(),keyFr:()=>key?(s=>s[0].toUpperCase()+s.slice(1))(kfr(key)):'',stop(){err='';if(src)halt()},times(k){mult*=k;if(tempo&&(tempo.bpm*mult<30||tempo.bpm*mult>300))mult/=k},listen,choose,get state(){return{src,key,lock,sure,sound,ch,alts,scale,err,level,tempo,live,mult,drums:Beat.drums,shown:shown()}}};
+return{touches,draw:draw_,played,pcs:()=>key?new Set(scaleOf().map(x=>x.pc)):null,keyName:()=>key?kname(key):'',refresh:()=>paint(),leave(k){if(src&&!(Loop.fol||k==='loop'&&Loop.wants))halt()},clavier,status,sources:()=>['mac','mic','tab','midi'].map((k,i)=>[k,['Ce que j\'écoute','Micro','Onglet Chrome','Ce que je joue'][i]]),keep(){lock=!lock;if(!lock&&!src)key=null},pick(x){if(!x){lock=false;if(!src||!ready())key=null;return}const[t,m]=x.split(' ');choose({t:+t,mode:m})},options:()=>keyOpts(),keyFr:()=>key?(s=>s[0].toUpperCase()+s.slice(1))(kfr(key)):'',stop(){err='';if(src)halt()},times(k){mult*=k;if(tempo&&(tempo.bpm*mult<30||tempo.bpm*mult>300))mult/=k},listen,choose,get state(){return{src,key,lock,sure,sound,ch,alts,scale,err,level,tempo,live,mult,drums:Beat.drums,shown:shown()}}};
 })();
 /* ---------- notes hors tonalité muettes ----------
    Le Nord est réglé sur Local Control Off : son clavier ne le fait plus sonner directement. L'appli
    reçoit tout, et lui renvoie tout sauf les notes hors de la gamme affichée dans Écoute. */
 const Filtre=(()=>{
 let on=false,left=false;const live=new Set(),cut=new Set();try{on=sessionStorage.getItem('nord.filtre')==='1'}catch{}
-const free=()=>Nord.conf.view==='acc'||!!document.getElementById('stage');
+const free=()=>['acc','ori'].includes(Nord.conf.view)||!!document.getElementById('stage');
 const send=d=>{try{Nord.out?.send(d)}catch{}};
 function relay(d){
   const t=d[0]&0xf0,n=d[1];
@@ -4547,6 +4835,198 @@ document.addEventListener('touchstart',e=>{
     if(moved){i.dispatchEvent(new Event('change',{bubbles:true}));return}const t=performance.now();if(tapI===i&&t-tapT<350){tapT=0;i.dispatchEvent(new Event('dblclick',{bubbles:true}))}else{tapT=t;tapI=i}};
   i.addEventListener('touchmove',mv,{passive:false});i.addEventListener('touchend',up);i.addEventListener('touchcancel',up);
 },{passive:false});
+})();
+/* ==================================================================
+   Oreille vers main : Norrbro joue une courte phrase, tu la rejoues.
+   Trois phrases justes du premier coup font monter d'un niveau, deux ratées de suite font redescendre.
+   ================================================================== */
+const Oreille=(()=>{
+const E=id=>document.getElementById(id),H=s=>String(s??'').replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),hasard=l=>l[Math.floor(Math.random()*l.length)],now=()=>performance.now();
+/* k : la façon de fabriquer la phrase. n : notes. s : plus grand pas dans la gamme. ac : degré de chaque accord et durées de ses notes, en temps. */
+const C4=[.5,.5,.5,.5],NIV=[
+ {t:'Deux notes voisines',k:'pas',n:2,s:1,b:72},
+ {t:'Trois notes qui se suivent',k:'pas',n:3,s:1,b:76},
+ {t:'Trois notes, avec des tierces',k:'pas',n:3,s:2,b:80},
+ {t:'Quatre notes, avec des tierces',k:'pas',n:4,s:2,b:84},
+ {t:'Un accord égrené, II, V ou I',k:'arp',n:4,b:88},
+ {t:'Cinq notes, sauts jusqu\'à la quinte',k:'pas',n:5,s:4,b:92},
+ {t:'II-V-I en noires, vers la tierce',k:'ligne',ac:[['II',[1,1]],['V',[1,1]],['I',[2]]],b:96},
+ {t:'Croches vers l\'accord suivant',k:'ligne',ac:null,b:88},
+ {t:'II-V-I, sept notes',k:'ligne',ac:[['II',[.5,.5,1]],['V',[.5,.5,1]],['I',[2]]],b:92},
+ {t:'Croches avec une note chromatique',k:'ligne',ac:null,chrom:true,b:92},
+ {t:'II-V-I en croches',k:'ligne',ac:[['II',C4],['V',C4],['I',[2]]],b:100},
+ {t:'II-V-I en croches, avec du chromatisme',k:'ligne',ac:[['II',C4],['V',C4],['I',[2]]],chrom:true,b:112}];
+const GAM={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10]},DEG={I:[0,0],II:[1,2],V:[4,7]};
+const COUL={maj:{I:['maj7',[0,4,7,11],GAM.maj],II:['m7',[0,3,7,10],GAM.maj],V:['7',[0,4,7,10],GAM.maj]},min:{I:['m7',[0,3,7,10],GAM.min],II:['m7♭5',[0,3,6,10],GAM.min],V:['7',[0,4,7,10],[0,2,3,5,7,8,11]]}};
+const INT=['unisson','seconde mineure','seconde majeure','tierce mineure','tierce majeure','quarte','quinte diminuée','quinte','sixte mineure','sixte majeure','septième mineure','septième majeure','octave'],inter=i=>INT[Math.min(12,Math.abs(i))]+(i>0?' montante':' descendante');
+/* écart avec la fondamentale : degrés à monter dans l'alphabet, et chiffre affiché */
+const ROLE=[[0,'1'],[1,'♭9'],[1,'9'],[2,'♭3'],[2,'3'],[3,'11'],[4,'♭5'],[4,'5'],[5,'♭13'],[5,'13'],[6,'♭7'],[6,'7']],RANG=['1','♭2','2','♭3','3','4','♭5','5','♭6','6','♭7','7'];
+let o={niv:1,suite:0,mode:'maj',ton:'',prem:'auto',son:'nord',iv:{},faites:0,justes:0};try{o={...o,...JSON.parse(localStorage.getItem('nord.oreille'))}}catch{}
+o.niv=Math.max(1,Math.min(NIV.length,o.niv|0||1));const garde=()=>{try{localStorage.setItem('nord.oreille',JSON.stringify(o))}catch{}};
+/* T : la tonalité en cours, une des douze. p : la phrase {n, t, d, ac, r}. i : la note attendue. dec : l'octave choisie pour répondre. */
+let T=null,p=null,ph='',i=0,dec=null,err=0,errI=0,aide=false,faux=null,essai=1,ecoutes=0,reprises=0,rate=0,dansTon=0,msg='',seance=null,att=0,suite=0,relances=0,joue_=-1,vieux='';
+const seen=()=>Nord.conf.view==='ori',tons=()=>TONICS[o.mode],tonNom=()=>`${T} ${o.mode==='maj'?'majeur':'mineur'}`,bas=()=>57+((pcOf(note(T))-57)%12+12)%12;
+/* ---------- fabriquer une phrase ---------- */
+const LO=53,HI=83,faible=d=>{const x=o.iv[d];return x&&x[0]>=3?x[1]/x[0]:0};
+function pas(N){
+  const G=GAM[o.mode],b=bas(),deg=k=>b+12*Math.floor(k/7)+G[(k%7+7)%7],sta=k=>[0,2,4].includes((k%7+7)%7),l=[hasard([0,2,4,4,7])];
+  while(l.length<N.n){const r=1+Math.floor(Math.random()*N.s*.999),d=N.s>2?(Math.random()<.5?1:r):r;l.push(l.at(-1)+(Math.random()<.5?d:-d))}
+  if(N.n>2?!sta(l.at(-1)):!sta(l[0])&&!sta(l[1]))return null;if(N.n>3&&new Set(l).size<3)return null;
+  /* le niveau tient sa promesse : au moins un pas aussi grand qu'annoncé */
+  const m=Math.max(...l.slice(1).map((x,j)=>Math.abs(x-l[j])));if(m<Math.min(N.s,3))return null;
+  return{n:l.map(deg),d:l.map((_,j)=>j===l.length-1?2:1),r:l.map(()=>0),ac:[]};
+}
+const accord=g=>{const[q,iv,gam]=COUL[o.mode][g],[st,se]=DEG[g];return{g,q,iv,gam,root:tame(up(note(T),st,se)),pc:(pcOf(note(T))+se)%12}};
+function arp(){
+  const c=accord(hasard(['II','V','I'])),l=[];for(let n=LO;n<=HI-2;n++)if(c.iv.includes((n-c.pc+12)%12))l.push(n);const j=Math.floor(Math.random()*(l.length-3)),n=l.slice(j,j+4);
+  if(Math.random()<.5)n.reverse();if(Math.random()<.35)[n[1],n[2]]=[n[2],n[1]];return{n,d:[1,1,1,2],r:[c,c,c,c],ac:[[c,0]]};
+}
+/* une ligne d'impro : notes de l'accord sur les temps, gamme entre les deux, et tierce ou septième quand l'accord change */
+function ligne(N){
+  const G=N.ac||hasard([[['II',C4],['V',[2]]],[['V',C4],['I',[2]]]]),A=G.map(([g])=>accord(g)),n=[],d=[],r=[],ac=[];let t=0;
+  G.forEach(([,du],a)=>{const c=A[a],bout=a===G.length-1;ac.push([c,t]);
+    du.forEach((x,j)=>{
+      const q=n.at(-1),gam=c.gam.map(k=>(k+pcOf(note(T)))%12),guide=c.iv.slice(1).filter((_,k)=>k!==1).map(k=>(k+c.pc)%12),tous=c.iv.map(k=>(k+c.pc)%12),fort=Number.isInteger(t);
+      const ok=!n.length?tous:!j?bout?[guide[0],guide[0],tous[2]]:guide:fort?tous:gam,l=[];
+      for(let m=LO;m<=HI;m++){const k=ok.filter(z=>z===m%12).length;if(!k||m===q)continue;const e=q==null?Math.abs(m-(bas()+7)):Math.abs(m-q);if(q!=null&&e>(j?7:4))continue;l.push([m,k*(q==null?Math.exp(-(e*e)/60):e<3?6:e<5?3:1)])}
+      if(!l.length){n.push(null);return}let z=Math.random()*l.reduce((s,x)=>s+x[1],0);const m=l.find(x=>(z-=x[1])<0)||l[0];n.push(m[0]);d.push(x);r.push(c);t+=x})});
+  if(n.includes(null)||new Set(n).size<Math.min(4,n.length-1))return null;
+  if(N.chrom){ /* une note étrangère, un demi-ton sous ou sur la note d'accord qui la suit */
+    const j=[];let u=0;for(let k=0;k<n.length-1;k++){const f=Number.isInteger(u);u+=d[k];if(!f)for(const x of[n[k+1]-1,n[k+1]+1])if(!r[k].gam.includes((x-pcOf(note(T))+12)%12)&&x!==n[k-1]&&Math.abs(x-n[k-1])<6)j.push([k,x])}
+    if(!j.length)return null;const[k,x]=hasard(j);n[k]=x}
+  return{n,d,r,ac};
+}
+function phrase(){
+  const N=NIV[o.niv-1],l=[];
+  for(let k=0;k<400&&l.length<14;k++){const x=N.k==='pas'?pas(N):N.k==='arp'?arp():ligne(N);
+    if(!x||x.n.some(n=>n<LO||n>HI)||x.n.join()===vieux||x.n.some((n,j)=>j>2&&n===x.n[j-2]&&x.n[j-1]===x.n[j-3]))continue;
+    /* les intervalles qui résistent reviennent plus souvent */
+    l.push([x,1+4*x.n.slice(1).reduce((s,n,j)=>s+faible(n-x.n[j]),0)])}
+  let z=Math.random()*l.reduce((s,x)=>s+x[1],0);const x=(l.find(x=>(z-=x[1])<0)||l[0])[0];vieux=x.n.join();return x;
+}
+/* ---------- faire entendre ---------- */
+let file=[],act=new Map(),hor=0;const nord=()=>o.son==='nord'&&!!Nord.out,ch=()=>Nord.conf.ch-1,tx=(b,t)=>{try{Nord.out?.send(b,Math.max(now(),t))}catch{}};
+function timbre(n,t,d,v){ /* un petit piano électrique, si le Nord n'est pas là */
+  const a=audio(),s=a.currentTime+Math.max(0,(t-now())/1000),f=440*2**((n-69)/12),g=a.createGain(),L=.3*v/100;g.connect(a.destination);
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(L,s+.006);g.gain.exponentialRampToValueAtTime(L*.35,s+.35);g.gain.setTargetAtTime(0,s+Math.max(.08,d/1000),.06);
+  for(const[k,x,ty]of[[1,1,'sine'],[2,.22,'sine'],[1,.2,'triangle']]){const w=a.createOscillator(),q=a.createGain();w.type=ty;w.frequency.value=f*k;q.gain.value=x;w.connect(q).connect(g);w.start(s);w.stop(s+d/1000+.5)}
+  return g;
+}
+const voix=new Set();
+function tic(){
+  const t=now();
+  while(file.length&&file[0].t<t+110){const e=file.shift();
+    if(e.n!=null){if(nord()){if(e.v){tx([0x90|ch(),e.n,e.v],e.t);act.set(e.n,e.t)}else{tx([0x80|ch(),e.n,0],e.t);act.delete(e.n)}}else if(e.v){const g=timbre(e.n,e.t,e.d,e.v);voix.add(g);setTimeout(()=>voix.delete(g),e.d+900)}}
+    if(e.f){const x=setTimeout(()=>{vus.delete(x);e.f()},Math.max(0,e.t-now()));vus.add(x)}}
+  if(!file.length){clearInterval(hor);hor=0}
+}
+const vus=new Set();
+function taire(){
+  file=[];clearInterval(hor);hor=0;for(const x of vus)clearTimeout(x);vus.clear();for(const[n,t]of act)tx([0x80|ch(),n,0],Math.max(now(),t)+4);act.clear();
+  for(const g of voix){try{g.gain.cancelScheduledValues(0);g.gain.setTargetAtTime(0,g.context.currentTime,.02)}catch{}}voix.clear();joue_=-1;
+}
+/* ev : [début, note, durée, force] en millisecondes ; suivent les gestes à l'écran */
+function jouer(ev,gestes=[]){
+  taire();if(!nord())audio();const t0=now()+150;for(const[t,n,d,v]of ev){file.push({t:t0+t,n,d,v});file.push({t:t0+t+d,n,v:0})}for(const[t,f]of gestes)file.push({t:t0+t,f});
+  file.sort((a,b)=>a.t-b.t||(a.v??1)-(b.v??1));hor=setInterval(tic,25);tic();
+}
+/* fondamentale à la main gauche, tierce et septième au-dessus, sans jamais toucher à la phrase */
+const shell=(c,haut)=>{const f=36+((c.pc-36)%12+12)%12,l=[f];for(const k of[c.iv[1],c.iv[3]]){const m=47+((c.pc+k-47)%12+12)%12;if(m<haut)l.push(m)}return l};
+function cadence(suivant){
+  const b=60000/92,ev=[];['II','V','I'].forEach((g,k)=>{const d=k===2?b*1.9:b*.95;for(const n of shell(accord(g),70))ev.push([k*b,n,d,62])});ph='cadence';msg='La tonalité.';jouer(ev,[[b*4,suivant]]);draw();
+}
+function dire(){
+  if(!p)return;clearTimeout(att);clearTimeout(suite);const N=NIV[o.niv-1],b=60000/N.b,ev=[],g=[];let t=0;
+  /* les croches balancent un peu, comme en jazz */
+  const sw=x=>N.k==='ligne'&&x%1?Math.floor(x)+.6:x;p.n.forEach((n,k)=>{const a=sw(t)*b,z=sw(t+p.d[k])*b;ev.push([a,n,(z-a)*(p.d[k]>1?.8:.92),k===p.n.length-1||Number.isInteger(t)?88:76]);g.push([a,()=>{if(ph==='joue'||!i)joue_=k;paint()}]);t+=p.d[k]});
+  if(N.k==='ligne')p.ac.forEach(([c,x],k)=>{const z=p.ac[k+1]?.[1]??t;for(const n of shell(c,Math.min(...p.n)))ev.push([x*b,n,(z-x)*b*.9,46])});
+  const fin=ev.reduce((m,[a,n])=>p.n.includes(n)?Math.max(m,a):m,0);g.push([fin+40,()=>{ph='repond';paint()}],[fin+b*1.2,()=>{joue_=-1;paint();attendre()}]);
+  ecoutes++;i=0;dec=null;faux=null;aide=false;errI=0;ph='joue';msg=ecoutes>1&&essai===1?'Écoute encore.':'Écoute.';jouer(ev,g);draw();
+}
+/* les mains restent au clavier : après un silence, la phrase revient d'elle-même, deux fois au plus */
+function attendre(){clearTimeout(att);if(ph==='repond'&&relances<2)att=setTimeout(()=>{if(ph==='repond'&&seen()&&!held.size){relances++;dire()}},9000)}
+/* ---------- la séance ---------- */
+function commence(){if(!nord())audio();seance={n:0,ok:0,max:o.niv};T=o.ton&&tons().includes(o.ton)?o.ton:hasard(tons());dansTon=0;rate=0;p=null;wake();document.activeElement?.blur?.();cadence(nouvelle)}
+function nouvelle(){
+  essai=1;err=0;ecoutes=0;relances=0;reprises=0;
+  /* « toutes » : quatre phrases par tonalité, puis la quarte suivante */
+  if(!o.ton&&dansTon>=4){dansTon=0;T=tons()[(tons().indexOf(T)+1)%12];p=null;return cadence(nouvelle)}
+  dansTon++;p=phrase();dire();
+}
+function refaire(){err=0;ecoutes=0;reprises=0;relances=0;essai=2;dire()}
+function arret(){if(!seance)return;taire();clearTimeout(att);clearTimeout(suite);const s=seance;seance=null;p=null;ph='';faux=null;msg=s.n?`${s.ok} phrase${s.ok>1?'s':''} juste${s.ok>1?'s':''} du premier coup sur ${s.n}.`:'';garde();if(seen())draw()}
+function passer(){if(!seance)return;taire();clearTimeout(suite);if(ph==='fini')return nouvelle();if(p&&essai===1){seance.n++;o.faites++;o.suite=0}nouvelle()}
+const niveau=(n,s='')=>{o.niv=Math.max(1,Math.min(NIV.length,n));o.suite=0;rate=0;garde();return s};
+const compte=(d,ko)=>{const x=o.iv[d]??=[0,0];x[0]++;x[1]+=ko?1:0;/* le passé s'efface peu à peu : un intervalle travaillé finit par s'en aller */if(x[0]>12){x[0]*=.7;x[1]*=.7}};
+function joue(n){
+  if(!seen())return;if(!p||ph!=='repond')return paint();clearTimeout(att);joue_=-1;
+  const but=p.n[i]+(dec??0),juste=dec==null?(n-but)%12===0:n===but;
+  if(juste){
+    if(dec==null)dec=n-but;if(i&&!errI&&essai===1)compte(p.n[i]-p.n[i-1],false);i++;errI=0;aide=false;faux=null;msg='';
+    if(i===p.n.length)return gagne();
+  }else if(i&&(n-p.n[0]-dec)===0){ /* on a le droit de reprendre la phrase du début */
+    i=1;errI=0;aide=false;if(faux==null)reprises++;faux=null;msg='Reprise du début.';
+  }else{
+    if(!errI&&i&&essai===1)compte(p.n[i]-p.n[i-1],true);err++;errI++;const c=dec==null?but+12*Math.round((n-but)/12):but;faux=n;
+    msg=errI>1||err>4?'La touche marquée d\'un point est la bonne.':c>n?'Plus haut.':'Plus bas.';if(errI>1||err>4)aide=true;
+  }
+  attendre();paint();
+}
+function gagne(){
+  ph='fini';taire();const net=!err&&reprises<2;let apres=nouvelle,d=1500;
+  if(essai===1){seance.n++;o.faites++;
+    if(net&&ecoutes<=2){seance.ok++;o.justes++;rate=0;o.suite++;msg='Juste !';if(o.suite>=3){if(o.niv<NIV.length){niveau(o.niv+1);msg=`Juste ! Niveau ${o.niv} : ${NIV[o.niv-1].t.toLowerCase().replace(/ii-v-i/g,'II-V-I').replace(/ii, v ou i/,'II, V ou I')}.`;seance.max=Math.max(seance.max,o.niv);d=2600}else o.suite=3}}
+    else if(net){rate=0;msg=`Juste, en ${ecoutes} écoutes. Pour monter, il en faut deux au plus.`;d=2200}
+    else{o.suite=0;rate++;msg=`Trouvée, avec ${err||reprises} ${err?'erreur':'reprise'}${(err||reprises)>1?'s':''}. Encore une fois, d'un trait.`;apres=refaire;d=2100}
+  }else{msg=net?'Cette fois, c\'est ça.':'On la reverra plus tard.';if(rate>=2&&o.niv>1){niveau(o.niv-1);msg+=` On revient au niveau ${o.niv}.`;d=2600}}
+  garde();draw();suite=setTimeout(()=>{if(seance&&seen())apres()},d);
+}
+/* ---------- affichage ---------- */
+const nomDe=k=>{const c=p.r[k]||{root:note(T),pc:pcOf(note(T))},e=((p.n[k]-c.pc)%12+12)%12;return[noteName(tame(up(c.root,ROLE[e][0],e)),cfg.names),p.r[k]?ROLE[e][1]:RANG[e]]};
+const montre=()=>o.prem==='oui'||o.prem==='auto'&&o.niv<=4;
+const faibles=()=>Object.entries(o.iv).filter(([,x])=>x[0]>=3&&x[1]/x[0]>=.3).sort((a,b)=>b[1][1]/b[1][0]-a[1][1]/a[1][0]).slice(0,3).map(([d])=>inter(+d));
+const onglets=k=>`<div class="lseg osel"><button data-go="acc" aria-pressed="${k==='acc'}">Accords</button><button data-go="ori" aria-pressed="${k==='ori'}">Oreille vers main</button></div>`;
+function draw(){
+  if(!seen())return;const v=E('v-ori'),N=NIV[o.niv-1],s=(k,l,x)=>`<select class="field" data-o="${k}">${l.map(([a,b])=>`<option value="${a}" ${String(a)===String(x)?'selected':''}>${b}</option>`).join('')}</select>`,f=faibles();
+  v.innerHTML=`<div class="obar">${onglets('ori')}
+    <div class="oniv"><b>Niveau</b><button class="btn sm" data-n="-1" aria-label="Niveau plus facile" ${o.niv<2?'disabled':''}>−</button><output class="disp">${o.niv}</output><button class="btn sm" data-n="1" aria-label="Niveau plus difficile" ${o.niv>=NIV.length?'disabled':''}>+</button></div>
+    <label>Mode ${s('mode',[['maj','Majeur'],['min','Mineur']],o.mode)}</label><label>Tonalité ${s('ton',[['','Toutes'],...tons().map(t=>[t,t])],o.ton)}</label>
+    <label>Première note ${s('prem',[['auto','Selon le niveau'],['oui','Montrée'],['non','Cachée']],o.prem)}</label><label>Son ${s('son',[['nord','Le Nord'+(Nord.out?'':' (non connecté)')],['mac','L\'ordinateur']],o.son)}</label></div>
+   <div class="oecr"><div class="ohaut"><div class="oton disp">${seance&&T?esc(tonNom()):'Oreille vers main'}</div><div class="oinf"><b>${H(N.t)}</b><span class="osui" aria-label="${o.suite} sur 3 avant le niveau suivant">${[0,1,2].map(k=>`<i class="${k<o.suite?'on':''}"></i>`).join('')}<small>${o.niv<NIV.length?'avant le niveau '+(o.niv+1):'dernier niveau'}</small></span></div><div class="oacc disp"></div></div>
+    ${seance?`<div class="onotes" style="--n:${p?.n.length||1}">${p?p.n.map(()=>'<span class="on_"><b></b><small></small></span>').join(''):''}</div>`:`<div class="oacc_"><p>Norrbro joue une courte phrase. Rejoue-la à l'oreille, dans l'octave que tu veux et à ton rythme : seules les notes comptent.</p><p>Trois phrases justes du premier coup, et le niveau monte. Deux ratées de suite, et il redescend.</p>${f.length?`<p>Tes intervalles à travailler : <b>${f.join(', ')}</b>. Ils reviennent plus souvent.</p>`:''}</div>`}
+    <p class="omsg" role="status"></p></div>
+   <div class="obtn">${seance?`<button class="btn main" data-a="dire">Réécouter</button><button class="btn" data-a="cad">Entendre la tonalité</button><button class="btn" data-a="pass">Passer</button><button class="btn" data-a="stop">Arrêter</button><span>Espace pour réécouter, N pour passer</span>`:`<button class="btn main" data-a="go">Commencer</button><span>ou barre d'espace${o.faites?`. ${o.justes} phrases justes du premier coup sur ${o.faites} depuis le début`:''}</span>`}</div><div class="ekb okb"></div>`;
+  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{niveau(o.niv+ +b.dataset.n);if(seance&&ph!=='cadence'){clearTimeout(suite);nouvelle()}else draw()});
+  v.querySelectorAll('[data-o]').forEach(b=>b.onchange=()=>{const k=b.dataset.o;o[k]=b.value;if(k==='mode')o.ton='';garde();b.blur();if(seance&&k!=='prem'){taire();clearTimeout(suite);if(k==='son')return p?dire():draw();T=o.ton||hasard(tons());dansTon=0;p=null;return cadence(nouvelle)}draw()});
+  const a=(k,f)=>{const b=v.querySelector(`[data-a=${k}]`);if(b)b.onclick=()=>{b.blur();f()}};a('go',commence);a('dire',reecoute);a('cad',()=>{if(!p)return;clearTimeout(suite);const q=ph==='fini';cadence(q?nouvelle:dire)});a('pass',passer);a('stop',arret);
+  Ear.touches(v.querySelector('.okb'));paint();
+}
+function reecoute(){if(!seance||!p)return;if(ph==='fini'){clearTimeout(suite);essai=2;err=0;reprises=0}dire()}
+function paint(){
+  const v=E('v-ori');if(!seen()||!v.firstChild)return;const Q=s=>v.querySelector(s);Q('.omsg').textContent=msg||(ph==='repond'?i?'':'À toi.':'');
+  Q('.oecr').dataset.ph=ph;const fini=ph==='fini',m=montre();
+  if(p){
+    const haut=Math.max(...p.n),bas_=Math.min(...p.n),e=Math.max(5,haut-bas_);Q('.oacc').innerHTML=NIV[o.niv-1].k!=='pas'||p.ac.length?p.ac.map(([c])=>`<span>${chordHTML(c)}</span>`).join(''):'';
+    v.querySelectorAll('.on_').forEach((x,k)=>{const vu=k<i||fini,ind=!k&&m&&!vu,[a,r]=vu||ind?nomDe(k):['',''];
+      x.className='on_'+(vu?' vu':'')+(ind?' ind':'')+(joue_===k?' son':'')+(ph==='repond'&&k===i?' ici':'')+(k===i&&faux!=null&&!vu?' faux':'');
+      /* la hauteur ne se dévoile qu'une fois la note trouvée */
+      x.style.setProperty('--y',vu||ind?(.5-(p.n[k]-(haut+bas_)/2)/e).toFixed(3):.5);x.firstChild.innerHTML=esc(a);x.lastChild.innerHTML=esc(r)});
+  }
+  const point=p&&(ph==='repond'||ph==='joue')?aide?p.n[i]+(dec??0):!i&&m?p.n[0]:null:null,bon=new Set(p&&dec!=null?p.n.slice(0,i).map(n=>n+dec):[]);
+  v.querySelectorAll('.ek').forEach(k=>{const n=+k.dataset.n,on=held.has(n),c='ek '+(isBlack(n)?'b':'w')+(on?n===faux?' out':bon.has(n)?' bon':' hit':'')+(n===point?' ct':'');if(k.className!==c)k.className=c;
+    const l=on?noteName(spellRoot(n%12,false,T),cfg.names):'';if(k.dataset.l!==l){k.dataset.l=l;k.innerHTML=l?`<span>${esc(l)}</span>`:''}});
+}
+/* le clavier à l'écran se joue aussi */
+document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.okb .ek');if(!k||!seen())return;const n=+k.dataset.n;
+  if(nord()){tx([0x90|ch(),n,84],now());setTimeout(()=>tx([0x80|ch(),n,0],now()),350)}else timbre(n,now(),380,84);
+  noteOn(n,'souris');joue(n);setTimeout(()=>{noteOff(n,'souris');paint()},260)});
+addEventListener('keydown',e=>{
+  if(!seen()||e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.target.closest?.('select,input'))return;const k=e.key;
+  if((k===' '||k==='Enter')&&e.target.closest?.('button'))return;
+  if(k===' '||k==='PageDown'){e.preventDefault();seance?reecoute():commence()}else if(k==='n'||k==='N'||k==='ArrowRight'||k==='PageUp'){e.preventDefault();passer()}else if(k==='Escape')arret();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)arret()});
+return{draw,joue,leve:()=>{if(seen())paint()},arret,onglets,commence,passer,phrase:(n,t,m)=>{const z=[o.niv,T,o.mode];o.niv=n;o.mode=m||'maj';T=t||'C';const x=phrase();[o.niv,T,o.mode]=z;return x},NIV,get etat(){return{o,p,ph,i,dec,err,essai,msg,T,ecoutes,seance,rate}}};
 })();
 Nord.boot();
 </script>

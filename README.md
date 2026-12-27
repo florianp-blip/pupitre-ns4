@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`.
 
-Version 2.1.2, du 26 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.2, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -17,12 +17,12 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Nord** : faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable.
 - **Programmes** : lecture des programmes du Nord.
 - **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles et son instantané du Nord. Les pistes A et B du looper restent à l'écran.
-- **Écoute** : trouve la tonalité, les notes à jouer et le tempo. Peut rendre muettes les notes hors tonalité.
+- **Écoute** : trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité.
 - **Looper** : deux pistes de boucles, en notes ou en audio.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Elle peut aussi jouer les kits de ton Boss RC-500.
 - **Samples** : seize carrés par page, quatre pages, pour lancer tes propres sons au doigt, à la souris ou au clavier.
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi.
-- **Accords** : exercices.
+- **Accords** : exercices d'accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
 - **Réglages** : liaison avec le Nord, copie des données, numéro de version et mises à jour.
 
 ## Le looper
@@ -37,6 +37,26 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
 - **Exporter** : une piste en WAV ou en MP3, ou les prises séparées pour Logic Pro.
 - Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, flèches haut et bas pour lancer A ou B, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
+
+## Oreille vers main
+
+- **Où** : onglet Accords, bouton « Oreille vers main ».
+- Norrbro joue une courte phrase, sur le Nord ou sur l'ordinateur. Rejoue-la dans l'octave que tu veux et à ton rythme : seules les notes comptent.
+- Douze niveaux, de deux notes voisines au II-V-I en croches avec du chromatisme. Trois phrases justes du premier coup font monter, deux ratées de suite font redescendre.
+- Une phrase ratée revient une fois. Les intervalles qui te résistent reviennent plus souvent.
+- Sans réponse, la phrase est rejouée toute seule : les mains restent au clavier.
+- Au clavier de l'ordinateur : Espace ou une pédale tourne-page pour réécouter, N pour passer, Échap pour arrêter.
+
+## Relevé de grille
+
+- **Où** : onglet Écoute, bouton « Relevé de grille ». La grille s'écrit dès que l'écoute est lancée.
+- Un accord par demi-mesure au plus. Elle se relit sans cesse : une mesure mal comprise au début peut se corriger toute seule.
+- **Corriger** : touche une mesure, choisis un des accords proposés ou écris le tien. Tu peux aussi ajouter ou supprimer une mesure.
+- **Mesures mal coupées** : « Regrouper par 2 », « Couper en 2 », ou décale les barres d'un temps.
+- **Quand le morceau tourne** : « garder un tour » compare tous les tours entendus et n'en garde qu'un, plus juste.
+- Si le looper ou Beat tourne, le relevé prend leurs mesures.
+- « Travailler dans Accords » ajoute la grille à tes grilles. Elle est aussi disponible dans les setlists.
+- C'est un point de départ à vérifier à l'oreille, surtout sur un morceau chargé ou une basse qui se promène.
 
 ## Les kits du RC-500
 

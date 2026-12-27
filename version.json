@@ -1,16 +1,14 @@
 {
-  "version": "2.1.2",
-  "date": "26 décembre 2026",
+  "version": "2.2",
+  "date": "27 décembre 2026",
   "notes": [
-    "Beat : les lignes de la tonique sont de nouveau alignées dans la grille basse et synthé.",
-    "Beat : sors les kits de batterie de ton Boss RC-500, sans carte son. Ils s'ajoutent à la liste des kits.",
-    "Beat : chaque piste peut jouer n'importe quel son du kit, et changer de style garde ton kit.",
-    "Samples : seize sons d'un kit se placent d'un coup dans une page vide.",
-    "Les kits s'exportent en WAV."
+    "Accords : « Oreille vers main ». Norrbro joue une courte phrase, tu la rejoues à l'oreille, et le niveau suit tes réussites.",
+    "Écoute : « Relevé de grille ». Les accords entendus s'écrivent mesure par mesure, à corriger puis à travailler dans Accords.",
+    "Écoute : quand le morceau tourne, le relevé compare les tours pour n'en garder qu'un, plus juste."
   ],
   "versions": [
     {
-      "v": "2.1.2",
+      "v": "2.2",
       "f": "pupitre-ns4.html"
     }
   ]
