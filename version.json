@@ -1,13 +1,13 @@
 {
-  "version": "2.7",
+  "version": "2.8",
   "date": "27 décembre 2026",
   "notes": [
-    "Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d'un seul appui.",
-    "Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.",
-    "Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.",
-    "Partitions : « Annoter » pour surligner, écrire et effacer.",
-    "Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.",
-    "Beat : un son importé se garde avec son beat.",
-    "Style : quatre apparences au choix, juste ici dans Réglages."
+    "Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d'un glissement.",
+    "« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d'autre.",
+    "Chrono du concert, avec l'heure de fin prévue.",
+    "Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.",
+    "Transposer un morceau change aussi le ton des prises audio du looper.",
+    "Exercices : « Ralentir » fait tourner un passage d'un MP3 aussi lentement que tu veux, sans changer de ton.",
+    "Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages."
   ]
 }

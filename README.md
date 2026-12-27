@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 2.7, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
+Version 2.8, du 27 décembre 2026. L'appli s'appelait « Pupitre » : son adresse et le nom du fichier n'ont pas changé.
 
 ## L'ouvrir
 
@@ -15,15 +15,15 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Ce qu'elle fait
 
 - **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo. « Mon ordre » range les programmes à ta façon.
-- **Concert** : setlists. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». Les pistes du looper restent à l'écran.
+- **Concert** : un répertoire et des setlists qui y piochent. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». « Vérifier » dit ce qui manque avant de jouer, et un chrono donne l'heure de fin. Les pistes du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
 - **Looper** : jusqu'à six pistes de boucles, en notes ou en audio.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500. « Mes beats » garde ceux que tu fais.
 - **Samples** : seize carrés par page, quatre pages, pour enregistrer un instrument ou importer tes sons, puis les lancer au doigt, à la souris ou au clavier.
-- **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi. « Annoter » pour surligner et écrire dessus.
-- **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, et « Oreille vers main » pour rejouer des phrases à l'oreille.
+- **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi. « Demi-page » laisse le bas de la page sous tes yeux pendant que la suite arrive. « Annoter » pour surligner et écrire dessus.
+- **Exercices** : « Mon plan » pour un entraînement suivi, les accords en douze tons, « Oreille vers main » pour rejouer des phrases à l'oreille, et « Ralentir » pour travailler un passage d'un enregistrement.
 - **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
-- **Réglages** : liaison avec le Nord, style de l'appli (Nord, Graphite, Piano noir, Studio clair), noms des notes (do ré mi ou C D E), sauvegarde complète, numéro de version et mises à jour.
+- **Réglages** : liaison avec le Nord, style de l'appli (Nord, Graphite, Piano noir, Studio clair), noms des notes (do ré mi ou C D E), sauvegarde complète ou automatique, numéro de version et mises à jour.
 
 ## Ranger les programmes
 
@@ -95,6 +95,12 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Ensuite** : glisse le début et la fin, écoute, choisis le carré.
 - Sur Mac, Chrome n'entend que les entrées 1 et 2 d'une carte.
 
+## Tourner par demi-page
+
+- **Où** : ouvre une partition, puis « Demi-page ». En concert, le bouton apparaît sur la partition quand on bouge la souris.
+- Un premier appui fait venir le haut de la page suivante, au-dessus du bas de celle que tu lis encore. Un deuxième affiche la page entière. Une ligne marque la coupure.
+- La pédale, les flèches et le clic marchent de la même façon. Le choix vaut pour toutes les partitions.
+
 ## Annoter une partition
 
 - **Où** : onglet Partitions, ouvre une partition, puis « Annoter ».
@@ -105,9 +111,18 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Sauvegarde complète
 
 - **Où** : onglet Réglages, « Tes données ».
-- Un seul fichier contient tout : réglages, setlists, plan, boucles et sessions, samples, kits du RC-500, partitions. La taille de chaque partie est affichée, et tu peux en décocher.
+- Un seul fichier contient tout : réglages, répertoire et setlists, plan, boucles et sessions, samples, kits du RC-500, partitions, morceaux à ralentir. La taille de chaque partie est affichée, et tu peux en décocher.
 - « Reprendre une sauvegarde » remplace ce qui est là, ici ou sur un autre ordinateur. Rien n'est effacé avant que tout soit copié.
 - Range le fichier ailleurs que sur l'ordinateur : effacer les données de Chrome efface aussi celles de Norrbro.
+
+## Sauvegarde automatique
+
+- **Où** : onglet Réglages, « Tes données », « Choisir le dossier ». Avec Chrome ou Edge sur un ordinateur seulement : ni l'iPad ni les autres navigateurs ne le permettent.
+- Crée un dossier à toi, « Norrbro » par exemple. Dans iCloud Drive, la copie survit même à une panne du Mac.
+- Norrbro y écrit une copie complète quand quelque chose a changé, au plus toutes les dix minutes, moins souvent si elle est lourde. Jamais pendant un concert, ni quand du son joue.
+- Un fichier par jour. Les sept derniers restent, ou les trois derniers au-delà de 60 Mo. Norrbro n'efface que les siens.
+- **« Reprendre la sauvegarde »**, en haut : après un redémarrage, Chrome redemande l'accès au dossier. Choisis « Autoriser à chaque visite » pour ne plus avoir à le faire.
+- Pour en reprendre une : « Reprendre une sauvegarde », puis choisis le fichier. La copie du jour n'est pas écrasée par la suivante.
 
 ## Le looper
 
@@ -131,6 +146,16 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Une phrase ratée revient une fois. Les intervalles qui te résistent reviennent plus souvent.
 - Sans réponse, la phrase est rejouée toute seule : les mains restent au clavier.
 - Au clavier de l'ordinateur : Espace ou une pédale tourne-page pour réécouter, N pour passer, Échap pour arrêter.
+
+## Ralentir un passage
+
+- **Où** : onglet Exercices, « Ralentir ». Importe un morceau en MP3, M4A ou WAV, de vingt minutes au plus. Il reste dans ce navigateur.
+- **Choisir le passage** : glisse sur l'onde, ou écoute et touche « Début ici » puis « Fin ici » (D et F au clavier). Les limites se calent sur le temps marqué le plus proche.
+- **Vitesse** : de 50 à 125 %, sans changer de ton. La boucle tourne sans trou.
+- **Combien de mesures ?** Dis-le, et le tempo s'affiche, à la vitesse d'origine et à la tienne. « Suivant » avance d'autant. « ÷ 2 » et « × 2 » changent la longueur.
+- **Garder ce passage** : il revient avec sa vitesse.
+- Au clavier : Espace pour lire ou arrêter, flèches haut et bas pour la vitesse, gauche et droite pour le passage précédent ou suivant.
+- Un passage de plus de quatre-vingt-dix secondes tourne avec un léger trou à chaque tour.
 
 ## La tonalité, toujours en haut
 
@@ -160,7 +185,26 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Dans Samples** : seize sons d'un kit se placent d'un coup dans une page vide.
 - **Emporter** : les kits s'exportent en WAV, pour Logic Pro. « Reprendre un export » les remet dans Norrbro, ici ou sur un autre ordinateur. La sauvegarde complète les contient aussi.
 
+## Le répertoire et les setlists
+
+- **Où** : onglet Concert. La liste en haut à gauche passe du répertoire à une setlist.
+- **Un morceau se règle une seule fois** : le changer dans une setlist ou dans le répertoire le change partout. L'ordre et la liste, eux, sont propres à chaque setlist.
+- « Ajouter un morceau » cherche dans le répertoire. Un titre inconnu crée un nouveau morceau, avec le programme en cours sur le Nord et la session de boucles ouverte.
+- ✕ retire le morceau de la setlist, pas du répertoire. Pour l'effacer partout : dans le répertoire, « Modifier », « Supprimer du répertoire ».
+- **« Vue courte »** : une ligne par morceau, à glisser pour changer l'ordre. En vue complète, glisse par le numéro.
+- **Une autre version d'un morceau** pour un seul concert : dans le répertoire, « Dupliquer ».
+- Au premier passage à la 2.8, tes setlists remplissent le répertoire. Un même titre réglé autrement dans deux setlists y reste deux fois : garde le bon.
+
+## Vérifier avant de jouer
+
+- **Où** : onglet Concert, « Vérifier ». Seul ce qui manque est affiché : programme, session ou prise audio, beat, son, motif vide, page de samples, instantané, partition, grille, Nord non relié, batterie, copie sans Internet, sauvegarde ancienne.
+- « Corriger » mène au réglage en cause.
+- Norrbro connaît les programmes par sa dernière lecture : relis ton Nord si tu l'as rangé depuis.
+
 ## En concert
+
+- **Le chrono** part à la première note, au premier beat ou à la première boucle. Il affiche l'heure de fin prévue, et l'écart avec la « Durée du set » si tu l'as donnée. Deux touchers le remettent à zéro.
+- **Durée d'un morceau** : écris « 4:10 » dans la setlist. Sinon, Norrbro retient le temps passé dessus au dernier concert, applaudissements compris. Sans aucune des deux, il compte la moyenne des autres.
 
 - Passer en concert ne coupe pas la boucle, sauf si le morceau demande une autre session.
 - Changer de morceau arrête la boucle, puis ouvre la session du morceau. Ce que tu as enregistré sans le mettre en mémoire y est rangé d'abord, sous « Concert : » et le titre du morceau.
@@ -175,7 +219,9 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Transposer** : choisis « Transposer » dans la setlist, ou touche la tonalité en concert. En bas de l'onglet Concert, dis comment tu fais au clavier :
   - « Je joue dans le nouveau ton » : Norrbro transpose les boucles du câble USB et la grille. Laisse Transpose à zéro sur le Nord.
   - « Je mets Transpose sur le Nord » : tu gardes tes doigtés, et Norrbro te rappelle la valeur à mettre. Le Nord transpose lui-même les boucles USB, si « Transpose MIDI at » est sur In, son réglage d'usine.
-  - Dans les deux cas, la basse et le synthé de Beat suivent. Les prises audio, les samples et les PDF gardent leur ton.
+  - Dans les deux cas, les prises audio du looper, la basse et le synthé de Beat suivent. Les samples et les PDF gardent leur ton.
+  - L'enregistrement d'origine n'est jamais modifié : la prise retrouve son ton quand le morceau revient à zéro. Deux ou trois demi-tons s'entendent peu ; à cinq ou six, une voix ou un piano sonnent moins naturels.
+  - Changer de ton pendant qu'une prise joue : l'ancienne continue, une seconde environ, le temps que la nouvelle soit prête.
 - **Feuille de scène** : un PDF de la setlist, avec les tonalités, les tempos et les pense-bêtes. En option : les parties, les programmes et les grilles d'accords.
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
 - Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant.
