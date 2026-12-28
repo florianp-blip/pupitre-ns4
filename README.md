@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.2, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.3, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -143,6 +143,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
 - **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise) ou Copier (vers un autre carré, sur la même piste ou une autre).
 - **Joué par** : le son du Nord qui joue une prise faite par le câble USB. La touche « Joué par » du haut vaut pour la prochaine prise. Celle qui est dans un carré plein change une prise déjà enregistrée, même pendant qu'elle tourne. « Toute la piste » change toutes ses prises d'un coup. Une couche doit d'abord avoir son canal sur le Nord : « Régler les couches du Nord ». Une prise audio garde le son enregistré. À partir de trois pistes, les carrés sont trop petits pour cette touche : passe par « Joué par » en haut, puis choisis le carré.
+- **Enregistrer le son du Mac** : « Prochaine prise », « Son partagé ». Un carré enregistre alors ce que joue le Mac : un morceau dans un autre onglet, une vidéo, un autre logiciel. Ta boucle, le clic et Beat n'y sont pas réenregistrés. Si l'écoute utilise déjà le son partagé, Chrome ne redemande rien. Le retard d'un casque Bluetooth est compté tout seul. Prise en retard sur le clic : augmente le délai, dans « Vue détaillée ».
 - **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
 - **Tonalité** : affiche la tonalité entendue, et sort un clavier en bas avec ses touches allumées.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
@@ -174,8 +175,9 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## La tonalité, toujours en haut
 
 - **Écouter, en une touche** : « Tonalité », à côté du tempo dans tous les onglets, et en haut de l'écran en concert. L'écoute part tout de suite, avec la dernière source utilisée. Il faut quelques secondes. Le voyant est vert quand l'appli écoute.
-- **Le volet** : appuie encore, une fois l'écoute lancée. Il montre les notes à jouer, l'accord et le tempo entendus. C'est là qu'on change de source : « Carte son », « Micro » ou « Ce que je joue ».
-- **Le son que joue le Mac** : si ta carte son le renvoie à l'ordinateur (« loopback »), une touche suffit. Sans carte, « Son partagé » demande quel onglet ou quel écran écouter, et Chrome repose la question à chaque fois.
+- **Le volet** : appuie encore, une fois l'écoute lancée. Il montre les notes à jouer, l'accord et le tempo entendus. C'est là qu'on change de source : « Carte son », « Micro », « Ce que je joue » ou « Son partagé ».
+- **Le son que joue le Mac** : « Son partagé ». La première fois, Chrome ouvre sa fenêtre : choisis tout l'écran, active le son et valide. Ensuite l'écoute repart d'une seule touche, sans fenêtre, même après « Arrêter », tant que Norrbro reste ouvert. « Fermer le partage », dans le volet Tonalité ou dans Écoute, le coupe vraiment. Chrome redemande à la prochaine ouverture de Norrbro : une page web ne peut pas répondre à sa place.
+- **Sans aucune fenêtre** : « Carte son », si la tienne renvoie à l'ordinateur ce qu'il joue (« loopback »).
 - **Jusqu'à quand** : l'écoute continue d'un onglet à l'autre et en concert, jusqu'à « Arrêter ». Lancée depuis Écoute, elle continue aussi. Elle fait une pause pendant l'enregistrement d'un sample.
 - **Le tempo** : il s'écoute en même temps. La pastille du tempo et la bande de lumière suivent la musique, sauf si une boucle ou Beat tourne. « Métronome » fait entendre le clic. Pour que le métronome ne suive plus, touche la source allumée dans son volet. Le looper garde son tempo : « Régler le looper » ou « Suivre » le lui donnent.
 - **Garder, corriger** : « Garder cette tonalité » la fixe, « ou plutôt » propose les plus proches, « Choisir moi-même » donne toute la liste.
@@ -185,6 +187,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - **Le sortir** : la touche en forme de clavier, en haut de tous les onglets, en concert, et « Clavier » sur une partition ouverte. La même touche, ou « Ranger », l'enlève.
 - **Une tonalité** : choisis-la dans la liste, ses touches se colorent. Vert vif : notes sûres. Vert pâle : notes de passage.
+- **La gamme** : à côté de la tonalité. En majeur : majeure, pentatonique, blues, lydienne, mixolydienne. En mineur : naturelle, harmonique, mélodique, pentatonique, blues, dorienne, phrygienne. La mélodique est la même en montant et en descendant. Prendre une gamme mineure sur un ton majeur, ou l'inverse, change aussi la tonalité, qui est alors gardée. « Rendre muettes les notes hors tonalité », dans Écoute, suit la gamme choisie.
 - **Pendant une écoute** : ce sont les notes de la tonalité entendue, avec un point sur celles de l'accord. Ce que tu joues s'allume en bleu, en rouge si la note est hors tonalité.
 - L'onglet Écoute a déjà ce clavier, en plus grand.
 
@@ -201,11 +204,9 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Les kits du RC-500
 
-- Les kits déjà sortis du RC-500 restent dans Norrbro. **Où** : onglet Beat, « Kits RC-500 », ou en bas de la liste « Kit ».
-- L'extraction a été retirée en 2.4.1. Son code reste dans l'historique de ce dépôt, dans la version 2.4.
-- **Dans Beat** : les kits s'ajoutent à la liste. Touche le nom d'une piste pour lui donner un autre son du kit. Changer de style garde ton kit.
-- **Dans Samples** : seize sons d'un kit se placent d'un coup dans une page vide.
-- **Emporter** : les kits s'exportent en WAV, pour Logic Pro. « Reprendre un export » les remet dans Norrbro, ici ou sur un autre ordinateur. La sauvegarde complète les contient aussi.
+- Les kits déjà sortis du RC-500 restent dans Norrbro : ils sont dans la liste « Kit » de Beat, sous « Boss RC-500 ». Touche le nom d'une piste pour lui donner un autre son du kit. Changer de style garde ton kit.
+- La sauvegarde complète les contient. C'est le seul moyen de les emporter sur un autre ordinateur.
+- L'extraction a été retirée en 2.4.1, la page « Kits RC-500 » en 3.3. Leur code reste dans l'historique de ce dépôt, dans les versions 2.4 et 3.2.
 
 ## Le répertoire et les setlists
 
@@ -269,7 +270,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Feuille de scène** : un PDF de la setlist, avec les tonalités, les tempos et les pense-bêtes. En option : les parties, les programmes et les grilles d'accords.
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
 - Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant, V et X pour le repère suivant ou précédent du texte.
-- Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale.
+- **Supprimer une touche ou une pédale** : onglet Concert, « Touches et pédale », la croix à côté de son nom. Elle ne fait alors plus rien en concert. « Annuler » la remet, « Remettre les touches d'origine » remet tout.
+- Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale. Pour revenir en arrière avec une deuxième : « Partie d'avant, puis morceau d'avant ». Le morceau d'avant s'ouvre alors à son début.
 
 ## La pédale M-Vave
 
@@ -284,6 +286,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## À savoir
 
+- Un bouton du Nord tourné qui ne bouge pas dans l'appli : active ses contrôleurs MIDI, éteints d'usine. Shift + Program 7, page 7, « Control Change Mode » sur « Send & Receive ». C'est aussi écrit dans Réglages.
 - Pour les effets, les types et les modèles, le Nord doit être sur « CC & NRPN » (Shift + Program 7, page 7).
 - Le Nord Stage 4 n'envoie pas de son par USB. Les prises audio passent par une carte son.
 - Une prise faite par le câble USB contient des notes, pas du son. « Figer » la transforme en audio, pour l'exporter ou changer de programme.

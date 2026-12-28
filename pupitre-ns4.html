@@ -702,7 +702,7 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 #pband{position:fixed;top:0;left:0;right:0;height:8px;z-index:60;display:flex;gap:3px;pointer-events:none;background:var(--h-0c0e10)}#pband i{flex:1}
 #pband i,.plamps i,#pbtn i{position:relative;background:var(--h-0c0e10)}#pband i::after,.plamps i::after,#pbtn i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--led);opacity:var(--a,0)}
 #pband.un i::after,.plamps i:first-child::after,#pbtn.un i::after{background:var(--v)}#pband i::after{box-shadow:0 0 12px 2px var(--led)}#pband.un i::after{box-shadow:0 0 16px 3px var(--v)}
-.plamps{display:flex;gap:6px;flex:1;min-width:0}.plamps i{flex:1;height:20px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--h-56636e)}.plamps i:first-child{box-shadow:inset 0 0 0 2px var(--v)}.plamps i::after{inset:2px;border-radius:3px}.plamps.grand i{height:74px;border-radius:7px}
+.plamps{display:flex;gap:6px;flex:1;min-width:0}.plamps i{flex:1;height:20px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--h-56636e)}.plamps i:first-child{box-shadow:inset 0 0 0 2px var(--v)}.plamps i::after{inset:2px;border-radius:3px}
 #pbtn,#kbtn{border:0;border-radius:4px;background:var(--red2);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:9px;padding:0 11px;cursor:pointer;font-variant-numeric:tabular-nums}#pbtn:hover,#kbtn:hover{background:var(--h-5f1820)}#pbtn i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--h-e9a9ae)}#pbtn.on{background:var(--h-eef3f7);color:var(--dark)}#pbtn.on i{box-shadow:0 0 0 2px var(--h-59636c)}#pbtn b{min-width:2.1em;text-align:left}
 .tonb i{width:13px;height:13px;border-radius:50%;background:var(--h-0c0e10);box-shadow:0 0 0 2px var(--h-e9a9ae);flex:none}.tonb .acc{margin-right:.1em}.tonb.on i{background:var(--led);box-shadow:0 0 9px 1px color-mix(in srgb,var(--led) 80%,transparent)}.tonb.vieux b{opacity:.72}#kbtn b{min-width:3.85em;text-align:left;white-space:nowrap}
 .shead .tonb{display:inline-flex;align-items:center;gap:9px}.shead .tonb i{box-shadow:0 0 0 2px var(--h-7d8890)}.shead .tonb.on i{box-shadow:0 0 9px 1px color-mix(in srgb,var(--led) 80%,transparent)}.shead .tonb b{min-width:3.6em;text-align:left;white-space:nowrap}
@@ -720,13 +720,6 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 @media (min-width:801px) and (max-width:1720px){#top .right:has(#fchip:not([hidden]),#clk:not([hidden])) #full{display:none}}@media (min-width:801px) and (max-width:1100px){#top .right:has(#vup:not([hidden])) #full,#top .right:has(#fchip:not([hidden]),#clk:not([hidden])) #vup,#top .right:has(#fchip:not([hidden])) #clk:not([hidden]){display:none}#kbtn,#pbtn{padding:0 8px;gap:7px}#kbtn b{min-width:3.6em}}
 @media (max-width:800px){#link.on{font-size:0;gap:0;padding:0 6px}#link.on::before{width:14px;height:14px}#ppan,#kpan{top:auto;bottom:0;right:0;left:0;width:auto;max-height:80dvh;border-radius:10px 10px 0 0}}
 @media print{#pband{display:none}}
-/* ===== kits du RC-500 ===== */
-.dbar{display:flex;gap:8px 14px;align-items:center;margin:14px 0 0;padding:8px 14px;border-radius:6px;background:var(--strip);color:var(--c-1d2329)}.dbar>b{flex:0 0 46px}.dbar .lseg button,.dcap .lseg button{border:0;padding:6px 14px;font-weight:650;cursor:pointer;min-height:46px}
-.dacts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0}.dacts p{margin:0 auto 0 0}.dt{margin:16px 0 8px;font-size:19px}.dnote{margin:12px 0;max-width:100ch}
-.dpads{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin:0;padding:0}.dpads button{border:0;border-radius:6px;background:var(--panel);color:#fff;min-height:62px;padding:8px 12px;text-align:left;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 -3px 0 rgb(0 0 0/.3)}.dpads button:hover{background:var(--h-56636f)}.dpads button:active{background:var(--led);color:var(--dark)}.dpads small{display:block;font-weight:500;color:var(--c-d5dde5);font-size:13.5px}.dpads button:active small{color:var(--dark)}
-.dwork{font-weight:650;color:var(--v);margin:8px 0;min-height:1.45em}
-.dcap{max-width:1040px;margin:0 auto;padding:18px 22px 40px}.dcap header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.dcap h1{margin:0;font-size:58px;line-height:1;font-weight:400}
-@media (max-width:700px){.dbar{display:block;padding:8px 10px}.dbar>b{display:block;margin-bottom:6px}.dcap{padding:14px 10px 30px}.dcap h1{font-size:44px}}
 /* ---------- décrire un son à Claude ---------- */
 .dson{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px 28px}.dson textarea{width:100%;font:inherit;resize:vertical;line-height:1.35}.dson #stxt{font-size:18px;margin:6px 0 10px;min-height:92px}
 .sask>.lseg{margin-bottom:12px}.sgoes{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.sgoes .btn.main{font-size:18px;padding:11px 22px}.snote{margin:12px 0 0;max-width:70ch}.snote .btn{margin-left:4px}
@@ -761,7 +754,7 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 [data-style=studio]:root :is(#top nav button[aria-current=page],.songs .num:not(:hover),.songs .ic,.sxi em,.etv,.ctl output,#sloop .shd>p,.lsq.mu [data-pad]){color:var(--ink)}
 [data-style=studio]:root :is(.pg:not(.cur) .l,.songs label b,.sx>b,.kr i,.pun .pdit,.lvol,.lsq.mu .sqs,.lsq.mu .sqk,.lsq.mu b,.pad.mt,.pad.mt kbd,.pad.mt .pn){color:var(--soft)}
 [data-style=studio]:root .lsq:not(.mu) :is(.sqv,.sqv output){color:#eef1f3}[data-style=studio]:root .view .lsq.mu .sqx{color:var(--ink)}[data-style=studio]:root .view .lsq.mu .sqx::before,[data-style=studio]:root .view .lsq.mu .sqx::after{background:var(--ink)}
-[data-style=studio]:root :is(.songs .sxa,#v-rc .lk,#sloop .shd .lpos){color:#1f5f8f}[data-style=studio]:root .songs .sxa:hover{color:#0d3c60}
+[data-style=studio]:root :is(.songs .sxa,#sloop .shd .lpos){color:#1f5f8f}[data-style=studio]:root .songs .sxa:hover{color:#0d3c60}
 /* la scène reste sombre : un écran clair éblouit dans le noir */
 [data-style=studio]:root #stage{color-scheme:dark;--paper:#24292d;--cap:#3a4147;--h-2b2f33:#353b41;--panel:#353b40;--sheet:#353b40;--ink:#eef1f3;--soft:#b5bdc4;--line:#4a5258;--c-c2ccd6:#c3cad0;--c-b8c4d0:#bcc4ca}[data-style=studio]:root #stage #sloop .shd .lpos{color:var(--lcd)}[data-style=studio]:root #stage .lsq.mu [data-pad]{background:none}
 /* le choix du style */
@@ -809,6 +802,18 @@ body{height:calc(100dvh - var(--kbh,0px));min-height:0}#stage,#spage,#spart.plei
 #stage .shead{padding:12px 14px 4px}#stage.av .shead{padding:12px 10px 4px}}
 @media (min-width:801px) and (max-width:1000px){.lv .lhead{grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 10px;padding-left:10px}.lv .lpos{font-size:40px}.lv .lbeats{gap:4px}.lv .lbeats i{width:18px;height:18px}.lv .lst,.lv #lmsg{font-size:14.5px}.lv .lhead .lbtns .ebtn{padding:4px 8px;font-size:14px}.ehead{flex-wrap:nowrap}.ehead .ealt .ebtn:nth-of-type(n+4){display:none}.ehead .ealt .ebtn{padding:5px 10px}}
 @media (max-width:800px){.lv .lpos{font-size:52px}.ekey{font-size:46px}.ehead{min-height:0;gap:4px 16px}.echord b{font-size:44px}.now-prog .loc{font-size:44px}}
+/* ---------- 3.3 : la gamme, à côté de la tonalité ---------- */
+#clav #cvp{width:198px}#clav #cvg{width:150px}#clav .field:disabled{opacity:.55}
+@media (max-width:1000px){#clav .cvh{flex-wrap:wrap}#clav .lseg{order:3;width:100%}#clav .lseg button{flex:1}#clav #cvp{width:192px}#clav #cvg{width:142px}}
+@media (max-width:800px){#clav #cvp,#clav #cvg{flex:1 1 38%;width:auto;min-width:0;order:2}#clav .cvs{flex:1 1 90px}}
+#v-ear .escale .lseg button{padding:8px 13px}
+.kec{flex-wrap:wrap}
+/* ---------- 3.3 : supprimer une touche ---------- */
+#lkeys .kr{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;padding:5px 0}#lkeys .btn{min-height:44px}.ktx{display:inline-flex;align-items:center;gap:2px;min-height:44px;min-width:44px;padding:0 4px 0 6px;border:0;border-radius:6px;background:var(--h-2b2f33);color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}.ktx kbd{white-space:nowrap}
+.ktx i{display:grid;place-items:center;width:26px;height:30px;font-size:23px;line-height:1;font-weight:600;color:var(--c-c5cfd9)}@media (hover:hover){.ktx:hover i{color:var(--red2,#ff6b6b)}}#lkeys .kfin{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}#lkeys .kfin .kdit{margin:0}#lkeys .kfin .kdit:empty{display:none}
+:is(#sbeat,#sons,.lcol,.lsq,.lway,#sloop) kbd:empty{display:none}
+@media (max-width:1300px){#v-ear .escale .lseg:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(4,auto)}}
+@media (max-width:480px){#v-ear .escale .lseg:has(button:nth-child(7)){grid-template-columns:repeat(3,auto)}#v-ear .escale .lseg button{padding:8px 6px}}
 </style>
 </head>
 <body>
@@ -820,7 +825,6 @@ body{height:calc(100dvh - var(--kbh,0px));min-height:0}#stage,#spage,#spart.plei
 <section class="view" id="v-ear" hidden></section>
 <section class="view" id="v-loop" hidden></section>
 <section class="view" id="v-beat" hidden></section>
-<section class="view" id="v-rc" hidden></section>
 <section class="view" id="v-pads" hidden></section>
 <section class="view" id="v-pdf" hidden></section>
 <section class="view" id="v-set" hidden></section>
@@ -2237,8 +2241,7 @@ function drawNord(){
 }
 function drawNote(){const h=$('hint');if(!h)return;
   h.innerHTML=!outPort?'<div class="note">Le Nord est lu, mais aucune sortie MIDI n\'est choisie pour le piloter.<button class="btn sm" data-go="set">Choisir la sortie</button></div>'
-   :!Object.keys(raws).length?conf.sec==='prog'?'':'<div class="note">Pour voir tous les réglages sans toucher aux boutons, laisse l\'appli lire les programmes de ton Nord.<button class="btn sm" data-go="prog">Lire mon Nord</button></div>'
-   :!seen.cc?'<div class="note">Tourne un bouton du Nord : il doit bouger ici. S\'il ne se passe rien, active ses contrôleurs MIDI, éteints d\'usine.<button class="btn sm" data-go="set">Voir comment</button></div>':''}
+   :!Object.keys(raws).length?conf.sec==='prog'?'':'<div class="note">Pour voir tous les réglages sans toucher aux boutons, laisse l\'appli lire les programmes de ton Nord.<button class="btn sm" data-go="prog">Lire mon Nord</button></div>':''}
 function drawSec(){
   const g=Q('#v-nord .groups');if(!g)return;const k=conf.sec==='prog'||SEC[conf.sec]?conf.sec:'org',s=SEC[k]||PROG,pr=k==='prog';drawNote();Q('#v-nord .desk').classList.toggle('dp',pr);g.style.setProperty('--col',s.c);g.style.setProperty('--on',s.o);
   QA('#v-nord .tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sec===k));
@@ -2761,23 +2764,26 @@ addEventListener('resize',range);document.addEventListener('scroll',z=>{if(el&&z
 return{sur,ferme,cherche};
 })();
 /* ---------- touches et pédale du concert ---------- */
-const ACTS=[['next','Page de partition ou repère suivant, puis morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Page ou repère précédent, puis morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['c','Lancer la piste C',['c']],['d','Lancer la piste D',['d']],['e','Lancer la piste E',['e']],['f','Lancer la piste F',['f']],['alt','Passer à la piste suivante',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']],['pn','Partie suivante du morceau',['p']],['pp','Partie d\'avant du morceau',['o']],['pas','Partie suivante, puis morceau suivant',[]],['bt','Lancer ou arrêter Beat',['t']],['saut','Morceau suivant, même au milieu d\'une partition',['n']],['rs','Repère suivant du texte',['v']],['rp','Repère précédent du texte',['x']]];
+const ACTS=[['next','Page de partition ou repère suivant, puis morceau suivant',['ArrowRight','PageDown',' ','Enter']],['prev','Page ou repère précédent, puis morceau précédent',['ArrowLeft','PageUp','Backspace']],['a','Lancer la piste A',['ArrowUp','a']],['b','Lancer la piste B',['ArrowDown','b']],['c','Lancer la piste C',['c']],['d','Lancer la piste D',['d']],['e','Lancer la piste E',['e']],['f','Lancer la piste F',['f']],['alt','Passer à la piste suivante',[]],['stop','Lire ou arrêter la boucle',['s']],['rec','Enregistrer',['r']],['un','C\'est le 1',['u']],['pn','Partie suivante du morceau',['p']],['pp','Partie d\'avant du morceau',['o']],['pas','Partie suivante, puis morceau suivant',[]],['pav','Partie d\'avant, puis morceau d\'avant',[]],['bt','Lancer ou arrêter Beat',['t']],['saut','Morceau suivant, même au milieu d\'une partition',['n']],['rs','Repère suivant du texte',['v']],['rp','Repère précédent du texte',['x']]];
 const KN={ArrowRight:'→',ArrowLeft:'←',ArrowUp:'↑',ArrowDown:'↓',PageDown:'Page ↓',PageUp:'Page ↑',' ':'Espace',Enter:'Entrée',Backspace:'Retour arrière',Tab:'Tab',cc64:'Pédale de sustain',cc66:'Pédale du milieu',cc67:'Pédale douce'};
 const kn=k=>KN[k]||(/^m:/.test(k)?nomPied(k):/^cc/.test(k)?'Pédale '+k.slice(2):k.length===1?k.toUpperCase():k),kk=k=>k.length===1?k.toLowerCase():k;
 const keyAct=k=>conf.keys?.[k]??ACTS.find(a=>a[2].includes(k))?.[0];
-const keysOf=a=>[...Object.keys(conf.keys||{}).filter(k=>conf.keys[k]===a),...ACTS.find(x=>x[0]===a)[2].filter(k=>!conf.keys?.[k]),...(pPort?Object.keys(PIED0).filter(k=>PIED0[k]===a&&k[2]===(conf.pmode||'p')&&!conf.keys?.[k]):[])],keyOf=a=>keysOf(a).length?kn(keysOf(a)[0]):'';
-let attend='',dit='';
-function assign(k){const a=ACTS.find(x=>x[0]===attend);conf.keys={...conf.keys};if(a[2].includes(k))delete conf.keys[k];else conf.keys[k]=a[0];attend='';dit=`« ${kn(k)} » : ${a[1].charAt(0).toLowerCase()+a[1].slice(1)}.`+(k==='cc64'?' C\'est ta pédale de sustain : en concert, chaque appui lancera aussi cette action.':'');saveConf();drawKeys()}
+const keysOf=a=>[...Object.keys(conf.keys||{}).filter(k=>conf.keys[k]===a),...ACTS.find(x=>x[0]===a)[2].filter(k=>conf.keys?.[k]==null),...(pPort?Object.keys(PIED0).filter(k=>PIED0[k]===a&&k[2]===(conf.pmode||'p')&&conf.keys?.[k]==null):[])],keyOf=a=>keysOf(a).length?kn(keysOf(a)[0]):'';
+let attend='',dit='',avantK=null;
+/* k ne lance plus rien. avantK : les touches juste avant, pour « Annuler ». */
+function oteK(k){const p=/^m:/.test(k),a=ACTS.find(x=>x[0]===(p?actPied(k):keyAct(k)));if(!a)return;avantK={...conf.keys};conf.keys={...conf.keys};if(p?PIED0[k]:ACTS.some(x=>x[2].includes(k)))conf.keys[k]='';else delete conf.keys[k];attend='';dit=`« ${kn(k)} » est supprimée de « ${a[1]} ».`;saveConf();drawKeys()}
+function assign(k){const a=ACTS.find(x=>x[0]===attend);avantK=null;conf.keys={...conf.keys};if(a[2].includes(k))delete conf.keys[k];else conf.keys[k]=a[0];attend='';dit=`« ${kn(k)} » : ${a[1].charAt(0).toLowerCase()+a[1].slice(1)}.`+(k==='cc64'?' C\'est ta pédale de sustain : en concert, chaque appui lancera aussi cette action.':'');saveConf();drawKeys()}
 function drawKeys(){
   const e=$('lkeys');if(!e)return;
-  e.innerHTML=pli('touches','Touches et pédale',`<p>En concert, ces touches marchent partout. Une pédale tourne-page Bluetooth agit comme une touche : clique sur « Ajouter », puis appuie sur la pédale. Une pédale branchée au Nord peut marcher aussi, si le Nord transmet ses appuis à l'ordinateur.</p><p>${pPort?`<b>${H(pnom())} reliée.</b> Ses boutons ont déjà une action. Appuie sur l'un d'eux pour la voir ici. Pour la changer : « Ajouter », puis appuie sur le bouton.`:'Une M-Vave se branche en USB à l\'ordinateur, pas au Nord. Elle est reconnue toute seule.'}</p>
-   <div class="krs">${ACTS.filter(([a])=>PIS.indexOf(a)<Math.max(2,Loop.np)).map(([a,n])=>`<div class="kr ${attend===a?'att':''}"><b>${n}</b><span>${attend===a?'Appuie sur la touche ou la pédale…':keysOf(a).map(k=>`<kbd>${H(kn(k))}</kbd>`).join('')||'<i>Aucune</i>'}</span><button class="btn sm" data-key="${a}">${attend===a?'Annuler':'Ajouter'}</button></div>`).join('')}</div>
-   <p role="status" class="kdit">${H(dit)}</p>${Object.keys(conf.keys||{}).length?'<button class="btn sm" id="kraz">Remettre les touches d\'origine</button>':''}`,!!attend);
-  QA('[data-key]',e).forEach(b=>b.onclick=()=>{attend=attend===b.dataset.key?'':b.dataset.key;dit='';b.blur();drawKeys()});
-  if($('kraz'))$('kraz').onclick=()=>{conf.keys={};conf.bas={};dit='';attend='';saveConf();drawKeys()};
+  e.innerHTML=pli('touches','Touches et pédale',`<p>En concert, ces touches marchent partout. Une pédale tourne-page Bluetooth agit comme une touche : clique sur « Ajouter », puis appuie sur la pédale. La croix supprime une touche ou un bouton de pédale. Une pédale branchée au Nord peut marcher aussi, si le Nord transmet ses appuis à l'ordinateur.</p><p>${pPort?`<b>${H(pnom())} reliée.</b> Ses boutons ont déjà une action. Appuie sur l'un d'eux pour la voir ici. Pour la changer : « Ajouter », puis appuie sur le bouton.`:'Une M-Vave se branche en USB à l\'ordinateur, pas au Nord. Elle est reconnue toute seule.'}</p>
+   <div class="krs">${ACTS.filter(([a])=>PIS.indexOf(a)<Math.max(2,Loop.np)).map(([a,n])=>`<div class="kr ${attend===a?'att':''}"><b>${n}</b><span>${attend===a?'Appuie sur la touche ou la pédale…':keysOf(a).map(k=>`<button class="ktx" data-kdel="${H(k)}" aria-label="Supprimer ${/^cc|^m:/.test(k)?'':'la touche '}${H(kn(k))}"><kbd>${H(kn(k))}</kbd><i aria-hidden="true">×</i></button>`).join('')||'<i>Aucune</i>'}</span><button class="btn sm" data-key="${a}">${attend===a?'Annuler':'Ajouter'}</button></div>`).join('')}</div>
+   <div class="kfin"><p role="status" class="kdit">${H(dit)}</p>${avantK?'<button class="btn sm main" id="kann">Annuler</button>':''}${Object.keys(conf.keys||{}).length?'<button class="btn sm" id="kraz">Remettre les touches d\'origine</button>':''}</div>`,!!attend);
+  QA('[data-key]',e).forEach(b=>b.onclick=()=>{attend=attend===b.dataset.key?'':b.dataset.key;dit='';avantK=null;b.blur();drawKeys()});QA('[data-kdel]',e).forEach(b=>b.onclick=()=>{b.blur();oteK(b.dataset.kdel)});
+  if($('kann'))$('kann').onclick=()=>{conf.keys=avantK;avantK=null;dit='La touche est remise.';saveConf();drawKeys()};
+  if($('kraz'))$('kraz').onclick=()=>{conf.keys={};conf.bas={};avantK=null;dit='';attend='';saveConf();drawKeys()};
 }
 const tourne_=d=>voitTexte(curSet().songs[at])?Texte.tourne(d):Partitions.tourne(d),PIS=['a','b','c','d','e','f'],/* un morceau sans boucle ou sans beat : leurs touches ne lancent rien */
-bloque=a=>{const x=curSet().songs[at];return x&&(a==='bt'&&sansB(x)||(PIS.includes(a)||['alt','stop','rec'].includes(a))&&sansL(x))},agir=(a,ts)=>Secours.prend(a)||bloque(a)?0:a==='pn'?avancer():a==='pp'?pose(sk-1):a==='pas'?enAttente()?avancer():sk<sonsDe(curSet().songs[at]).length-1?pose(sk+1):stage(at+1):a==='rs'?Texte.repere(1):a==='rp'?Texte.repere(-1):a==='next'?tourne_(1)&&stage(at+1):a==='prev'?tourne_(-1)&&stage(at-1):a==='saut'?stage(at+1):a==='bt'?Machine.toggle():PIS.includes(a)?Loop.cue(PIS.indexOf(a)):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
+bloque=a=>{const x=curSet().songs[at];return x&&(a==='bt'&&sansB(x)||(PIS.includes(a)||['alt','stop','rec'].includes(a))&&sansL(x))},agir=(a,ts)=>Secours.prend(a)||bloque(a)?0:a==='pn'?avancer():a==='pp'?pose(sk-1):a==='pas'?enAttente()?avancer():sk<sonsDe(curSet().songs[at]).length-1?pose(sk+1):stage(at+1):a==='pav'?sk>0?pose(sk-1):stage(at-1):a==='rs'?Texte.repere(1):a==='rp'?Texte.repere(-1):a==='next'?tourne_(1)&&stage(at+1):a==='prev'?tourne_(-1)&&stage(at-1):a==='saut'?stage(at+1):a==='bt'?Machine.toggle():PIS.includes(a)?Loop.cue(PIS.indexOf(a)):a==='alt'?Loop.cue(-1):a==='stop'?Loop.toggle(ts):a==='un'?Pouls.cEst(ts):Loop.press(ts);
 /* une pédale du Nord : seul l'appui compte, pas le relâchement */
 const pdl={};
 function pedale(k,on,ts){const was=pdl[k];pdl[k]=on;if(!on||was)return;if(attend&&conf.view==='live')return assign(k);if(at>=0&&conf.keys?.[k])agir(conf.keys[k],ts)}
@@ -2820,7 +2826,7 @@ function apprend(k,v){
 function horsConcert(a,ts){
   const w=conf.view;if(w==='loop'){if(a==='rec')return Loop.press(ts);if(a==='stop')return Loop.toggle(ts);if(a==='alt')return Loop.cue(-1);if(PIS.includes(a))return Loop.cue(PIS.indexOf(a))}
   if(a==='bt'&&(w==='loop'||w==='beat')||a==='stop'&&w==='beat')return Machine.toggle();
-  const t=a==='next'||a==='pas'?'PageDown':a==='prev'||a==='pp'?'PageUp':'';if(t)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:t,code:t,bubbles:true,cancelable:true}));
+  const t=a==='next'||a==='pas'?'PageDown':a==='prev'||a==='pp'||a==='pav'?'PageUp':'';if(t)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:t,code:t,bubbles:true,cancelable:true}));
 }
 
 /* les pistes que la session du morceau contient ; sans session, celles du looper */
@@ -3210,6 +3216,7 @@ addEventListener('keydown',e=>{
   if(e.shiftKey&&k!=='Escape'&&Pads.touche(e)){e.preventDefault();e.stopImmediatePropagation();return}
   const a=k==='Escape'?'':keyAct(k),n=!a&&conf.sloop!==false&&!sansL(curSet().songs[at]||{})&&/^(?:Digit|Numpad)(\d)$/.exec(e.code);
   if(a){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)agir(a,e.timeStamp)}
+  else if(conf.keys?.[k]===''){e.preventDefault();e.stopImmediatePropagation()}
   else if(k==='Escape'){e.stopImmediatePropagation();leave()}
   else if(n&&+n[1]&&+n[1]<=Loop.carres){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)Loop.pad(+n[1],e.timeStamp)}
 },true);
@@ -3361,8 +3368,8 @@ return{cherche,ouvre(x){s=x;lance();$('verif').scrollIntoView({block:'nearest'})
  suit(x){if(!s)return;if(x!==s){s=null;return peint()}peint();const k=++n;cherche(x).then(r=>{if(k===n&&s===x){res=r;peint()}})}};
 })();
 const Version=(()=>{
-const V='3.2',D='28 décembre 2026',SITE='https://norrbro-app.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
-const NEWS=[['3.2',D,["Ta pédale M-Vave marche en USB, branchée à l'ordinateur à côté du Nord. A et B : page ou morceau d'avant et d'après. C : enregistrer. D : lire ou arrêter la boucle.", "Chaque bouton se change dans Concert, « Touches et pédale ». La M-Vave répond aussi dans Looper, Beat, Partitions et Exercices.", "Si elle se débranche en concert, un bandeau prévient, et elle est retrouvée toute seule."]],['3.1','28 décembre 2026',["Écoute : une seule touche en haut suffit. « Tonalité » lance l'écoute tout de suite, avec la dernière source utilisée. Appuie encore pour ouvrir le volet.", "La tonalité et le tempo s'écoutent maintenant ensemble. Le métronome du haut suit la musique dans tous les onglets et en concert.", "Le clavier sort en bas dans tous les onglets, en concert et sur les partitions, avec la touche en forme de clavier. Il montre les notes d'une tonalité choisie, ou celles de la tonalité entendue.", "Concert : dans le volet Tonalité, « Attribuer au morceau en cours » garde la tonalité entendue avec le morceau.", "Beat : « Suivre l'écoute » cale le beat sur la musique entendue, tempo et premier temps. Il accélère et ralentit avec elle.", "Les bandeaux noirs du haut sont plus minces dans Écoute, Looper et Mon Nord : plus de place pour le reste."]],['3.0.1','28 décembre 2026',["Norrbro a une nouvelle adresse : norrbro-app.github.io/pupitre-ns4. Pour retrouver tes setlists et tes boucles : Réglages, « Tes données », « Reprendre une sauvegarde »."]],['3.0','27 décembre 2026',["Beat : de vrais breaks de batteur, écrits un par un pour chaque famille de styles. Trois toms, une crash à l'arrivée, courts ou longs selon la phrase, jamais deux fois le même de suite. « Écouter un break » les fait entendre.", "Looper : « Joué par » se change aussi après l'enregistrement, carré par carré ou pour toute la piste, même pendant que ça tourne.", "Looper : « Vue détaillée » est de retour, à gauche de « Mémoire ».", "Concert : tape le début du nom d'un programme, la liste ne garde que ceux qui commencent ainsi.", "Concert : un morceau peut n'avoir aucun beat ou aucune boucle.", "Écran tactile : des touches plus grandes, et une mise en page pensée pour l'iPad, debout et couché."]],['2.9','27 décembre 2026',['Concert : les paroles et les repères défilent tout seuls, avec la boucle, le beat ou le tempo du morceau. Une partie, la pédale ou un doigt sur une ligne les recalent.','Mode secours : si la page se ferme en plein concert, elle rouvre au même endroit, et la boucle et le beat reprennent à leur place.','Câble USB débranché : un bandeau prévient, et Norrbro retrouve le Nord tout seul. Pareil pour une carte son.','Fermer la page pendant un concert demande maintenant une confirmation.']],['2.8','27 décembre 2026',['Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d\'un glissement.','« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d\'autre.','Chrono du concert, avec l\'heure de fin prévue.','Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.','Transposer un morceau change aussi le ton des prises audio du looper.','Exercices : « Ralentir » fait tourner un passage d\'un MP3 aussi lentement que tu veux, sans changer de ton.','Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages.']],['2.7','27 décembre 2026',['Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d\'un seul appui.','Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.','Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.','Partitions : « Annoter » pour surligner, écrire et effacer.','Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.','Beat : un son importé se garde avec son beat.','Style : quatre apparences au choix, juste ici dans Réglages.']],['2.6','27 décembre 2026',['Concert : un morceau ouvre aussi son beat, sa page de samples et sa partition. La partition s\'affiche à côté des commandes, ou en pleine page. La même pédale tourne les pages, puis passe au morceau suivant.','Beat : « Mes beats ». Garde autant de beats que tu veux et ouvre-les d\'un choix. Les cinq derniers remplacés sans être gardés restent à portée. En concert, la touche T lance ou arrête le beat.','Samples : en concert, les carrés de la page se jouent au doigt, ou avec Maj et leur touche.','Sans Internet : la version en ligne s\'ouvre maintenant même sans réseau, avec toutes tes données. Elle peut aussi s\'installer comme une appli (Réglages).']],['2.5','27 décembre 2026',['Concert : un morceau peut avoir jusqu\'à huit programmes. Sur scène, un gros bouton pour chacun. La touche P passe au suivant, O revient au précédent, et une pédale peut enchaîner programmes et morceaux.','Looper : A et B au départ, et jusqu\'à six pistes si tu en ajoutes. « Pistes », avec − et +, en ajoute ou en retire une, même pendant que la boucle tourne. Sur scène, les touches C à F lancent les nouvelles.','La tonalité est toujours en haut, à côté du tempo, et sur scène. Un appui ouvre l\'écoute : carte son, micro ou ce que tu joues. Elle continue d\'un onglet à l\'autre jusqu\'à « Arrêter ».']],['2.4.1','27 décembre 2026',['Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.','Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
+const V='3.3',D='28 décembre 2026',SITE='https://norrbro-app.github.io/pupitre-ns4/',LOCAL=location.protocol==='file:',BASE=LOCAL?SITE:'./';
+const NEWS=[['3.3',D,["Clavier en bas : choisis la gamme à côté de la tonalité. Mineure mélodique, harmonique, pentatonique, blues, dorienne, lydienne et d'autres.", "Ta gamme est gardée en mémoire pendant l'écoute, même si la tonalité trouvée change. Les mêmes gammes sont dans l'onglet Écoute.", "Écoute : « Son partagé » est toujours proposé. Chrome ne demande qu'une fois ce que tu partages. Ensuite l'écoute repart d'une seule touche, tant que Norrbro reste ouvert.", "Looper : « Son partagé », à côté de « Câble USB » et « Audio ». Un carré enregistre alors ce que joue le Mac, sans réenregistrer ta boucle.", "Mon Nord : le bandeau jaune « Tourne un bouton du Nord » est enlevé. Le conseil reste dans Réglages.", "Concert, « Touches et pédale » : la croix sur une touche ou une pédale la supprime. « Annuler » la remet.", "Concert : nouvelle action pour une touche ou une pédale, « Partie d'avant, puis morceau d'avant ».", "Beat : la page des kits du RC-500 est retirée. Tes kits restent dans la liste « Kit » et dans la sauvegarde complète.", "Métronome : la bande lumineuse reste toujours en haut de l'écran. Les carrés et la case à cocher de son volet sont retirés."]],['3.2','28 décembre 2026',["Ta pédale M-Vave marche en USB, branchée à l'ordinateur à côté du Nord. A et B : page ou morceau d'avant et d'après. C : enregistrer. D : lire ou arrêter la boucle.", "Chaque bouton se change dans Concert, « Touches et pédale ». La M-Vave répond aussi dans Looper, Beat, Partitions et Exercices.", "Si elle se débranche en concert, un bandeau prévient, et elle est retrouvée toute seule."]],['3.1','28 décembre 2026',["Écoute : une seule touche en haut suffit. « Tonalité » lance l'écoute tout de suite, avec la dernière source utilisée. Appuie encore pour ouvrir le volet.", "La tonalité et le tempo s'écoutent maintenant ensemble. Le métronome du haut suit la musique dans tous les onglets et en concert.", "Le clavier sort en bas dans tous les onglets, en concert et sur les partitions, avec la touche en forme de clavier. Il montre les notes d'une tonalité choisie, ou celles de la tonalité entendue.", "Concert : dans le volet Tonalité, « Attribuer au morceau en cours » garde la tonalité entendue avec le morceau.", "Beat : « Suivre l'écoute » cale le beat sur la musique entendue, tempo et premier temps. Il accélère et ralentit avec elle.", "Les bandeaux noirs du haut sont plus minces dans Écoute, Looper et Mon Nord : plus de place pour le reste."]],['3.0.1','28 décembre 2026',["Norrbro a une nouvelle adresse : norrbro-app.github.io/pupitre-ns4. Pour retrouver tes setlists et tes boucles : Réglages, « Tes données », « Reprendre une sauvegarde »."]],['3.0','27 décembre 2026',["Beat : de vrais breaks de batteur, écrits un par un pour chaque famille de styles. Trois toms, une crash à l'arrivée, courts ou longs selon la phrase, jamais deux fois le même de suite. « Écouter un break » les fait entendre.", "Looper : « Joué par » se change aussi après l'enregistrement, carré par carré ou pour toute la piste, même pendant que ça tourne.", "Looper : « Vue détaillée » est de retour, à gauche de « Mémoire ».", "Concert : tape le début du nom d'un programme, la liste ne garde que ceux qui commencent ainsi.", "Concert : un morceau peut n'avoir aucun beat ou aucune boucle.", "Écran tactile : des touches plus grandes, et une mise en page pensée pour l'iPad, debout et couché."]],['2.9','27 décembre 2026',['Concert : les paroles et les repères défilent tout seuls, avec la boucle, le beat ou le tempo du morceau. Une partie, la pédale ou un doigt sur une ligne les recalent.','Mode secours : si la page se ferme en plein concert, elle rouvre au même endroit, et la boucle et le beat reprennent à leur place.','Câble USB débranché : un bandeau prévient, et Norrbro retrouve le Nord tout seul. Pareil pour une carte son.','Fermer la page pendant un concert demande maintenant une confirmation.']],['2.8','27 décembre 2026',['Concert : ton répertoire. Un morceau se règle une seule fois, et tes setlists y piochent. « Vue courte » pour les ranger d\'un glissement.','« Vérifier », avant de jouer : la liste de ce qui manque dans la setlist, et rien d\'autre.','Chrono du concert, avec l\'heure de fin prévue.','Partitions : « Demi-page » garde le bas de la page sous tes yeux pendant que la suite arrive en haut.','Transposer un morceau change aussi le ton des prises audio du looper.','Exercices : « Ralentir » fait tourner un passage d\'un MP3 aussi lentement que tu veux, sans changer de ton.','Sauvegarde automatique : une copie complète, écrite toute seule dans un dossier de ton Mac. À choisir une fois, dans Réglages.']],['2.7','27 décembre 2026',['Concert : une partie change tout. Couplet, refrain ou solo changent le programme du Nord, le motif du beat et la piste du looper, d\'un seul appui.','Transposer un morceau, dans la setlist ou en touchant sa tonalité en concert. La grille, les boucles du câble USB, la basse et le synthé de Beat suivent.','Feuille de scène : ta setlist en PDF, avec tonalités, tempos et pense-bêtes.','Partitions : « Annoter » pour surligner, écrire et effacer.','Programmes : « Réorganiser » les range dans ton ordre. Et si tu en déplaces dans le Nord, tes setlists suivent à la prochaine lecture.','Beat : un son importé se garde avec son beat.','Style : quatre apparences au choix, juste ici dans Réglages.']],['2.6','27 décembre 2026',['Concert : un morceau ouvre aussi son beat, sa page de samples et sa partition. La partition s\'affiche à côté des commandes, ou en pleine page. La même pédale tourne les pages, puis passe au morceau suivant.','Beat : « Mes beats ». Garde autant de beats que tu veux et ouvre-les d\'un choix. Les cinq derniers remplacés sans être gardés restent à portée. En concert, la touche T lance ou arrête le beat.','Samples : en concert, les carrés de la page se jouent au doigt, ou avec Maj et leur touche.','Sans Internet : la version en ligne s\'ouvre maintenant même sans réseau, avec toutes tes données. Elle peut aussi s\'installer comme une appli (Réglages).']],['2.5','27 décembre 2026',['Concert : un morceau peut avoir jusqu\'à huit programmes. Sur scène, un gros bouton pour chacun. La touche P passe au suivant, O revient au précédent, et une pédale peut enchaîner programmes et morceaux.','Looper : A et B au départ, et jusqu\'à six pistes si tu en ajoutes. « Pistes », avec − et +, en ajoute ou en retire une, même pendant que la boucle tourne. Sur scène, les touches C à F lancent les nouvelles.','La tonalité est toujours en haut, à côté du tempo, et sur scène. Un appui ouvre l\'écoute : carte son, micro ou ce que tu joues. Elle continue d\'un onglet à l\'autre jusqu\'à « Arrêter ».']],['2.4.1','27 décembre 2026',['Programmes est maintenant dans Mon Nord, en première partie. Il reste neuf onglets.','Beat : l\'extraction des kits du Boss RC-500 est retirée. Les kits déjà sortis restent dans la liste « Kit », dans Samples et dans la sauvegarde complète.','Ménage : ce qui ne se règle qu\'une fois est replié. Réglages passe de quatre colonnes à trois, « Touches et pédale » (Concert), « Plus de réglages » (Accords) et « Aide » (Beat) s\'ouvrent d\'un clic.','« Noms des notes », do ré mi ou C D E, est maintenant dans Réglages : il vaut pour toute l\'appli.']],['2.4','27 décembre 2026',['Exercices (l\'ancien onglet Accords), nouvelle partie « Mon plan » : choisis ton but, tes jours et une durée. Norrbro compose chaque séance, l\'enchaîne, t\'écoute jouer et avance à ton rythme.','Écoute : « Carte son » prend ta carte directement, d\'un clic. Plus besoin de partager un onglet.','Métronome : « C\'est le 1 », ou la touche U, cale le premier temps sur le son écouté. Une bande de lumière en haut de l\'écran bat le tempo, dans tous les onglets.','Beat : « Jeu » règle la complexité et la force d\'un seul geste, avec les breaks, le swing et le côté humain. « Toute la batterie » règle le son de l\'ensemble : réverbe, écho, grave, aigu, saturation.','Samples : « Enregistrer » prend le son d\'un instrument branché sur ta carte son, le coupe au bon endroit et le range dans un carré.','Décrire un son : une démo joue le nouveau son sur le Nord. « Avant » et « Ce son » se comparent sur la même phrase.','Réglages : une sauvegarde complète, dans un seul fichier, avec la taille de chaque partie.','L\'onglet Nord s\'appelle maintenant Mon Nord.']],['2.3','27 décembre 2026',['Nord, nouvelle partie « Décrire un son » : décris un son avec tes mots, Claude choisit les réglages, et l\'appli les envoie au Nord.','Claude part de tes vrais programmes et de tes vrais pianos, si l\'appli a lu ton Nord.','Compare avec le son d\'avant, retouche en discutant avec Claude, et garde le résultat en instantané.']]];
 let info=null,state='',att=null;const num=v=>String(v).split('.').reduce((a,x,i)=>a+(+x||0)/1e3**i,0);
 async function check(say){
   if(say){state='Je regarde…';paint()}
@@ -3415,20 +3422,20 @@ setTimeout(()=>check(),1500);setInterval(()=>check(),36e5);
 return{V,check,Copie,attention(t,f){att=t?{t,f}:null;paint()},get newer(){return newer()},wire(){paint();Copie.peint();$('vchk').onclick=()=>check(true)},
  html:()=>`<section id="vsec"><h2 class="disp">Version ${V}</h2><p>Du ${D}.</p><div id="vst" role="status"></div><p class="vb"><button class="btn" id="vchk">Chercher une mise à jour</button></p><h3>Sans Internet</h3><div id="vhl"></div><h3>Nouveautés</h3>${liste(NEWS[0][2])}${pli('avant','Versions d\'avant',NEWS.slice(1).map(([v,d,l])=>`<h3>${v}, ${d}</h3>${liste(l)}`).join(''))}</section>`};
 })();
-const VIEWS={nord:drawNord,live:drawLive_,ear:()=>{Ear.draw();Ear.entre()},loop:()=>Loop.draw(),beat:()=>Machine.show(),rc:()=>RC.draw(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),ori:()=>Oreille.draw(),plan:()=>Plan.draw(),ral:()=>Ral.show(),set:drawSet};
+const VIEWS={nord:drawNord,live:drawLive_,ear:()=>{Ear.draw();Ear.entre()},loop:()=>Loop.draw(),beat:()=>Machine.show(),pads:()=>Pads.show(),pdf:()=>Partitions.show(),acc:()=>draw(),ori:()=>Oreille.draw(),plan:()=>Plan.draw(),ral:()=>Ral.show(),set:drawSet};
 const el=k=>$(k==='acc'?'v-accords':'v-'+k);
 /* « prog » n'est plus un onglet : c'est la première partie de Mon Nord */
 function go(k){
   if(k==='prog'){conf.sec='prog';k='nord'}
   Son.tais();Plan.quitte(k);if(k!=='acc'&&run)stop();if(conf.view==='loop'&&k!=='loop')Loop.left(k);if(k!=='ear')Ear.leave(k);if(k!=='pads')Pads.left();if(k!=='pdf')Partitions.close();conf.view=k;if(k!=='ori')Oreille.arret();if(k!=='ral')Ral.quitte();saveConf();
   for(const x in VIEWS){el(x).hidden=x!==k;if(x!==k&&x!=='acc')el(x).innerHTML=''}
-  QA('#top nav button').forEach(b=>b.dataset.go===(k==='rc'?'beat':k==='ori'||k==='plan'||k==='ral'?'acc':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  QA('#top nav button').forEach(b=>b.dataset.go===(k==='ori'||k==='plan'||k==='ral'?'acc':k)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   VIEWS[k]();Filtre.paint();Ear.haut();
 }
 const toSet=()=>go('set');
 function drawLink(){
   const l=$('link');l.className=linked()?'on':'';l.textContent=linked()?clean(inPort.name):'Nord non connecté';
-  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();if(conf.view==='rc')RC.draw();if(conf.view==='ori')Oreille.draw();
+  if(conf.view==='nord')drawNord();if(conf.view==='set')drawSet();if(conf.view==='ear')Ear.draw();if(conf.view==='ori')Oreille.draw();
 }
 $('link').onclick=()=>linked()?go('set'):connect();
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -3688,16 +3695,35 @@ return{ton,get cle(){return cle},reset,son,attaques,note:note_,exacte(z){ex=z},l
    ================================================================== */
 const Ear=(()=>{
 const E=id=>document.getElementById(id);
-const SC={maj:{full:['Gamme majeure',[[0,0,1],[1,2,1],[2,4,1],[3,5,0],[4,7,1],[5,9,1],[6,11,0]]],blues:['Blues majeur',[[0,0,1],[1,2,1],[2,3,0],[2,4,1],[4,7,1],[5,9,1]]]},
- min:{full:['Gamme mineure',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,8,0],[6,10,1]]],blues:['Blues',[[0,0,1],[2,3,1],[3,5,1],[4,6,0],[4,7,1],[6,10,1]]],harm:['Mineure harmonique',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,8,0],[6,11,0]]]}};
+/* pour chaque gamme : son nom, ses notes (lettre, demi-tons, 1 si elle est sûre), son nom court */
+const SC={maj:{full:['Gamme majeure',[[0,0,1],[1,2,1],[2,4,1],[3,5,0],[4,7,1],[5,9,1],[6,11,0]],'Majeure'],penta:['Pentatonique majeure',[[0,0,1],[1,2,1],[2,4,1],[4,7,1],[5,9,1]],'Pentatonique'],blues:['Blues majeur',[[0,0,1],[1,2,1],[2,3,0],[2,4,1],[4,7,1],[5,9,1]],'Blues'],
+  lyd:['Gamme lydienne',[[0,0,1],[1,2,1],[2,4,1],[3,6,0],[4,7,1],[5,9,1],[6,11,0]],'Lydienne'],mixo:['Gamme mixolydienne',[[0,0,1],[1,2,1],[2,4,1],[3,5,0],[4,7,1],[5,9,1],[6,10,0]],'Mixolydienne']},
+ min:{full:['Gamme mineure',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,8,0],[6,10,1]],'Naturelle'],harm:['Mineure harmonique',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,8,0],[6,11,0]],'Harmonique'],mel:['Mineure mélodique',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,9,0],[6,11,0]],'Mélodique'],
+  penta:['Pentatonique mineure',[[0,0,1],[2,3,1],[3,5,1],[4,7,1],[6,10,1]],'Pentatonique'],blues:['Blues',[[0,0,1],[2,3,1],[3,5,1],[4,6,0],[4,7,1],[6,10,1]],'Blues'],dor:['Gamme dorienne',[[0,0,1],[1,2,0],[2,3,1],[3,5,1],[4,7,1],[5,9,0],[6,10,1]],'Dorienne'],phr:['Gamme phrygienne',[[0,0,1],[1,1,0],[2,3,1],[3,5,1],[4,7,1],[5,8,0],[6,10,1]],'Phrygienne']}};
+/* la gamme voulue en majeur et celle voulue en mineur : la tonalité entendue peut changer sans faire perdre le choix */
+const gam={maj:'full',min:'full'};
 const tonic=k=>TONICS[k.mode].find(x=>pcOf(note(x))===k.t);
 const kname=k=>`${tonic(k)} ${k.mode==='maj'?'majeur':'mineur'}`,kfr=k=>`${noteName(note(tonic(k)),'fr')} ${k.mode==='maj'?'majeur':'mineur'}`;
 const rel=k=>k.mode==='maj'?{t:(k.t+9)%12,mode:'min'}:{t:(k.t+3)%12,mode:'maj'};
 const same=(a,b)=>a&&b&&a.t===b.t&&a.mode===b.mode,isRel=(a,b)=>same(rel(a),b);
 /* la carte son est prise directement : d'abord celle choisie la dernière fois, puis une carte USB, puis toute entrée qui n'est pas celle du Mac,
-   puis un pilote virtuel. Partager un onglet ne sert plus qu'en secours, quand il n'y a pas de carte ou qu'elle ne renvoie rien. */
+   puis un pilote virtuel. Le son partagé, lui, vient de Chrome : c'est ce que joue l'ordinateur. */
 const VIRT=/blackhole|loopback|soundflower|vb-?cable|background music/i,CARD=/\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i,OWN=/macbook|built-?in|intégr|iphone|ipad|webcam|camera|facetime|teams|zoom/i;
-let secours=false;const SRC=()=>[['mac','Carte son'],['mic','Micro'],['midi','Ce que je joue'],...(secours||src==='tab'?[['tab','Son partagé']]:[])];
+const SRC=()=>[['mac','Carte son'],['mic','Micro'],['midi','Ce que je joue'],...(typeof navigator.mediaDevices?.getDisplayMedia==='function'?[['tab','Son partagé']]:[])];
+/* Chrome montre sa fenêtre à chaque demande de partage, et une page ne peut pas y répondre. Le partage reste donc ouvert, muet,
+   quand l'écoute s'arrête : la suivante repart sans fenêtre. « Fermer le partage », ou Chrome lui-même, le coupe vraiment. */
+let partage=null;const vif=()=>!!partage?.getAudioTracks().some(t=>t.readyState==='live'),muet=v=>partage?.getAudioTracks().forEach(t=>t.enabled=!v);
+async function openTab(){
+  if(!vif()){partage=null;const s=await navigator.mediaDevices.getDisplayMedia({audio:{...RAW,suppressLocalAudioPlayback:false,restrictOwnAudio:true},video:{displaySurface:'monitor',frameRate:{ideal:1,max:5},width:{max:640}},systemAudio:'include',windowAudio:'system',monitorTypeSurfaces:'include'});if(!s.getAudioTracks().length)return s;partage=s}
+  muet(false);return partage;
+}
+function ferme_(){partage?.getTracks().forEach(t=>t.stop());partage=null;Loop.sansMac();src==='tab'?arrete():draw_()}
+const SANSON='Chrome a partagé l\'image sans le son. Recommence, et active le son dans sa fenêtre avant de valider.',pbPart=e=>e.name==='SansSon'?SANSON:/system/i.test(e.message)?'Le Mac bloque le partage. Réglages Système, Confidentialité et sécurité, Enregistrement de l\'écran et audio système : Chrome doit être coché. Relance ensuite Chrome.':'Le partage du son a été annulé.';
+/* pour le looper : sa propre copie du son. L'écoute peut s'arrêter ou se taire sans toucher à la prise en cours. */
+async function prete(){
+  const s=await openTab(),a=s.getAudioTracks()[0];if(!a){s.getTracks().forEach(t=>t.stop());throw Object.assign(new Error(),{name:'SansSon'})}
+  const c=a.clone();c.enabled=true;if(src!=='tab')muet(true);haut();return c;
+}
 const RAW={echoCancellation:false,noiseSuppression:false,autoGainControl:false};
 let ins=[],dev='';const nice=d=>d?.label.replace(CARD,'').trim()||'Entrée audio',hx=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 const inputs=async()=>ins=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput'&&d.deviceId!=='default'&&d.deviceId!=='communications');
@@ -3717,7 +3743,7 @@ async function entre(){
 let src=null,stream=null,ctx=null,an=null,buf=null,timer=0,last=0,L,C,sound,quiet,level,key=null,lock=false,cand=null,since=0,sure=0,alts=[],ch=null,chN=0,scale='full',err='',tempo=null,live=null,mult=1,tn=0;
 function reset(){L=new Float32Array(12);C=new Float32Array(12);sound=0;quiet=0;level=0;key=null;lock=false;cand=null;sure=0;alts=[];ch=null;DSP.reset();Beat.reset();Mesure.reset();Releve.reset();tempo=null;mult=1}
 reset();
-const scaleOf=()=>{if(!key)return[];const s=SC[key.mode][scale]||SC[key.mode].full,r=note(tonic(key));return s[1].map(([st,se,safe])=>({n:up(r,st,se),pc:(key.t+se)%12,safe}))};
+const scaleOf=()=>{if(!key)return[];const s=SC[key.mode][scale]||SC[key.mode].full,r=note(tonic(key));return s[1].map(([st,se,safe])=>({n:(n=>Math.abs(n.a)>1?spellRoot((key.t+se)%12,false,tonic(key)):n)(up(r,st,se)),pc:(key.t+se)%12,safe}))};
 
 /* ---------- sources ---------- */
 /* reste : l'écoute continue d'un onglet à l'autre, et en concert, jusqu'à ce qu'on l'arrête.
@@ -3725,23 +3751,25 @@ const scaleOf=()=>{if(!key)return[];const s=SC[key.mode][scale]||SC[key.mode].fu
    metro : elle a été lancée depuis le volet du métronome ; l'y éteindre arrête tout. */
 let but='tout',reste=false,metro=false,appel=0,pause=null,der='';try{der=localStorage.getItem('nord.source')||''}catch{}
 const mene_=()=>!!src&&(but==='tout'||Loop.fol||Nord.conf.view==='ear');
-function halt(){appel++;clearInterval(timer);timer=0;stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close().catch(()=>{});ctx=null;src=null}
+function halt(){appel++;clearInterval(timer);timer=0;if(stream&&stream===partage)muet(true);else stream?.getTracks().forEach(t=>t.stop());stream=null;ctx?.close().catch(()=>{});ctx=null;src=null}
 async function listen(kind,q={}){
   const g=q.garde&&lock&&key?{key,scale,alts}:null;halt();const n=appel;err='';if(!q.suite)reset();if(g)({key,scale,alts}=g),lock=true;but=q.but||'tout';reste=q.reste??true;metro=!!q.metro;let s=null;
   if(kind!=='midi'){
     try{
-      s=kind==='mac'?await openMac():kind==='mic'?await navigator.mediaDevices.getUserMedia({audio:RAW}):await navigator.mediaDevices.getDisplayMedia({audio:{suppressLocalAudioPlayback:false,restrictOwnAudio:true},video:true,systemAudio:'include'});
+      s=kind==='mac'?await openMac():kind==='mic'?await navigator.mediaDevices.getUserMedia({audio:RAW}):await openTab();
       /* entre-temps, un autre bouton a pu être touché */
-      if(n!==appel)return s.getTracks().forEach(t=>t.stop());stream=s;
-      if(!stream.getAudioTracks().length){halt();reste=false;err='Aucun son partagé. Recommence, choisis l\'onglet qui joue, ou tout l\'écran, et active le partage du son.';return draw_()}
+      if(n!==appel){if(s!==partage)s.getTracks().forEach(t=>t.stop());else if(stream!==partage)muet(true);return}stream=s;
+      if(!stream.getAudioTracks().length){halt();reste=false;err=SANSON;return draw_()}
     }catch(e){
-      if(n!==appel)return;halt();reste=false;if(e.name==='NoReturn')secours=true;err=e.name==='NoReturn'?'Aucune carte son trouvée. Branche-la, puis réessaie. Sans carte : « Son partagé », puis choisis l\'onglet qui joue, ou tout l\'écran.':e.name==='NotFoundError'?'Aucun micro détecté sur cet ordinateur.':kind!=='tab'?'Le micro est bloqué. Autorise-le avec l\'icône à gauche de l\'adresse. Sur Mac, vérifie aussi Réglages Système, Confidentialité et sécurité, Micro : Chrome doit être coché.':'Le partage du son a été annulé.';return draw_()}
+      if(n!==appel)return;halt();reste=false;err=e.name==='NoReturn'?'Aucune carte son trouvée. Branche-la, puis réessaie. Sans carte : « Son partagé », pour écouter ce que joue l\'ordinateur.':e.name==='NotFoundError'?'Aucun micro détecté sur cet ordinateur.':kind!=='tab'?'Le micro est bloqué. Autorise-le avec l\'icône à gauche de l\'adresse. Sur Mac, vérifie aussi Réglages Système, Confidentialité et sécurité, Micro : Chrome doit être coché.':pbPart(e);return draw_()}
     if(!reste&&Nord.conf.view!=='ear'&&!Loop.wants&&!Pouls.wants)return halt();
     ctx=new AudioContext();an=ctx.createAnalyser();an.fftSize=DSP.N;buf=new Float32Array(DSP.N);ctx.createMediaStreamSource(new MediaStream(stream.getAudioTracks())).connect(an);ctx.resume();
-    stream.getAudioTracks()[0].onended=()=>{halt();reste=false;draw_()};
+    const moi=stream;moi.getAudioTracks()[0].onended=()=>{if(moi===partage)partage=null;if(stream===moi){halt();reste=false}draw_()};
   }
   src=der=kind;try{localStorage.setItem('nord.source',kind)}catch{}setAuto(kind==='mac');last=performance.now();timer=setInterval(tick,100);wake();draw_();
 }
+/* le son partagé est pris avant la sortie du Mac. Avec un casque Bluetooth, tu l'entends un quart de seconde plus tard : les temps sont datés de ce que tu entends. */
+const decal=()=>src==='tab'?Math.max(0,(ctx?.outputLatency||0)-.02)*1000:0;
 /* ---------- écoute ---------- */
 function feed(c,dt){
   const k=Math.exp(-dt*Math.LN2/20),a=Math.exp(-dt/.45);
@@ -3750,20 +3778,20 @@ function feed(c,dt){
 }
 const ready=()=>sound>=(src==='midi'?5:7);
 function tick(){
-  const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;let play=false;
+  const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;let play=false;const nt=now+decal();
   if(src==='midi'){
     const h=[...held.keys()];if(h.length){const c=new Float32Array(12),lo=Math.min(...h);h.forEach(n=>c[n%12]=Math.max(c[n%12],n===lo?1:.65));feed(c,dt);play=true;const b=new Float32Array(12);b[lo%12]=1;Releve.son(now,c,b);Mesure.son(now,c,b)}
     const c=h.length>2?identify(h.sort((a,b)=>a-b),key?tonic(key):null):null;setChord(c&&c.kind==='chord'?{t:pcOf(c.root),q:c.q,iv:c.notes.map(x=>(pcOf(x[0])-pcOf(c.root)+12)%12)}:null,true);
   }else{
     an.getFloatTimeDomainData(buf);const ici=ctx.currentTime*1000;Beat.feed(buf,ici*ctx.sampleRate/1000,ctx.sampleRate);Releve.attaques(Beat.env,Beat.pos);const r=DSP.chroma(buf,ctx.sampleRate);level=Math.max(r.rms,level*.8);
-    if(r.c){feed(r.c,dt);play=true;const b=DSP.basse(ctx.sampleRate),m=DSP.N/2/ctx.sampleRate*1000;Releve.son(ici-m,r.c,b,r.rms);Mesure.son(now-m,r.c,b);if(sound>.8)setChord(DSP.chord(C,key&&new Set(scaleOf().map(x=>x.pc))))}else if(quiet>1)setChord(null,true);
+    if(r.c){feed(r.c,dt);play=true;const b=DSP.basse(ctx.sampleRate),m=DSP.N/2/ctx.sampleRate*1000;Releve.son(ici-m,r.c,b,r.rms);Mesure.son(nt-m,r.c,b);if(sound>.8)setChord(DSP.chord(C,key&&new Set(SC[key.mode].full[1].map(x=>(key.t+x[1])%12))))}else if(quiet>1)setChord(null,true);
   }
   /* une boucle ou un beat qui tourne donne les vraies mesures */
-  const g=!Loop.fol&&(Loop.grid(now/1000)||Machine.on&&Machine.g);Releve.exacte(g?{t:g.t0*1000+(ctx?ctx.currentTime*1000-now:0),b:g.b*1000}:null);
-  Mesure.mesure(Loop.bar,now);
-  if(Loop.fol){if(tn%2===0){if(src==='midi')Beat.fromNotes(now);live=Beat.track(now,sound+quiet);if(live)Mesure.temps(live.at,60000/(live.bpm*mult),now,Math.min(1,mult));if(live&&Loop.fol)Loop.follow({bpm:live.bpm*mult,at:live.at+Mesure.contre,sure:live.sure})}}else live=null;
-  if(++tn%5===0)findTempo(now);
-  quiet=play?0:quiet+dt;if(src==='mac'&&quiet>8&&!secours){secours=true;draw_()}if(ready()&&!lock)think(now);
+  const g=!Loop.fol&&(Loop.grid(now/1000)||Machine.on&&Machine.g);Releve.exacte(g?{t:g.t0*1000-decal()+(ctx?ctx.currentTime*1000-now:0),b:g.b*1000}:null);
+  Mesure.mesure(Loop.bar,nt);
+  if(Loop.fol){if(tn%2===0){if(src==='midi')Beat.fromNotes(now);live=Beat.track(nt,sound+quiet);if(live)Mesure.temps(live.at,60000/(live.bpm*mult),nt,Math.min(1,mult));if(live&&Loop.fol)Loop.follow({bpm:live.bpm*mult,at:live.at+Mesure.contre,sure:live.sure})}}else live=null;
+  if(++tn%5===0)findTempo(nt);
+  quiet=play?0:quiet+dt;if(ready()&&!lock)think(now);
   paint();
 }
 /* tempo : la même écoute, ou les attaques de ce que je joue */
@@ -3772,7 +3800,7 @@ function findTempo(now){
   if(!r)return;tempo={bpm:r.bpm,sure:r.sure,at:now-r.phase-15};if(!live)Mesure.temps(tempo.at,60000/(r.bpm*mult),now,Math.min(1,mult));
 }
 /* ÷ 2 ou × 2 : le tempo entendu, compté deux fois plus lentement ou plus vite */
-function fois(k){if(tempo&&(tempo.bpm*mult*k<30||tempo.bpm*mult*k>300))return;mult*=k;Mesure.fois(k,performance.now())}
+function fois(k){if(tempo&&(tempo.bpm*mult*k<30||tempo.bpm*mult*k>300))return;mult*=k;Mesure.fois(k,performance.now()+decal())}
 const shown=()=>tempo?(b=>Math.abs(b-Math.round(b))<.3?Math.round(b):Math.round(b*10)/10)(tempo.bpm*mult):null;
 function setChord(c,now){const id=c?c.t+c.q:'';if(id===(ch?ch.t+ch.q:'')){chN=0;return}if(now||++chN>=3){ch=c;chN=0}}
 function think(now){
@@ -3781,13 +3809,16 @@ function think(now){
   else if(!same(b,key)){
     const cur=K.find(z=>same(z,key)),lead=b.r-cur.r;
     if(!same(cand,b)){cand=b;since=now}
-    if(sound<14?now-since>600:now-since>1500&&lead>(isRel(b,key)?.06:.03)){key={t:b.t,mode:b.mode};cand=null;if(!SC[key.mode][scale])scale='full'}
+    if(sound<14?now-since>600:now-since>1500&&lead>(isRel(b,key)?.06:.03)){key={t:b.t,mode:b.mode};cand=null;scale=gam[key.mode]}
   }else cand=null;
   alts=K.filter(z=>!same(z,key)&&!isRel(z,key)).slice(0,2).map(z=>({t:z.t,mode:z.mode}));alts.unshift(rel(key));
 }
-function choose(k){key={t:k.t,mode:k.mode};lock=true;if(!SC[key.mode][scale])scale='full';alts=[rel(key),...alts.filter(z=>!same(z,key)&&!isRel(z,key))].slice(0,3);paint(true)}
+function choose(k){key={t:k.t,mode:k.mode};lock=true;scale=gam[key.mode];alts=[rel(key),...alts.filter(z=>!same(z,key)&&!isRel(z,key))].slice(0,3);paint(true)}
 /* un autre morceau commence : la tonalité d'avant ne vaut plus, le tempo suivi continue */
-function neuf(){L.fill(0);C.fill(0);sound=0;key=null;lock=false;cand=null;sure=0;alts=[];ch=null;paint(true)}
+function neuf(){gam.maj=gam.min=scale='full';L.fill(0);C.fill(0);sound=0;key=null;lock=false;cand=null;sure=0;alts=[];ch=null;paint(true)}
+/* x : « ton mode gamme ». Prendre une gamme mineure sur un ton majeur, ou l'inverse, change aussi la tonalité, qui est alors gardée. */
+function gamme(x){const[t,m,k]=x.split(' ');if(!SC[m]?.[k])return;gam[m]=k;if(!key||key.t!==+t||key.mode!==m)choose({t:+t,mode:m});else{scale=k;paint(true)}haut()}
+const gamOpts=()=>key?[key.mode,key.mode==='maj'?'min':'maj'].map(m=>{const n=kfr({t:key.t,mode:m});return`<optgroup label="${n[0].toUpperCase()+n.slice(1)}">${Object.entries(SC[m]).map(([k,s])=>`<option value="${key.t} ${m} ${k}">${s[2]}</option>`).join('')}</optgroup>`}).join(''):'<option value="">Gamme</option>';
 function garde_(){lock=!lock;if(!lock&&!src)key=null}
 function prends(x){if(!x){lock=false;if(!src||!ready())key=null;return}const[t,m]=x.split(' ');choose({t:+t,mode:m})}
 function arrete(){halt();reste=false;setAuto(false);draw_()}
@@ -3806,11 +3837,12 @@ function ouvre(v=!volet){volet=v;cadre();haut()}
    Une tonalité choisie à la main reste. Si rien ne s'ouvre, le volet dit pourquoi et propose les autres sources. */
 const touche=()=>volet||src?ouvre():lance();
 async function lance(){await listen(der||'mac',{garde:true});if(!src&&err)ouvre(true);return!!src}
+const FERME='<button class="btn sm" data-kpart>Fermer le partage</button>';
 function cadre(){
   const p=E('kpan');hs='';p.hidden=!volet;if(!volet){p.innerHTML='';return}
   p.innerHTML=`<header><h2 class="disp">Tonalité</h2><button class="btn sm" data-ton>Fermer</button></header>
    <div class="lseg psrc">${SRC().map(([k,t])=>`<button data-ksrc="${k}" aria-pressed="${src===k}">${t}</button>`).join('')}</div>
-   ${src?`<div class="kec">${src==='midi'?'':'<div class="emeter"><i></i></div>'}<button class="btn sm" data-kfin>Arrêter</button><button class="btn sm" data-kneuf>Recommencer</button></div>`:''}<p class="kst" role="status"></p>
+   ${src?`<div class="kec">${src==='midi'?'':'<div class="emeter"><i></i></div>'}<button class="btn sm" data-kfin>Arrêter</button><button class="btn sm" data-kneuf>Recommencer</button>${src!=='tab'&&vif()?FERME:''}</div>`:vif()?`<div class="kec">${FERME}</div>`:''}<p class="kst" role="status"></p>
    <div class="kton disp"></div><p class="ksub"></p><p class="kconf"></p><div class="ealt"></div><div class="ksong" hidden><button class="btn main" data-kson></button><span role="status"></span></div><div class="knotes"></div>
    <div class="ktmp"><span></span><button class="btn sm pmet" data-met aria-pressed="${Pouls.on}"><i></i>Métronome</button></div>
    <label class="kch">Choisir moi-même <select class="field" id="kpick">${keyOpts()}</select></label>
@@ -3823,7 +3855,7 @@ function attribue(){const m=key&&Nord.leTon();if(!m)return;if(m.k===cleDe_(key))
 function peint(){
   const p=E('kpan'),Q=s=>p.querySelector(s),dit=(s,x)=>{if(Q(s).textContent!==x)Q(s).textContent=x};if(!p.firstChild)return;
   const m=Q('.emeter i');if(m)m.style.width=Math.min(100,Math.max(0,(20*Math.log10(level+1e-6)+62)/50*100))+'%';
-  dit('.kst',err||(src?status()+(ready()||quiet>2?'':' Quelques secondes suffisent.'):'Choisis d\'où écouter la musique. La tonalité et le tempo s\'affichent ensuite en haut, dans tous les onglets et en concert.'));
+  dit('.kst',err||(src?status()+(ready()||quiet>2?'':' Quelques secondes suffisent.'):vif()?PRET:'Choisis d\'où écouter la musique. La tonalité et le tempo s\'affichent ensuite en haut, dans tous les onglets et en concert.'));
   const G=src&&mene_()?Pouls.mene():null;dit('.ktmp span',!src?'Tempo : lance d\'abord l\'écoute.':!mene_()?'Le métronome ne suit pas cette écoute.':G?.qui==='loop'?'La boucle donne le tempo.':G?.qui==='beat'?'Beat donne le tempo.':G?.qui==='ear'?`Tempo entendu : ${Clock.fmt(Math.round(600/G.b)/10)} BPM`:'Je cherche aussi le tempo…');
   dit('.kconf',(key&&!src&&!lock?'Dernière tonalité entendue. ':'')+surete());
   const m_=key&&Nord.leTon(),w_=Q('.ksong');w_.hidden=!m_;if(m_){const l=m_.k===cleDe_(key),u=l&&donne?.x===m_.x;dit('.ksong button',u?'Annuler':'Attribuer au morceau en cours');Q('.ksong button').hidden=l&&!u;Q('.ksong button').classList.toggle('main',!u);dit('.ksong span',l?`« ${m_.t} » est en ${m_.nom}.`:m_.k?`« ${m_.t} » est noté en ${m_.nom}.`:`« ${m_.t} » n'a pas encore de tonalité.`)}
@@ -3838,8 +3870,8 @@ function peint(){
 }
 document.addEventListener('pointerdown',e=>{if(volet&&!e.target.closest?.('#kpan,[data-ton]'))ouvre(false)});
 document.addEventListener('click',e=>{
-  const b=e.target.closest?.('[data-ton],[data-ksrc],[data-kfin],[data-kneuf],[data-klock],[data-kalt],[data-kson],[data-kear]');if(!b)return;const d=b.dataset;
-  if(d.ton!=null)b.closest('#kpan')?ouvre(false):touche();else if(d.ksrc){if(src!==d.ksrc)listen(d.ksrc)}else if(d.kfin!=null)arrete();else if(d.kneuf!=null)neuf();
+  const b=e.target.closest?.('[data-ton],[data-ksrc],[data-kpart],[data-kfin],[data-kneuf],[data-klock],[data-kalt],[data-kson],[data-kear]');if(!b)return;const d=b.dataset;
+  if(d.ton!=null)b.closest('#kpan')?ouvre(false):touche();else if(d.ksrc){if(src!==d.ksrc)listen(d.ksrc)}else if(d.kpart!=null)ferme_();else if(d.kfin!=null)arrete();else if(d.kneuf!=null)neuf();
   else if(d.kson!=null)attribue();else if(d.klock!=null){garde_();paint(true)}else if(d.kalt)choose(alts[+d.kalt]);else{ouvre(false);Nord.go('ear')}
   if(e.detail&&b.isConnected)b.blur();
 });
@@ -3868,7 +3900,7 @@ function draw_(){
   if(volet)cadre();haut();if(Nord.conf.view==='loop')return Loop.draw();if(Nord.conf.view!=='ear')return;const v=E('v-ear');sig='';
   const b=(k,t)=>`<button data-src="${k}" aria-pressed="${src===k}">${t}</button>`;
   v.innerHTML=`<div class="ehead"><div class="ekey disp"></div><div class="einfo"><p class="esub"></p><p class="econf"></p><div class="ealt"></div></div><div class="echord"><span>Accord entendu</span><b class="disp"></b></div></div>
-   <div class="ebar"><div class="lseg esrc">${SRC().map(([k,t])=>b(k,t)).join('')}</div>${src==='mac'?`<select class="field" id="edev" aria-label="Entrée de la carte son">${ins.map(d=>`<option value="${hx(d.deviceId)}" ${d.deviceId===dev?'selected':''}>${hx(nice(d))}</option>`).join('')}</select>`:''}${src?'<button class="btn sm" id="estop">Arrêter</button><button class="btn sm" id="eagain">Recommencer</button>':''}<div class="emeter" ${src&&src!=='midi'?'':'hidden'}><i></i></div><p id="estat" role="status"></p>
+   <div class="ebar"><div class="lseg esrc">${SRC().map(([k,t])=>b(k,t)).join('')}</div>${src==='mac'?`<select class="field" id="edev" aria-label="Entrée de la carte son">${ins.map(d=>`<option value="${hx(d.deviceId)}" ${d.deviceId===dev?'selected':''}>${hx(nice(d))}</option>`).join('')}</select>`:''}${src?'<button class="btn sm" id="estop">Arrêter</button><button class="btn sm" id="eagain">Recommencer</button>':''}${src!=='tab'&&vif()?FERME:''}<div class="emeter" ${src&&src!=='midi'?'':'hidden'}><i></i></div><p id="estat" role="status"></p>
     <label class="epick">Tonalité <select class="field" id="epick">${keyOpts()}</select></label>
     <label class="opt efl"><input type="checkbox" id="efil" ${Filtre.on?'checked':''} ${Nord.out&&Nord.inp||Filtre.on?'':'disabled'}> Rendre muettes les notes hors tonalité</label>${Filtre.help()}</div>
    <div class="emid"><div class="emain"><div class="lseg etabs"><button data-ev="notes" aria-pressed="${vue==='notes'}">Notes à jouer</button><button data-ev="grille" aria-pressed="${vue==='grille'}">Relevé de grille</button></div><div class="escale"></div><div class="erel"></div></div><div class="etempo"><div class="etl"><b>Tempo</b><div class="plamps" data-q="ear" aria-hidden="true"></div></div><div class="etv disp"></div><p class="ets"></p><div class="etb"><button class="btn sm" data-mul=".5">÷ 2</button><button class="btn sm" data-mul="2">× 2</button><button class="btn sm" data-cktap>Tap</button></div><div class="esend"><button class="btn main" id="eset"></button><button class="btn main" id="elset"></button></div><button class="btn sm" id="eoff">Rendre la main au programme</button><div class="eloop"><b>Looper</b><button class="btn sm" data-lp="-1" aria-label="Ralentir le looper">−</button><input class="field" id="elbpm" type="text" inputmode="decimal" aria-label="Tempo du looper en BPM"><button class="btn sm" data-lp="1" aria-label="Accélérer le looper">+</button><p></p></div>${Pouls.un()}</div></div><div class="ekb"></div>`;
@@ -3885,10 +3917,12 @@ function draw_(){
   touches(v.querySelector('.ekb'));if(vue==='grille')Releve.dessine(v.querySelector('.erel'));
   paint(true);
 }
+const PRET='Partage encore ouvert : « Son partagé » repart sans rien demander.';
 function status(){
   if(err)return err;
-  if(!src)return key?'':'Appuie sur « Carte son » : j\'écoute ce qui y entre.';
-  if(quiet>2&&src==='mac')return`Rien n'arrive par « ${nice(ins.find(d=>d.deviceId===dev))} ». Joue ou lance la musique. Pour entendre ce que joue l'ordinateur, la carte doit renvoyer sa sortie (« loopback »).`;
+  if(!src)return vif()?PRET:key?'':'Appuie sur « Carte son » pour ce qui y entre, ou sur « Son partagé » pour ce que joue l\'ordinateur.';
+  if(quiet>2&&src==='mac')return`Rien n'arrive par « ${nice(ins.find(d=>d.deviceId===dev))} ». Joue ou lance la musique. Pour entendre ce que joue l'ordinateur, la carte doit renvoyer sa sortie (« loopback »). Sinon, choisis « Son partagé ».`;
+  if(quiet>2&&src==='tab')return'Aucun son dans le partage. Lance la musique. Si elle joue déjà : « Arrêter », « Fermer le partage », puis recommence avec le son activé.';
   if(quiet>2&&src!=='midi')return'Je n\'entends rien. Monte le son ou rapproche-toi.';
   if(src==='midi'&&!ready())return'Joue quelques accords ou une mélodie.';
   if(!ready())return'J\'écoute…';
@@ -3912,8 +3946,8 @@ function paint(force){
     Q('.econf').textContent=surete();
     Q('.ealt').innerHTML=key?`<button class="ebtn" data-lock>${lock?'Reprendre la recherche':'Garder cette tonalité'}</button>${alts.length?'<span>ou plutôt</span>'+alts.map((a,i)=>`<button class="ebtn" data-alt="${i}">${esc(kname(a))}</button>`).join(''):''}`:'';
     Q('#epick').value=lock&&key?key.t+' '+key.mode:'';
-    Q('.escale').innerHTML=key?`<div class="lseg">${Object.entries(SC[key.mode]).map(([k,s])=>`<button data-sc="${k}" aria-pressed="${k===scale}">${s[0]}</button>`).join('')}</div><div class="enotes">${S.map(x=>`<span class="${x.safe?'safe':''}" data-pc="${x.pc}"><b>${esc(noteName(x.n,cfg.names))}</b></span>`).join('')}</div><p class="eleg"><span class="safe"></span> notes sûres <span></span> notes de passage <span class="ct"></span> accord entendu</p><button class="btn sm" data-work>Travailler le II-V-I dans ce ton</button>`:'';
-    v.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{scale=b.dataset.sc;paint(true)});v.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>choose(alts[b.dataset.alt]));
+    Q('.escale').innerHTML=key?`<div class="lseg">${Object.entries(SC[key.mode]).map(([k,s])=>`<button data-sc="${k}" aria-pressed="${k===scale}">${s[2]}</button>`).join('')}</div><div class="enotes">${S.map(x=>`<span class="${x.safe?'safe':''}" data-pc="${x.pc}"><b>${esc(noteName(x.n,cfg.names))}</b></span>`).join('')}</div><p class="eleg"><span class="safe"></span> notes sûres <span></span> notes de passage <span class="ct"></span> accord entendu</p><button class="btn sm" data-work>Travailler le II-V-I dans ce ton</button>`:'';
+    v.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>gamme(`${key.t} ${key.mode} ${b.dataset.sc}`));v.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>choose(alts[b.dataset.alt]));
     const lk=Q('[data-lock]');if(lk)lk.onclick=()=>{garde_();paint(true)};
     const wk=Q('[data-work]');if(wk)wk.onclick=()=>{cfg.prog='iivi';cfg.mode=key.mode;if(cfg.order!=='loop')cfg.prevOrder=cfg.order;cfg.order='loop';cfg.loopPc=key.t;save();fill();drawKeys();Nord.go('acc')};
   }
@@ -3923,7 +3957,7 @@ function paint(force){
 return{touches,draw:draw_,entre,played,pcs:()=>key?new Set(scaleOf().map(x=>x.pc)):null,keyName:()=>key?kname(key):'',refresh:()=>paint(),leave(k){if(src&&!reste&&!(Loop.fol||Pouls.wants||k==='loop'&&Loop.wants))halt();haut()},/* plus personne n'en a besoin ici ; le métronome, lui, écoute peut-être encore */lache(){if(src&&!reste&&!Pouls.wants)halt();haut()},
 /* le volet du métronome : suivre le tempo entendu, ou ne plus le suivre */suis(k){if(src===k){but='tout';return}return listen(k,{metro:!src||metro})},plusTempo(){if(reste&&!metro&&!Loop.fol&&Nord.conf.view!=='ear')but='ton';else{err='';halt()}haut()},
 /* la prise d'un sample a besoin de la carte pour elle seule */pause(){if(src&&src!=='midi'&&reste){pause=[src,but,metro];halt();haut()}},reprise(){const k=pause;pause=null;if(k&&!src)listen(k[0],{but:k[1],metro:k[2],suite:true})},
-haut,volet:ouvre,lance,get vue(){return vue},get ouvert(){return volet},neuf,get mesure(){return mene_()&&tempo?Mesure.get(performance.now()):null},clavier,status,sources:SRC,keep(){garde_();haut()},pick(x){prends(x);haut()},options:()=>keyOpts(),keyFr:()=>key?(s=>s[0].toUpperCase()+s.slice(1))(kfr(key)):'',stop(){err='';reste=false;pause=null;if(src)halt();haut()},arrete,times:fois,listen,choose,get state(){return{src,mene:mene_(),reste,key,lock,sure,sound,ch,alts,scale,err,level,tempo,live,mult,drums:Beat.drums,contre:Mesure.contre,shown:shown()}}};
+haut,volet:ouvre,lance,get vue(){return vue},get ouvert(){return volet},neuf,get mesure(){return mene_()&&tempo?Mesure.get(performance.now()):null},clavier,status,sources:SRC,keep(){garde_();haut()},pick(x){prends(x);haut()},options:()=>keyOpts(),gammes:gamOpts,gamme,prete,pbPart,get part(){return typeof navigator.mediaDevices?.getDisplayMedia==='function'},get ouvertP(){return vif()},keyFr:()=>key?(s=>s[0].toUpperCase()+s.slice(1))(kfr(key)):'',stop(){err='';reste=false;pause=null;if(src)halt();haut()},arrete,times:fois,listen,choose,get state(){return{src,mene:mene_(),reste,key,lock,sure,sound,ch,alts,scale,err,level,tempo,live,mult,drums:Beat.drums,contre:Mesure.contre,shown:shown()}}};
 })();
 /* ---------- notes hors tonalité muettes ----------
    Le Nord est réglé sur Local Control Off : son clavier ne le fait plus sonner directement. L'appli
@@ -4298,10 +4332,6 @@ aside{grid-template-columns:minmax(0,1fr)}
       <div class="song" id="song"></div>
       <p class="note">Touche une case pour passer de A à D, puis vide.</p>
       <div class="mx"><div class="sr"><label for="vol">Volume</label><input id="vol" type="range" class="sl" min="0" max="100"><output id="volo"></output></div></div>
-    </section>
-    <section id="rcs">
-      <div class="hd"><h2 style="white-space:nowrap">Kits RC-500</h2><button id="rcb">Gérer</button></div>
-      <p class="note" id="rcnote"></p>
     </section>
     <section>
       <h2>Fichiers</h2>
@@ -4737,8 +4767,7 @@ const traces=b=>{const o=jeu(S.cur,b);for(const e of CD){const i=+e.dataset.r,c=
 const mots=(v,a,b)=>v===50?'':`${Math.abs(v-50)>30?'très ':Math.abs(v-50)<14?'un peu ':''}${v<50?a:b}`;
 /* la liste des kits : ceux de Beat, puis ceux du RC-500 */
 const kitsUI=()=>{const l=rck?.list()||[],o=([v,t])=>`<option value="${v}">${t.replace(/&/g,'&amp;')}</option>`;if(isRc(S.kit)&&!l.some(x=>x[0]===S.kit))l.push([S.kit,'Kit absent d\'ici']);
- $('kit').innerHTML=`<optgroup label="Beat">${Object.keys(KITS).map(k=>o([k,k])).join('')}</optgroup><optgroup label="Boss RC-500">${l.map(o).join('')}${o(['rc+',l.length?'Gérer ces kits…':'Reprendre un export…'])}</optgroup>`;
- $('rcs').hidden=!l.length;$('rcnote').textContent=l.length?`${l.length} kit${l.length>1?'s':''} dans la liste « Kit ». Touche le nom d'une piste pour choisir un autre de leurs sons.`:''};
+ $('kit').innerHTML=`<optgroup label="Beat">${Object.keys(KITS).map(k=>o([k,k])).join('')}</optgroup>${l.length?`<optgroup label="Boss RC-500">${l.map(o).join('')}</optgroup>`:''}`};
 const CD=[...QA('[data-k=d]')],CN=[...QA('[data-k=n]')],LED=[...$('led').children];
 const rng=(id,v,o,t)=>{const e=$(id);e.value=v;e.style.setProperty('--p',(v-e.min)/(e.max-e.min)*100+'%');if(o)$(o).textContent=t};
 const press=(q,f)=>QA(q).forEach(b=>b.setAttribute('aria-pressed',f(b)));
@@ -4854,7 +4883,7 @@ click('jbe',ecouteB);for(const b of $('jbr').children)b.onclick=()=>{edit('jbr')
 click('j0',()=>{edit();S.jeu={...S.jeu,c:50,i:50};paint();say('Le motif joue comme il est écrit')});
 click('jw',()=>{edit();const o=jeu(S.cur,0);S.pat[S.cur].d=o.map(l=>l.slice(0,16).map(h=>!h?0:h.r?3:h.v>=.86?2:h.v<.45?4:1));S.jeu={...S.jeu,c:50,i:50};paint();say(`Écrit dans le motif ${P[S.cur]}`)});click('songon',()=>{edit();imp=null;S.songOn=!S.songOn;paint();say(S.songOn?'Les cases s\'enchaînent':'Le motif affiché tourne en boucle')});
 $('preset').addEventListener('change',e=>{if(e.target.value){if(lib()&&change())range();const o=fromPreset(e.target.value);o.vol=S.vol;o.bus=S.bus;o.esp=S.esp;o.jeu=S.jeu;/* le style change, les sons importés et le kit du RC-500 restent */o.sons=S.sons;if(isRc(S.kit)){o.kit=S.kit;o.rcn=S.rcn}for(const i of[8,9])o.tr[i].mute=S.tr[i].mute;load(o,`Style ${e.target.value}`)}});
-for(const[i,k,f]of[['kit','kit',String],['key','key',Number],['scale','scale',String]])$(i).addEventListener('change',async e=>{if(e.target.value=='rc+'){e.target.value=S.kit;return Nord.go('rc')}edit();S[k]=f(e.target.value);paint();
+for(const[i,k,f]of[['kit','kit',String],['key','key',Number],['scale','scale',String]])$(i).addEventListener('change',async e=>{edit();S[k]=f(e.target.value);paint();
  if(k=='kit'){say(`Kit ${kitN(S.kit)}`);await rck?.load(S.kit);if(!on){const g=live(),t=ac.currentTime+.05;[[0,0],[3,.16],[1,.32],[3,.48]].forEach(([j,q])=>drum(g,j,t+q,.9));draw()}}});
 $('stype').addEventListener('change',e=>{edit();if(sel<8)S.rcn[sel]=+e.target.value;else S[sel==8?'bs':'ss']=e.target.value;paint();if(!on)hit(sel)});
 for(const k of['swing','vol','pump'])$(k).addEventListener('input',e=>{edit(k);S[k]=+e.target.value;paint()});
@@ -4865,7 +4894,6 @@ click('bk',()=>{const b=lib();surB=false;garder($('bn').value,b?.id)});click('bc
 click('bx',()=>{const b=lib();if(!b)return;if(!surB){surB=true;return listeB()}surB=false;LB.l=LB.l.filter(x=>x!==b);ecritB();delete S.lib;paint();say(`« ${b.n} » n'est plus dans la liste. Il reste affiché`)});
 $('bn').addEventListener('change',e=>{const b=lib(),n=e.target.value.trim();if(b&&n&&n!==b.n){b.n=libreB(n.slice(0,56),b.id);triB();ecritB();say(`Il s'appelle maintenant « ${b.n} »`)}if(b){root.activeElement===e.target&&e.target.blur();listeB();tell()}});
 $('bn').addEventListener('keydown',e=>{if(e.key=='Enter'){lib()?e.target.blur():garder(e.target.value);e.target.blur()}});
-click('rcb',()=>Nord.go('rc'));
 click('unsmp',()=>{edit();S.sons=S.sons.with(sel,null);paint();hit(sel)});
 
 /* ---------- export ---------- */
@@ -5050,7 +5078,7 @@ function nudge(d){t0+=d;A=null;anchor();geo()}
 const playing=()=>mode==='play'||mode==='dub'||mode==='rec'||mode==='count';
 
 /* ---------- entrée audio ---------- */
-let node=null,stream=null,srcN=null,devs={i:[],o:[]},lvl=0,err='',busy='',want=new Map(),rk=0;
+let mac=false,node=null,stream=null,srcN=null,devs={i:[],o:[]},lvl=0,err='',busy='',want=new Map(),rk=0;
 const USB=/\([0-9a-f]{4}:[0-9a-f]{4}\)\s*$/i,INT=/macbook|built-?in|intégr|iphone|ipad|webcam|camera|facetime/i;
 const isUsb=d=>USB.test(d.label)&&!INT.test(d.label);
 const cur_=()=>stream?.getAudioTracks()[0];
@@ -5062,27 +5090,52 @@ async function engine(){
   eng??=(async()=>{/* « data: » et non « blob: » : Chrome refuse le second quand la page est un fichier ouvert directement */await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(WORKLET));node=new AudioWorkletNode(ctx,'pupitre-boucle',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'max'});node.port.onmessage=e=>heardFrom(e.data);node.connect(ctx.destination);conf()})().catch(e=>{eng=null;throw e});
   await eng;
 }
+/* le son du Mac : Chrome en retire celui de Norrbro, la boucle n'est donc pas réenregistrée */
+const part=()=>!!lc.part&&Ear.part;
+/* le partage est déjà ouvert pour l'écoute : le looper s'y branche dès qu'on l'affiche, sans rien demander */
+let rate=false;const pretM=()=>lc.src==='son'&&!stream&&!busy&&!rate&&!take&&!frz&&Nord.conf.view==='loop'&&part()&&Ear.ouvertP;
+/* une sortie qui vient de démarrer donne une heure fausse pendant une seconde, surtout en Bluetooth : attendre qu'elle soit juste avant la première prise */
+async function pose_(){
+  if(playing())return;
+  /* juste : la sortie annonce son retard, et l'heure ne bouge plus d'un relevé à l'autre */
+  for(let i=0,k=0,v=0;i<50&&k<6;i++){const e=heard();k=ctx.outputLatency>0&&Math.abs(e-v)<.004?k+1:0;v=e;await new Promise(r=>setTimeout(r,40))}
+  offN=0;clock();
+}
+async function macIn(){
+  if(busy)return;busy=Ear.ouvertP?'J\'ouvre le son partagé…':'Dans la fenêtre de Chrome : choisis tout l\'écran, active le son, valide.';err='';draw();
+  try{
+    const c=await Ear.prete();await sound();await list();await engine();await pose_();srcN?.disconnect();stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});
+    stream=new MediaStream([c]);mac=true;srcN=ctx.createMediaStreamSource(stream);srcN.connect(node);c.onended=()=>{closeIn();err='Le partage du son est fermé.';draw()};
+    chk=null;rate=false;conf();if(L)snap();anchor();geo();
+  }catch(e){err=Ear.pbPart(e);rate=Ear.ouvertP}
+  busy='';draw();
+}
+function source(v){
+  if(take||frz||busy)return;msg=err='';const p=v==='mac';if(v!=='midi'){if(stream&&mac!==p)closeIn();lc.part=p?1:0}
+  lc.src=v==='midi'?'midi':'son';saveC();draw();if(p&&!stream)macIn();
+}
+const SRCS=u=>{const k=lc.src==='midi'?'midi':part()?'mac':'son';return`<div class="lseg" data-k="src">${[['midi',u],['son','Audio'],...(Ear.part?[['mac','Son partagé']]:[])].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===k}">${t}</button>`).join('')}</div>`};
 async function input(id){
-  if(busy)return;busy='J\'ouvre l\'entrée audio…';err='';draw();
+  if(!id&&part())return macIn();if(busy)return;busy='J\'ouvre l\'entrée audio…';err='';draw();
   try{
     await sound();let s=await ask(id).catch(e=>{if(id&&e.name!=='NotAllowedError')return ask();throw e});await list();
     if(!id){const cu=s.getAudioTracks()[0].getSettings().deviceId,w=devs.i.find(d=>d.deviceId===lc.dev)||devs.i.find(isUsb);if(w&&w.deviceId!==cu){const z=await ask(w.deviceId).catch(()=>null);if(z){s.getTracks().forEach(t=>t.stop());s=z}}}
     await engine();
-    srcN?.disconnect();stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=s;srcN=ctx.createMediaStreamSource(s);srcN.connect(node);
+    srcN?.disconnect();stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=s;mac=false;srcN=ctx.createMediaStreamSource(s);srcN.connect(node);
     const t=cur_();t.onended=()=>{closeIn();sansIn=true;err='L\'entrée audio a été débranchée.';draw()};if(id)lc.dev=id;chk=null;saveC();conf();if(L)snap();anchor();geo();
   }catch(e){err=e.name==='NotAllowedError'?'L\'entrée audio est bloquée. Autorise le micro avec l\'icône à gauche de l\'adresse. Sur Mac, vérifie aussi Réglages Système, Confidentialité et sécurité, Micro : Chrome doit être coché.':e.name==='NotFoundError'?'Aucune entrée audio sur cet ordinateur.':'L\'entrée audio n\'a pas pu s\'ouvrir. Vérifie qu\'elle est branchée, puis réessaie.'}
   busy='';draw();
 }
-function closeIn(){srcN?.disconnect();srcN=null;stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;lvl=0;if(take?.kind==='son'){finish(U())}if(frz)unfreeze()}
+function closeIn(){srcN?.disconnect();srcN=null;stream?.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;mac=false;lvl=0;if(take?.kind==='son'){finish(U())}if(frz)unfreeze()}
 /* délai aller-retour : ce que je joue sur la boucle arrive en retard, on le recale */
-const devKey=()=>(cur_()?.label||'')+'>'+(lc.out||'');
-const guess=()=>(cur_()?.getSettings?.().latency||.01)+(ctx?.baseLatency||0)+(ctx?.outputLatency||0);
+const devKey=()=>(mac?'son partagé':cur_()?.label||'')+'>'+(lc.out||'');
+const guess=()=>(cur_()?.getSettings?.().latency||.01)+(ctx?.baseLatency||0)+(mac?Math.min(.02,ctx?.outputLatency||0):ctx?.outputLatency||0);
 /* l'estimation du navigateur varie un peu : une fois une prise audio posée, elle ne bouge plus */
 let gs=null,gk='';const lat=()=>{const k=devKey();if(lc.lat[k]!=null)return lc.lat[k];if(gs==null||gk!==k||!audioTakes().length){gs=Math.min(.25,guess());gk=k}return gs};
 /* place d'une prise dans sa boucle, en échantillons */
 const holds=()=>!!frz||take?.kind==='son';
 const shape=t=>t.per==null||t.busy||t.cold?{}:{sp:Math.round(t.src*sr()),pr:Math.round(t.per*sr())};
-function conf(){node?.port.postMessage({t:'set',rt:Math.round(lat()*sr()),ch:lc.ch,mon:lc.mon})}
+function conf(){node?.port.postMessage({t:'set',rt:Math.round(lat()*sr()),ch:mac?'st':lc.ch,mon:lc.mon&&!mac})}
 /* tr : demi-tons ajoutés aux notes rejouées ; ce qui s'enregistre est noté dans le ton d'origine. bout : l'instant de la boucle où elle doit s'arrêter */
 let tr=0,bout=null;
 function geo(when){
@@ -5111,7 +5164,7 @@ const accorde=()=>acc??=(async()=>{
   }finally{acc=null;setTimeout(()=>Nord.etat?.())}
 })();
 function heardFrom(m){
-  if(m.e==='st'){lvl=Math.max(m.lvl,lvl*.86);if(m.lvl>=.985&&stream){clipT=now();if(take?.kind==='son')take.clip=true;if(frz)frz.to.clip=true}const w=E('v-loop')?.querySelector('.lniv');if(w){const x=now()-clipT<2?'Trop fort':'';if(w.textContent!==x){w.textContent=x;w.parentNode.classList.toggle('hot',!!x)}}for(const[id,v]of m.pk){const t=find(id);if(t){for(const[k,x]of v)t.pk[k]=x;t.dirty=true}}const i=E('v-loop')?.querySelector('.emeter i');if(i)i.style.width=Math.min(100,Math.max(0,(20*Math.log10(lvl+1e-6)+60)/60*100))+'%'}
+  if(m.e==='st'){lvl=Math.max(m.lvl,lvl*.86);if(m.lvl>=.985&&stream&&!mac){clipT=now();if(take?.kind==='son')take.clip=true;if(frz)frz.to.clip=true}const w=E('v-loop')?.querySelector('.lniv');if(w){const x=now()-clipT<2?'Trop fort':'';if(w.textContent!==x){w.textContent=x;w.parentNode.classList.toggle('hot',!!x)}}for(const[id,v]of m.pk){const t=find(id);if(t){for(const[k,x]of v)t.pk[k]=x;t.dirty=true}}const i=E('v-loop')?.querySelector('.emeter i');if(i)i.style.width=Math.min(100,Math.max(0,(20*Math.log10(lvl+1e-6)+60)/60*100))+'%'}
   else if(m.e==='done'){const t=find(m.id);if(!t)return;t.busy=false;if(frz?.to===t){t.wait=false}if(m.max<.0015){drop(t);if(frz?.to===t)unfreeze();say(`Je n'ai entendu aucun son : ${t.over?'le carré reste comme avant':'la prise n\'est pas gardée'}. Vérifie l'entrée choisie et son niveau.`)}else if(t.over){if(t.clip)say('Ce que tu viens d\'ajouter sature : baisse le volume du Nord ou le gain de la carte.');fuse(t,m.n)}else{if(frz?.to===t)frozen();if(t.clip)say(`La prise ${t.no} sature : baisse le volume du Nord ou le gain de la carte, puis refais-la.`);keep(t)}draw()}
   else if(m.e==='data'||m.e==='grab'){want.get(m.e==='grab'?'g':m.k)?.(m);want.delete(m.e==='grab'?'g':m.k)}
 }
@@ -5260,6 +5313,8 @@ async function press_(ms,no,o){
   if(mode==='arm'||mode==='count'){cancel();return draw()}
   if(mode==='rec'){close_(T);return draw()}
   if(mode==='dub'){const u=T-t0;mode='play';finish(u);return draw()}
+  /* le partage est déjà ouvert : la prise part tout de suite */
+  if(src==='son'&&!stream&&part()&&Ear.ouvertP){await macIn();T=now()}
   if(!ready(src))return unready(src);
   if(mode===''){
     const n=lc.n||(Machine.on?lc.nl:0);if(n||lc.src==='son')await sound();
@@ -5568,7 +5623,7 @@ function mute(t){t.mute=!t.mute;if(t.kind==='son')lay(t);else if(t.mute)hushTake
 /* ---------- figer : le Nord rejoue la prise seule, on enregistre son son ---------- */
 async function freeze(t){
   if(frz||busy||take||sw)return;msg='';if(loopOf(t)!==L){if(playing()){say(`Lance d'abord la piste ${ab(way(t))}, puis fige.`);return draw()}pick(way(t))}
-  if(!stream){lc.src='son';saveC();say('Pour figer une prise, active d\'abord l\'entrée audio où arrive le son du Nord.');return draw()}
+  if(!stream||mac){if(mac)closeIn();lc.src='son';lc.part=0;saveC();say('Pour figer une prise, active d\'abord l\'entrée audio où arrive le son du Nord.');return draw()}
   if(!Nord.out){say('Connecte d\'abord le Nord.');return draw()}
   await sound();await warm();if(!playing())await play();if(!playing())return;snap();anchor();t.mute=false;
   const k=Math.ceil((cur+.02)/L.len);frz={from:t,k};frz.to=add((k+1)*L.len,{kind:'son',whole:true,wait:true,of:t.no,no:freeIn(way(t))});draw();
@@ -5713,7 +5768,7 @@ function status(){
   if(busy)return busy;if(frz)return`Je fige la prise ${frz.from.no} : ne joue pas pendant deux tours.`;
   if(sw)return`Piste ${ab(ov)} ${lc.sw==='fin'||mode==='rec'?'à la fin de la boucle':lc.sw==='mes'?'à la fin de la mesure':'maintenant'}${sw.no?' : prépare-toi à jouer':''}.`;
   const c=lc.live?'Choisis un carré':'Enregistre',m=lc.click==='off'?'un décompte sans clic':'un décompte';
-  return{'':lc.src==='son'&&!stream?lc.live?'Choisis un carré pour activer l\'entrée audio.':'Active l\'entrée audio, puis enregistre.':lc.n?`${c} : ${m}, ${tps(lc.n,lc.nb)}, et ça boucle.`:lc.src==='midi'?`${c}, joue, puis reviens dessus pour boucler.`:`${c} : l'enregistrement part aussitôt.`,arm:'Joue : l\'enregistrement part à la première note.',count:'Prépare-toi…',rec:L?.n?'J\'enregistre. Ça bouclera tout seul.':'J\'enregistre. Reviens dessus pour boucler.',play:fol&&ear()?'La boucle suit la musique.':'La boucle tourne.',dub:take?.how==='rep'?'Je remplace pendant un tour. Reviens dessus pour finir avant.':take?.over?'J\'ajoute par-dessus. Reviens dessus pour finir.':'J\'enregistre. Reviens dessus pour finir.',stop:two()?`Piste ${ab(lc.v)} arrêtée.`:'Boucle arrêtée.'}[mode];
+  return{'':part()&&lc.src==='son'&&!stream&&!Ear.ouvertP?'Choisis un carré : Chrome demandera quoi partager.':lc.src==='son'&&!stream&&!part()?lc.live?'Choisis un carré pour activer l\'entrée audio.':'Active l\'entrée audio, puis enregistre.':lc.n?`${c} : ${m}, ${tps(lc.n,lc.nb)}, et ça boucle.`:lc.src==='midi'?`${c}, joue, puis reviens dessus pour boucler.`:`${c} : l'enregistrement part aussitôt.`,arm:'Joue : l\'enregistrement part à la première note.',count:'Prépare-toi…',rec:L?.n?'J\'enregistre. Ça bouclera tout seul.':'J\'enregistre. Reviens dessus pour boucler.',play:fol&&ear()?'La boucle suit la musique.':'La boucle tourne.',dub:take?.how==='rep'?'Je remplace pendant un tour. Reviens dessus pour finir avant.':take?.over?'J\'ajoute par-dessus. Reviens dessus pour finir.':'J\'enregistre. Reviens dessus pour finir.',stop:two()?`Piste ${ab(lc.v)} arrêtée.`:'Boucle arrêtée.'}[mode];
 }
 const seg=(k,a)=>`<div class="lseg" data-k="${k}">${a.map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(lc[k])===String(v)}">${t}</button>`).join('')}</div>`;
 const sel=(k,a,x='')=>`<select class="field" data-k="${k}" ${x}>${a.map(([v,t])=>`<option value="${H(v)}" ${String(lc[k])===String(v)?'selected':''}>${H(t)}</option>`).join('')}</select>`;
@@ -5842,9 +5897,9 @@ const NP=()=>`<div class="lseg">${Array.from({length:MAXP},(_,i)=>`<button data-
 /* sur la vue live, une piste s'ajoute ou se retire d'un geste */
 const plusP=()=>{const no=take||frz||sw?'disabled':'';return`<div class="lstep lnp"><b>Pistes</b><div><button data-npd="-1" aria-label="Retirer la dernière piste" ${no||np()<2?'disabled':''}>−</button><button class="lval" data-sheet="regl" aria-label="${np()} piste${np()>1?'s':''}. Ouvrir les réglages">${np()}<span> piste${np()>1?'s':''}</span></button><button data-npd="1" aria-label="Ajouter une piste" ${no||np()>=MAXP?'disabled':''}>+</button></div></div>`};
 function live(by){
-  const n=squares(),nxt=take||frz||mode==='arm'||chain||sw?0:free(),fl=!take&&!frz&&full(),hear=lc.src==='son'&&stream&&!frz&&!take&&L?.takes.some(t=>t.kind==='midi'&&!t.mute),m=msg||(fl?`Les carrés ${two()?'de la piste '+ab(lc.v)+' ':''}sont pleins.`:lc.src==='son'?err||(hear?'Tes prises USB s\'entendront aussi dans la prise audio. Coupe-les avant.':''):'');
+  const n=squares(),nxt=take||frz||mode==='arm'||chain||sw?0:free(),fl=!take&&!frz&&full(),hear=lc.src==='son'&&stream&&!mac&&!frz&&!take&&L?.takes.some(t=>t.kind==='midi'&&!t.mute),m=msg||(fl?`Les carrés ${two()?'de la piste '+ab(lc.v)+' ':''}sont pleins.`:lc.src==='son'?err||(hear?'Tes prises USB s\'entendront aussi dans la prise audio. Coupe-les avant.':''):'');
   return`<div class="lhead ${frz?'frz':mode||'nil'}"><div class="lpos disp"></div><div class="lbeats"></div><div class="linfo"><p class="lst">${H(status())}</p><p id="lmsg" role="status">${H(m)}</p></div><div class="lbtns">${fl?`<button class="ebtn" id="lmore">Ajouter ${parRang()} carrés</button>`:''}<button class="ebtn" id="lvue">Vue détaillée</button><button class="ebtn" data-sheet="memo">Mémoire</button><button class="ebtn" data-sheet="export">Exporter</button><button class="ebtn" data-sheet="regl">Réglages</button></div></div>
-  <div class="lbar">${steps()}${plusP()}${togg('data-fol',fol,'Suivre',fol?'La musique mène':'Tempo fixe')}${cle()}${togg('data-mach',Machine.on,'Beat',H(Machine.name))}${tr?`<div class="lsel"><b>Transposé en concert</b><div class="lseg"><button data-tr0>${tr>0?'+':''}${tr} : revenir au ton d'origine</button></div></div>`:''}${clic()}<div class="lsel"><b>Carré plein</b>${seg('tap',TAPS)}</div><div class="lsel"><b>Prochaine prise</b>${seg('src',[['midi','Câble USB'],['son','Audio']])}</div>${lc.src==='midi'||usb().length?`<div class="lsel"><b>Joué par</b><button class="lpb" data-par1="0" aria-label="Joué par : ${lc.dst?nameOf(lc.dst):'programme en cours'}. Changer">${lc.dst?nameOf(lc.dst):'Programme en cours'}</button></div>`:''}${lc.src==='midi'?'':stream?'<div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>':''}</div>
+  <div class="lbar">${steps()}${plusP()}${togg('data-fol',fol,'Suivre',fol?'La musique mène':'Tempo fixe')}${cle()}${togg('data-mach',Machine.on,'Beat',H(Machine.name))}${tr?`<div class="lsel"><b>Transposé en concert</b><div class="lseg"><button data-tr0>${tr>0?'+':''}${tr} : revenir au ton d'origine</button></div></div>`:''}${clic()}<div class="lsel"><b>Carré plein</b>${seg('tap',TAPS)}</div><div class="lsel"><b>Prochaine prise</b>${SRCS('Câble USB')}</div>${lc.src==='midi'||usb().length?`<div class="lsel"><b>Joué par</b><button class="lpb" data-par1="0" aria-label="Joué par : ${lc.dst?nameOf(lc.dst):'programme en cours'}. Changer">${lc.dst?nameOf(lc.dst):'Programme en cours'}</button></div>`:''}${lc.src==='midi'?'':stream?'<div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>':''}</div>
   <div class="lpads"><div class="lgrid ${two()?'two':''} ${n>8&&two()?'plus':''} ${lc.tap==='mu'?'':lc.tap==='cp'?'redo cp':'redo'}" style="--r:${n/4};--k:${n/parRang()}"><div class="lsqs">${two()?vs().map(v=>voie(v)+Array.from({length:n},(_,i)=>i+1).filter(i=>wayOf(i)===v).map(i=>square(i,nxt)).join('')).join(''):Array.from({length:n},(_,i)=>square(i+1,nxt)).join('')}</div>
    <div class="lcol"><button id="lplay" class="${playing()||mode==='arm'?'go':''}" ${L?.len||mode==='arm'?'':'disabled'}><span class="disp">${playing()||mode==='arm'?'Arrêter':'Lire'}</span><small>Espace</small></button>
     <div class="ltri"><button id="lundo" ${L?.takes.length&&!frz||mode==='arm'?'':'disabled'}>Annuler la prise<small>Retour arrière</small></button><button id="lback" ${back?'':'disabled'}>Rétablir</button><button id="lclr" ${L&&mode!=='arm'?'':'disabled'}>${two()?'Effacer la piste '+ab(lc.v):'Tout effacer'}</button></div></div></div></div>`;
@@ -5916,18 +5971,18 @@ async function ouvre_(id,bpm,k){
 }
 const tempoDe=async id=>{const x=await idb('readonly',s=>s.get('ses:'+id)).catch(()=>null),l=toutes(x).find(l=>l?.n);return l?l.bpm:0};
 function draw(){
-  chip();if(E('sloop'))scene();if(Nord.conf.view!=='loop')return;const v=E('v-loop'),top=v.scrollTop,foc=document.activeElement?.dataset?.pad,cu=cur_(),shT=v.querySelector('.lsheet')?.scrollTop||0,
+  chip();if(E('sloop'))scene();if(Nord.conf.view!=='loop')return;if(pretM())setTimeout(()=>pretM()&&macIn());const v=E('v-loop'),top=v.scrollTop,foc=document.activeElement?.dataset?.pad,cu=cur_(),shT=v.querySelector('.lsheet')?.scrollTop||0,
    by=`<div class="lsel"><b>Joué par</b>${sel('dst',dests())}</div>`,any=tk().length>0;
   v.classList.toggle('lv',lc.live);
-  v.innerHTML=(lc.live?live(by):`<div class="lhead ${frz?'frz':mode||'nil'}"><button id="lrec" class="disp">${frz?'Annuler':lc.src==='son'&&!stream&&(mode===''||mode==='stop'||mode==='play')?'Activer l\'entrée audio':MAIN[mode]}</button><div class="lpos disp"></div><div class="linfo"><p class="lst">${H(status())}</p><div class="lbeats"></div><p id="lmsg" role="status">${H(msg)}</p></div>
+  v.innerHTML=(lc.live?live(by):`<div class="lhead ${frz?'frz':mode||'nil'}"><button id="lrec" class="disp">${frz?'Annuler':lc.src==='son'&&!stream&&!(part()&&Ear.ouvertP)&&(mode===''||mode==='stop'||mode==='play')?part()?'Ouvrir le son partagé':'Activer l\'entrée audio':MAIN[mode]}</button><div class="lpos disp"></div><div class="linfo"><p class="lst">${H(status())}</p><div class="lbeats"></div><p id="lmsg" role="status">${H(msg)}</p></div>
    <div class="lbtns"><button class="ebtn" id="lplay" ${L?.len||mode==='arm'?'':'disabled'}>${playing()||mode==='arm'?'Arrêter':'Lire'}</button><button class="ebtn" id="lundo" ${L?.takes.length&&!frz?'':'disabled'}>Annuler la dernière prise</button>${back?'<button class="ebtn" id="lback">Rétablir</button>':''}<button class="ebtn" id="lclr" ${L?'':'disabled'}>${two()?'Effacer la piste '+ab(lc.v):'Tout effacer'}</button><button class="ebtn" id="lvue">Vue live</button><button class="ebtn" data-sheet="memo">Mémoire</button><button class="ebtn" data-sheet="export" id="lexp" ${L?.len&&!take&&!frz?'':'disabled'}>Exporter</button></div></div>
-  <div class="lbar">${steps()}<div class="lsel"><b>Prochaine prise</b>${seg('src',[['midi','Câble USB du Nord'],['son','Audio']])}</div>
+  <div class="lbar">${steps()}<div class="lsel"><b>Prochaine prise</b>${SRCS('Câble USB du Nord')}</div>
    <div><b>Clic</b>${sel('click',CLICS)}</div><div><b>Caler les notes</b>${sel('q',[[0,'Non'],[.5,'À la croche'],[1/3,'Au triolet'],[.25,'À la double-croche']])}</div>
    ${cle()}${togg('data-mach',Machine.on,'Beat',H(Machine.name))}${lc.src==='midi'?by:''}${VOIES()}${two()?`<div><b>Passage</b>${sel('sw',[['fin','Fin de la boucle'],['mes','Fin de la mesure'],['now','Tout de suite']])}</div>`:''}</div>
-  ${lc.src==='son'?`<div class="lin">${stream?`<div><b>Entrée</b><select class="field" id="ldev">${devs.i.map(d=>`<option value="${H(d.deviceId)}" ${d.deviceId===cu?.getSettings().deviceId?'selected':''}>${H(d.label.replace(USB,'').trim()||'Entrée audio')}</option>`).join('')}</select></div><div><b>Côtés</b>${sel('ch',[['st','Stéréo'],['l','Gauche seule'],['r','Droite seule']])}</div><div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>
+  ${lc.src==='son'&&part()?`<div class="lin">${stream?`<div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div><div class="ltmp"><b>Délai</b><button class="btn sm" data-lt="-1" aria-label="Réduire le délai">−</button><span class="lfix">${Math.round(lat()*1000)} ms</span><button class="btn sm" data-lt="1" aria-label="Augmenter le délai">+</button></div>`:'<button class="btn" id="lopen">Ouvrir le son partagé</button>'}<p>${H(err||(stream?'J\'enregistre ce que joue le Mac, sans ta boucle. Si la prise tombe en retard sur le clic, augmente le délai. En avance, réduis-le.':'Enregistre ce que joue le Mac : un morceau, une vidéo, un autre logiciel. Chrome demande une fois quoi partager : choisis tout l\'écran et active le son.'))}</p></div>`:lc.src==='son'?`<div class="lin">${stream?`<div><b>Entrée</b><select class="field" id="ldev">${devs.i.map(d=>`<option value="${H(d.deviceId)}" ${d.deviceId===cu?.getSettings().deviceId?'selected':''}>${H(d.label.replace(USB,'').trim()||'Entrée audio')}</option>`).join('')}</select></div><div><b>Côtés</b>${sel('ch',[['st','Stéréo'],['l','Gauche seule'],['r','Droite seule']])}</div><div class="lmet"><div class="emeter"><i></i></div><span class="lniv" role="status"></span></div>
     ${ctx?.setSinkId?`<div><b>Sortie</b>${sel('out',[['','Celle du Mac'],...devs.o.map(d=>[d.deviceId,d.label.replace(USB,'').trim()])])}</div>`:''}<div class="ltmp"><b>Délai</b><button class="btn sm" data-lt="-1" aria-label="Réduire le délai">−</button><span class="lfix">${Math.round(lat()*1000)} ms</span><button class="btn sm" data-lt="1" aria-label="Augmenter le délai">+</button></div><button class="btn" id="ltest" ${busy||take||frz?'disabled':''}>Tester le branchement</button><label class="opt"><input type="checkbox" id="lmon" ${lc.mon?'checked':''}> M'entendre par le Mac</label>`:`<button class="btn" id="lopen">Activer l'entrée audio</button>`}
     <p>${H(err||(stream?isUsb({label:cu?.label||''})?'Le son vient de la carte son USB. Écoute la boucle au casque ou sur les enceintes reliées à la sortie choisie.':'Aucune carte son USB trouvée : j\'enregistre avec '+(cu?.label||'le micro').replace(/\s*\(.*\)$/,'')+'. Écoute au casque, sinon la boucle se réenregistre.':'Le câble USB du Nord ne transporte pas le son. Relie ses sorties jack à une carte son USB, ou utilise le micro.'))}</p>${stream&&!isUsb({label:cu?.label||''})&&devs.i.some(isUsb)?(d=>`<p>Une carte son est branchée. <button class="btn sm" id="lusb" data-id="${H(d.deviceId)}">Utiliser ${H(d.label.replace(USB,'').trim())}</button></p>`)(devs.i.find(isUsb)):''}${stream&&chk?`<ul class="lchk">${chk.map(([g,x])=>`<li class="${g?'':'no'}"><b>${g?'Bien':'À régler'}</b>${H(x)}</li>`).join('')}</ul>`:stream&&lc.lat[devKey()]==null?'<p>Avant ta première prise, clique sur « Tester le branchement » : je joue cinq notes sur le Nord et je vérifie que son son arrive bien.</p>':''}${!frz&&L?.takes.some(t=>t.kind==='midi'&&!t.mute)&&stream?'<p>Le Nord rejoue tes prises USB : elles seront aussi dans la prise audio. Fige-les ou coupe-les avant.</p>':''}</div>`:''}
-  <div class="lrows">${two()?vs().map(v=>voie(v)+rows(v)).join(''):''}${any?two()?'':rows(0):`<div class="lvide"><p><b>Câble USB du Nord :</b> j'enregistre tes notes et le Nord les rejoue avec ses sons. Si tu changes de programme, la boucle change de son.</p><p><b>Audio :</b> j'enregistre le son lui-même, par une carte son USB ou un micro. Il ne change plus.</p><p><b>Figer :</b> transforme une prise USB en audio, pour changer de programme en gardant le son d'avant.</p></div>`}</div>
+  <div class="lrows">${two()?vs().map(v=>voie(v)+rows(v)).join(''):''}${any?two()?'':rows(0):`<div class="lvide"><p><b>Câble USB du Nord :</b> j'enregistre tes notes et le Nord les rejoue avec ses sons. Si tu changes de programme, la boucle change de son.</p><p><b>Audio :</b> j'enregistre le son lui-même, par une carte son USB ou un micro. Il ne change plus.</p>${Ear.part?'<p><b>Son partagé :</b> j\'enregistre ce que joue le Mac, par exemple un morceau dans un autre onglet.</p>':''}<p><b>Figer :</b> transforme une prise USB en audio, pour changer de programme en gardant le son d'avant.</p></div>`}</div>
   <div class="lfoot"><p>Au clavier : R ou une pédale tourne-page pour enregistrer, Espace pour lire et arrêter, Retour arrière pour annuler la dernière prise${two()?', flèches haut et bas pour changer de piste':''}.</p>${tk().some(t=>t.kind==='midi')?`<p>${USBV}</p>`:''}
    ${setup()}</div>`)+volet();
   if(shT){const x=v.querySelector('.lsheet');if(x)x.scrollTop=shT}
@@ -5959,7 +6014,7 @@ function draw(){
     if(k==='open'||k==='zero'){if(tk().length&&!inMemo()){ask1={k,id};return draw()}return go({k,id})}
     const q=ask1;if(!q)return;if(k==='keep')await memorize(sesN);go(q)});
   on('.lsheet [data-fz]',b=>b.onclick=()=>{const t=find(+b.dataset.fz);sheet='';if(t)freeze(t)});
-  on('.lseg[data-k] button',b=>b.onclick=()=>{const k=b.parentNode.dataset.k;if(k==='src'&&(take||frz))return;if(k==='tap')orig=0;lc[k]=k==='q'?+b.dataset.v:b.dataset.v;msg='';saveC();draw()});
+  on('.lseg[data-k] button',b=>b.onclick=()=>{const k=b.parentNode.dataset.k;if(k==='src')return source(b.dataset.v);if(k==='tap')orig=0;lc[k]=k==='q'?+b.dataset.v:b.dataset.v;msg='';saveC();draw()});
   on('select[data-k]',s=>s.onchange=async()=>{const k=s.dataset.k;lc[k]=k==='q'?+s.value:s.value;if(k==='dst')chosen(lc.dst);saveC();if(k==='out'){try{await ctx.setSinkId(lc.out);offN=0}catch{lc.out='';err='Cette sortie n\'a pas pu s\'ouvrir.'}chk=null}conf();tk().forEach(t=>t.dirty=true);draw()});
   if(E('lbpm'))E('lbpm').onchange=e=>{const x=parseFloat(e.target.value.replace(',','.'));x?tempo(x):draw()};
   if(E('ldev'))E('ldev').onchange=e=>input(e.target.value);if(E('lopen'))E('lopen').onclick=()=>input();if(E('ltest'))E('ltest').onclick=probe;if(E('lusb'))E('lusb').onclick=()=>input(E('lusb').dataset.id);if(E('lmon'))E('lmon').onchange=e=>{lc.mon=e.target.checked;saveC();conf()};
@@ -6027,7 +6082,7 @@ navigator.mediaDevices?.addEventListener?.('devicechange',()=>{if(ctx)list().the
   if(lc.out&&ctx.setSinkId){const la=devs.o.some(d=>d.deviceId===lc.out);
     if(!la&&!sansOut){sansOut=true;await ctx.setSinkId('').catch(()=>{});await ctx.resume().catch(()=>{});offN=0;Nord.Secours.dire('La carte son est débranchée. Le son sort par l\'ordinateur en attendant.',20)}
     else if(la&&sansOut){sansOut=false;await ctx.setSinkId(lc.out).catch(()=>{});offN=0;Nord.Secours.dire('Carte son retrouvée.')}}
-  if(sansIn&&!stream&&devs.i.some(d=>d.deviceId===lc.dev)){sansIn=false;await input(lc.dev)}
+  if(sansIn&&!stream&&!part()&&devs.i.some(d=>d.deviceId===lc.dev)){sansIn=false;await input(lc.dev)}
   if(lc.src==='son'&&!take)draw()})});
 document.addEventListener('visibilitychange',()=>{if(playing())tick()});
 load();
@@ -6045,7 +6100,7 @@ const tenues=()=>[...act.keys()],possibles=()=>[...new Set(tk().filter(t=>t.kind
 let absent=false;
 /* en partant d'un morceau sans boucle, un beat qui tourne garde son tempo : la boucle s'y range */
 function absente(v){v=!!v;if(v===absent)return;if(v&&(playing()||mode==='arm'))stop();absent=v;if(!v&&Machine.on&&L?.n&&Math.abs(L.bpm-Machine.S.bpm)>.04)tempo(Machine.S.bpm)}
-return{suivre(v){const s=sheet;setFol(v);if(sheet!==s){sheet=s;draw()}},refait(){tk().forEach(t=>t.dirty=true);draw()},absente,get absent(){return absent},ton,get ou(){return ou_()},reprend,tenues,possibles,releve,manquent,/* une prise ou un traitement en cours */get occupe(){return!!(take||frz||busy||going||sw||mode==='arm'||mode==='count')},get node(){return node},get tr(){return tr},finit,get accorde(){return!!acc},get trA(){return trA},get notees(){return tk().some(t=>t.kind==='midi')},choisir(v){if(v<np())pick(v)},get vers(){return playing()&&bout==null?sw?ov:lc.v:-1},get passage(){return sw?t0+sw.at:bout!=null?t0+bout:playing()&&t0>now()?t0:null},tools:{wav,zip,give},aller:()=>lat(),async pret(){await settle();save();await idb('readwrite',s=>s.put(snapshot(),'boucle'))},ouvre,cue,toggle,memoIn,tempoDe,inMemo,get carres(){return squares()},redo,revert,copy,memorize,recallS,forget,get memo(){return memo},get wants(){return fol||Nord.conf.view==='loop'&&sheet==='tempo'},left(k){sheet='';if(!fol&&k!=='ear')Ear.lache()},beats,launch,align,cale,retard,mesure:bars_,audio,mixer,pistes,get np(){return np()},clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}Machine.pull();chip()},sound,clock,ear,onBeat,say,
+return{sansMac(){if(mac){closeIn();draw()}},source,get mac(){return mac},suivre(v){const s=sheet;setFol(v);if(sheet!==s){sheet=s;draw()}},refait(){tk().forEach(t=>t.dirty=true);draw()},absente,get absent(){return absent},ton,get ou(){return ou_()},reprend,tenues,possibles,releve,manquent,/* une prise ou un traitement en cours */get occupe(){return!!(take||frz||busy||going||sw||mode==='arm'||mode==='count')},get node(){return node},get tr(){return tr},finit,get accorde(){return!!acc},get trA(){return trA},get notees(){return tk().some(t=>t.kind==='midi')},choisir(v){if(v<np())pick(v)},get vers(){return playing()&&bout==null?sw?ov:lc.v:-1},get passage(){return sw?t0+sw.at:bout!=null?t0+bout:playing()&&t0>now()?t0:null},tools:{wav,zip,give},aller:()=>lat(),async pret(){await settle();save();await idb('readwrite',s=>s.put(snapshot(),'boucle'))},ouvre,cue,toggle,memoIn,tempoDe,inMemo,get carres(){return squares()},redo,revert,copy,memorize,recallS,forget,get memo(){return memo},get wants(){return fol||Nord.conf.view==='loop'&&sheet==='tempo'},left(k){sheet='';if(!fol&&k!=='ear')Ear.lache()},beats,launch,align,cale,retard,mesure:bars_,audio,mixer,pistes,get np(){return np()},clear,restore,remove,undo,get O(){return O},get sw(){return sw},get fol(){return fol},setFol,follow,get takes(){return tk()},draw,note,pedal,press,pad,stop,play,tempo,adopt,get pace(){return pace()},freeze,probe,get chk(){return chk},input,files,smf,attaques,halt(){if(playing()||mode==='arm')stop()},refresh(){if(!L&&Clock.on&&lc.bpm!==Clock.bpm){lc.bpm=Clock.bpm;saveC();draw()}Machine.pull();chip()},sound,clock,ear,onBeat,say,
 /* pour la boîte à rythmes : la grille de la piste qui joue à l'instant t, et le tempo partagé */
 grid(t){if(!playing()||!L?.n||!L.len)return null;return sw&&O.L?.n&&t>=t0+sw.at-1e-4?{t0:t0+sw.at,b:beat(O.L),n:O.L.n,nb:O.L.nb,key:O.L}:{t0,b:beat(),n:L.n,nb:L.nb,key:L}},
 get bpmNow(){return L&&!absent?L.n?L.bpm:0:fol&&ear()?.bpm||lc.bpm||(Clock.on?Clock.bpm:0)},get libre(){return!!L&&!L.n&&!absent},get holding(){return holds()},get bar(){return!absent&&L?.nb||lc.nb},get playing(){return playing()},get mode(){return mode},get L(){return absent?null:L},get u(){return U()},get cfg(){return lc},get lat(){return lat()},get ctx(){return ctx},get stream(){return stream},get frz(){return frz},get t0(){return t0},get off(){return off},get msg(){return msg}};
@@ -6057,7 +6112,7 @@ get bpmNow(){return L&&!absent?L.n?L.bpm:0:fol&&ear()?.bpm||lc.bpm||(Clock.on?Cl
    ================================================================== */
 const Pouls=(()=>{
 const E=id=>document.getElementById(id),now=()=>performance.now()/1000;
-let o={vol:60,lum:1};try{o={...o,...JSON.parse(localStorage.getItem('nord.pouls'))}}catch{}const garde=()=>{try{localStorage.setItem('nord.pouls',JSON.stringify(o))}catch{}};
+let o={vol:60};try{o={...o,...JSON.parse(localStorage.getItem('nord.pouls'))}}catch{}const garde=()=>{try{localStorage.setItem('nord.pouls',JSON.stringify(o))}catch{}};
 /* g : la grille du métronome quand il est seul ; lb : le tempo choisi la dernière fois qu'on l'a regardé */
 let on=false,ouvert=false,g=null,lb=0,lt=-1e9,work=null,wt=0,raf=0,taps=[],msg='',msgT=0,ecart=0,adT=0;
 const ref=()=>Loop.bpmNow||Clock.bpm||120,neuve=t=>{lb=ref();return g={t0:t,b:60/lb,nb:Loop.bar,n:0}};
@@ -6140,7 +6195,7 @@ function eclaire(e,G,t,bande){
 }
 function trame(){
   raf=0;const t=now(),G=mene(t),m=oreille(),b=E('pbtn'),l=b.firstChild,p=G?place(G,t):null,x=Clock.fmt(G?Math.round(600/G.b)/10:ref());
-  E('pband').hidden=!o.lum;if(o.lum)eclaire(E('pband'),G,t,true);for(const e of document.querySelectorAll('.plamps'))eclaire(e,e.dataset.q==='ear'&&m||G,t);
+  eclaire(E('pband'),G,t,true);for(const e of document.querySelectorAll('.plamps'))eclaire(e,e.dataset.q==='ear'&&m||G,t);
   l.style.setProperty('--a',p?calme.matches?+(p.x<.5):Math.max(0,1-p.x*1.15).toFixed(2):0);b.classList.toggle('un',!!p&&p.i===0&&!G.flou);b.classList.toggle('on',on);b.classList.toggle('cherche',Ear.state.mene&&!m&&(!G||G.qui==='clock'));if(b.lastChild.textContent!==x)b.lastChild.textContent=x;const f=E('pbpm');if(f&&f!==document.activeElement&&f.value!==x)f.value=x;
   texte();if(G||ouvert)raf=requestAnimationFrame(trame);
 }
@@ -6159,15 +6214,14 @@ const un=()=>`<div class="pun"><button class="btn main" data-un title="Touche U"
 function dessine(){
   for(const b of document.querySelectorAll('[data-met]'))b.setAttribute('aria-pressed',on);const v=E('ppan'),b=E('pbtn');v.hidden=!ouvert;b.setAttribute('aria-expanded',ouvert);if(!ouvert){v.innerHTML='';return}
   const s=Ear.state,bpm=mene()?60/mene().b:ref(),suivi=Loop.fol||s.mene;
-  v.innerHTML=`<header><h2 class="disp">Métronome</h2><button class="btn sm" data-pouls>Fermer</button></header><div class="plamps grand" aria-hidden="true">${'<i></i>'.repeat(Loop.bar)}</div>
+  v.innerHTML=`<header><h2 class="disp">Métronome</h2><button class="btn sm" data-pouls>Fermer</button></header>
    <div class="pbpm"><button class="btn" data-pb="-1" aria-label="Ralentir" ${suivi?'disabled':''}>−</button><input class="field" id="pbpm" inputmode="decimal" aria-label="Tempo en BPM" value="${Clock.fmt(Math.round(bpm*10)/10)}" ${suivi?'disabled':''}><button class="btn" data-pb="1" aria-label="Accélérer" ${suivi?'disabled':''}>+</button><label>Volume <input type="range" class="sl" id="pvol" min="0" max="100" value="${o.vol}" style="--f:${o.vol}%"></label></div>
    ${un()}
    <h3>Caler sur un son écouté</h3><div class="lseg psrc">${Ear.sources().map(([k,t])=>`<button data-psrc="${k}" aria-pressed="${s.mene&&s.src===k}">${t}</button>`).join('')}</div>
    <div class="pfin"><b>Clic en retard ?</b><button class="btn sm" data-pn="-10">Avancer</button><button class="btn sm" data-pn="10">Retarder</button><span>${Loop.cfg.nud>0?'+':''}${Loop.cfg.nud} ms</span></div>
    <div class="pfin"><b>Temps par mesure</b><div class="lseg">${[2,3,4,5,6,7].map(n=>`<button data-pnb="${n}" aria-pressed="${n===Loop.bar}">${n}</button>`).join('')}</div></div>
-   <label class="opt"><input type="checkbox" id="plum" ${o.lum?'checked':''}> Bande lumineuse en haut de l'écran</label>
-   <p class="soft">Sur le 1, toute la bande s'allume. Avec le micro, écoute le clic au casque.</p>`;
-  E('plum').onchange=e=>{o.lum=+e.target.checked;garde()};const r=E('pvol');r.oninput=()=>{o.vol=+r.value;r.style.setProperty('--f',o.vol+'%');garde()};
+   <p class="soft">Sur le 1, toute la bande du haut s'allume. Avec le micro, écoute le clic au casque.</p>`;
+  const r=E('pvol');r.oninput=()=>{o.vol=+r.value;r.style.setProperty('--f',o.vol+'%');garde()};
   const i=E('pbpm');i.onchange=()=>{const x=parseFloat(i.value.replace(',','.'));if(x)regle(x);dessine()};i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')i.blur()};texte();
 }
 function regle(b){Loop.adopt(b);if(!Loop.L&&on)suit(now())}
@@ -6896,33 +6950,23 @@ return{get place(){return place()},reprend(p){suite_=Array.isArray(p)?p:null},as
 })();
 
 /* ==================================================================
-   Kits du Boss RC-500 : ceux déjà sortis de la pédale, prêtés à Beat et à Samples.
-   Ils restent dans ce navigateur : rien n'est envoyé en ligne. L'extraction elle-même a été retirée en 2.4.1 ; son code est dans la version 2.4 du dépôt.
+   Kits du Boss RC-500 : ceux déjà sortis de la pédale, prêtés à Beat.
+   Ils restent dans ce navigateur et dans la sauvegarde complète : rien n'est envoyé en ligne. L'extraction a été retirée en 2.4.1, la page qui les gérait en 3.2 ; leur code est dans les versions 2.4 et 3.1 du dépôt.
    ================================================================== */
 const RC=(()=>{
-const E=id=>document.getElementById(id),H=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nord.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('nord.'+k,JSON.stringify(v))}catch{}};
 /* dans l'ordre du RC-500, d'après son guide des paramètres */
 const KITS=['Studio','Live','Light','Heavy','Rock','Metal','Jazz','Brush','Cajon','Drum&Bass','R&B','Dance','Techno','Dance Beats','HipHop','808+909'];
 /* le RC-500 ne publie pas la liste de ses notes : ces noms sont ceux de l'usage courant (General MIDI et Roland GS) */
 const NAMES='Blip aigu|Slap|Scratch 1|Scratch 2|Baguettes|Clic|Métronome|Cloche de métronome|Grosse caisse 2|Grosse caisse|Cercle|Caisse claire|Claps|Caisse claire 2|Tom basse grave|Charleston fermé|Tom basse|Charleston au pied|Tom grave|Charleston ouvert|Tom médium grave|Tom médium|Crash|Tom aigu|Ride|Cymbale chinoise|Cloche de ride|Tambourin|Splash|Cloche|Crash 2|Vibraslap|Ride 2|Bongo aigu|Bongo grave|Conga étouffée|Conga aiguë|Conga grave|Timbale aiguë|Timbale grave|Agogo aigu|Agogo grave|Cabasa|Maracas|Sifflet court|Sifflet long|Guiro court|Guiro long|Claves|Wood-block aigu|Wood-block grave|Cuica étouffée|Cuica ouverte|Triangle étouffé|Triangle|Shaker|Grelots|Carillon|Castagnettes|Surdo étouffé|Surdo'.split('|');
 const nameN=n=>NAMES[n-27]||'Son '+n;
-const dc={kit:get('rc',{}).kit??null},box=Coffre('nord-rc500','kits');
-const saveD=()=>put('rc',dc);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));let work='';
+const box=Coffre('nord-rc500','kits');
 
 /* ---------- les kits gardés dans le navigateur ---------- */
 let kits=[];
 const has=id=>kits.some(k=>k.id===id),kitName=id=>kits.find(k=>k.id===id)?.name||KITS[id]||'';
-async function keepKit(k){
-  await box.put('kits','k'+k.id,k);
-  const m={id:k.id,name:k.name,n:k.sounds.length,t:Date.now()};kits=[...kits.filter(x=>x.id!==k.id),m].sort((a,b)=>a.id-b.id);
-  await box.put('kits','liste',kits);bufs.delete(k.id);done_.delete(k.id);navigator.storage?.persist?.().catch(()=>{});Machine.rc(api);
-}
-async function dropKit(id){kits=kits.filter(k=>k.id!==id);await box.del('kits','k'+id);await box.put('kits','liste',kits);bufs.delete(id);done_.delete(id);snd=null;dc.kit=null;if(kits[0])await choose(kits[0].id);saveD();Machine.rc(api);draw()}
 
 /* ---------- jouer un son ---------- */
-const bufs=new Map(),done_=new Map();let snd=null;
+const bufs=new Map(),done_=new Map();
 function loadKit(id){
   if(!bufs.has(id))bufs.set(id,(async()=>{
     const k=await box.get('kits','k'+id);if(!k){bufs.delete(id);return null}const m=new Map();
@@ -6930,13 +6974,11 @@ function loadKit(id){
       if(!m.has(s.n))m.set(s.n,[]);m.get(s.n).push({v:s.v,b})}
     const o={id,m,g:k.gain||1};done_.set(id,o);return o;
   })().catch(()=>{bufs.delete(id);return null}));
-  /* quelques kits en mémoire à la fois : celui de Beat et ceux qu'on vient d'écouter */
-  if(bufs.size>4){const k=[...bufs.keys()].find(x=>x!==id&&x!==dc.kit&&'rc:'+x!==Machine.S.kit);if(k!=null){bufs.delete(k);done_.delete(k)}}
+  /* quelques kits en mémoire à la fois : celui de Beat et ceux qu'on vient d'essayer */
+  if(bufs.size>4){const k=[...bufs.keys()].find(x=>x!==id&&'rc:'+x!==Machine.S.kit);if(k!=null){bufs.delete(k);done_.delete(k)}}
   return bufs.get(id);
 }
-async function choose(id){dc.kit=id;saveD();const k=await loadKit(id);if(dc.kit===id&&k)snd=k;return!!snd}
 const amp=v=>(v/127)**1.5,layer=(l,a)=>l.reduce((x,y)=>Math.abs(amp(y.v)-a)<Math.abs(amp(x.v)-a)?y:x);
-async function hear(n){await Loop.sound();if(!snd||snd.id!==dc.kit)await choose(dc.kit);const l=snd?.m.get(n);if(!l)return;const X=Loop.ctx,s=layer(l,1),q=X.createBufferSource(),g=X.createGain();q.buffer=s.b;g.gain.value=.9*snd.g/amp(s.v);q.connect(g).connect(X.destination);q.start()}
 
 /* ---------- prêter un kit à Beat ----------
    Un kit s'y appelle « rc:numéro ». Pour chaque piste, les notes à essayer dans l'ordre ; on peut en choisir une autre dans Beat. */
@@ -6950,98 +6992,9 @@ const api={
   un(k,l,v){const o=done_.get(idOf(k)),n=o&&l.find(x=>o.m.has(x));if(n==null||!o)return null;const s=layer(o.m.get(n),v);return{b:s.b,g:o.g/amp(s.v)}},
   pick(k,i,n,v){const o=done_.get(idOf(k));if(!o)return null;const l=o.m.get(n)||o.m.get(AUTO[i].find(x=>o.m.has(x)));if(!l)return null;const s=layer(l,v);return{b:s.b,g:o.g/amp(s.v)}}
 };
-/* seize sons d'un kit dans une page vide de Samples */
-const SEIZE=[36,38,42,46,37,39,45,50,49,51,53,55,54,56,70,75];
-async function toPads(){
-  if(work)return;const P=Pads.st.pads,pg=Array.from({length:P.length/16},(_,i)=>i).find(i=>P.slice(i*16,i*16+16).every(p=>!p));
-  if(pg==null){tip='Aucune page vide dans Samples. Vide une page, puis réessaie.';return draw()}
-  const k=await box.get('kits','k'+dc.kit);if(!k)return;say('Je prépare les sons…');const by=new Map();for(const s of k.sounds)if(!by.has(s.n)||s.v>by.get(s.n).v)by.set(s.n,s);
-  const l=[...SEIZE.filter(n=>by.has(n)),...[...by.keys()].filter(n=>!SEIZE.includes(n))].slice(0,16);
-  const f=l.map(n=>{const s=by.get(n);return new File([Loop.tools.wav({l:s.l,r:s.r||s.l,o:0},s.g*k.gain/32767,k.rate)],`${nameN(n)} ${k.name}.wav`,{type:'audio/wav'})});
-  await Pads.imports(f,pg*16);work='';Pads.st.pg=pg;Nord.go('pads');
-}
-
-/* ---------- reprendre un export : lire les WAV du zip ---------- */
-async function openWav(f){
-  const v0=new DataView(await f.slice(0,12).arrayBuffer()),s=(v,o)=>String.fromCharCode(...[0,1,2,3].map(i=>v.getUint8(o+i)));
-  if(v0.byteLength<12||s(v0,0)!=='RIFF'||s(v0,8)!=='WAVE')return null;let o=12,F=null;
-  while(o+8<=f.size){
-    const c=new DataView(await f.slice(o,o+48).arrayBuffer());if(c.byteLength<8)break;const id=s(c,0),n=c.getUint32(4,true);
-    if(id==='fmt '){let t=c.getUint16(8,true);if(t===0xfffe&&c.byteLength>33)t=c.getUint16(32,true);F={t,ch:c.getUint16(10,true),sr:c.getUint32(12,true),bits:c.getUint16(22,true)}}
-    if(id==='data'){if(!F||![16,24,32].includes(F.bits)||!F.ch)return null;const ba=F.ch*F.bits/8;return{f,off:o+8,ba,len:Math.floor(Math.min(n||1e15,f.size-o-8)/ba),...F}}
-    o+=8+n+(n&1);
-  }
-  return null;
-}
-async function read(w,i,n){
-  n=Math.max(0,Math.min(n,w.len-i));const b=await w.f.slice(w.off+i*w.ba,w.off+(i+n)*w.ba).arrayBuffer(),l=new Float32Array(n),r=new Float32Array(n),c=w.ch,d=c>1?1:0;
-  if(w.bits===24){const x=new Uint8Array(b),g=j=>(x[j]<<8|x[j+1]<<16|x[j+2]<<24)/2147483648;for(let k=0,j=0;k<n;k++,j+=c*3){l[k]=g(j);r[k]=g(j+d*3)}}
-  else{const x=w.bits===16?new Int16Array(b):w.t===3?new Float32Array(b):new Int32Array(b),g=w.bits===16?1/32768:w.t===3?1:1/2147483648;for(let k=0,j=0;k<n;k++,j+=c){l[k]=x[j]*g;r[k]=x[j+d]*g}}
-  return[l,r];
-}
-const say=t=>{work=t;const w=E('dwork');if(w)w.textContent=t;else draw()};
-async function reprend(fs){
-  if(work)return;tip='';say('Je lis le fichier…');let got=[];
-  try{for(const f of fs)if(/\.zip$/i.test(f.name))got.push(...await unzip(f));tip=got.length?`${got.length>1?got.length+' kits repris':`« ${got[0].name} » est repris`}.`:'Ce fichier ne contient pas de kit exporté par Norrbro.'}
-  catch(e){console.error(e);tip=plein(e)||'Je n\'ai pas pu lire ce fichier. Est-ce bien un export de Norrbro ?'}
-  work='';if(got.length&&(!snd||!has(dc.kit)||got.some(x=>x.id===dc.kit)))await choose(got[0].id);draw();
-}
-
-/* ---------- emporter les sons ---------- */
-const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w .-]+/g,'-');
-async function exporter(ids){
-  if(work)return;const f=[];
-  try{for(const id of ids){const k=await box.get('kits','k'+id);if(!k)continue;say(`Je prépare ${k.name}…`);await wait(0);const two=new Set(k.sounds.map(s=>s.v)).size>1;
-    for(const s of k.sounds)f.push([`${plain(k.name)}/${s.n} ${plain(nameN(s.n))}${two?' v'+s.v:''}.wav`,Loop.tools.wav({l:s.l,r:s.r||s.l,o:0},s.g/32767,k.rate)])}
-    const nm=ids.length>1?'batterie-RC500.zip':`batterie-${plain(kitName(ids[0]))}.zip`;Loop.tools.give(Loop.tools.zip(f),nm);tip=`Fichier enregistré : ${nm}, dans tes téléchargements.`}
-  catch(e){console.error(e);tip='Le fichier n\'a pas pu être créé. Réessaie avec un seul kit.'}work='';draw();
-}
-/* reprendre un export sur un autre ordinateur */
-async function unzip(f){
-  const b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer);let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)return[];
-  let o=v.getUint32(e+16,true);const K=new Map(),got=[];
-  for(let i=0,n=v.getUint16(e+10,true);i<n;i++){
-    const m=v.getUint16(o+10,true),z=v.getUint32(o+20,true),ln=v.getUint16(o+28,true),h=v.getUint32(o+42,true),name=new TextDecoder().decode(b.subarray(o+46,o+46+ln));o+=46+ln+v.getUint16(o+30,true)+v.getUint16(o+32,true);
-    const q=name.match(/(?:^|\/)([^/]+)\/(\d+)[^/]*?(?: v(\d+))?\.wav$/i);if(!q||/__MACOSX/.test(name)||+q[2]>127)continue;
-    const a=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true);let d=b.slice(a,a+z);if(m===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
-    const w=await openWav(new Blob([d]));if(!w)continue;const[l,r]=await read(w,0,w.len);let g=1e-6,dif=0;for(let i=0;i<l.length;i++){g=Math.max(g,Math.abs(l[i]),Math.abs(r[i]));dif=Math.max(dif,Math.abs(l[i]-r[i]))}
-    const c=x=>Int16Array.from(x,y=>Math.round(y/g*32767));if(!K.has(q[1]))K.set(q[1],{rate:w.sr,sounds:[]});K.get(q[1]).sounds.push({n:+q[2],v:+q[3]||127,l:c(l),r:dif>g*.003?c(r):null,g});
-  }
-  let nid=Math.max(99,...kits.map(k=>k.id))+1;
-  for(const[name,k]of K){const i=KITS.findIndex(x=>plain(x)===name),old=kits.find(x=>x.name===name),id=i>=0?i:old?old.id:nid++;await keepKit({id,name:i>=0?KITS[i]:name,rate:k.rate,gain:.8/Math.max(...k.sounds.map(s=>s.g)),sounds:k.sounds});got.push({name:i>=0?KITS[i]:name,id,n:k.sounds.length,cut:0})}
-  return got;
-}
-
-/* ---------- écran ---------- */
-let tip='',sure=0;
-function gallery(){
-  const zip=`<button class="btn" id="dzip" ${work?'disabled':''}>Reprendre un export</button><input type="file" id="dzf" accept=".zip" hidden>`;
-  if(!kits.length)return`<div class="dcap"><header><h1 class="disp">Kits du RC-500</h1><button class="btn" id="dbeat0">Retour à Beat</button></header><p>Aucun kit ici. Reprends un export (un fichier .zip fait par Norrbro), ou une sauvegarde complète dans <button class="lk" data-go="set">Réglages</button>.</p><div class="dacts">${zip}</div><p id="dwork" class="dwork" role="status">${H(work||tip)}</p></div>`;
-  return`<div class="dcap"><header><h1 class="disp">Kits du RC-500</h1><button class="btn" id="dbeat0">Retour à Beat</button></header>
-  <div class="dbar"><div class="lseg">${kits.map(k=>`<button data-kit="${k.id}" aria-pressed="${k.id===dc.kit}">${H(k.name)}</button>`).join('')}</div></div>
-  <div class="dacts"><button class="btn main" id="dbeat">Jouer ${H(kitName(dc.kit))} dans Beat</button><button class="btn" id="dpads" ${work?'disabled':''}>Mettre 16 sons dans Samples</button></div>
-  <p id="dwork" class="dwork" role="status">${H(work||tip)}</p>
-  <h2 class="dt">Tous les sons de ${H(kitName(dc.kit))}</h2><div class="dpads">${[...(snd?.m.keys()||[])].map(x=>`<button data-pad="${x}">${H(nameN(x))}<small>note ${x}</small></button>`).join('')||'<p class="soft">Je charge le kit…</p>'}</div>
-  <p class="soft dnote">Le RC-500 ne donne pas les noms de ses sons : ceux-ci suivent l'ordre habituel des batteries MIDI. Si une piste de Beat ne joue pas le bon, touche son nom à gauche, puis choisis-en un autre dans la liste des sons.</p>
-  <div class="dacts"><button class="btn" id="dex1" ${work?'disabled':''}>Exporter ce kit en WAV</button><button class="btn" id="dexa" ${work?'disabled':''}>Exporter tous les kits</button>${zip}<button class="btn ${sure?'sure':''}" id="ddel">${sure?'Supprimer pour de bon':'Supprimer ce kit'}</button></div></div>`;
-}
-function draw(){
-  if(Nord.conf.view!=='rc')return;const v=E('v-rc'),top=v.scrollTop;v.innerHTML=gallery();v.scrollTop=top;
-  const on=(s,f)=>v.querySelectorAll(s).forEach(f),cl=(id,f)=>{const b=E(id);if(b)b.onclick=f};
-  const now=(b,f)=>{b.onpointerdown=e=>{if(e.button||b.disabled)return;e.preventDefault();f()};b.onclick=e=>{if(!e.detail)f()}};
-  cl('dbeat0',()=>Nord.go('beat'));cl('dbeat',()=>toBeat(dc.kit));cl('dpads',toPads);
-  on('[data-kit]',b=>b.onclick=async()=>{sure=0;tip='';await choose(+b.dataset.kit);draw()});on('[data-pad]',b=>now(b,()=>hear(+b.dataset.pad)));
-  cl('dex1',()=>exporter([dc.kit]));cl('dexa',()=>exporter(kits.map(k=>k.id)));cl('dzip',()=>E('dzf').click());E('dzf').onchange=e=>reprend([...e.target.files]);
-  /* un kit supprimé ne se retrouve plus que dans un export ou une sauvegarde */
-  cl('ddel',()=>{if(!sure){sure=1;tip='Sans export ni sauvegarde, tu ne pourras plus le retrouver.';return draw()}sure=0;tip='';dropKit(dc.kit)});
-  v.onpointerup=()=>setTimeout(()=>{const a=document.activeElement;if(a?.closest?.('#v-rc button'))a.blur()});
-  v.ondragover=e=>e.preventDefault();v.ondrop=e=>{e.preventDefault();const f=[...e.dataTransfer.files].filter(x=>/\.zip$/i.test(x.name));if(f.length)reprend(f)};
-}
-function toBeat(id){Nord.go('beat');E('v-beat').scrollTop=0;if(scrollY)E('v-beat').scrollIntoView();Machine.kit('rc:'+id)}
-addEventListener('beforeunload',e=>{if(work)e.preventDefault()});
-/* les kits déjà rangés, et celui en cours, prêts dès l'ouverture */
-box.get('kits','liste').then(async l=>{kits=l||[];Machine.rc(api);if(kits.length){if(!has(dc.kit))dc.kit=kits[0].id;await api.load(Machine.S.kit);Machine.rc(api);if(Nord.conf.view==='rc'){await choose(dc.kit);draw()}}}).catch(e=>console.error(e));
-return{draw:()=>{if(kits.length&&!snd)choose(dc.kit??kits[0].id).then(draw);draw()},api,reprend,get kits(){return kits},get work(){return work},get snd(){return snd}};
+/* les kits déjà rangés, et celui de Beat, prêts dès l'ouverture */
+box.get('kits','liste').then(async l=>{kits=l||[];Machine.rc(api);if(kits.length){await api.load(Machine.S.kit);Machine.rc(api)}}).catch(e=>console.error(e));
+return{api,get kits(){return kits}};
 })();
 
 
@@ -7538,11 +7491,11 @@ return{draw,quitte,ton,passage,stoppe,touche,leve:()=>{if(I)touchesP()},entree,c
    Il montre les notes de la tonalité choisie ou entendue. Écoute a déjà le sien, plus grand.
    ================================================================== */
 const Clav=(()=>{
-const E=id=>document.getElementById(id),el=E('clav');let on=Loop.cfg.kb===1,srcs='',h=-1,n=0;try{const v=localStorage.getItem('nord.clavier');if(v!=null)on=v==='1'}catch{}
+const E=id=>document.getElementById(id),el=E('clav');let on=Loop.cfg.kb===1,srcs='',gt='',h=-1,n=0;try{const v=localStorage.getItem('nord.clavier');if(v!=null)on=v==='1'}catch{}
 const deja=()=>Nord.conf.view==='ear'&&Ear.vue==='notes'&&!E('stage')&&!E('spage'),dit=(e,x)=>{if(e.textContent!==x)e.textContent=x};
 function construit(){
-  el.innerHTML=`<div class="cvh"><b class="disp"></b><span class="cvs" role="status"></span><div class="lseg"></div><select class="field" id="cvp" aria-label="Tonalité">${Ear.options()}</select><button class="btn sm" id="cvl"></button><button class="btn sm" data-kb>Ranger</button></div><div class="ekb"></div>`;srcs='';
-  E('cvp').onchange=e=>{Ear.pick(e.target.value);e.target.blur();montre()};E('cvl').onclick=e=>{e.currentTarget.blur();Ear.keep();montre()};
+  el.innerHTML=`<div class="cvh"><b class="disp"></b><span class="cvs" role="status"></span><div class="lseg"></div><select class="field" id="cvp" aria-label="Tonalité">${Ear.options()}</select><select class="field" id="cvg" aria-label="Gamme"></select><button class="btn sm" id="cvl"></button><button class="btn sm" data-kb>Ranger</button></div><div class="ekb"></div>`;srcs='';
+  E('cvp').onchange=e=>{Ear.pick(e.target.value);e.target.blur();montre()};E('cvg').onchange=e=>{Ear.gamme(e.target.value);e.target.blur();montre()};gt='';E('cvl').onclick=e=>{e.currentTarget.blur();Ear.keep();montre()};
 }
 function montre(){
   const d=deja(),v=on&&!d;if(el.hidden===v){if(v&&!el.firstChild)construit();el.hidden=!v}
@@ -7550,7 +7503,8 @@ function montre(){
   if(!v)return;const s=Ear.state,q=z=>el.querySelector(z),l=Ear.sources(),y=JSON.stringify([l,s.src]);
   if(y!==srcs){srcs=y;q('.lseg').innerHTML=l.map(([k,t])=>`<button data-csrc="${k}" aria-pressed="${s.src===k}">${t}</button>`).join('')}
   dit(q('.cvh>b'),Ear.keyFr()||(s.src?'…':'Quelle tonalité ?'));dit(q('.cvs'),s.err||(s.key?(s.lock?'Gardée':s.sure>.12&&s.sound>8?'Résultat solide':s.sure>.06?'Probable':'Hésitant')+(s.src?'':s.lock?'':', dernière entendue'):s.src?Ear.status():'Choisis une tonalité, ou d\'où écouter la musique.'));
-  const b=E('cvl'),p=E('cvp'),o=s.lock&&s.key?s.key.t+' '+s.key.mode:'';dit(b,s.lock?'Reprendre la recherche':'Garder');if(b.hidden!==(!s.key||s.lock&&!s.src))b.hidden=!s.key||s.lock&&!s.src;if(document.activeElement!==p&&p.value!==o)p.value=o;Ear.clavier(el);
+  const b=E('cvl'),p=E('cvp'),o=s.lock&&s.key?s.key.t+' '+s.key.mode:'';dit(b,s.lock?'Rechercher':'Garder');b.title=s.lock?'Reprendre la recherche de la tonalité':'Garder cette tonalité';if(b.hidden!==(!s.key||s.lock&&!s.src))b.hidden=!s.key||s.lock&&!s.src;if(document.activeElement!==p&&p.value!==o)p.value=o;
+  const g=E('cvg'),c=s.key?s.key.t+' '+s.key.mode:'non',v_=s.key?c+' '+s.scale:'';if(document.activeElement!==g){if(gt!==c){gt=c;g.innerHTML=Ear.gammes();g.disabled=!s.key;g.title=s.key?'Gamme':'Choisis d\'abord une tonalité'}if(g.value!==v_)g.value=v_}Ear.clavier(el);
 }
 function sors(v=!on){on=!!v;try{localStorage.setItem('nord.clavier',on?'1':'0')}catch{}montre()}
 /* la page rend la place : tout ce qui se mesure à la fenêtre se redessine */

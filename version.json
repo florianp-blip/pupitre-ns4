@@ -1,9 +1,15 @@
 {
-  "version": "3.2",
+  "version": "3.3",
   "date": "28 décembre 2026",
   "notes": [
-    "Ta pédale M-Vave marche en USB, branchée à l'ordinateur à côté du Nord. A et B : page ou morceau d'avant et d'après. C : enregistrer. D : lire ou arrêter la boucle.",
-    "Chaque bouton se change dans Concert, « Touches et pédale ». La M-Vave répond aussi dans Looper, Beat, Partitions et Exercices.",
-    "Si elle se débranche en concert, un bandeau prévient, et elle est retrouvée toute seule."
+    "Clavier en bas : choisis la gamme à côté de la tonalité. Mineure mélodique, harmonique, pentatonique, blues, dorienne, lydienne et d'autres.",
+    "Ta gamme est gardée en mémoire pendant l'écoute, même si la tonalité trouvée change. Les mêmes gammes sont dans l'onglet Écoute.",
+    "Écoute : « Son partagé » est toujours proposé. Chrome ne demande qu'une fois ce que tu partages. Ensuite l'écoute repart d'une seule touche, tant que Norrbro reste ouvert.",
+    "Looper : « Son partagé », à côté de « Câble USB » et « Audio ». Un carré enregistre alors ce que joue le Mac, sans réenregistrer ta boucle.",
+    "Mon Nord : le bandeau jaune « Tourne un bouton du Nord » est enlevé. Le conseil reste dans Réglages.",
+    "Concert, « Touches et pédale » : la croix sur une touche ou une pédale la supprime. « Annuler » la remet.",
+    "Concert : nouvelle action pour une touche ou une pédale, « Partie d'avant, puis morceau d'avant ».",
+    "Beat : la page des kits du RC-500 est retirée. Tes kits restent dans la liste « Kit » et dans la sauvegarde complète.",
+    "Métronome : la bande lumineuse reste toujours en haut de l'écran. Les carrés et la case à cocher de son volet sont retirés."
   ]
 }
