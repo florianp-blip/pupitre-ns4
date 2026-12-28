@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.0.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -65,6 +65,13 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **« C'est le 1 »**, ou la touche U : appuie sur le premier temps, le métronome, la boucle et Beat s'y calent. −1 et +1 décalent d'un temps.
 - Norrbro cherche aussi le 1 tout seul, d'après les changements d'accords et la batterie. Avec une batterie seule il se trompe souvent : il demande alors de vérifier.
+
+## Beat calé sur la musique
+
+- **« Suivre l'écoute »**, dans Beat, à côté du tempo : le beat prend le tempo et le premier temps de ce que l'appli entend, puis accélère et ralentit avec. Si rien n'est écouté, la touche lance l'écoute.
+- **Le 1** : Norrbro le cherche seul, surtout d'après les changements d'accords. S'il se trompe, appuie sur « C'est le 1 » quand il tombe.
+- C'est le même réglage que « Suivre » dans le looper : s'il y a des boucles, elles suivent aussi.
+- **Garder le tempo trouvé** : touche encore « Suivre l'écoute ». Le beat continue tout seul à ce tempo.
 
 ## Sans Internet
 
@@ -166,12 +173,20 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## La tonalité, toujours en haut
 
-- **Le bouton** : à côté du tempo, dans tous les onglets, et en haut de l'écran en concert. Il montre la tonalité trouvée. Son voyant est vert quand l'appli écoute.
-- **Écouter** : appuie dessus, puis choisis « Carte son », « Micro » ou « Ce que je joue ». Il faut quelques secondes. Le volet montre aussi les notes à jouer et l'accord entendu.
+- **Écouter, en une touche** : « Tonalité », à côté du tempo dans tous les onglets, et en haut de l'écran en concert. L'écoute part tout de suite, avec la dernière source utilisée. Il faut quelques secondes. Le voyant est vert quand l'appli écoute.
+- **Le volet** : appuie encore, une fois l'écoute lancée. Il montre les notes à jouer, l'accord et le tempo entendus. C'est là qu'on change de source : « Carte son », « Micro » ou « Ce que je joue ».
+- **Le son que joue le Mac** : si ta carte son le renvoie à l'ordinateur (« loopback »), une touche suffit. Sans carte, « Son partagé » demande quel onglet ou quel écran écouter, et Chrome repose la question à chaque fois.
 - **Jusqu'à quand** : l'écoute continue d'un onglet à l'autre et en concert, jusqu'à « Arrêter ». Lancée depuis Écoute, elle continue aussi. Elle fait une pause pendant l'enregistrement d'un sample.
-- **Le tempo** : cette écoute ne change ni le métronome, ni le looper. Pour qu'ils suivent la musique, il y a toujours le bouton du tempo et « Suivre ».
+- **Le tempo** : il s'écoute en même temps. La pastille du tempo et la bande de lumière suivent la musique, sauf si une boucle ou Beat tourne. « Métronome » fait entendre le clic. Pour que le métronome ne suive plus, touche la source allumée dans son volet. Le looper garde son tempo : « Régler le looper » ou « Suivre » le lui donnent.
 - **Garder, corriger** : « Garder cette tonalité » la fixe, « ou plutôt » propose les plus proches, « Choisir moi-même » donne toute la liste.
-- En concert, la recherche repart de zéro à chaque morceau.
+- En concert, la recherche repart de zéro à chaque morceau. **« Attribuer au morceau en cours »**, dans le volet, garde la tonalité entendue ou choisie avec le morceau : elle s'affiche ensuite dans la setlist et sur la feuille de scène. Si le morceau est transposé, Norrbro en tient compte. « Annuler » remet celle d'avant.
+
+## Le clavier en bas
+
+- **Le sortir** : la touche en forme de clavier, en haut de tous les onglets, en concert, et « Clavier » sur une partition ouverte. La même touche, ou « Ranger », l'enlève.
+- **Une tonalité** : choisis-la dans la liste, ses touches se colorent. Vert vif : notes sûres. Vert pâle : notes de passage.
+- **Pendant une écoute** : ce sont les notes de la tonalité entendue, avec un point sur celles de l'accord. Ce que tu joues s'allume en bleu, en rouge si la note est hors tonalité.
+- L'onglet Écoute a déjà ce clavier, en plus grand.
 
 ## Relevé de grille
 
