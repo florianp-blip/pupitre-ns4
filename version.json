@@ -1,15 +1,12 @@
 {
-  "version": "3.3",
+  "version": "3.4",
   "date": "28 décembre 2026",
   "notes": [
-    "Clavier en bas : choisis la gamme à côté de la tonalité. Mineure mélodique, harmonique, pentatonique, blues, dorienne, lydienne et d'autres.",
-    "Ta gamme est gardée en mémoire pendant l'écoute, même si la tonalité trouvée change. Les mêmes gammes sont dans l'onglet Écoute.",
-    "Écoute : « Son partagé » est toujours proposé. Chrome ne demande qu'une fois ce que tu partages. Ensuite l'écoute repart d'une seule touche, tant que Norrbro reste ouvert.",
-    "Looper : « Son partagé », à côté de « Câble USB » et « Audio ». Un carré enregistre alors ce que joue le Mac, sans réenregistrer ta boucle.",
-    "Mon Nord : le bandeau jaune « Tourne un bouton du Nord » est enlevé. Le conseil reste dans Réglages.",
-    "Concert, « Touches et pédale » : la croix sur une touche ou une pédale la supprime. « Annuler » la remet.",
-    "Concert : nouvelle action pour une touche ou une pédale, « Partie d'avant, puis morceau d'avant ».",
-    "Beat : la page des kits du RC-500 est retirée. Tes kits restent dans la liste « Kit » et dans la sauvegarde complète.",
-    "Métronome : la bande lumineuse reste toujours en haut de l'écran. Les carrés et la case à cocher de son volet sont retirés."
+    "Looper : une phrase plus longue que la boucle. « Prise sur » : 2, 3, 4 ou 8 tours, ou « Libre », qui s'arrondit au tour entier. En notes comme en audio.",
+    "Tu peux jouer une levée avant le départ de la phrase : elle est gardée à sa place. Un appui sur un autre carré vide enchaîne la prise suivante.",
+    "Looper : « Ensemble » fait jouer les pistes en même temps, chacune avec sa longueur. Le bouton d'une piste la fait entrer ou sortir, à la fin de la boucle, de la mesure, ou tout de suite.",
+    "« Fondu de fin » : les boucles et Beat baissent sur 1, 2, 4 ou 8 mesures, puis s'arrêtent. Touche G, ou une pédale à choisir dans Concert, « Touches et pédale ».",
+    "« Départ auto » : la première prise part au premier son, en audio, ou à la première note. L'attaque n'est pas coupée.",
+    "Concert : une partie peut lancer une piste seule ou toutes les pistes. Un morceau dont la première partie lance une boucle sans motif de Beat s'ouvre maintenant normalement."
   ]
 }
