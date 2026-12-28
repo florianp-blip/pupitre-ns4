@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.4, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.5, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -144,7 +144,9 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - Un appui lance le son, un deuxième l'arrête. Un son très court, une demi-seconde au plus, repart à chaque appui : tu peux le frapper vite.
 - **Déplacer** : glisse un carré vers un autre, au doigt ou à la souris. S'il est plein, les deux échangent leur place. Pour changer de page, arrête-toi un instant sur son numéro : elle s'ouvre, et tu poses le carré.
-- **Effets** : « Régler », puis touche le carré. Filtre, réverbe, écho calé sur le tempo et balance, gardés avec le son. « Sans effet » les enlève.
+- **Régler un son** : la touche en haut à droite du carré ouvre ses réglages. S'il joue, il continue, et tu entends ce que tu changes. « Régler », en haut, sert à passer d'un carré à l'autre d'un seul appui.
+- **Vitesse** : de 50 à 200 %, sans changer la hauteur des notes. « Hauteur », elle, change aussi la vitesse. Double-clic : vitesse d'origine.
+- **Effets** : dans les réglages du carré. Filtre, réverbe, écho calé sur le tempo et balance, gardés avec le son. « Sans effet » les enlève.
 
 ## Scanner une partition
 

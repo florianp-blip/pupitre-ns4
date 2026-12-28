@@ -1,8 +1,9 @@
 {
-  "version": "3.7.4",
+  "version": "3.7.5",
   "date": "28 décembre 2026",
   "notes": [
-    "Tu changes de sortie son (casque, enceinte, haut-parleurs) : Norrbro se recale tout seul, même pendant que ça joue. Les prises audio du looper aussi.",
-    "« Clic en retard ? » est retenu pour chaque sortie : le réglage fait pour un casque Bluetooth ne s'applique plus aux haut-parleurs."
+    "Samples : chaque carré a sa touche de réglage, en haut à droite. Elle ouvre ses réglages sans couper le son.",
+    "Samples : « Vitesse » ralentit ou accélère un son, de 50 à 200 %, sans changer sa hauteur.",
+    "Samples : avec « Régler », toucher un carré qui joue le choisit sans l'arrêter. Passer de « Une fois » à « En boucle » ne coupe plus le son non plus."
   ]
 }
