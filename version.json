@@ -1,10 +1,8 @@
 {
-  "version": "3.7.1",
+  "version": "3.7.2",
   "date": "28 décembre 2026",
   "notes": [
-    "Exercices, « Oreille vers main » : la liste des douze niveaux et l'aide s'affichent en entier.",
-    "Looper, clavier affiché en bas : le texte des touches de droite ne déborde plus.",
-    "« Mes appareils » : les kits du RC-500 arrivent maintenant avec leurs sons. Avant, seule la liste passait.",
-    "Concert sur téléphone : les boucles ne passent plus sous la barre du bas, et « Lire » et « Rattraper » ont leur vraie taille."
+    "Dans MIDIWeb Browser, sur iPad : les messages ne conseillent plus Google Chrome. « Sans Internet » explique comment y garder Norrbro pour la scène.",
+    "Sur iPad, les messages du micro, de la caméra et du MIDI disent quoi toucher sur l'iPad."
   ]
 }

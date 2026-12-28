@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.2, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -19,7 +19,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **L'ouvrir** : installe [MIDIWeb Browser](https://apps.apple.com/app/id6757226617), gratuit sur l'App Store, puis ouvre l'adresse de Norrbro dedans. Relie le Nord en USB à l'iPad.
 - **Tes données** : l'iPad ne voit pas celles de l'ordinateur. Relie-les avec « Mes appareils », ou fais une sauvegarde complète sur l'un, puis « Reprendre une sauvegarde » sur l'autre.
 - **Ce qui reste sur l'ordinateur** : « Son partagé », et la sauvegarde automatique dans un dossier. Sur l'iPad, fais la sauvegarde complète à la main.
-- **Avant un concert** : coupe le Wi-Fi, ferme l'appli, rouvre-la, et vérifie que Norrbro et ta setlist sont là.
+- **Sans Internet** : dans MIDIWeb, sur la page de Norrbro, choisis « Make Available Offline ». Refais-le après chaque nouvelle version.
+- **Avant un concert** : coupe le Wi-Fi, ferme l'appli, rouvre-la, et vérifie que Norrbro et ta setlist sont là, et que le Nord répond.
 
 ## Ce qu'elle fait
 
@@ -102,6 +103,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Sans Internet
 
+- Avec Chrome ou Edge, sur un ordinateur. Dans MIDIWeb, c'est différent : voir « Sur iPad ».
 - **Où** : onglet Réglages, « Sans Internet ». « Prêt » : l'adresse s'ouvre même sans réseau, avec toutes tes données.
 - Avec du réseau, c'est toujours la dernière version qui s'ouvre. S'il manque ou s'il est trop lent, Norrbro ouvre sa copie au bout de trois secondes au plus.
 - **L'installer** : « Installer l'appli », ou l'icône au bout de la barre d'adresse de Chrome. Elle a alors son icône et sa propre fenêtre. Les données sont les mêmes que dans l'onglet.
