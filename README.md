@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.6, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -142,6 +142,17 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Déplacer** : glisse un carré vers un autre, au doigt ou à la souris. S'il est plein, les deux échangent leur place. Pour changer de page, arrête-toi un instant sur son numéro : elle s'ouvre, et tu poses le carré.
 - **Effets** : « Régler », puis touche le carré. Filtre, réverbe, écho calé sur le tempo et balance, gardés avec le son. « Sans effet » les enlève.
 
+## Scanner une partition
+
+- **Où** : onglet Partitions, « Scanner une partition ». Le navigateur demande l'accès à la caméra la première fois.
+- Cadre toute la page : elle est entourée en vert quand elle est trouvée. Le gros bouton rond, ou Espace, la prend.
+- La page est redressée et nettoyée. « Noir et blanc » convient aux partitions, « Couleur » garde les annotations, « Photo » ne nettoie rien.
+- Sur une table aussi claire que le papier, les bords ne se voient pas : place les quatre coins toi-même, ou « Régler les coins » ensuite.
+- « Garder la page » revient à la caméra pour la suivante. « Terminer » montre toutes les pages : change leur ordre, touche une page pour la reprendre, donne un nom, puis « Ranger dans Partitions ».
+- « Choisir des photos » part d'images déjà prises, plusieurs à la fois. On peut aussi les glisser sur l'onglet. Il faut du JPEG ou du PNG.
+- Sur un Mac, la caméra d'un iPhone posé à côté peut apparaître dans la liste des caméras : l'image est bien plus nette que celle du Mac.
+- Tout se fait sur l'appareil. Aucune image n'est envoyée.
+
 ## Tourner par demi-page
 
 - **Où** : ouvre une partition, puis « Demi-page ». En concert, le bouton apparaît sur la partition quand on bouge la souris.
@@ -159,7 +170,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - **Où** : onglet Réglages, « Tes données », « Mes appareils ».
 - **Le premier appareil** : « Commencer », coche ce que tu veux envoyer, puis « Envoyer en ligne ». Norrbro affiche alors une image à scanner et un code de vingt caractères. Il n'y a pas de compte à créer.
-- **Les autres** : scanne l'image avec l'appareil photo, ou ouvre Norrbro, « J'ai déjà un code », et tape le code. Choisis ce que cet appareil doit suivre, puis « Relier cet appareil ». Ce qu'il contient déjà est gardé, et rejoint le reste.
+- **Les autres** : scanne l'image avec l'appareil photo. Si l'appareil a déjà Norrbro : « J'ai déjà un code », puis « Scanner le code », ou tape-le. Choisis ce que cet appareil doit suivre, puis « Relier cet appareil ». Ce qu'il contient déjà est gardé, et rejoint le reste.
 - **Ce qui est suivi** : setlists, morceaux, beats et programmes, sessions de boucles, samples, kits du RC-500, partitions, morceaux à ralentir. Les prises audio, le style et la pédale restent propres à chaque appareil.
 - Un changement part tout seul, au bout de quelques dizaines de secondes. Jamais pendant un concert, ni quand du son joue.
 - Sur l'autre appareil, il s'affiche à l'ouverture de Norrbro, ou avec la touche « Du nouveau » en haut. Sur un écran étroit, une pastille sur « Réglages » l'annonce, et « Afficher ici » s'y trouve.
@@ -168,7 +179,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Si un navigateur perd ses données, rien n'est supprimé ailleurs : ce qui manque revient depuis l'espace en ligne.
 - Sans réseau, tout marche comme d'habitude : l'envoi se fait au retour du réseau.
 - **Le code** : tout est chiffré sur l'appareil avant de partir. Le code ne quitte pas tes appareils, donc personne d'autre ne peut lire ce qui est en ligne. Ne le donne à personne, et garde-le aussi ailleurs : sans lui, ce qui est en ligne est perdu.
-- **iPad et iPhone** : Safari peut effacer les données d'un site resté une semaine sans visite. « Partager », « Sur l'écran d'accueil » l'évite. L'icône a ses propres données : ouvre-la et tape le code une fois.
+- **iPad et iPhone** : Safari peut effacer les données d'un site resté une semaine sans visite. « Partager », « Sur l'écran d'accueil » l'évite. L'icône a ses propres données : ouvre-la, et scanne ou tape le code une fois.
 - L'espace en ligne est gratuit et limité : la place prise est affichée. Presque pas utilisé pendant une semaine, il peut s'endormir : Supabase prévient par mail avant. Il se réveille sur supabase.com, « Resume project », pendant un an. Rien ne s'efface sur tes appareils.
 - Il est réservé à la personne qui a fait Norrbro. Un deuxième espace est refusé.
 - Ce n'est pas une sauvegarde : garde aussi un fichier à toi.

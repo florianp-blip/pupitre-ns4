@@ -1,25 +1,10 @@
 {
-  "version": "3.6",
+  "version": "3.7",
   "date": "28 décembre 2026",
   "notes": [
-    "Onglet Écoute : il s'appelle JamBro, et il est refait pour les jams. La grille, l'accord d'après, et quoi jouer en solo ou en accompagnement.",
-    "Exercices, « Accords » : seize étapes, chacune avec son explication, un exemple à écouter, une aide et un but. « Régler moi-même » garde tes réglages d'avant.",
-    "Exercices : l'échelle des niveaux dans « Oreille vers main », et « Monter tout seul » dans « Ralentir ».",
-    "Exercices, « Accords » : « Notes de la gamme », à gauche de « Boucler cette tonalité », les montre sur le clavier.",
-    "« Oreille vers main » est corrigé : les notes envoyées en double par le clavier ne comptent plus comme des fautes, et réfléchir longtemps n'efface plus ta réponse.",
-    "« Ralentir » : le cadre noir se réduit quand le clavier est affiché en bas.",
-    "Looper : « Caler les notes jouées » garde les accords ensemble et suit le swing de Beat. Chaque carré peut avoir son calage.",
-    "Looper : un WAV ou un MP3 avec le son du Nord, même pour les prises du câble USB. Une piste, toutes, ou le déroulé. Et la séance en un seul WAV.",
-    "Samples : un deuxième appui arrête le son. Filtre, réverbe, écho et balance pour chacun.",
-    "Samples et Looper : glisse un carré pour le déplacer.",
-    "En haut : l'accord que tu joues s'affiche en direct, dans tous les onglets et en concert.",
-    "En haut : lecture et arrêt de tout le son, avec la barre d'espace aussi. En concert, le morceau suivant est sur la flèche droite et la pédale.",
-    "En haut : annuler et rétablir tes dernières modifications.",
-    "En haut : tous les volumes ensemble. Beat et les samples se mettent à la hauteur de ta boucle.",
-    "En haut : « Tonalité » ouvre son volet, et rien d'autre. Tu y choisis d'où écouter.",
-    "Concert : ajoute des MP3 à un morceau. Les paroles prennent la moitié de l'écran.",
-    "« Mes appareils », dans Réglages : retrouve tes setlists, beats, boucles et partitions sur ton Mac, ton iPad et ton téléphone.",
-    "Beat : « Comme écrit » devient « Revenir à mon motif », avec une explication claire.",
-    "Les explications sont rangées sous « Aide », fermées au départ. Le voyant du haut n'est vert que si le Nord est vraiment relié."
+    "Partitions : « Scanner une partition ». Montre une page à la caméra : Norrbro la redresse, enlève les ombres, et range le tout dans tes partitions.",
+    "Le scanner prend plusieurs pages, accepte aussi des photos déjà prises, et marche sans Internet. Aucune image ne quitte l'appareil.",
+    "Mes appareils : « Scanner le code » lit l'image de l'autre appareil sans sortir de Norrbro.",
+    "La touche jaune « Nouveautés », en haut, est enlevée. Les nouveautés restent ici, dans Réglages."
   ]
 }
