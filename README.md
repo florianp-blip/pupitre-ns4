@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.5, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.6, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -123,9 +123,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Beat : le jeu et le son d'ensemble
 
-- **Jeu, le carré à toucher** : vers la droite, plus de coups. Vers la gauche, moins. En haut plus fort, en bas plus doucement. Ta grille ne change pas.
-- **Revenir à mon motif** (l'ancien « Comme écrit ») : la batterie rejoue exactement les coups de ta grille. **Garder ce jeu dans mon motif** : les coups ajoutés s'écrivent dans la grille.
-- **Jeu** : glisse le point. À droite plus de coups, en haut plus fort. Au centre, le motif est joué comme il est écrit. « Écrire dans le motif » garde le résultat.
+- **Jeu** : glisse le point dans le carré. Vers la droite, plus de coups. Vers la gauche, moins. En haut plus fort, en bas plus doucement. Au centre, le motif est joué tel quel. Ta grille ne change pas.
+- **Revenir à mon motif** : la batterie rejoue exactement les coups de ta grille. **Garder ce jeu dans mon motif** : les coups ajoutés s'écrivent dans la grille.
 - **Breaks** : toutes les 8, 4 ou 2 mesures. Ils sont écrits un par un, pour chaque famille de styles : caisse claire, trois toms, puis la crash et la grosse caisse sur le 1. Courts au milieu d'une phrase, longs à la fin, et jamais deux fois le même de suite. Le jeu « Simple » les raccourcit, « Fort » les appuie.
 - **Écouter un break** : à chaque appui, le suivant. Pendant la lecture, il tombe à la fin de la mesure.
 - Avec un kit du RC-500, les breaks prennent ses toms et sa crash, s'il en a.
@@ -444,7 +443,6 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - **Le chrono** part à la première note, au premier beat ou à la première boucle. Il affiche l'heure de fin prévue, et l'écart avec la « Durée du set » si tu l'as donnée. Deux touchers le remettent à zéro.
 - **Durée d'un morceau** : écris « 4:10 » dans la setlist. Sinon, Norrbro retient le temps passé dessus au dernier concert, applaudissements compris. Sans aucune des deux, il compte la moyenne des autres.
-
 - Passer en concert ne coupe pas la boucle, sauf si le morceau demande une autre session.
 - Changer de morceau arrête la boucle, puis ouvre la session du morceau. Ce que tu as enregistré sans le mettre en mémoire y est rangé d'abord, sous « Concert : » et le titre du morceau.
 - **Le beat du morceau** s'ouvre à son tempo et attend. Le gros bouton ou la touche T le lance et l'arrête. Dans la setlist, « Garder le beat en cours » garde celui de l'onglet Beat sous le titre du morceau.
@@ -487,8 +485,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Pour « Suivre », place le micro près de la batterie et écoute la boucle au casque.
 - Un MP3 est plus léger, un WAV tourne plus proprement en boucle.
 - Les notes muettes demandent « Local Control » sur Off (Shift + Program 7, page 1), à chaque allumage du Nord.
-- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne, sauf la demande que tu envoies toi-même à Claude dans « Décrire un son ». Pense à la sauvegarde complète (Réglages).
-
+- Programmes, boucles, setlists, samples, kits du RC-500 et partitions restent dans le navigateur de chacun : rien n'est envoyé en ligne, sauf la demande que tu envoies toi-même à Claude dans « Décrire un son », et ce que tu choisis de suivre dans « Mes appareils », chiffré avant de partir. Pense à la sauvegarde complète (Réglages).
 - **« Aide »** : dans chaque onglet, les explications sont repliées sous ce mot. Un appui les ouvre.
 - **Un autre clavier que le Nord** peut servir dans JamBro et Exercices. Le voyant du haut n'est vert que pour le Nord, et rien n'est envoyé à un autre appareil.
 
