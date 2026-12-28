@@ -2,17 +2,24 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.4, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.4.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
 ## L'ouvrir
 
-En ligne, avec Google Chrome : https://norrbro-app.github.io/pupitre-ns4/
+En ligne, avec Google Chrome sur un ordinateur, ou MIDIWeb Browser sur un iPad : https://norrbro-app.github.io/pupitre-ns4/
 
 Ouverte une fois en ligne, cette adresse marche ensuite **sans Internet**, avec toutes tes données : voir « Sans Internet » plus bas.
 
-Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tactile marche sur un ordinateur ou une tablette Android ou Windows avec Chrome. Sur un écran tactile, les touches sont plus grandes, et la mise en page tient compte de l'iPad, debout et couché. Mais Safari sur iPad et iPhone ne donne pas accès au MIDI : là, Norrbro ne peut pas piloter le Nord.
+Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tactile marche sur un ordinateur ou une tablette Android ou Windows avec Chrome. Sur un écran tactile, les touches sont plus grandes, et la mise en page tient compte de l'iPad, debout et couché. Safari, lui, ne donne pas accès au MIDI : voir « Sur iPad ».
+
+## Sur iPad
+
+- **L'ouvrir** : installe [MIDIWeb Browser](https://apps.apple.com/app/id6757226617), gratuit sur l'App Store, puis ouvre l'adresse de Norrbro dedans. Relie le Nord en USB à l'iPad.
+- **Tes données** : l'iPad ne voit pas celles de l'ordinateur. Fais une sauvegarde complète sur l'un, puis « Reprendre une sauvegarde » sur l'autre.
+- **Ce qui reste sur l'ordinateur** : « Son partagé », et la sauvegarde automatique dans un dossier. Sur l'iPad, fais la sauvegarde complète à la main.
+- **Avant un concert** : coupe le Wi-Fi, ferme l'appli, rouvre-la, et vérifie que Norrbro et ta setlist sont là.
 
 ## Ce qu'elle fait
 
