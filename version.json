@@ -1,12 +1,7 @@
 {
-  "version": "3.0",
-  "date": "27 décembre 2026",
+  "version": "3.0.1",
+  "date": "28 décembre 2026",
   "notes": [
-    "Beat : de vrais breaks de batteur, écrits un par un pour chaque famille de styles. Trois toms, une crash à l'arrivée, courts ou longs selon la phrase, jamais deux fois le même de suite. « Écouter un break » les fait entendre.",
-    "Looper : « Joué par » se change aussi après l'enregistrement, carré par carré ou pour toute la piste, même pendant que ça tourne.",
-    "Looper : « Vue détaillée » est de retour, à gauche de « Mémoire ».",
-    "Concert : tape le début du nom d'un programme, la liste ne garde que ceux qui commencent ainsi.",
-    "Concert : un morceau peut n'avoir aucun beat ou aucune boucle.",
-    "Écran tactile : des touches plus grandes, et une mise en page pensée pour l'iPad, debout et couché."
+    "Norrbro a une nouvelle adresse : norrbro-app.github.io/pupitre-ns4. Pour retrouver tes setlists et tes boucles : Réglages, « Tes données », « Reprendre une sauvegarde »."
   ]
 }
