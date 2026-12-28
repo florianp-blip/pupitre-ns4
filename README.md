@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.2, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.3, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -91,6 +91,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
+- **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige.
 - **« C'est le 1 »**, ou la touche U : appuie sur le premier temps, le métronome, la boucle et Beat s'y calent. −1 et +1 décalent d'un temps.
 - Norrbro cherche aussi le 1 tout seul, d'après les changements d'accords et la batterie. Avec une batterie seule il se trompe souvent : il demande alors de vérifier.
 
@@ -349,7 +350,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## JamBro
 
-- **Où** : onglet JamBro, « Écouter la jam ». Choisis d'où vient la musique : « Carte son », « Micro », « Ce que je joue » ou « Son partagé ».
+- **Où** : onglet JamBro, « Écouter la jam ». Choisis d'où vient la musique : « Carte son », « Micro », « Ce que je joue », « Samples » ou « Son partagé ».
 - **La grille** s'écrit toute seule. Dès qu'elle tourne, « Ensuite » annonce l'accord d'après. Si tu connais la grille, choisis-la dans la liste : elle se met dans le ton entendu. « Début », ou la touche D, la recale quand elle recommence.
 - **J'improvise** : les notes de la gamme sont en couleur, celles de l'accord du moment ont un point jaune.
 - **J'accompagne** : une position facile, au plus près de l'accord d'avant. Avec un bassiste, elle laisse la note grave.
@@ -359,10 +360,11 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## La tonalité, toujours en haut
 
 - **Écouter** : touche « Tonalité », à côté du tempo dans tous les onglets, et en haut de l'écran en concert. Son volet s'ouvre : choisis d'où vient la musique. La fenêtre de partage de Chrome ne s'ouvre que si tu choisis « Son partagé ». Il faut quelques secondes. Le voyant est vert quand l'appli écoute.
-- **Le volet** : appuie encore, une fois l'écoute lancée. Il montre les notes à jouer, l'accord et le tempo entendus. C'est là qu'on change de source : « Carte son », « Micro », « Ce que je joue » ou « Son partagé ».
-- **Le son que joue le Mac** : « Son partagé ». La première fois, Chrome ouvre sa fenêtre : choisis tout l'écran, active le son et valide. Ensuite l'écoute repart d'une seule touche, sans fenêtre, même après « Arrêter », tant que Norrbro reste ouvert. « Fermer le partage », dans le volet Tonalité ou dans JamBro, le coupe vraiment. Chrome redemande à la prochaine ouverture de Norrbro : une page web ne peut pas répondre à sa place.
+- **Le volet** : appuie encore, une fois l'écoute lancée. Il montre les notes à jouer, l'accord et le tempo entendus. C'est là qu'on change de source : « Carte son », « Micro », « Ce que je joue », « Samples » ou « Son partagé ».
+- **Le son que joue le Mac** : « Son partagé ». La première fois, Chrome ouvre sa fenêtre, avec la case du son déjà cochée : choisis ton écran, puis « Partager ». Ensuite l'écoute repart d'une seule touche, sans fenêtre, même après « Arrêter », tant que Norrbro reste ouvert. « Fermer le partage », dans le volet Tonalité ou dans JamBro, le coupe vraiment. Chrome redemande à la prochaine ouverture de Norrbro : une page web ne peut pas répondre à sa place.
 - **Sans aucune fenêtre** : « Carte son », si la tienne renvoie à l'ordinateur ce qu'il joue (« loopback »).
 - **Jusqu'à quand** : l'écoute continue d'un onglet à l'autre et en concert, jusqu'à « Arrêter ». Lancée depuis JamBro, elle continue aussi. Elle fait une pause pendant l'enregistrement d'un sample.
+- **Ce qui joue dans Samples** : « Samples ». Lance un son dans l'onglet Samples, Norrbro en trouve la tonalité, les accords et le tempo. Le bouton n'apparaît que s'il y a au moins un son dans tes carrés.
 - **Le tempo** : il s'écoute en même temps. La pastille du tempo et la bande de lumière suivent la musique, sauf si une boucle ou Beat tourne. « Métronome » fait entendre le clic. Pour que le métronome ne suive plus, touche la source allumée dans son volet. Le looper garde son tempo : « Régler le looper » ou « Suivre » le lui donnent.
 - **Garder, corriger** : « Garder cette tonalité » la fixe, « ou plutôt » propose les plus proches, « Choisir moi-même » donne toute la liste.
 - En concert, la recherche repart de zéro à chaque morceau. **« Attribuer au morceau en cours »**, dans le volet, garde la tonalité entendue ou choisie avec le morceau : elle s'affiche ensuite dans la setlist et sur la feuille de scène. Si le morceau est transposé, Norrbro en tient compte. « Annuler » remet celle d'avant.

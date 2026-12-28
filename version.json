@@ -1,8 +1,11 @@
 {
-  "version": "3.7.2",
+  "version": "3.7.3",
   "date": "28 décembre 2026",
   "notes": [
-    "Dans MIDIWeb Browser, sur iPad : les messages ne conseillent plus Google Chrome. « Sans Internet » explique comment y garder Norrbro pour la scène.",
-    "Sur iPad, les messages du micro, de la caméra et du MIDI disent quoi toucher sur l'iPad."
+    "Les explications sont rangées sous des boutons « Aide », fermés au départ.",
+    "« Son partagé » : la case du son est cochée d'avance. Choisis ton écran, puis « Partager ».",
+    "JamBro, tonalité et métronome peuvent écouter ce qui joue dans Samples : choisis « Samples » comme source.",
+    "JamBro tient en entier sur l'écran, sans défiler (sauf sur un téléphone). La grille et le clavier s'adaptent à la place.",
+    "Le métronome et Beat tombent sur les temps de la musique, même avec un casque ou une enceinte Bluetooth. Si tu avais réglé « Clic en retard ? », remets-le à 0."
   ]
 }
