@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.2, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -270,6 +270,17 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
 - Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant, V et X pour le repère suivant ou précédent du texte.
 - Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale.
+
+## La pédale M-Vave
+
+- **La brancher** : en USB à l'ordinateur, pas au Nord. Elle est reconnue toute seule, sous le nom « SINCO ». Elle n'est jamais prise pour le clavier.
+- **Ses boutons, au départ** : A pour la page ou le morceau d'avant, B pour la page ou le morceau d'après, C pour enregistrer, D pour lire ou arrêter la boucle.
+- **Les changer** : onglet Concert, « Touches et pédale », « Ajouter », puis appuie sur le bouton. Hors concert, un appui dans cet onglet montre ce que fait le bouton.
+- **Dans les autres onglets** : C et D enregistrent et lisent dans Looper, D lance et arrête Beat. A et B tournent les pages dans Partitions, et agissent comme une pédale tourne-page dans Exercices.
+- **Ses modes** : elle marche en « Program Change » et en « Manufacturer Control ». Dans un mode à contrôleurs choisis soi-même, passe par « Ajouter » pour chaque bouton, d'un appui bref. En mode clavier, elle agit comme les touches de l'ordinateur.
+- **A et B, ou C et D, ensemble** : en « Program Change », la pédale passe à un autre groupe de quatre. Un groupe que tu n'as pas réglé fait comme le premier.
+- **Débranchée en concert** : un bandeau prévient, et elle est retrouvée toute seule. « Vérifier » dit aussi si elle manque.
+- **Pas reconnue** : Réglages, « Prises et canal », « Pédale MIDI ». « Messages échangés » montre ce qu'elle envoie.
 
 ## À savoir
 

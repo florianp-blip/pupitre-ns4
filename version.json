@@ -1,12 +1,9 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "date": "28 décembre 2026",
   "notes": [
-    "Écoute : une seule touche en haut suffit. « Tonalité » lance l'écoute tout de suite, avec la dernière source utilisée. Appuie encore pour ouvrir le volet.",
-    "La tonalité et le tempo s'écoutent maintenant ensemble. Le métronome du haut suit la musique dans tous les onglets et en concert.",
-    "Le clavier sort en bas dans tous les onglets, en concert et sur les partitions, avec la touche en forme de clavier. Il montre les notes d'une tonalité choisie, ou celles de la tonalité entendue.",
-    "Concert : dans le volet Tonalité, « Attribuer au morceau en cours » garde la tonalité entendue avec le morceau.",
-    "Beat : « Suivre l'écoute » cale le beat sur la musique entendue, tempo et premier temps. Il accélère et ralentit avec elle.",
-    "Les bandeaux noirs du haut sont plus minces dans Écoute, Looper et Mon Nord : plus de place pour le reste."
+    "Ta pédale M-Vave marche en USB, branchée à l'ordinateur à côté du Nord. A et B : page ou morceau d'avant et d'après. C : enregistrer. D : lire ou arrêter la boucle.",
+    "Chaque bouton se change dans Concert, « Touches et pédale ». La M-Vave répond aussi dans Looper, Beat, Partitions et Exercices.",
+    "Si elle se débranche en concert, un bandeau prévient, et elle est retrouvée toute seule."
   ]
 }
