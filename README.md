@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.4.1, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.5, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -26,7 +26,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo. « Mon ordre » range les programmes à ta façon.
 - **Concert** : un répertoire et des setlists qui y piochent. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». « Vérifier » dit ce qui manque avant de jouer, et un chrono donne l'heure de fin. Les paroles et les repères défilent avec la musique. Après une coupure, le concert reprend au même endroit. Les pistes du looper restent à l'écran.
 - **Écoute** : écoute ta carte son et trouve la tonalité, les notes à jouer et le tempo. Écrit la grille de ce qu'elle entend. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
-- **Looper** : jusqu'à six pistes de boucles, en notes ou en audio, une à la fois ou ensemble. Une phrase peut durer plusieurs tours de boucle, et un fondu termine le morceau.
+- **Looper** : jusqu'à six pistes de boucles, en notes ou en audio, une à la fois ou ensemble. Une phrase peut durer plusieurs tours de boucle, et un fondu termine le morceau. « Rattraper » garde ce que tu viens de jouer sans avoir enregistré, « Déroulé » enchaîne les pistes tout seul, et chaque piste a ses effets.
 - **Beat** : une boîte à rythmes, seize styles et neuf kits, avec basse et synthé, au même tempo que le looper. Complexité, force, breaks et son d'ensemble se règlent d'un geste. Elle peut aussi jouer les kits de ton Boss RC-500. « Mes beats » garde ceux que tu fais.
 - **Samples** : seize carrés par page, quatre pages, pour enregistrer un instrument ou importer tes sons, puis les lancer au doigt, à la souris ou au clavier.
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi. « Demi-page » laisse le bas de la page sous tes yeux pendant que la suite arrive. « Annoter » pour surligner et écrire dessus.
@@ -148,7 +148,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Pistes** : A et B au départ, jusqu'à six, de A à F. Chacune a quatre carrés, sa propre longueur et son propre volume. Au départ, une seule joue à la fois. En lancer une autre la fait partir à la fin de la boucle, à la fin de la mesure ou tout de suite, au choix. Un second appui annule. Pour les faire jouer en même temps : « Ensemble », plus bas.
 - **Ajouter ou retirer une piste** : « Pistes », − et +, même pendant que ça joue. Seule la dernière piste se retire, et seulement si elle est vide. Les carrés changent alors de numéro, pas de contenu. Une session en mémoire garde son nombre de pistes.
 - Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
-- **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise) ou Copier (vers un autre carré, sur la même piste ou une autre).
+- **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise), Copier (vers un autre carré, sur la même piste ou une autre) ou Régler (voir « Régler un carré »). En Overdub, l'ancien son peut baisser à chaque passage : « Réglages », « En ajoutant sur un carré ».
 - **Prise sur** : la durée des prises que tu ajoutes à une boucle. Voir « Une phrase sur plusieurs tours ».
 - **Départ auto** : avant la première prise, à la place du décompte. L'enregistrement part au premier son, en audio, ou à la première note, par le câble USB. L'attaque n'est pas coupée. Norrbro mesure d'abord le bruit de fond. S'il part tout seul : « Réglages », « En audio, partir », « Son fort ». Si Beat tourne déjà, c'est lui qui donne le départ.
 - **Joué par** : le son du Nord qui joue une prise faite par le câble USB. La touche « Joué par » du haut vaut pour la prochaine prise. Celle qui est dans un carré plein change une prise déjà enregistrée, même pendant qu'elle tourne. « Toute la piste » change toutes ses prises d'un coup. Une couche doit d'abord avoir son canal sur le Nord : « Régler les couches du Nord ». Une prise audio garde le son enregistré. À partir de trois pistes, les carrés sont trop petits pour cette touche : passe par « Joué par » en haut, puis choisis le carré.
@@ -157,10 +157,35 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Tonalité** : affiche la tonalité entendue, et sort un clavier en bas avec ses touches allumées.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie.
-- **Clic** : se coupe complètement, décompte compris.
+- **Clic** : se coupe complètement, décompte compris. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
-- **Exporter** : une piste en WAV ou en MP3, ou les prises séparées pour Logic Pro.
-- Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, G pour le fondu de fin, flèches haut et bas pour changer de piste, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
+- **Exporter** : une piste en WAV ou en MP3, ou les prises séparées pour Logic Pro. Et toute la séance : voir « Enregistrer la séance ».
+- Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, K pour rattraper, G pour le fondu de fin, flèches haut et bas pour changer de piste, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
+
+## Rattraper
+
+- **Où** : onglet Looper et écran de concert, « Rattraper », ou la touche K. Pour une pédale : onglet Concert, « Touches et pédale », « Rattraper ce que tu viens de jouer ».
+- **À quoi ça sert** : tu joues sans rien lancer. Si c'est bien, un appui le met en boucle, dans le prochain carré vide.
+- **Quand une boucle tourne** : il prend le dernier tour, à sa place. Juste après le départ d'un tour, c'est le tour d'avant. Vers la fin d'un tour, il attend qu'il se finisse. Avec « Prise sur » 2 tours ou plus, il en prend autant.
+- **Quand rien ne tourne, avec Beat ou le métronome** : il prend les dernières mesures, au nombre choisi dans « Boucle », et repart en mesure.
+- **Quand rien ne tourne, sans tempo** : il prend ta dernière phrase, depuis le silence d'avant. Appuie sur le 1 qui suit : c'est ton appui qui donne la longueur. Touche ensuite « Boucle » pour compter ses temps.
+- **Ce qu'il garde** : les notes des cinq dernières minutes par le câble USB, et les quarante dernières secondes en audio, dès que l'entrée est ouverte. Rien n'est envoyé ni écrit.
+
+## Régler un carré
+
+- **Où** : « Régler », à côté de Couper et Overdub, puis touche un carré. Dans la vue détaillée : « Régler », sur la prise.
+- **Une fois** : la prise ne tourne plus. Touche son carré pendant que la boucle joue : elle part à la mesure suivante, joue en entier, puis se tait. Un second appui l'arrête.
+- **À l'envers, demi-vitesse, double vitesse** : en audio, la vitesse change aussi la hauteur, d'une octave, comme une bande. En notes, la hauteur ne bouge pas. « Annuler la prise » ou « Version d'avant » revient en arrière.
+- **Étirer** : la durée d'une prise audio dans la boucle, d'un quart de tour à huit tours, sans changer sa hauteur.
+- **Seul** : les autres carrés se taisent. Un second appui les remet.
+- **Importer un son** : touche un carré vide, ou glisse le fichier dessus. WAV, MP3, M4A, AIFF ou FLAC, quatre minutes au plus. Il s'étire pour tomber juste sur la boucle. S'il n'y a pas encore de boucle, il en crée une, au tempo déduit de sa durée, ou écrit dans son nom (« riff 92 bpm »).
+
+## Les effets par piste
+
+- **Où** : onglet Looper, « Effets ». Un filtre (à gauche il coupe les aigus, à droite les graves), une réverbe, un écho à la croche pointée et une balance. Double-clic sur un curseur : remis à zéro.
+- **Seulement les prises audio.** Une prise du câble USB sort du Nord : règle ses effets sur le Nord, ou fige-la d'abord.
+- Ils suivent le tempo, sont gardés avec la session, et s'entendent dans l'export WAV ou MP3. « Prises séparées » reste sans effet.
+- Les plugins AUv3 de l'iPad ne s'ouvrent pas dans une page web.
 
 ## Une phrase sur plusieurs tours
 
@@ -184,6 +209,34 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Le cadre blanc** montre la piste choisie : « Boucle », « Effacer la piste » et la touche R agissent sur elle.
 - Une session gardée en mémoire retient ce choix.
 - **En concert**, les touches A à F font entrer et sortir les pistes. Une partie du morceau peut demander une piste seule, ou « Toutes les pistes ».
+
+## Les groupes
+
+- **Où** : « Réglages » du looper, « Groupes », quand « Ensemble » est allumé. Groupe 1, Groupe 2, ou aucun.
+- Dans un groupe, une seule piste joue à la fois. Mets couplet, refrain et pont dans le même : lancer l'un fait sortir l'autre, au même instant. Les pistes sans groupe, une basse ou une rythmique, continuent.
+- La piste qui entre part de son début, si ce qui continue de jouer retombe juste à ce moment-là. Sinon elle entre en place, comme sans groupe.
+
+## Le déroulé
+
+- **Où** : onglet Looper, « Déroulé ». « Ajouter une étape », puis choisis ses pistes et sa durée. ↑ la remonte, × l'enlève.
+- **« Lire »** suit le déroulé tant que « Suivre le déroulé » est allumé. L'étape en cours, les mesures qui restent et la suite s'affichent, en concert aussi.
+- **À la fin** : tout s'arrête, recommence, ou finit en fondu.
+- **Étape suivante** : passe à la suite à la prochaine mesure. Le bouton est aussi sur l'écran de concert, et une pédale peut le faire : « Touches et pédale », « Étape suivante du déroulé ».
+- Lancer ou couper une piste à la main reste possible : l'étape suivante reprend la main. Pendant une prise, l'étape s'allonge.
+- Le déroulé fait jouer les pistes « Ensemble » : il l'allume s'il le faut. Il est gardé avec la session.
+
+## Le clic dans tes oreilles
+
+- **Où** : « Réglages » du looper, « Sortie du clic ». Le métronome suit ce réglage.
+- **Clic à gauche, musique à droite** : pour une carte son à deux sorties. Envoie la droite à la sono, et garde la gauche pour ton casque. La musique passe alors en mono.
+- **Sorties 3 et 4** : pour une carte à quatre sorties, si le navigateur les voit. La musique reste en stéréo sur 1 et 2.
+
+## Enregistrer la séance
+
+- **Où** : onglet Looper, « Exporter », « Enregistrer la séance ». « Séance » s'affiche en rouge tant que ça enregistre. Un second appui arrête, et le fichier part dans tes téléchargements.
+- **Ce qu'il contient** : un WAV pour chaque piste, les effets, Beat, Samples, l'entrée audio et le mélange, tous de la même longueur, à poser côte à côte dans Logic Pro. Les pistes sont sans leur réverbe ni leur écho, qui sont dans « effets ». Le clic n'y est pas. Tes notes et celles des boucles sont dans un fichier MIDI.
+- Le son du Nord n'y est que si l'entrée audio est ouverte : le câble USB ne le transporte pas.
+- **Limite** : une heure et demie. Garde la page ouverte jusqu'à la fin : une séance pas encore arrêtée se perd si tu la fermes.
 
 ## Le fondu de fin
 
@@ -308,7 +361,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
   - Changer de ton pendant qu'une prise joue : l'ancienne continue, une seconde environ, le temps que la nouvelle soit prête.
 - **Feuille de scène** : un PDF de la setlist, avec les tonalités, les tempos et les pense-bêtes. En option : les parties, les programmes et les grilles d'accords.
 - Une boucle enregistrée par le câble USB change de son avec le programme : fige-la, ou donne-lui sa propre couche du Nord.
-- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, G pour le fondu de fin, R pour enregistrer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant, V et X pour le repère suivant ou précédent du texte.
+- Touches : flèche haut ou A pour la piste A, flèche bas ou B pour la piste B, C à F pour les suivantes, P et O pour la partie suivante ou précédente du morceau, S pour arrêter ou relancer, G pour le fondu de fin, R pour enregistrer, K pour rattraper ce que tu viens de jouer, la rangée des chiffres pour les carrés, T pour lancer ou arrêter Beat, Maj et une touche de Samples pour un carré, Espace ou flèche droite pour la page ou le morceau suivant, flèche gauche pour revenir, N pour passer tout de suite au morceau suivant, V et X pour le repère suivant ou précédent du texte.
 - **Supprimer une touche ou une pédale** : onglet Concert, « Touches et pédale », la croix à côté de son nom. Elle ne fait alors plus rien en concert. « Annuler » la remet, « Remettre les touches d'origine » remet tout.
 - Pour une pédale : onglet Concert, « Touches et pédale », « Ajouter », puis appuie dessus. « Partie suivante, puis morceau suivant » suffit pour tout le concert avec une seule pédale. Pour revenir en arrière avec une deuxième : « Partie d'avant, puis morceau d'avant ». Le morceau d'avant s'ouvre alors à son début.
 

@@ -1,13 +1,12 @@
 {
-  "version": "3.4.1",
+  "version": "3.5",
   "date": "28 décembre 2026",
   "notes": [
-    "iPad : Norrbro pilote le Nord avec MIDIWeb Browser, une appli gratuite de l'App Store. Dans Safari, l'écran de liaison te le dit maintenant et y mène.",
-    "Looper : une phrase plus longue que la boucle. « Prise sur » : 2, 3, 4 ou 8 tours, ou « Libre », qui s'arrondit au tour entier. En notes comme en audio.",
-    "Tu peux jouer une levée avant le départ de la phrase : elle est gardée à sa place. Un appui sur un autre carré vide enchaîne la prise suivante.",
-    "Looper : « Ensemble » fait jouer les pistes en même temps, chacune avec sa longueur. Le bouton d'une piste la fait entrer ou sortir, à la fin de la boucle, de la mesure, ou tout de suite.",
-    "« Fondu de fin » : les boucles et Beat baissent sur 1, 2, 4 ou 8 mesures, puis s'arrêtent. Touche G, ou une pédale à choisir dans Concert, « Touches et pédale ».",
-    "« Départ auto » : la première prise part au premier son, en audio, ou à la première note. L'attaque n'est pas coupée.",
-    "Concert : une partie peut lancer une piste seule ou toutes les pistes. Un morceau dont la première partie lance une boucle sans motif de Beat s'ouvre maintenant normalement."
+    "Looper : « Rattraper » met en boucle ce que tu viens de jouer, même si tu n'avais pas appuyé sur Enregistrer. En notes comme en audio. Touche K, ou une pédale à choisir dans Concert, « Touches et pédale ».",
+    "« Déroulé » : le morceau avance tout seul, piste après piste. Tu choisis les pistes et la durée de chaque étape, puis il s'arrête, recommence ou finit en fondu.",
+    "« Groupes » : couplet, refrain et pont se remplacent au même instant, et chacun part de son début. Les autres pistes continuent.",
+    "« Effets » : un filtre, une réverbe, un écho calé sur le tempo et une balance pour chaque piste audio.",
+    "« Régler » un carré : le jouer une seule fois, à l'envers, deux fois plus lent ou plus rapide, ou l'écouter seul. Et importer un son dans un carré vide : il se cale sur la boucle.",
+    "« Sortie du clic » : dans tes oreilles, pas dans la sono. Et « Enregistrer la séance », dans Exporter, garde tout ce qui sonne, un fichier par piste."
   ]
 }
