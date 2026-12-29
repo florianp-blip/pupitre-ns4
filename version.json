@@ -1,10 +1,7 @@
 {
-  "version": "3.7.7",
+  "version": "3.7.8",
   "date": "29 décembre 2026",
   "notes": [
-    "Tempo, en haut : « ÷ 2 » et « × 2 » comptent deux fois moins vite ou deux fois plus vite. Une boucle déjà enregistrée garde sa vitesse, ses temps sont recomptés.",
-    "Métronome : quand il sonne, un carré à côté du tempo l'arrête d'un seul appui, sans couper le reste.",
-    "Looper : une boucle libre suit enfin un nouveau tempo, ou la musique avec « Suivre ». Ses temps sont comptés tout seuls, et tu peux corriger le compte dans « Tempo ».",
-    "Tempo, en haut : quand un son est écouté, une touche fait suivre les boucles et Beat en direct."
+    "Looper et concert : les carrés qui battaient les temps ont disparu. Le tempo se voit tout en haut de l'écran, dans tous les onglets."
   ]
 }
