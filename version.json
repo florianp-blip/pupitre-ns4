@@ -1,12 +1,12 @@
 {
-  "version": "3.7.11",
+  "version": "3.7.12",
   "date": "29 décembre 2026",
   "notes": [
-    "Quand Beat joue, le petit carré blanc apparaît en haut, à côté du BPM, comme pour le métronome : touche-le pour l'arrêter.",
-    "Pendant l'écoute, ce bouton montre un « E » à la place du carré. Il l'arrête toujours d'un appui.",
-    "Beat : la barre verte du volume suit maintenant le curseur.",
-    "Looper : mets un de tes samples dans un carré, depuis « Mémoire » ou depuis « Régler » dans Samples.",
-    "Réglages : « Simuler un iPad 11 pouces » montre Norrbro à cette taille, couché ou debout.",
-    "Au doigt : balaie l'écran vers la gauche ou la droite pour passer d'un onglet à l'autre."
+    "En haut, chaque son a maintenant sa touche lecture/arrêt : Métro, Beat, Sample et Loop. Vert avec un carré : il joue, un appui l'arrête. « + » : rien à jouer encore, un appui ouvre son onglet.",
+    "« Tout », au bout, arrête ou relance l'ensemble, comme la barre d'espace.",
+    "« Sample » relance les derniers sons qui jouaient ensemble.",
+    "Au doigt, un appui long sur Beat, Sample ou Loop ouvre son onglet. Sur Métro, il ouvre le volet du tempo.",
+    "À côté du BPM, le petit bouton n'arrête plus que l'écoute (« E ») et le tempo envoyé au Nord.",
+    "Looper : le bouton « Tonalité » est parti. Le clavier et la tonalité s'ouvrent en haut."
   ]
 }

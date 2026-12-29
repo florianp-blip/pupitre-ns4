@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.11, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.12, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -25,7 +25,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Ce qu'elle fait
 
 - **Mon Nord** : les programmes du Nord, à lire, chercher et lancer. Puis faders, réglages, effets, scènes et Master Clock. Une section ou une couche A, B, C éteinte est grisée, mais reste utilisable. « Décrire un son » laisse Claude choisir les réglages, puis joue une démo. « Mon ordre » range les programmes à ta façon.
-- **En haut, dans tous les onglets** : l'accord que tu joues, lecture et arrêt de tout le son, annuler et rétablir, volumes, tempo, tonalité et clavier.
+- **En haut, dans tous les onglets** : l'accord que tu joues, une touche lecture/arrêt pour le métronome, Beat, les samples et la boucle, une autre pour tout, annuler et rétablir, volumes, tempo, tonalité et clavier.
 - **L'accord que tu joues** s'affiche en vert dès trois notes différentes, en concert aussi. Quand tu lâches, il reste en gris quelques secondes. Deux notes ne suffisent pas à nommer un accord : rien ne s'affiche.
 - **Concert** : un répertoire et des setlists qui y piochent. Chaque morceau ouvre son programme, sa scène, son tempo, sa session de boucles, son beat, sa page de samples, sa partition et son instantané du Nord. Couplet, refrain ou solo changent tout d'un appui. Un morceau se transpose, et la setlist s'imprime en « Feuille de scène ». « Vérifier » dit ce qui manque avant de jouer, et un chrono donne l'heure de fin. Les paroles et les repères défilent avec la musique. Après une coupure, le concert reprend au même endroit. Les pistes du looper restent à l'écran.
 - **JamBro** (l'ancien onglet « Écoute ») : pour les jams. Il écoute les musiciens, trouve la tonalité, le tempo et la grille, annonce l'accord d'après, et montre quoi jouer, en solo ou en accompagnement. Peut rendre muettes les notes hors tonalité. La tonalité reste affichée en haut dans tous les onglets.
@@ -71,8 +71,12 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Lecture et arrêt
 
-- **Où** : le gros bouton en haut, dans tous les onglets, ou la barre d'espace. Il arrête tout le son : boucles, Beat, samples, métronome, MP3, exercices.
-- Appuie encore : ce qu'il vient d'arrêter repart. Si rien ne jouait, il lance ce que l'onglet ouvert sait jouer.
+- **Où** : les cinq touches en haut, dans tous les onglets : « Métro », « Beat », « Sample », « Loop » et « Tout ».
+- **Triangle** : un appui lance. **Vert, avec un carré** : ça joue, un appui l'arrête, et le reste continue. **« + »** : il n'y a rien à jouer encore, un appui ouvre l'onglet. « Loop » devient blanc et rouge pendant une prise.
+- **« Beat »** se cale sur la boucle ou sur la musique écoutée, s'il y en a une.
+- **« Sample »** relance les derniers sons qui jouaient ensemble, sinon le premier de la page. Un son réglé sur « Tant que j'appuie » se joue seulement dans Samples.
+- **Appui long, au doigt** : sur « Beat », « Sample » ou « Loop », il ouvre l'onglet. Sur « Métro », il ouvre le volet du tempo. Le son ne change pas.
+- **« Tout »**, ou la barre d'espace, arrête tout le son : boucles, Beat, samples, métronome, MP3, exercices. Appuie encore : ce qu'il vient d'arrêter repart. Si rien ne jouait, il lance ce que l'onglet ouvert sait jouer.
 - **En concert aussi** : Espace arrête ou relance le son. Pour le morceau suivant : flèche droite, ou ta pédale.
 
 ## Annuler et rétablir
@@ -97,13 +101,13 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 - Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps. Elle s'éteint quand plus rien ne joue et qu'aucune écoute n'est en cours.
 - **Le même volet lance Beat et règle le Nord** : « Régler le Nord » lui envoie le tempo affiché, « Rendre la main » lui rend le sien.
-- **Le petit carré blanc, à côté du BPM**, arrête ce qui joue : le métronome, puis Beat. Pendant une écoute seule, il devient un « E » et arrête l'écoute du tempo.
-- **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
+- **Le « E », à côté du BPM**, apparaît pendant une écoute. Touche-le pour arrêter l'écoute du tempo. Le métronome et Beat continuent.
+- **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », en haut, dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.
 - **Changer de sortie** : passe du casque aux haut-parleurs quand tu veux. Norrbro voit le nouveau retard et se recale en une seconde environ. Les prises audio déjà faites ne bougent pas.
 - **« ÷ 2 » et « × 2 »** : si le tempo est compté deux fois trop vite ou trop lentement. Une musique écoutée et une boucle enregistrée gardent leur vitesse, seuls leurs temps sont recomptés. Le métronome ou Beat, seuls, vont vraiment deux fois moins vite ou plus vite.
-- **Arrêter le métronome** : quand il sonne, touche le carré à côté du tempo, en haut. Le reste continue.
+- **Lancer ou arrêter le métronome** : « Métro », en haut. Le reste continue.
 - **« C'est le 1 »**, ou la touche U : appuie sur le premier temps, le métronome, la boucle et Beat s'y calent. −1 et +1 décalent d'un temps.
 - Norrbro cherche aussi le 1 tout seul, d'après les changements d'accords et la batterie. Avec une batterie seule il se trompe souvent : il demande alors de vérifier.
 
@@ -232,7 +236,6 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Joué par** : le son du Nord qui joue une prise faite par le câble USB. La touche « Joué par » du haut vaut pour la prochaine prise. Celle qui est dans un carré plein change une prise déjà enregistrée, même pendant qu'elle tourne. « Toute la piste » change toutes ses prises d'un coup. Une couche doit d'abord avoir son canal sur le Nord : « Régler les couches du Nord ». Une prise audio garde le son enregistré. À partir de trois pistes, les carrés sont trop petits pour cette touche : passe par « Joué par » en haut, puis choisis le carré.
 - **Enregistrer le son du Mac** : « Prochaine prise », « Son partagé ». Un carré enregistre alors ce que joue le Mac : un morceau dans un autre onglet, une vidéo, un autre logiciel. Ta boucle, le clic et Beat n'y sont pas réenregistrés. Si l'écoute utilise déjà le son partagé, Chrome ne redemande rien. Le retard d'un casque Bluetooth est compté tout seul. Prise en retard sur le clic : augmente le délai, dans « Vue détaillée ».
 - **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
-- **Tonalité** : affiche la tonalité entendue, et sort un clavier en bas avec ses touches allumées.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie. La même touche est dans le volet du tempo, en haut, quand un son est écouté.
 - **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
@@ -401,7 +404,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Fixer le tempo** : une fois trouvé, touche « Fixer », dans JamBro, le volet du tempo, celui de Tonalité ou la fiche Tempo du looper. Il ne bouge plus, même si l'écoute continue. −, +, ÷ 2 et × 2 le retouchent. « Libérer » le laisse suivre à nouveau, « Nouveau morceau » aussi.
 - **« Suivre »**, dans Beat et le looper, s'éteint quand il n'y a plus d'écoute. Ce qui joue garde le dernier tempo.
 - **Au micro** : Norrbro s'entend lui-même quelques secondes et mesure le vrai retard, pour que Beat tombe sur la musique. Au casque, il ne s'entend pas : approche une fois le casque du micro pendant que Beat joue. Le retard est retenu pour ce micro et cette sortie.
-- **Tout arrêter** : le bouton rond à côté du tempo arrête le métronome, puis le tempo écouté, puis celui envoyé au Nord.
+- **Arrêter le tempo** : le bouton rond à côté du BPM arrête le tempo écouté, puis celui envoyé au Nord.
 - **Le carré jaune en haut** montre le tempo envoyé au Nord. Touche-le pour rendre au Nord son propre tempo.
 - **Les arpégiateurs du Nord** : « Régler le Nord », dans JamBro, lui envoie le tempo. Sur le Nord, maintiens Shift et tourne Rate, dans l'arpégiateur, jusqu'à ce que MST CLK s'allume, puis Store. Le « ? » à côté du bouton le rappelle. Le Nord n'accepte pas ce réglage par le câble USB.
 
