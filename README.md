@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.10, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.11, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -86,11 +86,18 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Où** : le bouton aux trois curseurs, en haut. Boucles, Beat, samples, MP3 et métronome y sont côte à côte.
 - **Équilibrer tout seul** : coché au départ. Ta boucle enregistrée sert de repère, et Beat, chaque sample et chaque MP3 se mettent à sa hauteur. Rien ne bouge pendant qu'un son joue.
 - Les boucles du câble USB sont jouées par le Nord : leur volume se règle sur le Nord.
+- **Un sample dans une boucle** : dans « Mémoire », touche un de tes samples, ou dans Samples, « Régler » puis « Mettre dans le looper ». Il va dans le prochain carré vide, avec sa hauteur, sa vitesse et son volume, sans ses effets. Il se cale sur la boucle ; un son de moins d'une seconde et demie n'est pas étiré et sonne une fois par tour.
+
+## Au doigt
+
+- **Changer d'onglet** : balaie l'écran vers la gauche ou la droite, d'un geste vif. Pars d'un endroit libre : sur un curseur, un carré, une touche ou une partition, rien ne se passe. Pendant une prise ou un exercice non plus.
+- **Voir la taille d'un iPad depuis un ordinateur** : réglages, « Simuler un iPad 11 pouces ». « Taille normale » revient à la fenêtre entière.
 
 ## Le métronome et le 1
 
 - Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps. Elle s'éteint quand plus rien ne joue et qu'aucune écoute n'est en cours.
 - **Le même volet lance Beat et règle le Nord** : « Régler le Nord » lui envoie le tempo affiché, « Rendre la main » lui rend le sien.
+- **Le petit carré blanc, à côté du BPM**, arrête ce qui joue : le métronome, puis Beat. Pendant une écoute seule, il devient un « E » et arrête l'écoute du tempo.
 - **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.

@@ -1,12 +1,12 @@
 {
-  "version": "3.7.10",
+  "version": "3.7.11",
   "date": "29 décembre 2026",
   "notes": [
-    "Quand tu arrêtes une écoute, la bande du haut et le voyant rond ne clignotent plus. Avant, le tempo envoyé au Nord les faisait continuer. Ils clignotent encore si le métronome, Beat ou une boucle joue.",
-    "JamBro : le « ? » à côté de « Régler le Nord » rappelle comment mettre l'arpégiateur du Nord sur MST CLK, pour qu'il suive ce tempo.",
-    "En haut, le carré jaune montre le tempo envoyé au Nord. Touche-le pour rendre au Nord son propre tempo.",
-    "Le volet qui s'ouvre en touchant le BPM, en haut, lance aussi Beat et règle le Nord : lui envoyer ce tempo, lui rendre la main, et le rappel pour MST CLK.",
-    "Au doigt, un appui long sur un bouton Beat ouvre l'onglet Beat.",
-    "Réglages : la partie « Sauvegarde » se replie."
+    "Quand Beat joue, le petit carré blanc apparaît en haut, à côté du BPM, comme pour le métronome : touche-le pour l'arrêter.",
+    "Pendant l'écoute, ce bouton montre un « E » à la place du carré. Il l'arrête toujours d'un appui.",
+    "Beat : la barre verte du volume suit maintenant le curseur.",
+    "Looper : mets un de tes samples dans un carré, depuis « Mémoire » ou depuis « Régler » dans Samples.",
+    "Réglages : « Simuler un iPad 11 pouces » montre Norrbro à cette taille, couché ou debout.",
+    "Au doigt : balaie l'écran vers la gauche ou la droite pour passer d'un onglet à l'autre."
   ]
 }
