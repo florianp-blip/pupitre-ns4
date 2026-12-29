@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.6, du 28 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.7, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par « Réglages », « Tes données », « Reprendre une sauvegarde ».
 
@@ -93,6 +93,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.
 - **Changer de sortie** : passe du casque aux haut-parleurs quand tu veux. Norrbro voit le nouveau retard et se recale en une seconde environ. Les prises audio déjà faites ne bougent pas.
+- **« ÷ 2 » et « × 2 »** : si le tempo est compté deux fois trop vite ou trop lentement. Une musique écoutée et une boucle enregistrée gardent leur vitesse, seuls leurs temps sont recomptés. Le métronome ou Beat, seuls, vont vraiment deux fois moins vite ou plus vite.
+- **Arrêter le métronome** : quand il sonne, touche le carré à côté du tempo, en haut. Le reste continue.
 - **« C'est le 1 »**, ou la touche U : appuie sur le premier temps, le métronome, la boucle et Beat s'y calent. −1 et +1 décalent d'un temps.
 - Norrbro cherche aussi le 1 tout seul, d'après les changements d'accords et la batterie. Avec une batterie seule il se trompe souvent : il demande alors de vérifier.
 
@@ -218,7 +220,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
 - **Tonalité** : affiche la tonalité entendue, et sort un clavier en bas avec ses touches allumées.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
-- **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie.
+- **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie. La même touche est dans le volet du tempo, en haut, quand un son est écouté.
+- **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
 - **Clic** : se coupe complètement, décompte compris. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
 - **Déplacer une prise** : glisse son carré vers un autre, sur la même piste ou une autre. Si l'autre est plein, ils échangent leur place.

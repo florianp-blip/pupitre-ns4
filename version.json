@@ -1,9 +1,10 @@
 {
-  "version": "3.7.6",
-  "date": "28 décembre 2026",
+  "version": "3.7.7",
+  "date": "29 décembre 2026",
   "notes": [
-    "JamBro : l'analyse du son demande deux à trois fois moins de travail à l'ordinateur, pour le même résultat.",
-    "En concert, passer au morceau suivant est plus rapide, et l'écran fait moins travailler l'ordinateur ou l'iPad. Les boutons tournés sur le Nord s'affichent aussi plus légèrement.",
-    "Ménage : du code et des styles qui ne servaient plus sont retirés. Rien ne change à l'écran, ni dans tes données."
+    "Tempo, en haut : « ÷ 2 » et « × 2 » comptent deux fois moins vite ou deux fois plus vite. Une boucle déjà enregistrée garde sa vitesse, ses temps sont recomptés.",
+    "Métronome : quand il sonne, un carré à côté du tempo l'arrête d'un seul appui, sans couper le reste.",
+    "Looper : une boucle libre suit enfin un nouveau tempo, ou la musique avec « Suivre ». Ses temps sont comptés tout seuls, et tu peux corriger le compte dans « Tempo ».",
+    "Tempo, en haut : quand un son est écouté, une touche fait suivre les boucles et Beat en direct."
   ]
 }
