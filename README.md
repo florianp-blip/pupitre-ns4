@@ -404,7 +404,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Fixer le tempo** : une fois trouvé, touche « Fixer », dans JamBro, le volet du tempo, celui de Tonalité ou la fiche Tempo du looper. Il ne bouge plus, même si l'écoute continue. −, +, ÷ 2 et × 2 le retouchent. « Libérer » le laisse suivre à nouveau, « Nouveau morceau » aussi.
 - **« Suivre »**, dans Beat et le looper, s'éteint quand il n'y a plus d'écoute. Ce qui joue garde le dernier tempo.
 - **Au micro** : Norrbro s'entend lui-même quelques secondes et mesure le vrai retard, pour que Beat tombe sur la musique. Au casque, il ne s'entend pas : approche une fois le casque du micro pendant que Beat joue. Le retard est retenu pour ce micro et cette sortie.
-- **Arrêter le tempo** : le bouton rond à côté du BPM arrête le tempo écouté, puis celui envoyé au Nord.
+- **Arrêter le tempo** : le « E » à côté du BPM arrête le tempo écouté. Quand rien ne joue, le même bouton arrête ensuite le tempo envoyé au Nord. Le carré jaune le fait à tout moment.
 - **Le carré jaune en haut** montre le tempo envoyé au Nord. Touche-le pour rendre au Nord son propre tempo.
 - **Les arpégiateurs du Nord** : « Régler le Nord », dans JamBro, lui envoie le tempo. Sur le Nord, maintiens Shift et tourne Rate, dans l'arpégiateur, jusqu'à ce que MST CLK s'allume, puis Store. Le « ? » à côté du bouton le rappelle. Le Nord n'accepte pas ce réglage par le câble USB.
 
