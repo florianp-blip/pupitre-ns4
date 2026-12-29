@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.9, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.10, du 29 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -89,7 +89,9 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Le métronome et le 1
 
-- Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps.
+- Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps. Elle s'éteint quand plus rien ne joue et qu'aucune écoute n'est en cours.
+- **Le même volet lance Beat et règle le Nord** : « Régler le Nord » lui envoie le tempo affiché, « Rendre la main » lui rend le sien.
+- **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.
 - **Changer de sortie** : passe du casque aux haut-parleurs quand tu veux. Norrbro voit le nouveau retard et se recale en une seconde environ. Les prises audio déjà faites ne bougent pas.
@@ -193,6 +195,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Ce n'est pas une sauvegarde : garde aussi un fichier à toi.
 
 ## Sauvegarde complète
+
+Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore une fois pour la replier.
 
 - **Où** : réglages (le point en haut à droite), « Tes données ».
 - Un seul fichier contient tout : réglages, répertoire et setlists, plan, boucles et sessions, samples, kits du RC-500, partitions, morceaux à ralentir. La taille de chaque partie est affichée, et tu peux en décocher.
@@ -391,7 +395,8 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **« Suivre »**, dans Beat et le looper, s'éteint quand il n'y a plus d'écoute. Ce qui joue garde le dernier tempo.
 - **Au micro** : Norrbro s'entend lui-même quelques secondes et mesure le vrai retard, pour que Beat tombe sur la musique. Au casque, il ne s'entend pas : approche une fois le casque du micro pendant que Beat joue. Le retard est retenu pour ce micro et cette sortie.
 - **Tout arrêter** : le bouton rond à côté du tempo arrête le métronome, puis le tempo écouté, puis celui envoyé au Nord.
-- **Les arpégiateurs du Nord** : « Régler le Nord », dans JamBro, lui envoie le tempo. Sur le Nord, l'arpégiateur doit suivre l'horloge principale (Master Clock).
+- **Le carré jaune en haut** montre le tempo envoyé au Nord. Touche-le pour rendre au Nord son propre tempo.
+- **Les arpégiateurs du Nord** : « Régler le Nord », dans JamBro, lui envoie le tempo. Sur le Nord, maintiens Shift et tourne Rate, dans l'arpégiateur, jusqu'à ce que MST CLK s'allume, puis Store. Le « ? » à côté du bouton le rappelle. Le Nord n'accepte pas ce réglage par le câble USB.
 
 ## Relevé de grille
 

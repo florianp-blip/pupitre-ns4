@@ -1,19 +1,12 @@
 {
-  "version": "3.7.9",
+  "version": "3.7.10",
   "date": "29 décembre 2026",
   "notes": [
-    "Écoute au micro : Beat, le métronome et les boucles audio ne sont plus en retard. Norrbro s'écoute quelques secondes, mesure le vrai retard, le corrige et le retient. Au casque, approche-le du micro une première fois.",
-    "« Suivre » s'éteint tout seul quand il n'y a plus d'écoute. Ce qui joue continue, au dernier tempo entendu.",
-    "En haut, le bouton rond qui arrête le métronome arrête aussi le tempo écouté.",
-    "JamBro : le relevé de grille s'affiche de nouveau. Dans « En jam », la mesure en cours se remplit, la suivante est entourée, et l'accord est écrit dans chaque mesure.",
-    "Looper, caler les notes : si toute la prise est un peu en retard, ce retard est enlevé. Nouveau choix « Auto », qui trouve seul entre croches, triolets et doubles-croches.",
-    "Looper : le décompte attend que le son soit vraiment lancé. Avec un casque ou une enceinte Bluetooth, la première prise pouvait se décaler.",
-    "Looper : « Overdub » et « Remplacer » partent au début de la mesure. Dans les réglages, « Tout de suite » remet comme avant.",
-    "Looper : un carré vide s'enregistre directement. Importer un son se fait dans « Mémoire ».",
-    "Écoute : « Fixer » garde le tempo trouvé. Il ne bouge plus tant que tu ne le libères pas.",
-    "Concert : « Importer », dans le répertoire, ajoute des morceaux, leurs MP3 et des setlists depuis un fichier, sans rien remplacer. Chaque morceau a maintenant son artiste.",
-    "Concert : « Renommer » change le nom d'une setlist. Un long pense-bête s'ouvre en entier sur scène.",
-    "Samples : « Répertoire » pose dans un carré le MP3 d'une de tes chansons.",
-    "L'onglet « Réglages » est parti : le point en haut à droite les ouvre, même sans le Nord."
+    "Quand tu arrêtes une écoute, la bande du haut et le voyant rond ne clignotent plus. Avant, le tempo envoyé au Nord les faisait continuer. Ils clignotent encore si le métronome, Beat ou une boucle joue.",
+    "JamBro : le « ? » à côté de « Régler le Nord » rappelle comment mettre l'arpégiateur du Nord sur MST CLK, pour qu'il suive ce tempo.",
+    "En haut, le carré jaune montre le tempo envoyé au Nord. Touche-le pour rendre au Nord son propre tempo.",
+    "Le volet qui s'ouvre en touchant le BPM, en haut, lance aussi Beat et règle le Nord : lui envoyer ce tempo, lui rendre la main, et le rappel pour MST CLK.",
+    "Au doigt, un appui long sur un bouton Beat ouvre l'onglet Beat.",
+    "Réglages : la partie « Sauvegarde » se replie."
   ]
 }
