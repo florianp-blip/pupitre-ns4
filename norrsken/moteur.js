@@ -56,9 +56,9 @@ class Env{constructor(){this.v=0;this.s=0}
 
 /* ---------- voix ---------- */
 const tl=new Float32Array(SUB),tr=new Float32Array(SUB);
-class Voice{constructor(){this.on=false;this.env=new Env;this.mod=new Env;this.f=[new SVF,new SVF,new SVF,new SVF];this.ph=new Float64Array(16);this.ks=new Float32Array(4096)}
+class Voice{constructor(){this.on=false;this.env=new Env;this.mod=new Env;this.oe=new Env;this.f=[new SVF,new SVF,new SVF,new SVF];this.ph=new Float64Array(16);this.ks=new Float32Array(4096)}
   start(L,key,n,v,g,kind){this.L=L;this.key=key;this.n=n;this.v=v;this.g=g;this.kind=kind;this.on=true;this.rel=false;this.held=false;this.sost=false;this.t=0;this.amp=0;this.cut=0;this.kill=false;this.age=++Voice.c;
-    for(const f of this.f)f.clr();this.lp1=this.lp2=0;this.fb=0;this.mod.v=0}
+    for(const f of this.f)f.clr();this.lp1=this.lp2=0;this.fb=0;this.mod.v=0;this.oe.v=0}
 }
 Voice.c=0;
 
@@ -93,7 +93,7 @@ class Mod1{constructor(){this.p=0;this.f=[new SVF,new SVF];this.e=0}
           if(!(i&15)){const c=ty===4?amt:clamp(this.e*(1+amt*7),0,1);const fr=380*(2300/380)**c;this.f[0].set(fr,3.6);this.f[1].set(fr,3.6)}this.f[0].run(l);this.f[1].run(r);l=l*.12+this.f[0].bp*.95;r=r*.12+this.f[1].bp*.95;break}
         case 6:{const x=this.p;g=x<.04?1-x/.04:Math.min(1,((x-.04)/.62)**1.4);const m=1-amt*(1-g);l*=m;r*=m;break}}
       L[i]=l;R[i]=r}}}
-const DIV=[0,.25,.5,1,1.5,2,3,4,6,8]; // battements par temps : ronde, blanche, noire, ternaire…
+const DIV=[0,.25,.5,1,1.5,2,3,4,6,8,.0625,.09375,.125,.1875,.375,.75,12,16]; // battements par temps : ronde, blanche, noire, ternaire…
 class Mod2{constructor(){this.p=0;this.q=0;this.a=new Float32Array(24);this.d=[new Line(.06),new Line(.06)];this.fl=0;this.fr=0}
   run(L,R,n,ty,rate,amt){const a=this.a,f=exp1(rate,.06,9);if(ty<=2){ // phaser, vibe
       const st=ty===1?6:4,fb=ty===1?.55*amt:.15;
@@ -117,7 +117,7 @@ class Amp{constructor(){this.eq=[0,1].map(()=>[new Shelf,new Shelf,new Shelf]);t
     if(Math.abs(b-.5)+Math.abs(m-.5)+Math.abs(t-.5)>.01)for(let c=0;c<2;c++){const B=c?R:L,e=this.eq[c];e[0].set('l',110,(b-.5)*30);e[1].set('p',exp1(mf,200,6000),(m-.5)*30,.8);e[2].set('h',4200,(t-.5)*30);for(let i=0;i<n;i++)B[i]=e[2].run(e[1].run(e[0].run(B[i])))}}}
 class Comp{constructor(){this.e=0}run(L,R,n,a,fast){const th=.32*(1-a*.88),ra=1-1/(2+a*6),A=fast?.02:.004,Rr=fast?.0006:.00012,mk=(.32/th)**(ra*.62);let e=this.e;for(let i=0;i<n;i++){const x=Math.max(Math.abs(L[i]),Math.abs(R[i]));e+=(x-e)*(x>e?A:Rr);const g=(e>th?(th/e)**ra:1)*mk;L[i]*=g;R[i]*=g}this.e=e}}
 class Dly{constructor(){this.d=[new Line(2.6),new Line(2.6)];this.t=0;this.l=[0,0];this.h=[0,0];this.p=0}
-  run(L,R,n,time,sync,bpm,fb,mix,pp,ana){const T_=clamp(sync?60/bpm*[0,4,2,1,.75,.6667,.5,.375,.3333,.25][sync]:exp1(time,.02,1.5),.01,2.5)*SR;if(!this.t)this.t=T_;const k=ana?.00025:.0012,lc=ana?.22:.62;
+  run(L,R,n,time,sync,bpm,fb,mix,pp,ana){const T_=clamp(sync?60/bpm*[0,4,2,1,.75,.6667,.5,.375,.3333,.25,1.5,1.3333,1.2,.6,.3,.16667,.125,.08333,.0625][sync]:exp1(time,.02,1.5),.01,2.5)*SR;if(!this.t)this.t=T_;const k=ana?.00025:.0012,lc=ana?.22:.62;
     for(let i=0;i<n;i++){this.t+=(T_-this.t)*k;this.p+=.7/SR;if(this.p>=1)this.p--;const w=ana?this.t*(1+.0011*sin(this.p)):this.t;let a=this.d[0].at(w),b=this.d[1].at(w);
       this.l[0]+=(a-this.l[0])*lc;this.l[1]+=(b-this.l[1])*lc;a=this.l[0];b=this.l[1];this.h[0]+=(a-this.h[0])*.012;this.h[1]+=(b-this.h[1])*.012;a-=this.h[0];b-=this.h[1];
       const F=fb*1.02;if(pp){this.d[0].put(tanh((L[i]+R[i])*.5+b*F));this.d[1].put(tanh(a*(F>.1?1:F*10)*.98))}else{this.d[0].put(tanh(L[i]+a*F));this.d[1].put(tanh(R[i]+b*F))}
@@ -160,11 +160,11 @@ class Organ{constructor(){this.ph=new Float64Array(WH);this.g=new Float32Array(W
     this.cv.run(L,n,P.cv|0);for(let i=0;i<n;i++)R[i]=L[i]}}
 
 /* ---------- couche ---------- */
-const SM=['vol','pan','cut','res','ctrl','lfoamt','vib','det','mix','fenv','m1rate','m1amt','m2rate','m2amt','drive','bass','mid','midf','treb','comp','dtime','dfb','dmix','rmix','click','reso','tone','lforate'];
+const SM=['vol','pan','cut','res','ctrl','lfoamt','vib','det','mix','fenv','m1rate','m1amt','m2rate','m2amt','drive','bass','mid','midf','treb','comp','dtime','dfb','dmix','rmix','click','reso','tone','lforate','oamt'];
 class Layer{constructor(i){this.i=i;this.kind=i<2?'org':i<4?'pia':'syn';this.p=null;this.m={};this.s={db:new Float32Array(9)};this.org=i<2?new Organ:null;this.held=[];this.L=new Float32Array(BL);this.R=new Float32Array(BL);
     this.m1=new Mod1;this.m2=new Mod2;this.amp=new Amp;this.cp=new Comp;this.dl=new Dly;this.rv=new Verb;this.rs=i===2||i===3?new Reso:null;this.tb=[new Shelf,new Shelf,new Shelf,new Shelf];this.tail=0;this.lfo=0;this.sh=0;this.lv=0;this.arp={k:[],i:0,t:0,c:[]};this.gl=null;this.pk=0;this.g0=0;this.pn=.5}
   tgt(k,src){let v=this.p[k];const m=this.m[k];if(m)for(let j=0;j<3;j++)if(m[j]!=null)v+=src[j]*(m[j]-this.p[k]);return v}
-  smooth(src){for(const k of SM){if(this.p[k]==null)continue;const t=this.tgt(k,src),s=this.s[k];this.s[k]=s==null?t:s+(clamp(t,0,1)-s)*.22}
+  smooth(src){for(const k of SM){if(this.p[k]==null)continue;const t=this.tgt(k,src),s=this.s[k];this.s[k]=s==null?t:s+(clamp(t,k==='oamt'?-1:0,1)-s)*.22}
     if(this.org)for(let d=0;d<9;d++){const t=clamp(this.tgt('d'+d,src),0,8);this.s.db[d]+=(t-this.s.db[d])*.25}}}
 
 class Moteur extends AudioWorkletProcessor{
@@ -181,22 +181,22 @@ class Moteur extends AudioWorkletProcessor{
     case'smp':SETS[d.id]=d.z;break;case'unsmp':delete SETS[d.id];break;
     case'panic':for(const l of this.la){this.hush(l,true);l.arp.k=[];l.arp.c=[]}this.down.clear();this.sus=0;break}}
   hush(L,now){for(const v of this.v)if(v.on&&v.L===L){if(now)v.kill=true;else this.rel(v)}if(L.org)L.org.clr();L.held=[]}
-  rel(v){v.rel=true;v.held=false;v.env.off();v.mod.off()}
+  rel(v){v.rel=true;v.held=false;v.env.off();v.mod.off();v.oe.off()}
   pedal(x){const was=this.sus;this.sus=x;if(was>=.35&&x<.35){for(const v of this.v)if(v.on&&v.held&&!v.sost)this.rel(v);for(const l of this.la){if(l.org)l.org.lift();l.arp.k=l.arp.k.filter(k=>!k.h)}}}
   sost(on){this.sos=on;for(const v of this.v)if(v.on){if(on&&!v.rel&&!v.held)v.sost=true;else if(!on&&v.sost){v.sost=false;if(v.held&&this.sus<.35)this.rel(v)}}}
   zg(L,n){ // gain de la couche à cette touche, selon les points de partage
-    const z=L.p.zones,sp=this.g.split;let g=0;let lo=-1e3;const pts=[];sp.forEach((s,i)=>{if(s!=null)pts.push([s,[0,3,6][this.g.xf[i]||0]])});
+    const z=L.p.zones,sp=this.g.split;let g=0;let lo=-1e3;const pts=[];sp.forEach((s,i)=>{if(s!=null)pts.push([s,[0,6,12][this.g.xf[i]||0]])});
     for(let k=0;k<=pts.length;k++){if(!z[k])continue;let a=1;if(k>0){const[s,w]=pts[k-1];a=Math.min(a,w?clamp((n-s+w+.5)/(2*w),0,1):n>=s?1:0)}if(k<pts.length){const[s,w]=pts[k];a=Math.min(a,w?clamp((s+w-n-.5)/(2*w),0,1):n<s?1:0)}g+=a}return Math.min(1,g)}
   noteOn(n,v){this.down.set(n,v);for(const L of this.la){if(!L.p||!L.p.on)continue;const g=this.zg(L,n);if(g<=.01)continue;if(L.p.arp){L.arp.k=L.arp.k.filter(k=>k.n!==n||(k.h=false));if(!L.arp.k.length){L.arp.i=0;L.arp.t=0}L.arp.k.push({n,v,g,h:false});continue}this.trig(L,n,v,g)}}
   noteOff(n){this.down.delete(n);for(const L of this.la){if(!L.p)continue;const S=this.sus>=.35&&L.p.sus;if(L.p.arp){for(const k of L.arp.k)if(k.n===n)k.h=true;if(!S&&!L.p.hold)L.arp.k=L.arp.k.filter(k=>k.n!==n)}this.untrig(L,n,S)}}
   trig(L,key,v,g){const P=L.p,n=key+this.g.trans+(P.oct|0)*12;
     if(L.kind==='org'){if(n>=12&&n<=120)L.org.on(n,v,g,P);L.tail=SR;return}
     L.tail=SR*8;const curve=[1,.65,1.5,0][P.touch|0],vv=curve?v**curve:.8;
-    if(L.kind==='syn'&&P.mode){const old=this.v.find(q=>q.on&&q.L===L&&!q.rel&&!q.kill&&!q.u);L.held=L.held.filter(h=>h.key!==key);L.held.push({key,n,v:vv,g});if(old){for(const q of this.v)if(q.on&&q.L===L&&!q.rel&&!q.kill){q.key=key;q.n=n;q.held=false;if(P.mode===1){q.v=vv;q.env.on();q.mod.on()}}return}}
+    if(L.kind==='syn'&&P.mode){const old=this.v.find(q=>q.on&&q.L===L&&!q.rel&&!q.kill&&!q.u);L.held=L.held.filter(h=>h.key!==key);L.held.push({key,n,v:vv,g});if(old){for(const q of this.v)if(q.on&&q.L===L&&!q.rel&&!q.kill){q.key=key;q.n=n;q.held=false;if(P.mode===1){q.v=vv;q.env.on();q.mod.on();q.oe.on()}}return}}
     this.voice(L,key,n,vv,g)}
   voice(L,key,n,v,g){const P=L.p;for(const q of this.v)if(q.on&&q.L===L&&q.key===key&&!q.kill&&L.kind==='pia')this.rel(q);
     let b=null;for(const q of this.v)if(!q.on){b=q;break}if(!b){let bs=1e9;for(const q of this.v){const s=(q.rel?0:q.held?1e6:2e6)+q.amp*1e5+q.age*1e-3;if(s<bs){bs=s;b=q}}}
-    b.start(L,key,n,v,g,L.kind);b.env.v=0;b.env.on();b.mod.on();const glide=P.glide>.01&&L.gl!=null;b.pn=glide?L.gl:n;L.gl=n;
+    b.start(L,key,n,v,g,L.kind);b.env.v=0;b.env.on();b.mod.on();b.oe.on();const glide=P.glide>.01&&L.gl!=null;b.pn=glide?L.gl:n;L.gl=n;
     for(let i=0;i<16;i++)b.ph[i]=L.kind==='syn'?Math.random():0;
     const set=L.kind==='pia'?PIA[P.model]??P.model:P.osc===3?P.smp:null;b.z=null;
     if(typeof set==='string'){b.z=zone(set,n,v);b.pos=L.kind==='syn'&&b.z?Math.min(b.z.l.length*.3,(P.ctrl||0)*.25*b.z.sr):0;if(!b.z){b.on=false;return}}
@@ -229,12 +229,12 @@ class Moteur extends AudioWorkletProcessor{
       v.t+=n;if(de*v.dmp<2e-4)v.on=false}
     if(v.rel&&v.dmp<3e-4||v.kill)v.on=false}
 
-  synth(v,L,a,n){const P=L.p,s=L.s,E=v.env.tick(exp1(P.aa,.0008,9),exp1(P.ad,.008,18),P.as**1.6,exp1(P.ar,.006,14)),M=v.mod.tick(exp1(P.ma,.0008,9),exp1(P.md,.008,18),P.ms,exp1(P.mr,.006,14));
+  synth(v,L,a,n){const P=L.p,s=L.s,E=v.env.tick(exp1(P.aa,.0008,9),exp1(P.ad,.008,18),P.as**1.6,exp1(P.ar,.006,14)),M=v.mod.tick(exp1(P.ma,.0008,9),exp1(P.md,.008,18),P.ms,exp1(P.mr,.006,14)),OE=s.oamt?v.oe.tick(exp1(P.oa,.0008,9),exp1(P.od,.008,18),P.od>.995?1:0,exp1(P.or,.006,14))*s.oamt*(P.ovel?v.v:1):0;
     if(!v.env.s&&v.rel||v.kill){v.on=false}
     const gk=P.glide>.01?1-Math.exp(-n/SR/exp1(P.glide,.008,1.1)):1;v.pn+=(v.n-v.pn)*gk;v.t+=n;
-    const lf=L.lv,dly=Math.min(1,v.t/SR/.45),vib=sin(L.vp)*(s.vib*(P.vsrc===0?dly:P.vsrc===1?this.ss[0]:this.ss[2]))*.55;
-    const pd=P.lfodst===1?lf*s.lfoamt*s.lfoamt*12:0,nn=v.pn+vib+pd+this.bs*(P.bnd??2)+this.g.tune/100+(P.fine||0)/100+(P.semi||0)+(P.menvp||0)*M*24;
-    const f=mtof(nn),q=f/SR,ct=clamp(s.ctrl+(P.lfodst===2?lf*s.lfoamt*.5:0)+(P.menvc?M*.8*P.menvc:0),0,1),U=1+(P.uni|0)*2-(P.uni?0:0),det=s.det,ph=v.ph;
+    const lf=L.lv,dly=Math.min(1,v.t/SR/.45),vib=sin(L.vp)*(s.vib*(P.vsrc===0?dly:P.vsrc===3?1:this.ss[P.vsrc===1?0:P.vsrc===4?1:2]))*.55;
+    const pd=P.lfodst===1?lf*s.lfoamt*s.lfoamt*12:0,nn=v.pn+vib+pd+this.bs*(P.bnd??2)+this.g.tune/100+(P.fine||0)/100+(P.semi||0)+(P.menvp||0)*M*24+(P.opit?OE*24:0);
+    const f=mtof(nn),q=f/SR,ct=clamp(s.ctrl+(P.lfodst===2?lf*s.lfoamt*.5:0)+(P.menvc?M*.8*P.menvc:0)+(P.opit?0:OE),0,1),U=1+(P.uni|0)*2-(P.uni?0:0),det=s.det,ph=v.ph;
     let st=false;const w=tl,z=tr;w.fill(0);
     if(P.osc===3){const y=v.z;if(!y){v.on=false;return}st=!!y.rr;const inc=2**((nn-y.r)/12)*y.sr/SR,b=y.l,c=y.rr;let p=v.pos;for(let i=0;i<n;i++){if(!y.le&&p>=b.length-4){v.on=false;break}if(y.le&&p>=y.le)p-=y.le-y.ls;w[i]=herm(b,p,y.ls,y.le)*y.g*1.7;if(c)z[i]=herm(c,p,y.ls,y.le)*y.g*1.7;p+=inc}v.pos=p}
     else if(P.osc===0&&P.wav===4){st=true;z.fill(0);const D=ct*.36,ta=mip(T.saw,f*1.02);for(let k=0;k<7;k++){const o=[0,-1,1,-.63,.61,-.27,.25][k],g=(k?.17+.12*ct:.34-.1*ct)*1.3,qq=q*2**(o*D/12),pl=k?.5+.42*(k&1?1:-1):.5;let p=ph[k];for(let i=0;i<n;i++){p+=qq;if(p>=1)p--;const x=p*TN,j=x|0,y=(ta[j]+(ta[j+1]-ta[j])*(x-j))*g;w[i]+=y*(1.1-pl);z[i]+=y*(.1+pl)}ph[k]=p}}
@@ -260,7 +260,7 @@ class Moteur extends AudioWorkletProcessor{
     for(const L of this.la){const P=L.p;if(!P)continue;L.smooth(this.ss);const s=L.s;this.arps(L,n);const l=L.L,r=L.R;let act=false;l.fill(0);r.fill(0);
       if(L.org){if(L.org.live()){act=true;L.org.run(l,r,n,P,s,2**((this.bs*2*(P.bnd?1:0)+G.tune/100)/12))}}
       else{L.lfr=P.lfosync?G.bpm/60*DIV[P.lfosync]:exp1(s.lforate??.5,.04,30);
-        for(let a=0;a<n;a+=SUB){const m=Math.min(SUB,n-a);if(L.kind==='syn'){L.lfo+=L.lfr*m/SR;if(L.lfo>=1){L.lfo-=Math.floor(L.lfo);L.sh=rnd()}L.vp=((L.vp||0)+5.6*m/SR)%1;const p=L.lfo,t=[p<.5?4*p-1:3-4*p,1-2*p,2*p-1,p<.5?1:-1,L.sh][P.lfow|0];L.lv+=(t-L.lv)*(P.lfow===0?1:.55)}
+        for(let a=0;a<n;a+=SUB){const m=Math.min(SUB,n-a);if(L.kind==='syn'){L.lfo+=L.lfr*m/SR;if(L.lfo>=1){L.lfo-=Math.floor(L.lfo);L.sh=rnd()}L.vp=((L.vp||0)+(4+3.2*(P.vrate??.5))*m/SR)%1;const p=L.lfo,t=[p<.5?4*p-1:3-4*p,1-2*p,2*p-1,p<.5?1:-1,L.sh][P.lfow|0];L.lv+=(t-L.lv)*(P.lfow===0?1:.55)}
           for(const v of this.v)if(v.on&&v.L===L){act=true;L.kind==='syn'?this.synth(v,L,a,m):this.piano(v,L,a,m)}}
         if(act&&L.kind==='pia'&&P.timb){const[b,t,md]=[[0,0,0],[2,-9,0],[-1,5,2],[-5,8,4]][P.timb|0],B=L.tb;B[0].set('l',180,b);B[1].set('l',180,b);B[2].set('h',2600,t);B[3].set('h',2600,t);for(let i=0;i<n;i++){l[i]=B[2].run(B[0].run(l[i]));r[i]=B[3].run(B[1].run(r[i]))}}}
       if(act)L.tail=SR*(P.rv?RV[P.rty|0][1]*1.3+1:1)+(P.dl?SR*(2+8*(s.dfb||0)):0);else if(L.tail<=0){L.pk*=.9;continue}else L.tail-=n;
