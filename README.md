@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.20, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.21, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -95,7 +95,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 ## Au doigt
 
 - **Changer d'onglet** : balaie l'écran vers la gauche ou la droite, d'un geste vif. Pars d'un endroit libre : sur un curseur, un carré, une touche ou une partition, rien ne se passe. Pendant une prise ou un exercice non plus.
-- **Voir la taille d'un iPad depuis un ordinateur** : réglages, « Simuler un iPad 11 pouces ». « Taille normale » revient à la fenêtre entière.
+- **Voir la taille d'un iPad depuis un ordinateur** : réglages, « Simuler un iPad 11 pouces ». Le cadre reste à 100 % ; si la fenêtre est plus petite, il défile. « Taille normale » revient à la fenêtre entière.
 
 ## Le métronome et le 1
 
