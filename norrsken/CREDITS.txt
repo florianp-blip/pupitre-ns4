@@ -1,0 +1,11 @@
+Norrsken : instrument original, sans lien avec Clavia/Nord.
+
+Sons enregistrés (convertis en MP3, raccourcis)
+- Piano à queue : Salamander Grand Piano V3, Alexander Holm, CC BY 3.0, https://archive.org/details/SalamanderGrandPianoV3
+- Tines 1977 : jRhodes3d, Jeff Learman, CC BY 4.0, https://github.com/sfzinstruments/jlearman.jRhodes3d
+- Piano droit, cordes, vents, cuivres, percussions, orgue d'église : VS Chamber Orchestra Community Edition, Versilian Studios, CC0
+
+Lecture des programmes Nord Stage 4 : ns4decode, licence MIT
+Copyright (c) 2024 Randy
+Copyright (c) 2025 guyd789 (Nord User Forum) & Randy
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
