@@ -14,3 +14,7 @@ Polices
 - League Gothic, The League of Moveable Type, SIL Open Font License 1.1, https://github.com/theleagueof/league-gothic
 - Libre Franklin, Impallari Type, SIL Open Font License 1.1, https://github.com/impallari/Libre-Franklin
 Texte de la licence : https://openfontlicense.org
+
+Lien avec le clavier
+- Lecture des programmes par USB : échange décrit par le projet OpenNord
+- Numéros de contrôleurs MIDI : midi.guide, CC BY-SA 4.0, https://midi.guide ; valeurs des sélecteurs : ns4mcp, gbulfon, licence MIT, https://github.com/gbulfon/ns4mcp

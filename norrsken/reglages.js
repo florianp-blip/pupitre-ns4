@@ -58,7 +58,7 @@ function sample(s){s=s||'';const t=(...r)=>r.some(x=>x.test(s));
 /* numéro d'un son dans un programme : MurmurHash2 de son nom de fichier, tel que décrit par OpenNord */
 function numero(n){const d=[...n].map(c=>c.charCodeAt(0)&255),m=0x5bd1e995,N=d.length;let h=N,i=0;for(;N-i>=4;i+=4){let k=(d[i]<<24|d[i+1]<<16|d[i+2]<<8|d[i+3])>>>0;k=Math.imul(k,m)>>>0;k=Math.imul((k^k>>>24)>>>0,m)>>>0;h=(Math.imul(h,m)^k)>>>0}
   const q=N-i;if(q===3)h=(h^d[i+2]<<16)>>>0;if(q>=2)h=(h^d[i+1]<<8)>>>0;if(q>=1)h=Math.imul((h^d[i])>>>0,m)>>>0;h=(h^h>>>13)>>>0;h=Math.imul(h,m)>>>0;return((h^h>>>15)>>>0)||1}
-const NOMS={},nomSon=id=>N4.SN[id]||NOMS[id]||'';
+const BRUT={},NOMS={1:'Son choisi sur le Nord'},nomSon=id=>N4.SN[id]||NOMS[id]||'';
 /* type, famille et onde du Stage 4 vers l'oscillateur le plus proche */
 function onde(x,ty,f,w,c){x.ctrl=c;if(ty===0){x.osc=0;const k=[1,1,1];
     if(f===0){x.wav=[7,0,1,2,2,2,6][w]??1;x.ctrl=[0,0,0,0,.37,.87,1][w]??0}
@@ -110,10 +110,12 @@ async function zip(f){const base=Math.max(0,f.size-66000),t=await part(f,base,f.
     out.push({name:td.decode(new Uint8Array(c.buffer,p+46,nl)).normalize('NFC'),m:u16(c,p+10),cs,lo});p+=46+nl+xl+k}return out}
 async function body(f,e){const h=await part(f,e.lo,e.lo+30),a=e.lo+30+u16(h,26)+u16(h,28),b=f.slice(a,a+e.cs);return e.m===0?new Uint8Array(await b.slice(0,8192).arrayBuffer()):new Uint8Array(await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
 function head(path,b){if(b.length<868)return null;const d=new DataView(b.buffer,b.byteOffset,b.byteLength);if(u32(d,0)!==0x4e494243||u32(d,8)!==0x7034736e)return null;const k=u16(d,12),s=u16(d,14);if(k>7||s>63)return null;
-  const x=decode(b,path.replace(/^.*\//,'').replace(/\.ns4p$/i,''));x.id=`nord-${k}-${s}`;x.pos='ABCDEFGH'[k]+(s>>3)+1;x.pos='ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);return x}
+  const x=decode(b,path.replace(/^.*\//,'').replace(/\.ns4p$/i,''));x.id=`nord-${k}-${s}`;x.pos='ABCDEFGH'[k]+(s>>3)+1;x.pos='ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);BRUT[x.id]=b.slice(0,4096);return x}
 /* seuls les programmes sont lus : les pianos et samples du backup ne sont ni ouverts ni copiés */
 async function lire(files,dit=()=>{}){const out=[];for(const f of files){if(/\.ns4p$/i.test(f.name)){const x=head(f.name,new Uint8Array(await f.slice(0,8192).arrayBuffer()));if(x)out.push(x);continue}
     const tout=await zip(f);for(const e of tout){const m=e.name.match(/([^/]+)\.(nsmp\d?|npno)$/i);if(m){const n=m[2][0]==='n'&&/npno/i.test(m[2])?m[1].replace(/_/g,' '):m[1];NOMS[numero(n)]=n}}
     const l=tout.filter(e=>/\.ns4p$/i.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name));for(let i=0;i<l.length;i++){const x=head(l[i].name,await body(f,l[i]));if(x)out.push(x);if(i%25===0)dit(`Lecture des programmes, ${i+1} sur ${l.length}`)}}return out}
-globalThis.Reg={numero,nomSon,LAYERS,DV,SY,DEF,WAV,DIG,FMN,SMP,PIA,DB,full,slim,USINE,lire,decode,B:N4.B};
+/* un programme lu directement sur le clavier, ou repris de Norrbro */
+function fiche(id,n,b){const[,k,s]=id.split('-'),v=k==='L',x=decode(b,n,v?'Mode Live':'Mon Nord');x.id=id;x.pos=v?'L1'+(+s+1):'ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);return x}
+globalThis.Reg={BRUT,fiche,NOMS,numero,nomSon,LAYERS,DV,SY,DEF,WAV,DIG,FMN,SMP,PIA,DB,full,slim,USINE,lire,decode,B:N4.B};
 })();
