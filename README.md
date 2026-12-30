@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.14, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.15, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -35,7 +35,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Partitions** : tes PDF en pleine page. Un clic à droite pour la page d'après, un clic à gauche pour celle d'avant. Les flèches et les pédales tourne-page marchent aussi. « Demi-page » laisse le bas de la page sous tes yeux pendant que la suite arrive. « Annoter » pour surligner et écrire dessus.
 - **Exercices** : « Mon plan » pour un entraînement suivi, les accords en seize étapes, « Oreille vers main » pour rejouer des phrases à l'oreille, et « Ralentir » pour travailler un passage d'un enregistrement.
 - **Métronome** : la pastille du tempo, en haut à droite, dans tous les onglets.
-- **Réglages** : ils s'ouvrent en touchant le point en haut à droite, vert quand le Nord est relié. Liaison avec le Nord, style de l'appli (Nord, Graphite, Piano noir, Studio clair), noms des notes (do ré mi ou C D E), « Mes appareils » pour retrouver tes données sur ton Mac, ton iPad et ton téléphone, sauvegarde complète ou automatique, numéro de version et mises à jour.
+- **Réglages** : ils s'ouvrent en touchant le point en haut à droite, vert quand le Nord est relié. Liaison avec le Nord, style de l'appli (Nord, Nord Stage, Graphite, Piano noir, Studio clair), noms des notes (do ré mi ou C D E), « Mes appareils » pour retrouver tes données sur ton Mac, ton iPad et ton téléphone, sauvegarde complète ou automatique, numéro de version et mises à jour.
 
 ## Ranger les programmes
 

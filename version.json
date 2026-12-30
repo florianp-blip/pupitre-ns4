@@ -1,7 +1,9 @@
 {
-  "version": "3.7.14",
+  "version": "3.7.15",
   "date": "30 décembre 2026",
   "notes": [
+    "Un nouveau style, « Nord Stage », ressemble au panneau du clavier : touches noires en caoutchouc, témoins ronds, curseurs à segments verts. Le choix en cours passe au gris clair, avec un témoin rouge.",
+    "Pour le choisir : Réglages (le rond en haut à droite), « Style », « Nord Stage ». Le style « Nord » d'avant reste là, sans changement.",
     "Beat : la colonne de droite descend beaucoup moins bas. Elle garde « Jeu » et le réglage du son. « Mes beats », « Morceau » et « Fichiers » sont côte à côte, sous les grilles.",
     "Beat : le réglage du son s'ouvre sur « Toute la batterie ». Touche un instrument dans la grille pour régler le sien.",
     "Beat et le looper passent tout seuls en mode suivi dès qu'une écoute est en cours, d'où qu'elle soit lancée. « Suivre » s'allume, et ils prennent le tempo de la musique.",
