@@ -13,7 +13,7 @@ let sv=0;const keep=()=>{clearTimeout(sv);sv=setTimeout(()=>{st.set('cur',R.slim
 let ctx=null,node=null,q=[],starting=null;const send=m=>{if(node)node.port.postMessage(m);else if(m.t!=='on'&&m.t!=='off')q.push(m)};
 async function start(){if(ctx){if(ctx.state!=='running')ctx.resume();return starting}
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume();
-  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20261230c')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
+  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20261230d')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
     node=new AudioWorkletNode(ctx,'norrsken',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>vu(e.data);node.onprocessorerror=()=>dit('Le moteur sonore s\'est arrêté. Recharge la page.',0);
     q=[];pushAll();dit('')}catch(e){dit('Ce navigateur n\'a pas pu lancer le moteur sonore : '+e.message,0)}})()}
 const reso=q=>{const x={...q};if(x.lib&&sets['u:'+x.lib]){if('model'in x&&'timb'in x)x.model='u:'+x.lib;else {x.osc=3;x.smp='u:'+x.lib}}return x};
@@ -79,7 +79,9 @@ async function connect(){if(!navigator.requestMIDIAccess){mst='absent';return le
 function wire(){for(const i of ins())i.onmidimessage=rx;led()}
 function led(){const n=ins().length;$('led').className=mst==='ok'?n?'on':'':'err';$('menu').title=etatMidi()}
 const etatMidi=()=>mst==='absent'?'Ce navigateur n\'a pas le MIDI. Sur iPad, ouvre l\'instrument dans MIDIWeb Browser ; sur ordinateur, dans Chrome.':mst==='refus'?'L\'accès MIDI est refusé ici. Ouvre l\'instrument à sa propre adresse et accepte le MIDI.':mst==='attente'?'Le MIDI attend ton accord.':ins().length?'Clavier relié : '+ins().map(i=>i.name).join(', '):'MIDI prêt. Branche ton clavier en USB.';
-function rx(e){const[s,a,b]=e.data,t=s&0xf0;if(s>=0xf0||conf.ch&&(s&15)+1!==conf.ch||enr)return;if(t===0x90&&b)on(a,b/127);else if(t===0x80||t===0x90)off(a);else if(t===0xe0)send({t:'bend',v:((b<<7|a)-8192)/8192});else if(t===0xd0)source(2,a/127);else if(t===0xc0){if(!(conf.suivi===false&&estNord(e))&&!choixNord(a,estNord(e)))go(a)}
+/* tempo : mesuré sur l'horloge MIDI, deux noires à la fois, si le Nord l'envoie */
+let tops=[];function horloge(ts){if(tops.length&&ts-tops.at(-1)>250)tops=[];tops.push(ts);if(tops.length<49)return;const b=Math.round(120000/(ts-tops[0]));tops=[ts];if(b>=30&&b<=300&&b!==cur.bpm){cur.bpm=b;pushG();draw()}}
+function rx(e){const[s,a,b]=e.data,t=s&0xf0;if(s===0xf8){if(conf.suivi!==false&&estNord(e))horloge(e.timeStamp||performance.now());return}if(s>=0xf0||conf.ch&&(s&15)+1!==conf.ch||enr)return;if(t===0x90&&b)on(a,b/127);else if(t===0x80||t===0x90)off(a);else if(t===0xe0)send({t:'bend',v:((b<<7|a)-8192)/8192});else if(t===0xd0)source(2,a/127);else if(t===0xc0){if(!(conf.suivi===false&&estNord(e))&&!choixNord(a,estNord(e)))go(a)}
   else if(t===0xb0){const v=b/127;if(learning&&learn){conf.learn[a]=learn;dit(`Le contrôleur ${a} règle maintenant « ${learn.l} ».`);learning=false;learn=null;draw();keep();return}
     const m=conf.learn[a];if(m){const p=spec(m.i,m.k);const x=p?.type==='bar'?Math.round(v*8):v;set(m.i,m.k,x,true);return}
     if(estNord(e)?conf.suivi!==false&&suitNord(a,b):a===0||a===32){if(!estNord(e))banque[a?1:0]=b;return}
