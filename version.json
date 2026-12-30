@@ -1,7 +1,8 @@
 {
-  "version": "3.7.15",
+  "version": "3.7.16",
   "date": "30 décembre 2026",
   "notes": [
+    "Beat : le texte sous « Humain », dans « Jeu », est parti.",
     "Un nouveau style, « Nord Stage », ressemble au panneau du clavier : touches noires en caoutchouc, témoins ronds, curseurs à segments verts. Le choix en cours passe au gris clair, avec un témoin rouge.",
     "Pour le choisir : Réglages (le rond en haut à droite), « Style », « Nord Stage ». Le style « Nord » d'avant reste là, sans changement.",
     "Beat : la colonne de droite descend beaucoup moins bas. Elle garde « Jeu » et le réglage du son. « Mes beats », « Morceau » et « Fichiers » sont côte à côte, sous les grilles.",
