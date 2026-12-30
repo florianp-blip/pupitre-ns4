@@ -1,7 +1,9 @@
 {
-  "version": "3.7.21",
+  "version": "3.7.22",
   "date": "30 décembre 2026",
   "notes": [
+    "Style « Nord Stage » : en haut, les sections, de « Mon Nord » à « Exercices », sont de vraies touches du Nord. La section ouverte passe au gris clair, son témoin rouge s'allume.",
+    "Sur l'iPad et sur un écran d'ordinateur moyen, ces touches ont leur propre rangée, sur toute la largeur.",
     "Réglages, « Simuler un iPad 11 pouces » : le cadre reste à 100 %, il n'est plus réduit. Si la fenêtre est trop petite, il défile.",
     "Style « Nord Stage » : les boutons de la barre du haut ont des arrondis nets aux quatre coins, même quand ils se touchent ou s'allument.",
     "Style « Nord Stage » : les touches sont bien unies. Le relief est redessiné sans traits blancs, surtout pour l'iPad.",
