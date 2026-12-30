@@ -1,7 +1,8 @@
 {
-  "version": "3.7.17",
+  "version": "3.7.18",
   "date": "30 décembre 2026",
   "notes": [
+    "Looper : la touche « Clic » a trois choix. Chaque appui passe au suivant : « Coupé », « Décompte », « Aux prises ». Avec « Décompte », le clic donne le départ, puis se tait.",
     "Dans MIDIWeb, sur iPad : toucher « Nord non connecté » pouvait figer la page, dans les réglages. Norrbro n'ouvre plus chaque prise MIDI qu'une seule fois.",
     "Beat : les motifs C et D ne sont plus vides. Dans chaque style, C est plus aéré et D plus chargé. Tes beats gardés ne changent pas : pour y avoir C et D, choisis à nouveau un style.",
     "Beat : les touches sous « Style » et « Kit » tiennent sur une ligne, de la tablette au grand écran.",
