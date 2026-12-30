@@ -241,7 +241,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie. La même touche est dans le volet du tempo, en haut, quand un son est écouté.
 - **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
-- **Clic** : se coupe complètement, décompte compris. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
+- **Clic** : chaque appui passe au choix suivant. « Coupé » : aucun clic, décompte compris. « Décompte » : le clic donne le départ, puis se tait. « Aux prises » : il continue pendant que tu enregistres. « Toujours », dans « Réglages », le garde aussi à la lecture. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
 - **Déplacer une prise** : glisse son carré vers un autre, sur la même piste ou une autre. Si l'autre est plein, ils échangent leur place.
 - **Caler les notes jouées** : dans « Réglages ». Noire, croche, triolet ou double-croche, pour les prises du câble USB. Un accord reste ensemble, les notes liées restent liées, et les doubles suivent le swing de Beat. Avec « Auto », Norrbro choisit lui-même. Si toute la prise est un peu en retard, ce retard est enlevé d'abord. Au départ, c'est « Non ». Ta prise d'origine est gardée : tu peux changer d'avis. Un carré peut avoir son propre calage, dans « Régler ».

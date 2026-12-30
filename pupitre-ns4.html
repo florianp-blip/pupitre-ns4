@@ -7281,7 +7281,7 @@ function draw(){
   on('[data-sheet]',b=>b.onclick=()=>{sheet=b.dataset.sheet;msg='';draw();v.querySelector('.lx')?.focus({preventScroll:true})});on('[data-close]',b=>b.onclick=shut);
   /* maintenir + ou − répète */
   on('[data-st]',b=>hit(b,()=>{const f=step1(b.dataset.st),d=+b.dataset.d;f(d);clearTimeout(repT);const go=()=>{f(d);repT=setTimeout(go,80)};repT=setTimeout(go,420)}));
-  on('[data-launch]',b=>hit(b,()=>launch(+b.dataset.launch)));on('[data-clk]',b=>hit(b,()=>{if(lc.click==='off')lc.click=lc.ck==='off'?'rec':lc.ck;else{lc.ck=lc.click;lc.click='off'}saveC();draw()}));
+  on('[data-launch]',b=>hit(b,()=>launch(+b.dataset.launch)));on('[data-clk]',b=>hit(b,()=>{/* coupé, décompte seul, puis le choix d'avant : aux prises ou toujours */if(lc.click==='off')lc.click='count';else if(lc.click==='count')lc.click=lc.ck==='all'?'all':'rec';else{lc.ck=lc.click;lc.click='off'}saveC();draw()}));
   on('[data-n]',b=>{b.onclick=()=>beats(+b.dataset.n)});on('[data-rcp]',b=>b.onclick=()=>recompter(+b.dataset.rcp));on('[data-x]',b=>b.onclick=()=>b.dataset.x==='d'?beats(L.n*2,true):beats(Math.max(1,Math.floor(L.n/2))));on('[data-nb]',b=>b.onclick=()=>bars_(+b.dataset.nb));
   on('[data-tap]',b=>hit(b,ts=>{taps=taps.filter(x=>ts-x<8000);if(taps.length&&ts-taps.at(-1)>2200)taps=[];taps.push(ts);if(taps.length>=4)tempo(6e4*(taps.length-1)/(ts-taps[0]))}));
   on('[data-mach]',b=>b.onclick=()=>Machine.toggle());on('[data-tr0]',b=>b.onclick=()=>Nord.ton(0));
