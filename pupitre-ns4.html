@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Norrbro</title>
-<script>try{const s=(JSON.parse(localStorage.getItem('nord.cfg'))||{}).style;if(['graphite','piano','studio'].includes(s))document.documentElement.dataset.style=s}catch{}</script>
+<script>try{const s=(JSON.parse(localStorage.getItem('nord.cfg'))||{}).style;if(['graphite','piano','studio','stage'].includes(s))document.documentElement.dataset.style=s}catch{}</script>
 <script>
 /* Réglages, « Simuler un iPad » : cette page ne garde qu'un cadre à la taille de l'iPad, et Norrbro s'ouvre dedans.
    Le cadre a la vraie largeur et la vraie hauteur : la mise en page est celle de l'iPad. S'il est plus grand que la fenêtre, il est montré en réduction. */
@@ -722,6 +722,25 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 [data-style]:root #stage .sfoot button:first-child{background:var(--cap)}[data-style]:root .tabs button[aria-selected=true]{border-bottom-color:var(--led)}
 [data-style]:root .tabs,[data-style]:root .bar1,[data-style]:root .lbar,[data-style]:root .pbar,[data-style]:root .obar{border-radius:7px}
 [data-style=graphite]:root :is(.on_.son small,.pad.on kbd,.pad.on small,.pbut button[aria-pressed=true] small),[data-style=piano]:root :is(.on_.son small,.pad.on kbd,.pad.on small,.pbut button[aria-pressed=true] small){color:#3a4046}
+/* Nord Stage : les touches du panneau. Cadre noir, caoutchouc, pastille en relief, témoin rond.
+   Le relief est translucide : chaque touche garde la couleur de son état. */
+[data-style=stage]{--red:#9e303a;--red2:#25292b;--paper:#36404b;--panel:#414d5a;--sheet:#414d5a;--strip:#b4c0ce;--cap:#292d2e;--led:#b6ec49;--lcd:#9fd0ee;--oled:#121619;--ledr:#ff5348}
+[data-style=stage]:root{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath fill='%2308090a' fill-rule='evenodd' d='M4 0h36a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4zM4 2a2 2 0 0 0-2 2v36a2 2 0 0 0 2 2h36a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z'/%3E%3Cpath fill='%23fff' fill-opacity='.2' d='M3 2h38v1H3z'/%3E%3Cpath fill='%23000' fill-opacity='.38' d='M2 39h40v3H2z'/%3E%3Cpath fill='%23000' fill-opacity='.14' d='M2 3h3v36H2zM39 3h3v36h-3z'/%3E%3Crect x='5.5' y='5.5' width='33' height='32' rx='11' fill='%23fff' fill-opacity='.07' stroke='%23000' stroke-opacity='.42' stroke-width='1.4'/%3E%3Cpath fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.1' d='M6.7 17.500a10 10 0 0 1 10-10.700h10.600a10 10 0 0 1 10 10.700'/%3E%3Cpath fill='none' stroke='%23000' stroke-opacity='.22' stroke-width='1.6' d='M7 26a10 10 0 0 0 10 10.300h10a10 10 0 0 0 10-10.300'/%3E%3C/svg%3E") 16 fill/16px/0 stretch;--mainb:#b43a3a;--mainh:#c94744;--mainc:#fff;--on2:#c3c8cb;--ldp:7px;--rl3:0px;--rl4:0px;--sel:0 0 #0000;--h-2b2f33:#292d2e;--bh-2b2f33:#292d2e;--h-5f1820:#3a4043;--h-e9a9ae:#7d868c;--pbs:inset 0 0 0 1.5px #93a3b3;
+--ldon:radial-gradient(circle at 50% 50%,#ffd9d2 0 1px,#ff5348 2.4px 3.6px,#1a0504 4px 4.6px,rgb(255 60 45/.5) 5px,#0000 9px);--ldoff:radial-gradient(circle at 50% 50%,#6d7376 0 1px,#4a4f52 2.4px 3.6px,#0b0c0d 4px 4.6px,#0000 5px);
+--seg:repeating-linear-gradient(var(--dir,to right),#0000 0 7px,#14181b 7px 9px);
+--pz:linear-gradient(90deg,#606468,#c3c6c8 14%,#a9acaf 32%,#85898c 45%,#f2f3f4 48% 52%,#a4a7aa 56%,#b4b7b9 82%,#55595c);--py:linear-gradient(180deg,#c3c6c8,#d6d8da 12%,#a9acaf 32%,#85898c 45%,#f2f3f4 48% 52%,#a4a7aa 56%,#b4b7b9 82%,#55595c)}
+[data-style=stage]:root :is(.btn,.ebtn,.lseg button,.seg button,.banks button,.step,.mclk button,.lstep button:not(.lval),.ltog,.lcol button,.lbig button,.lquick button,.lear button,.lmem button,.lask2 button,.lse button,.lsq [data-pad],.lvn,.pin_ button,.pad:not(.mt),.sc>div button,.ab button,.sb button,.ajl button,#sons button,.tn button,.txc button,#sbeat,.pbut button,.ktx,.ldn button,.lfx header button,#ret button,#pil button,#mbtn,#pbtn,#pstop,#kbtn,#cbtn,#full,.eacc button,#marches button,.oech button,.snb button,#stage .sfoot button){border-image:var(--bi)!important}
+[data-style=stage]:root :is(.lseg,.seg,.banks) button[aria-pressed=true]{background:var(--ldon) 50% 1px/18px 18px no-repeat var(--on2);color:#101314}
+[data-style=stage]:root :is(.lseg,.seg,.banks) button[aria-pressed=false]{background-image:var(--ldoff);background-position:50% 1px;background-size:18px 18px;background-repeat:no-repeat}
+[data-style=stage]:root :is(.lseg button:has(small),.banks button)[aria-pressed]{background-position:2px 2px}
+[data-style=stage]:root :is(.lseg button:not(:has(small)),.seg button)[aria-pressed]{padding-block:11px 3px}
+[data-style=stage]:root #marches button[aria-current],[data-style=stage]:root .pbut button[aria-pressed=true]{background:var(--on2)}
+@media (pointer:coarse){[data-style=stage]:root .songs li .sxa{border-image:var(--bi)!important}}
+.styv[data-style=stage] i:nth-child(n+3){border-radius:3px;box-shadow:inset 0 0 0 1px #08090a,inset 0 0 0 3px rgb(0 0 0/.25),inset 0 4px 0 rgb(255 255 255/.18)}.styv[data-style=stage] i:nth-child(3){background:#b43a3a}
+[data-style=stage]:root .btn.main{background:var(--mainb);color:#fff}[data-style=stage]:root .btn.main:hover:not(:disabled){background:var(--mainh)}
+[data-style=stage]:root .sl::-webkit-slider-runnable-track{border-radius:2px;background:var(--seg),linear-gradient(var(--dir,to right),var(--led) var(--f),var(--slot) var(--f))}
+[data-style=stage]:root :is(.jg,.jt,.jr,.pcol>section,.pform>section){box-shadow:var(--pbs)}
+[data-style=stage]:root #top nav button[aria-current=page]{background:var(--strip);color:#14181b}[data-style=stage]:root #top nav button[aria-current=page]::before{background:var(--ledr);box-shadow:0 0 6px rgb(255 60 45/.7)}
 /* piano noir : le filet de feutre rouge au-dessus des touches, et le nom en laiton */
 [data-style=piano]:root .view{box-shadow:0 -3px 0 #a02832;margin-top:3px}[data-style=piano]:root #top .brand{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-size:31px;color:#d9ae62}[data-style=piano]:root .tabs button[aria-selected=true]{border-bottom-color:#a02832}
 /* studio clair : l'encre sur les panneaux, le blanc sur les touches et les écrans */
@@ -734,7 +753,7 @@ body.sea{grid-template-rows:auto auto minmax(0,1fr)}
 /* la scène reste sombre : un écran clair éblouit dans le noir */
 [data-style=studio]:root #stage{color-scheme:dark;--paper:#24292d;--cap:#3a4147;--h-2b2f33:#353b41;--panel:#353b40;--sheet:#353b40;--ink:#eef1f3;--soft:#b5bdc4;--line:#4a5258;--c-c2ccd6:#c3cad0;--c-b8c4d0:#bcc4ca}[data-style=studio]:root #stage #sloop .shd .lpos{color:var(--lcd)}[data-style=studio]:root #stage .lsq.mu [data-pad]{background:none}
 /* le choix du style */
-.sty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sty button{border:0;padding:5px 5px 8px;border-radius:7px;background:none;color:inherit;font-weight:650;font-size:14.5px;line-height:1.2;cursor:pointer;outline:2px solid var(--line);outline-offset:-2px}.sty button:hover{outline-color:var(--soft)}.sty button[aria-pressed=true]{outline:3px solid var(--led);outline-offset:-3px}
+.sty{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.sty button{border:0;padding:5px 5px 8px;border-radius:7px;background:none;color:inherit;font-weight:650;font-size:14.5px;line-height:1.2;cursor:pointer;outline:2px solid var(--line);outline-offset:-2px}.sty button:hover{outline-color:var(--soft)}.sty button[aria-pressed=true]{outline:3px solid var(--led);outline-offset:-3px}
 .styv{display:block;position:relative;height:66px;margin-bottom:7px;border-radius:4px;background:var(--red);overflow:hidden}.styv i{position:absolute;border-radius:2px}.styv i:nth-child(1){left:5px;right:5px;top:13px;bottom:5px;background:var(--paper)}.styv i:nth-child(2){left:9px;right:9px;top:17px;height:15px;background:linear-gradient(90deg,var(--lcd) 0 32%,transparent 0) 5px 50%/calc(100% - 10px) 4px no-repeat var(--oled)}.styv i:nth-child(3){left:9px;width:calc(50% - 11px);bottom:9px;height:16px;background:var(--led)}.styv i:nth-child(4){right:9px;width:calc(50% - 11px);bottom:9px;height:16px;background:var(--cap)}
 @media (max-width:800px){.sty{grid-template-columns:repeat(2,minmax(0,1fr))}}
 [data-style=studio]:root .lsq.on output{color:#10151a!important}
@@ -3600,7 +3619,7 @@ const versSauve=()=>{plis.sauv=true;go('set');setTimeout(()=>document.querySelec
 const plis={},pli=(k,t,h,o)=>`<details class="pli" data-pli="${k}" ${plis[k]??o?'open':''}><summary>${t}</summary>${h}</details>`;
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.pli;if(k)plis[k]=e.target.open},true);
 /* ---------- le style : les couleurs et les titres, jamais la disposition ---------- */
-const STYLES=[['','Nord'],['graphite','Graphite'],['piano','Piano noir'],['studio','Studio clair']],TEINTE={'':'#9e303a',graphite:'#1a1c1e',piano:'#0b0a0a',studio:'#1d2023'};
+const STYLES=[['','Nord'],['stage','Nord Stage'],['graphite','Graphite'],['piano','Piano noir'],['studio','Studio clair']],TEINTE={'':'#9e303a',stage:'#9e303a',graphite:'#1a1c1e',piano:'#0b0a0a',studio:'#1d2023'};
 function habille(k){k=TEINTE[k]?k:'';if(k)document.documentElement.dataset.style=k;else delete document.documentElement.dataset.style;document.querySelector('meta[name=theme-color]')?.setAttribute('content',TEINTE[k])}
 habille(conf.style||'');
 /* ---------- simuler un iPad : voir le début du fichier ---------- */
@@ -4623,8 +4642,8 @@ select{appearance:none;background-color:var(--oled);color:var(--lcd);border:2px 
 option,optgroup{background:var(--oled);color:#fff}
 label{font-size:14.5px;font-weight:650}
 .sl{--slot:var(--bh-14181b);appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:none}
-.sl::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(to right,var(--led) var(--p,50%),var(--slot) var(--p,50%))}
-.sl::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(to right,var(--led) var(--p,50%),var(--slot) var(--p,50%))}
+.sl::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:var(--seg,linear-gradient(#0000,#0000)),linear-gradient(to right,var(--led) var(--p,50%),var(--slot) var(--p,50%))}
+.sl::-moz-range-track{height:10px;border-radius:5px;background:var(--seg,linear-gradient(#0000,#0000)),linear-gradient(to right,var(--led) var(--p,50%),var(--slot) var(--p,50%))}
 .sl::-webkit-slider-thumb{appearance:none;width:24px;height:36px;margin-top:-13px;border-radius:4px;background:var(--pz);box-shadow:0 2px 5px rgb(0 0 0/.55)}
 .sl::-moz-range-thumb{width:24px;height:36px;border:0;border-radius:4px;background:var(--bh-d9dee2)}
 .sl.held::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--v)}
@@ -4719,6 +4738,13 @@ aside{grid-template-columns:minmax(0,1fr)}
 .help{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
+/* le relief du style Nord Stage ; sans effet dans les autres styles */
+button:not(.lb,.st button,.song button),.file{border-image:var(--bi,none)}
+#tool button[aria-pressed=true],.pt button[aria-pressed=true],#jbr button[aria-pressed=true],.who button[aria-pressed=true],.duo button[aria-pressed=true],.ms button[aria-pressed=true]{background:var(--ldon,none) 50% 1px/18px 18px no-repeat var(--on2,var(--bh-eef3f7))}
+#tool button[aria-pressed=false],.pt button[aria-pressed=false],#jbr button[aria-pressed=false],.who button[aria-pressed=false],.duo button[aria-pressed=false]{background-image:var(--ldoff,none);background-position:50% 1px;background-size:18px 18px;background-repeat:no-repeat}
+#tool button,.pt button,#jbr button,.who button,.duo button[aria-pressed]{padding-top:var(--ldp,0)}
+#play:not(.on){background:var(--mainb,var(--led));color:var(--mainc,var(--dark))}#play:not(.on):hover{background:var(--mainh,var(--bh-c9f56d))}
+.box,aside section{box-shadow:var(--pbs,none)}
 .vg{display:flex;align-items:center;gap:10px;font-weight:650}.vg .sl{width:110px}.vg output{min-width:3.4em;font-variant-numeric:tabular-nums}@media(max-width:1560px){.ur span{display:none}}@media(max-width:1240px){.vg span{display:none}.vg .sl{width:90px}}@media(max-width:700px){.vg{flex:1 1 100%}.vg span{display:inline}.vg .sl{flex:1}}
 `,BHTML=`<div class="bar">
   <div class="g"><button id="play"><i></i><span>Lecture</span></button><button id="rec" aria-pressed="false"><i></i>Rec</button></div>
