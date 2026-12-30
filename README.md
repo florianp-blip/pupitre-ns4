@@ -139,6 +139,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Beat : le jeu et le son d'ensemble
 
+- **Motifs A à D** : chaque style remplit les quatre. A est le rythme, B sa variante, C est plus aéré, D plus chargé.
 - **Jeu** : glisse le point dans le carré. Vers la droite, plus de coups. Vers la gauche, moins. En haut plus fort, en bas plus doucement. Au centre, le motif est joué tel quel. Ta grille ne change pas.
 - **Revenir à mon motif** : la batterie rejoue exactement les coups de ta grille. **Garder ce jeu dans mon motif** : les coups ajoutés s'écrivent dans la grille.
 - **Breaks** : toutes les 8, 4 ou 2 mesures. Ils sont écrits un par un, pour chaque famille de styles : caisse claire, trois toms, puis la crash et la grosse caisse sur le 1. Courts au milieu d'une phrase, longs à la fin, et jamais deux fois le même de suite. Le jeu « Simple » les raccourcit, « Fort » les appuie.
