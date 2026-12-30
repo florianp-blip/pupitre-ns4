@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.13, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.14, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -131,7 +131,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 
 ## Mes beats
 
-- **Où** : onglet Beat, en haut à droite.
+- **Où** : onglet Beat, sous les grilles, à gauche. Au téléphone, juste après les grilles.
 - Donne un nom, « Garder ce beat ». Il garde tout : motifs, kit, sons, réglages, basse, synthé et tempo.
 - **« Garder les changements »** remplace le beat gardé. **« Garder à part »** en fait un deuxième.
 - Un beat modifié que tu remplaces sans le garder reste dans « Non gardés », en bas de la liste. Les cinq derniers y sont.

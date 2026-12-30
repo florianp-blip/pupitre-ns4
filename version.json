@@ -1,11 +1,14 @@
 {
-  "version": "3.7.13",
+  "version": "3.7.14",
   "date": "30 décembre 2026",
   "notes": [
+    "Beat : la colonne de droite descend beaucoup moins bas. Elle garde « Jeu » et le réglage du son. « Mes beats », « Morceau » et « Fichiers » sont côte à côte, sous les grilles.",
+    "Beat : le réglage du son s'ouvre sur « Toute la batterie ». Touche un instrument dans la grille pour régler le sien.",
     "Beat et le looper passent tout seuls en mode suivi dès qu'une écoute est en cours, d'où qu'elle soit lancée. « Suivre » s'allume, et ils prennent le tempo de la musique.",
     "Pour garder ton tempo, touche « Suivre » : il reste éteint jusqu'à la fin de cette écoute.",
     "Une prise en cours se termine à son tempo, le suivi s'allume après. Une boucle libre reste libre.",
     "Le carré du tempo, en haut, garde la même taille : trois chiffres, sans virgule pendant une écoute. Plus rien ne bouge autour.",
-    "« E », à côté du BPM, reste toujours là. Éteint : un appui relance l'écoute, avec la dernière source. Allumé : un appui l'arrête."
+    "« E », à côté du BPM, reste toujours là. Éteint : un appui relance l'écoute, avec la dernière source. Allumé : un appui l'arrête.",
+    "Une barre sépare chaque onglet, en haut, de « Mon Nord » à « Exercices »."
   ]
 }
