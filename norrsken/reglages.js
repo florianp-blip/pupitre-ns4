@@ -2,21 +2,22 @@
    Tables de lecture du fichier : ns4decode, © 2024 Randy, © 2025 guyd789 & Randy, licence MIT (texte dans CREDITS.txt), via Norrbro. */
 (()=>{
 const LAYERS=[{k:'org',n:'Orgue A'},{k:'org',n:'Orgue B'},{k:'pia',n:'Piano A'},{k:'pia',n:'Piano B'},{k:'syn',n:'Synthé A'},{k:'syn',n:'Synthé B'},{k:'syn',n:'Synthé C'}];
-const DV=['Libre','1/1','1/2','1/4','1/4 T','1/8','1/8 T','1/16','1/16 T','1/32'];
+const DV=['Libre','1/1','1/2','1/4','1/4 T','1/8','1/8 T','1/16','1/16 T','1/32','4/1','4/1 T','2/1','2/1 T','1/1 T','1/2 T','1/32 T','1/64'],
+  SY=['Libre','1/1','1/2','1/4','1/8 pt','1/4 T','1/8','1/16 pt','1/8 T','1/16','1/4 pt','1/2 T','1/4 S','1/8 S','1/16 S','1/16 T','1/32','1/32 T','1/64'];
 const FX={m1:0,m1sync:0,m1rate:.55,m1amt:.6,m2:0,m2rate:.4,m2amt:.5,eq:0,amp:0,drive:.2,bass:.5,mid:.5,midf:.45,treb:.5,cp:0,comp:.4,cpf:0,dl:0,dtime:.68,dsync:0,dfb:.35,dmix:.25,dpp:0,dana:0,rv:0,rty:1,rmix:.3,rtone:0};
 const BASE={on:0,vol:.7,pan:.5,oct:0,sus:1,bnd:2,zones:[1,1,1,1]};
 const DEF={
   org:{...BASE,bnd:0,...FX,eq:1,amp:5,drive:.15,model:0,d0:8,d1:8,d2:8,d3:0,d4:0,d5:0,d6:0,d7:0,d8:0,cv:0,perc:0,pthird:0,pfast:1,psoft:0,click:.4},
   pia:{...BASE,bnd:0,...FX,model:0,timb:0,touch:0,uni:0,softrel:0,reson:1,reso:.5},
-  syn:{...BASE,...FX,osc:0,wav:1,dig:0,alg:0,smp:'cordes',ctrl:0,int:0,det:.3,fine:0,uni:0,mode:0,glide:0,ft:1,cut:.75,res:.15,fenv:.5,ktrk:1,velf:0,fdrv:0,vela:1,aa:.05,ad:.5,as:.8,ar:.3,ma:0,md:.45,ms:0,mr:.3,menvc:0,menvp:0,lfow:0,lforate:.55,lfosync:0,lfoamt:0,lfodst:0,vib:0,vsrc:1,arp:0,arpdiv:5,arprng:0,gate:.6,hold:0,touch:0}};
+  syn:{...BASE,...FX,osc:0,wav:1,dig:0,alg:0,smp:'cordes',ctrl:0,int:0,det:.3,fine:0,uni:0,mode:0,glide:0,ft:1,cut:.75,res:.15,fenv:.5,ktrk:1,velf:0,fdrv:0,vela:1,aa:.05,ad:.5,as:.8,ar:.3,ma:0,md:.45,ms:0,mr:.3,menvc:0,menvp:0,oa:0,od:.4,or:.3,oamt:0,opit:0,ovel:0,vrate:.5,lfow:0,lforate:.55,lfosync:0,lfoamt:0,lfodst:0,vib:0,vsrc:1,arp:0,arpdiv:5,arprng:0,gate:.6,hold:0,touch:0}};
 const WAV=['Triangle','Scie','Impulsion','Synchro','Super scie','Double scie','Bruit','Sinus'],DIG=['Voix','Verre','Orgue','Métal','Anche','Creux','Nasal','Cordes'],FMN=['1:1','1:2','1:3','1:½','1:3,5','Cloche 14','Cloche 7','Double 5'];
-const SMP=[['cordes','Cordes'],['violoncelles','Violoncelles'],['cor','Cor'],['trompette','Trompette'],['flute','Flûte'],['clarinette','Clarinette'],['tuyaux','Orgue d\'église'],['marimba','Marimba'],['glock','Glockenspiel']];
+const SMP=[['cordes','Cordes'],['violoncelles','Violoncelles'],['cor','Cor'],['trompette','Trompette'],['flute','Flûte'],['clarinette','Clarinette'],['tuyaux','Orgue d\'église'],['marimba','Marimba'],['glock','Glockenspiel'],['tines','Tines'],['droit','Piano droit']];
 const PIA=[[0,'Piano à queue'],[1,'Piano droit'],[2,'Tines 1977'],[3,'Anches'],[4,'Électrique FM'],[5,'Clavi'],[6,'Marimba'],[7,'Glockenspiel']];
 const DB=[["16'","5⅓'","8'","4'","2⅔'","2'","1⅗'","1⅓'","1'"],["16'","8'","4'","2'","5⅓'","II","III","IV","1'"],["16'","Basse","8'","Flûte 8","5⅓'","4'","Vif 4","2'","1'"],["16'","8'","5⅓'","4'","2⅔'","2'","1⅗'","1⅓'","1'"],["16'","8'","Bourdon","5⅓'","4'","2⅔'","2'","1⅓'","1'"]];
 
 /* un programme : p[7] réglages (seulement ce qui diffère du départ), m[7] morphings, deux scènes */
 const full=x=>{const p=LAYERS.map((l,i)=>({...structuredClone(DEF[l.k]),...structuredClone(x.p?.[i]||{})}));const on=p.map(q=>q.on),vol=p.map(q=>q.vol);
-  return{n:x.n||'Sans nom',c:x.c||'',id:x.id||'',bpm:x.bpm||120,rot:x.rot??1,split:x.split||[null,null,null],xf:x.xf||[0,0,0],p,m:LAYERS.map((_,i)=>structuredClone(x.m?.[i]||{})),sc:x.sc?structuredClone(x.sc):[{on:[...on],vol:[...vol]},{on:[...on],vol:[...vol]}],cur:x.cur||0,note:x.note||''}};
+  return{n:x.n||'Sans nom',c:x.c||'',id:x.id||'',bpm:x.bpm||120,rot:x.rot??1,split:x.split||[null,null,null],xf:x.xf||[0,0,0],p,m:LAYERS.map((_,i)=>structuredClone(x.m?.[i]||{})),sc:x.sc?structuredClone(x.sc):[{on:[...on],vol:[...vol]},{on:[...on],vol:[...vol]}],cur:x.cur||0,note:x.note||'',tr:x.tr||0}};
 const slim=x=>({...x,p:x.p.map((q,i)=>Object.fromEntries(Object.entries(q).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(DEF[LAYERS[i].k][k]))))});
 const P=(n,c,p,o={})=>({n,c,p,...o}),R=(rty,rmix)=>({rv:1,rty,rmix});
 const orgue=(s,o={})=>({on:1,...Object.fromEntries([...s].map((c,i)=>['d'+i,+c])),...o});
@@ -51,7 +52,13 @@ const num=s=>{if(/infini/.test(s))return 60;const v=parseFloat(s.replace(',','.'
 const inv=(x,a,b)=>cl(Math.log(Math.max(x,1e-6)/a)/Math.log(b/a));
 const T=(k,i)=>num(N4.TAB[k][i]);
 function piano(name,type){const s=name||'';if(/marimba|vibra|kalimba|xylo/i.test(s))return 6;if(/glock|celest|music box/i.test(s))return 7;if(/wurl/i.test(s))return 3;if(/clav|harpsi/i.test(s))return 5;if(/dx|fm|mks|mk80|jd800|digital/i.test(s))return 4;if(/upright|honky|saloon|felt/i.test(s))return 1;if(/\bep\d|epiano|tine|rhodes/i.test(s))return 2;return[0,1,2,5,4,6][type]??0}
-function sample(s){s=s||'';if(/cello/i.test(s))return'violoncelles';if(/trumpet|horn section|brass/i.test(s))return'trompette';if(/horn|tromb|tuba/i.test(s))return'cor';if(/flute|pipa|whistle|pan ?fl/i.test(s))return'flute';if(/clar|oboe|sax|basso/i.test(s))return'clarinette';if(/organ|gamba|principal/i.test(s))return'tuyaux';if(/marimba|xylo|vibra|kalimba/i.test(s))return'marimba';if(/chime|bell|glock|celest|glass|harp/i.test(s))return'glock';return'cordes'}
+function sample(s){s=s||'';const t=(...r)=>r.some(x=>x.test(s));
+  if(t(/choir|voice|\bmen\b|men\+|boys|\boh\b|\bah\b|\boo\b/i))return'voix';if(t(/bass(?!oon)/i)&&!t(/brass/i))return'tines';if(t(/guitar|santoor|surmantal|sitar|banjo|koto|mandolin/i))return'tines';if(t(/harp\b/i))return'glock';
+  if(t(/cello/i))return'violoncelles';if(t(/french horn|horns|tromb|tuba|euphon/i))return'cor';if(t(/trumpet|horn section|brass|big band/i))return'trompette';if(t(/flute|flojt|pipa|whistle|pan ?fl|recorder/i)&&!t(/organ/i))return'flute';if(t(/clar|oboe|sax|bassoon|english horn|wind|harmonica|accord/i))return'clarinette';if(t(/organ|gamba|principal/i))return'tuyaux';if(t(/marimba|xylo|vibra|kalimba|metallo/i))return'marimba';if(t(/chime|bell|glock|celest|glass|harp/i))return'glock';if(t(/drum|\bkit\b/i))return'droit';return'cordes'}
+/* numéro d'un son dans un programme : MurmurHash2 de son nom de fichier, tel que décrit par OpenNord */
+function numero(n){const d=[...n].map(c=>c.charCodeAt(0)&255),m=0x5bd1e995,N=d.length;let h=N,i=0;for(;N-i>=4;i+=4){let k=(d[i]<<24|d[i+1]<<16|d[i+2]<<8|d[i+3])>>>0;k=Math.imul(k,m)>>>0;k=Math.imul((k^k>>>24)>>>0,m)>>>0;h=(Math.imul(h,m)^k)>>>0}
+  const q=N-i;if(q===3)h=(h^d[i+2]<<16)>>>0;if(q>=2)h=(h^d[i+1]<<8)>>>0;if(q>=1)h=Math.imul((h^d[i])>>>0,m)>>>0;h=(h^h>>>13)>>>0;h=Math.imul(h,m)>>>0;return((h^h>>>15)>>>0)||1}
+const NOMS={},nomSon=id=>N4.SN[id]||NOMS[id]||'';
 /* type, famille et onde du Stage 4 vers l'oscillateur le plus proche */
 function onde(x,ty,f,w,c){x.ctrl=c;if(ty===0){x.osc=0;const k=[1,1,1];
     if(f===0){x.wav=[7,0,1,2,2,2,6][w]??1;x.ctrl=[0,0,0,0,.37,.87,1][w]??0}
@@ -59,27 +66,42 @@ function onde(x,ty,f,w,c){x.ctrl=c;if(ty===0){x.osc=0;const k=[1,1,1];
     else if(f===5){x.wav=5;x.int=[0,3,2,2,3,4][w]??0;x.det=.15+.6*c;x.ctrl=.85}else if(f===6){x.wav=4;x.ctrl=.2+.7*c}else{if(w===2){x.osc=2;x.alg=4;x.ctrl=.4+.3*c}else{x.wav=6;x.ctrl=.35}}}
   else if(ty===3){x.osc=1;x.dig=[1,4,3,2,4][f]??1;if(f===1&&w<2)x.dig=5;if(f===4&&w>6)x.dig=6;x.ctrl=c*.7}
   else{x.osc=2;x.alg=ty===2?4:w===0?3:w===1?0:w===2?1:w<6?2:w<11?6:5;x.ctrl=.12+.7*c}}
-function decode(b,name,cat){const B=N4.B,g=k=>bit(b,...B.g[k]),V=i=>{const s=N4.TAB.vol[i];if(/coup/.test(s))return 0;return cl(Math.sqrt(10**(num(s.replace('−','-'))/20)*.62))};
-  const p=[],libs=[],vols=['orgA','orgB','piaA','piaB','synA','synB','synC'].map(k=>V(g(k)));let synch=0;
-  for(let i=0;i<7;i++){const k=i<2?'org':i<4?'pia':'syn',l=i<2?i:i<4?i-2:i-4,D=B[k],q=n=>bit(b,D[n][0],D[n][l+1]),F=n=>bit(b,B.fx[n][0],B.fx[n][(i<2?0:i-1)+1]),x={...structuredClone(DEF[k]),vol:vols[i]};p.push(x);
+/* temps calés : valeur du bouton où commence chaque division (d'après ns4decode) */
+const PAL={fx:[[0,10],[9,11],[18,12],[26,13],[35,1],[43,14],[52,2],[60,15],[69,3],[77,4],[86,5],[94,6],[103,7],[111,8],[120,9]],lfo:[[0,10],[8,11],[16,12],[23,13],[31,1],[38,14],[46,2],[53,15],[61,3],[68,4],[76,5],[83,6],[91,7],[98,8],[106,9],[113,16],[121,17]],
+  dly:[[0,2],[8,10],[16,11],[23,12],[31,3],[38,4],[46,5],[53,13],[61,6],[68,7],[76,8],[83,14],[91,9],[98,15],[106,16],[113,17],[121,18]],arp:[[0,2],[15,15],[29,3],[43,4],[57,5],[72,6],[86,7],[100,8],[114,9]]},pal=(k,v)=>PAL[k].findLast(x=>x[0]<=v)[1];
+/* zones du clavier, selon les points de partage en service (bas, milieu, haut) */
+const ZO={'000':'1111 1111 1111 1111 1111 1111 1111 1111 1111 1111 1111','100':'1000 1000 1000 1000 1000 1111 0111 0111 0111 0111 0111','101':'1000 0110 1110 1110 1110 1111 0111 0111 0111 0110 0001','110':'1000 0100 1100 1100 1100 1111 0111 0111 0111 0100 0011','111':'1000 0100 1100 0110 1110 1111 0111 0110 0011 0010 0001','001':'1110 1110 1110 1110 1110 1111 0001 0001 0001 0001 0001','010':'1100 1100 1100 1100 1100 1111 0011 0011 0011 0011 0011','011':'1100 0010 1110 1110 1110 1111 0011 0011 0011 0010 0001'};
+function decode(b,name,cat){const B=N4.B,g=k=>bit(b,...B.g[k]),bt=(o,w=1)=>bit(b,w,o),V=i=>{const s=N4.TAB.vol[i];if(/coup/.test(s))return 0;return cl(Math.sqrt(10**(num(s.replace('−','-'))/20)*.62))};
+  const p=[],libs=[],mo=[],notes=new Set,ext=[],vols=['orgA','orgB','piaA','piaB','synA','synB','synC'].map(k=>V(g(k))),VO=[758,789,1838,1869,3018,3049,3080];
+  const spl=bt(392)?[393,394,395].map(o=>bt(o)):[0,0,0],pts=[396,400,404].map(o=>36+[0,5,12,17,24,29,36,41,48,53,60][Math.min(10,bt(o,4))]),wid=[408,410,412].map(o=>Math.min(2,bt(o,2))),ZT=ZO[spl.join('')].split(' ');
+  const zon=v=>{const t=ZT[Math.min(10,v)],o=[+t[0]];for(let i=0;i<3;i++)if(spl[i])o.push(+t[i+1]);else o[o.length-1]|=+t[i+1];while(o.length<4)o.push(1);return o};
+  for(let i=0;i<7;i++){const k=i<2?'org':i<4?'pia':'syn',l=i<2?i:i<4?i-2:i-4,D=B[k],at=n=>D[n][l+1],q=n=>bit(b,D[n][0],at(n)),fo=n=>B.fx[n][(i<2?0:i-1)+1],F=n=>bit(b,B.fx[n][0],fo(n)),x={...structuredClone(DEF[k]),vol:vols[i]},M={};p.push(x);mo.push(M);
+    /* morphing : écart enregistré après la valeur, pour molette, pression, pédale ; rangé ici molette, pédale, pression */
+    const morph=(key,o,f,{w=8,gap=7,c=127,mx=127,sig=0,bw=7}={})=>{const raw=sig?sg(bt(o,7),7):bt(o,bw),d=[0,2,1].map(j=>bt(o+gap+j*w,w)-c);if(d.every(v=>!v))return;M[key]=d.map(v=>v?f(Math.max(sig?-60:0,Math.min(mx,raw+v))):null)};
+    const c127=v=>v/127;morph('vol',VO[i],V);
+    x.zones=zon(bt([896,1144,1936,2032,3306,3714,4122][i],4));x.sus=bt([904,1152,1945,2041,3319,3727,4135][i]);
     x.oct=Math.max(-4,Math.min(4,sg(q(k==='org'?'ooct':k==='pia'?'poct':'soct'),4)));
-    if(k==='org'){for(let d=0;d<9;d++)x['d'+d]=Math.min(8,q('db'+(d+1)));const m=q('omodel');x.model=m>4?0:m;if(m===5)x.oct-=1;x.cv=q('ovib')?3:0;x.perc=q('operc');x.pthird=q('oph');x.pfast=q('ops');x.psoft=q('opl');x.drive=g('rdrive')/127}
-    if(k==='pia'){const nm=N4.SN[q('pid')]||'';x.model=piano(nm,q('ptype'));x.lib=nm||`Type ${['queue','droit','électrique','clavi','numérique','divers'][q('ptype')]||q('ptype')}, emplacement ${q('pslot')+1}`;const t=q('ptim');x.timb=x.model===5?0:[0,1,0,2,3,3][t]??0;x.touch=[2,0,1,0][q('ptouch')];x.uni=q('puni')?1:0;x.softrel=q('srel');x.reson=q('sres');if(q('pdyn')){x.cp=1;x.comp=.2+.2*q('pdyn')}}
-    if(k==='syn'){if(q('ana')){x.osc=[0,2,2,1][q('aty')];const W=bit(b,13,[4484,4868,5252][l]),fa=W>>7,wv=W&127;onde(x,q('aty'),fa,wv,q('oc')/127)}else{x.osc=3;x.lib=N4.SN[q('sid')]||'Sample sans nom connu';x.smp=sample(x.lib)}
-      if(x.osc===3)x.ctrl=0;x.fine=sg(q('opf'),7);const st=sg(q('opc'),6);x.oct+=Math.round(st/12);x.semi=st-12*Math.round(st/12);x.mode=q('lega')?2:q('mono')?1:0;x.uni=q('su');x.glide=q('gl')/127*.8;
-      x.cut=cl(Math.log2(T('frq',q('fc'))/20)/10);x.res=q('fr')/127;x.fenv=.5+q('fea')/254;x.ft=[0,1,1,4,4,3][q('ft')]??1;x.fdrv=q('fd');x.ktrk=q('fk');
-      x.ma=inv(T('att',q('fa')),.0008,9);x.md=inv(T('dec',q('fde')),.008,18);x.ms=q('fde')===127?1:0;x.mr=inv(T('rel',q('fre')),.006,14);x.aa=inv(T('att',q('aa')),.0008,9);x.ad=inv(T('dec',q('ad')),.008,18);x.as=q('ad')===127?1:0;x.ar=inv(T('rel',q('ar')),.006,14);
-      x.lforate=inv(T('lfo',q('lr')),.04,30);if(q('lclk')){x.lfosync=5;synch=1}x.lfoamt=q('la')/127;x.lfow=q('lw')%5;const d=q('ld');x.lfodst=[0,2,1,0][d];if(!d)x.lfoamt=0;x.vib=q('va')/50;x.vsrc=1;
-      if(q('arr')&&bit(b,D.arp[0],D.arp[l+1]))x.arp=[1,5,5][q('arm')]===1?[1,2,3,4][q('ard')]:5;x.pan=cl(.5+sg(g('p'+'abc'[l]),6)/60)}
-    const t1=F('m1t'),t2=F('m2t');x.m1=F('m1')?[2,1,3,5,4,6][t1>>1]||0:0;x.m1rate=F('m1r')/127;x.m1amt=F('m1a')/127;if(F('m1clk')){x.m1sync=5;synch=1}
-    x.m2=F('m2')?[1,3,4,2,5,6][t2>>1]||0:0;x.m2rate=F('m2r')/127;x.m2amt=F('m2a')/127;
-    const at=F('amt'),am=[0,1,1,2,2,3,3,5,0,0][at]??0;x.eq=F('am');x.amp=am;if(k==='org'){if(!x.eq||am===0){x.eq=1;x.amp=5}}else x.drive=F('amd')/127;const e=n=>cl(.5+Math.max(-15,Math.min(15,sg(F(n),7)/4))/30);x.bass=e('amb');x.mid=e('amm');x.treb=e('amh');x.midf=inv(T('eqf',F('amf')),200,6000);
-    if(F('co')){x.cp=1;x.comp=F('coa')/127;x.cpf=F('cof')}x.dl=F('de');x.dtime=inv(T('dly',F('dt')),.02,1.5);if(F('dclk')){x.dsync=6;synch=1}x.dfb=F('df')/127*.9;x.dmix=F('dm')/127;x.dpp=F('dp');x.dana=F('dan');
-    x.rv=F('re');const rt=F('ret');x.rty=[5,0,1,2,3,4][rt>>1]??2;if(rt>>1===0)x.rty=6;x.rmix=F('rea')/127*.85}
-  const sc=[1,2].map(s=>{const on=[];[['o',2],['p',2],['s',3]].forEach(([c,n])=>{const top=bit(b,...B.g[c+'on'+s]);for(let l=0;l<n;l++)on.push(top&&bit(b,1,B.lay[c+'l'+s][l])?1:0)});return{on,vol:[...vols]}}),cur=g('scene');sc[cur].on.forEach((v,i)=>p[i].on=v);
+    if(k==='org'){for(let d=0;d<9;d++){x['d'+d]=Math.min(8,q('db'+(d+1)));morph('d'+d,at('db'+(d+1)),v=>v,{w:5,gap:4,c:8,mx:8,bw:4})}const m=q('omodel'),cv=bt(874,7);x.model=m>4?0:m;if(m===5)x.oct-=1;x.cv=q('ovib')?[[1,4,2,5,3,6][cv>>4]||6,[1,2,3][cv>>2&3]||3,[1,2,5,6][cv&3],4,4][x.model]:0;x.perc=q('operc');x.pthird=q('oph');x.pfast=q('ops');x.psoft=q('opl')}
+    if(k==='pia'){const nm=nomSon(q('pid'));x.model=piano(nm,q('ptype'));x.lib=nm||`Type ${['queue','droit','électrique','clavi','numérique','divers'][q('ptype')]||q('ptype')}, emplacement ${q('pslot')+1}`;const t=q('ptim');x.timb=x.model===5?0:[0,1,0,2,3,3][t]??0;x.touch=[2,0,1,0][q('ptouch')];x.uni=q('puni')?1:0;x.softrel=q('srel');x.reson=q('sres');x.bnd=bt([1944,2040][l])?2:0;if(q('pdyn')){x.cp=1;x.comp=.2+.2*q('pdyn')}}
+    if(k==='syn'){const S=o=>o+408*l,Y=o=>o+384*l;if(bt(S(3336))){ext.push(i);notes.add('couche externe muette')}
+      if(q('ana')){x.osc=[0,2,2,1][q('aty')];const W=bit(b,13,[4484,4868,5252][l]),fa=W>>7,wv=W&127,ty=q('aty');onde(x,ty,fa,wv,q('oc')/127);morph('ctrl',at('oc'),v=>{const y={};onde(y,ty,fa,wv,v/127);return y.ctrl??0})}else{x.osc=3;x.lib=nomSon(q('sid'))||'Sample sans nom connu';x.smp=sample(x.lib);if(x.smp==='voix'){x.smp='cordes';x.osc=1;x.dig=0;x.ctrl=.25}}
+      if(x.osc===3){x.ctrl=0;delete M.ctrl}x.fine=sg(q('opf'),7);const st=sg(q('opc'),6);x.oct+=Math.round(st/12);x.semi=st-12*Math.round(st/12);x.mode=q('lega')?2:q('mono')?1:0;x.uni=q('su');x.glide=q('gl')/127*.8;x.bnd=bt(S(3314))?[1,2,3,4,5,7,10,12,2,2][bt(S(3315),4)]??2:0;
+      const fq=v=>cl(Math.log2(T('frq',v)/20)/10);x.cut=fq(q('fc'));x.res=q('fr')/127;x.fenv=.5+q('fea')/254;x.ft=[0,1,1,4,4,3][q('ft')]??1;x.fdrv=q('fd');x.ktrk=q('fk');x.velf=bt(Y(4811));
+      if(bt(Y(4812))){morph('cut',at('fc'),fq);morph('res',at('fr'),c127);morph('fenv',at('fea'),v=>.5+v/254)}else{x.ft=0;x.cut=1;x.res=0;x.fenv=.5;x.fdrv=0;x.velf=0}
+      x.ma=inv(T('att',q('fa')),.0008,9);x.md=inv(T('dec',q('fde')),.008,18);x.ms=q('fde')===127?1:0;x.mr=inv(T('rel',q('fre')),.006,14);x.aa=inv(T('att',q('aa')),.0008,9);x.ad=inv(T('dec',q('ad')),.008,18);x.as=q('ad')===127?1:0;x.ar=inv(T('rel',q('ar')),.006,14);x.vela=bt(Y(4688),2)?1:0;
+      const oe=v=>Math.max(-1,Math.min(1,v/60));x.oa=inv(T('att',bt(Y(4543),7)),.0008,9);x.od=inv(T('dec',bt(Y(4550),7)),.008,18);x.or=inv(T('rel',bt(Y(4557),7)),.006,14);x.oamt=oe(sg(bt(Y(4564),7),7));x.opit=bt(Y(4595));x.ovel=bt(Y(4596));morph('oamt',Y(4564),oe,{sig:1,c:120,mx:60});
+      const lr=v=>inv(T('lfo',v),.04,30);x.lforate=lr(q('lr'));if(q('lclk'))x.lfosync=pal('lfo',q('lr'));else morph('lforate',at('lr'),lr);x.lfoamt=q('la')/127;x.lfow=q('lw')%5;const d=q('ld');x.lfodst=[0,2,1,0][d];if(d)morph('lfoamt',at('la'),c127);else x.lfoamt=0;
+      const vm=bt(S(3320),3);x.vib=vm?cl(q('va')/50):0;x.vsrc=[1,3,0,1,2,4][vm]??1;x.vrate=q('vr')/127;
+      if(bt(S(3383))){const m=q('arm');x.arp=m?5:[1,2,3,4][q('ard')];x.arprng=Math.min(3,Math.round(q('arg')/127*3));x.arpdiv=q('aclk')?pal('arp',q('arr')):5;x.hold=bt(3207)&&bt(S(3382))?1:0;if(!q('aclk'))notes.add('vitesse d\'arpège approchée');if(q('arp'))notes.add('motif d\'arpège non repris')}x.pan=cl(.5+sg(g('p'+'abc'[l]),6)/60)}
+    const t1=F('m1t'),t2=F('m2t');x.m1=F('m1')?[2,1,3,5,4,6][t1>>1]||0:0;x.m1rate=F('m1r')/127;x.m1amt=F('m1a')/127;if(F('m1clk'))x.m1sync=pal('fx',F('m1r'));else if(x.m1)morph('m1rate',fo('m1r'),c127);if(x.m1)morph('m1amt',fo('m1a'),c127);
+    x.m2=F('m2')?[1,3,4,2,5,6][t2>>1]||0:0;x.m2rate=F('m2r')/127;x.m2amt=F('m2a')/127;if(x.m2){morph('m2rate',fo('m2r'),c127);morph('m2amt',fo('m2a'),c127)}
+    const am0=F('amt'),am=[0,1,1,2,2,3,3,5,0,0][am0]??0,ef=v=>inv(T('eqf',v),200,6000);x.eq=F('am');x.amp=am;if(x.eq&&am0>7)notes.add('filtre d\'effet non repris');if(k==='org'&&bt(824)&&(!x.eq||am===0||am===5)){x.eq=1;x.amp=5;x.drive=g('rdrive')/127}else{x.drive=am===5?g('rdrive')/127:F('amd')/127;if(x.eq)morph('drive',fo('amd'),c127)}const e=n=>cl(.5+Math.max(-15,Math.min(15,sg(F(n),7)/4))/30);x.bass=e('amb');x.mid=e('amm');x.treb=e('amh');x.midf=ef(F('amf'));if(F('am'))morph('midf',fo('amf'),ef);
+    if(F('co')){x.cp=1;x.comp=F('coa')/127;x.cpf=F('cof')}x.dl=F('de');const dt=v=>inv(T('dly',v),.02,1.5);x.dtime=dt(F('dt'));if(F('dclk'))x.dsync=pal('dly',F('dt'));x.dfb=F('df')/127*.9;x.dmix=F('dm')/127;x.dpp=F('dp');x.dana=F('dan');if(x.dl){if(!x.dsync)morph('dtime',fo('dt'),v=>dt(v>>7),{gap:14,w:15,c:16383,mx:16383,bw:14});morph('dfb',fo('df'),v=>v/127*.9);morph('dmix',fo('dm'),c127)}
+    x.rv=F('re');const rt=F('ret');x.rty=[6,0,1,2,3,4][rt>>1]??2;x.rmix=F('rea')/127*.85;x.rtone=Math.min(2,bt(fo('ret')-2,2));if(x.rv)morph('rmix',fo('rea'),v=>v/127*.85)}
+  const sc=[1,2].map(s=>{const on=[];[['o',2],['p',2],['s',3]].forEach(([c,n])=>{const top=bit(b,...B.g[c+'on'+s]);for(let l=0;l<n;l++)on.push(top&&bit(b,1,B.lay[c+'l'+s][l])&&!ext.includes(on.length)?1:0)});return{on,vol:[...vols]}}),cur=g('scene');sc[cur].on.forEach((v,i)=>p[i].on=v);
   for(let i=0;i<7;i++)if((sc[0].on[i]||sc[1].on[i])&&p[i].lib)libs.push([i<4?'piano':'sample',p[i].lib]);
-  const note=[synch&&'divisions synchronisées à vérifier','partages et morphings à refaire'].filter(Boolean).join(', ');
-  return{n:name,c:cat||'Mon Nord',bpm:Math.max(30,Math.min(300,bit(b,8,419)+30)),rot:g('rotor')?2:1,split:[null,null,null],xf:[0,0,0],p:slim({p}).p,m:{},sc,cur,note,libs}}
+  const act=spl.map((v,i)=>v?i:-1).filter(i=>i>=0),sp=[null,null,null],xf=[0,0,0];act.forEach((i,j)=>{sp[j]=pts[i];xf[j]=wid[i]});
+  return{n:name,c:cat||'Mon Nord',bpm:Math.max(30,Math.min(300,bit(b,8,419)+30)),rot:bt(866)?0:g('rotor')?2:1,split:sp,xf,tr:bt(414)?sg(bt(415,4),4):0,p:slim({p}).p,m:mo,sc,cur,note:[...notes].join(', '),libs}}
 const u16=(d,o)=>d.getUint16(o,true),u32=(d,o)=>d.getUint32(o,true),u64=(d,o)=>u32(d,o)+u32(d,o+4)*4294967296,part=async(f,a,b)=>new DataView(await f.slice(a,b).arrayBuffer());
 async function zip(f){const base=Math.max(0,f.size-66000),t=await part(f,base,f.size);let e=t.byteLength-22;while(e>=0&&u32(t,e)!==0x06054b50)e--;if(e<0)throw Error('zip');let n=u16(t,e+10),size=u32(t,e+12),off=u32(t,e+16);
   if((n===65535||off===0xffffffff||size===0xffffffff)&&e>=20&&u32(t,e-20)===0x07064b50){const z=await part(f,u64(t,e-12),u64(t,e-12)+56);size=u64(z,40);off=u64(z,48)}
@@ -91,6 +113,7 @@ function head(path,b){if(b.length<868)return null;const d=new DataView(b.buffer,
   const x=decode(b,path.replace(/^.*\//,'').replace(/\.ns4p$/i,''));x.id=`nord-${k}-${s}`;x.pos='ABCDEFGH'[k]+(s>>3)+1;x.pos='ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);return x}
 /* seuls les programmes sont lus : les pianos et samples du backup ne sont ni ouverts ni copiés */
 async function lire(files,dit=()=>{}){const out=[];for(const f of files){if(/\.ns4p$/i.test(f.name)){const x=head(f.name,new Uint8Array(await f.slice(0,8192).arrayBuffer()));if(x)out.push(x);continue}
-    const l=(await zip(f)).filter(e=>/\.ns4p$/i.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name));for(let i=0;i<l.length;i++){const x=head(l[i].name,await body(f,l[i]));if(x)out.push(x);if(i%25===0)dit(`Lecture des programmes, ${i+1} sur ${l.length}`)}}return out}
-globalThis.Reg={LAYERS,DV,DEF,WAV,DIG,FMN,SMP,PIA,DB,full,slim,USINE,lire,decode,B:N4.B};
+    const tout=await zip(f);for(const e of tout){const m=e.name.match(/([^/]+)\.(nsmp\d?|npno)$/i);if(m){const n=m[2][0]==='n'&&/npno/i.test(m[2])?m[1].replace(/_/g,' '):m[1];NOMS[numero(n)]=n}}
+    const l=tout.filter(e=>/\.ns4p$/i.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name));for(let i=0;i<l.length;i++){const x=head(l[i].name,await body(f,l[i]));if(x)out.push(x);if(i%25===0)dit(`Lecture des programmes, ${i+1} sur ${l.length}`)}}return out}
+globalThis.Reg={numero,nomSon,LAYERS,DV,SY,DEF,WAV,DIG,FMN,SMP,PIA,DB,full,slim,USINE,lire,decode,B:N4.B};
 })();
