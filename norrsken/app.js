@@ -13,7 +13,7 @@ let sv=0;const keep=()=>{clearTimeout(sv);sv=setTimeout(()=>{st.set('cur',R.slim
 let ctx=null,node=null,q=[],starting=null;const send=m=>{if(node)node.port.postMessage(m);else if(m.t!=='on'&&m.t!=='off')q.push(m)};
 async function start(){if(ctx){if(ctx.state!=='running')ctx.resume();return starting}
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume();
-  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
+  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20261230b')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
     node=new AudioWorkletNode(ctx,'norrsken',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>vu(e.data);node.onprocessorerror=()=>dit('Le moteur sonore s\'est arrêté. Recharge la page.',0);
     q=[];pushAll();dit('')}catch(e){dit('Ce navigateur n\'a pas pu lancer le moteur sonore : '+e.message,0)}})()}
 const reso=q=>{const x={...q};if(x.lib&&sets['u:'+x.lib]){if('model'in x&&'timb'in x)x.model='u:'+x.lib;else {x.osc=3;x.smp='u:'+x.lib}}return x};
