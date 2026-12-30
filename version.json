@@ -1,12 +1,11 @@
 {
-  "version": "3.7.12",
-  "date": "29 décembre 2026",
+  "version": "3.7.13",
+  "date": "30 décembre 2026",
   "notes": [
-    "En haut, chaque son a maintenant sa touche lecture/arrêt : Métro, Beat, Sample et Loop. Vert avec un carré : il joue, un appui l'arrête. « + » : rien à jouer encore, un appui ouvre son onglet.",
-    "« Tout », au bout, arrête ou relance l'ensemble, comme la barre d'espace.",
-    "« Sample » relance les derniers sons qui jouaient ensemble.",
-    "Au doigt, un appui long sur Beat, Sample ou Loop ouvre son onglet. Sur Métro, il ouvre le volet du tempo.",
-    "À côté du BPM, le petit bouton n'arrête plus que l'écoute (« E ») et le tempo envoyé au Nord.",
-    "Looper : le bouton « Tonalité » est parti. Le clavier et la tonalité s'ouvrent en haut."
+    "Beat et le looper passent tout seuls en mode suivi dès qu'une écoute est en cours, d'où qu'elle soit lancée. « Suivre » s'allume, et ils prennent le tempo de la musique.",
+    "Pour garder ton tempo, touche « Suivre » : il reste éteint jusqu'à la fin de cette écoute.",
+    "Une prise en cours se termine à son tempo, le suivi s'allume après. Une boucle libre reste libre.",
+    "Le carré du tempo, en haut, garde la même taille : trois chiffres, sans virgule pendant une écoute. Plus rien ne bouge autour.",
+    "« E », à côté du BPM, reste toujours là. Éteint : un appui relance l'écoute, avec la dernière source. Allumé : un appui l'arrête."
   ]
 }
