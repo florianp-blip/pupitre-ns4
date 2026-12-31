@@ -1,7 +1,10 @@
 {
-  "version": "3.7.35",
+  "version": "3.7.37",
   "date": "31 décembre 2026",
   "notes": [
+    "Looper : la quantisation est sur la page principale, à côté de « Carré plein ». Elle cale les notes jouées par le câble USB : « Non », « Auto », « Noire », « Croche », « Triolet » ou « Double-croche ». Elle est aussi en concert, dans « Options ».",
+    "Concert : « Mémoire », « Déroulé » et « Exporter » ne sont plus dans les options du looper. Ils restent dans l'onglet Looper.",
+    "Concert : les raccourcis clavier ne se posent plus sur le nom des parties, et les parties ne coupent plus le bas du titre. Avec les options du looper ouvertes, les parties restent visibles sur une ligne.",
     "Looper : « Overdub » et « Remplacer » peuvent aussi partir au début de la boucle. Le choix « Début de la boucle » s'ajoute à « Début de la mesure » et à « Tout de suite ».",
     "Concert : les réglages du looper sont tous visibles d'un coup, sans défiler de côté. « Prise sur », « Carré plein », « Prochaine prise » et « Joué par » sont des touches qui disent le choix en cours : un appui ouvre la liste. Le titre du morceau reste visible. Sur un téléphone, les réglages sont repliés au départ : « Options » les ouvre.",
     "Beat : chaque motif, de A à D, peut avoir sa mesure. Au départ, elle est la même partout. Dans la liste « Mesure », tout en bas, choisis « Une par motif », touche A, B, C ou D, puis donne-lui sa mesure : elle s'écrit sous sa lettre. « La même partout » revient en arrière.",
