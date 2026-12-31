@@ -48,6 +48,11 @@ async function lireUSB(dit){
 const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem('nord.'+k))??d}catch{return d}};
 function norrbro(){const raw=lit('raw',{}),N=lit('progs',{}),V=lit('live',{}),l=[];for(const k in raw)try{const v=k[0]==='L',i=+(v?k.slice(1):k),b=Uint8Array.from(atob(raw[k]),c=>c.charCodeAt(0));if(!(i>=0&&i<(v?8:512))||b.length<868)continue;l.push({id:v?'nord-L-'+i:`nord-${i>>6}-${i&63}`,n:(v?V[i]:N[i]?.[0])||'Sans nom',b})}catch{}return l}
 
+/* un emplacement vide : l'état de départ du Stage 4, piano A seul, tout le reste à sa valeur d'origine.
+   Établi d'après les valeurs que gardent les couches jamais touchées d'un programme. */
+const VIDE='AAABOSwhRwArQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANIikJBAAAAAAABEn+/v7//f39/WtsAAAAAVsgANQCAAXhCEQhCIQhEIQgEIQCEIBCEAhCAQhAAACAAADUAgAF4QhEIQiEIRCEIBCEAhCAQhAIQgEIQAAAgAANiA/v7/Af39/BAf39/gP7+/gAAAEB/f38A/v7+C+KwB//v/9//wH9/fwgP7+/gTP7+/jAAAAAAwn+/v7//f39/AAAAALUEAEgUJU8AAAAAALkEAEgUJU9oAAAAA2ID+/v8B/f38EB/f3+A/v7+AAAAQH9/fwD+/v4L4rAH/+//3//Af39/CA/v7+BM/v7+MAAAAANiA/v7/Af39/BAf39/gP7+/gAAAEB/f38A/v7+C+KwB//v/9//wH9/fwgP7+/gTP7+/jAAAAAB4If7+/v/9/f3/+/v7+AAAAAAAAAAAAAAAAEAAAAAAygZA5T2zUFCMAAD4MAAACDgAP7+/g2f39/YAAAAAAAAAAAAAAAAAP7+/gH9/fwYAAAAAygZA5T2zUFCMAAD4MAAACDgAP7+/g2f39/YAAAAAAAAAAAAAAAAAP7+/gH9/fwYAAAAAygZA5T2zUFCMAAD4MAAACDgAP7+/g2f39/YAAAAAAAAAAAAAAAAAP7+/gH9/fwYAAAAAvAAEAf39/AAAB2AAPDw8ABAf39/QP7+/iv4AP9/f38A/v7+AB/f38BDAMpkAAAAAvAAEAf39/AAAB2AAPDw8ABAf39/QP7+/iv4AP9/f38A/v7+AB/f38BDAMpkAAAAAvAAEAf39/AAAB2AAPDw8ABAf39/QP7+/iv4AP9/f38A/v7+AB/f38BDAMpkAAAAA2ID+/v8B/f38EB/f3+A/v7+AAAAQH9/fwD+/v4L4rAH/+//3//Af39/CA/v7+BM/v7+MAAAAANiA/v7/Af39/BAf39/gP7+/gAAAEB/f38A/v7+C+KwB//v/9//wH9/fwgP7+/gTP7+/jAAAAADYgP7+/wH9/fwQH9/f4D+/v4AAABAf39/AP7+/gvisAf/7//f/8B/f38ID+/v4Ez+/v4wAAAAA=';
+const vierge=()=>{const b=new Uint8Array(868);b.set(Uint8Array.from(atob(VIDE),c=>c.charCodeAt(0)),44);return b};
+
 /* ---------- suivi en direct ---------- */
 const B=Reg.B,rd=(b,w,o)=>{let v=0;for(let k=o;k<o+w;k++)v=v*2+(b[k>>3]>>7-(k&7)&1);return v},wr=(b,w,o,v)=>{for(let k=0;k<w;k++){const p=o+k,m=128>>(p&7);if(v>>w-1-k&1)b[p>>3]|=m;else b[p>>3]&=~m}};
 /* contrôleur ou réglage NRPN vers la case du programme (numéros : midi.guide et ns4mcp, comme dans Norrbro) */
@@ -84,5 +89,5 @@ class Suivi{
       case'va':put(k,Math.round(v*50/127));return true}
     const c=cases(k);if(!c)return false;const w=c[1][0];put(k,/^db/.test(k)?Math.round(v*8/127):NB[k]?i:w===1?+(v>0):v);return true}
 }
-globalThis.Nord={lireUSB,norrbro,Suivi,Stop,CC,NR,FOC,INCONNU,trame,OP,aUSB:()=>!!navigator.usb};
+globalThis.Nord={vierge,lireUSB,norrbro,Suivi,Stop,CC,NR,FOC,INCONNU,trame,OP,aUSB:()=>!!navigator.usb};
 })();
