@@ -1,7 +1,8 @@
 {
-  "version": "3.7.37",
+  "version": "3.7.38",
   "date": "31 décembre 2026",
   "notes": [
+    "Looper : pendant une lecture, l'enregistrement d'un carré vide peut attendre le début de la boucle. Choisis « Début de la boucle » dans « Carré vide », à côté de « Carré plein ». Touche ensuite le carré quand tu veux : un décompte s'affiche. Un deuxième appui annule. Au départ, le choix est « Tout de suite », comme avant.",
     "Looper : la quantisation est sur la page principale, à côté de « Carré plein ». Elle cale les notes jouées par le câble USB : « Non », « Auto », « Noire », « Croche », « Triolet » ou « Double-croche ». Elle est aussi en concert, dans « Options ».",
     "Concert : « Mémoire », « Déroulé » et « Exporter » ne sont plus dans les options du looper. Ils restent dans l'onglet Looper.",
     "Concert : les raccourcis clavier ne se posent plus sur le nom des parties, et les parties ne coupent plus le bas du titre. Avec les options du looper ouvertes, les parties restent visibles sur une ligne.",

@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.37, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.38, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -235,6 +235,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Ajouter ou retirer une piste** : « Pistes », − et +, même pendant que ça joue. Seule la dernière piste se retire, et seulement si elle est vide. Les carrés changent alors de numéro, pas de contenu. Une session en mémoire garde son nombre de pistes.
 - Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
 - **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise), Copier (vers un autre carré, sur la même piste ou une autre) ou Régler (voir « Régler un carré »). En Overdub, l'ancien son peut baisser à chaque passage : « Réglages », « En ajoutant sur un carré ».
+- **Carré vide** : pendant une lecture, l'enregistrement part « Tout de suite », ou au « Début de la boucle ». Dans ce cas, touche le carré avant : le décompte s'affiche, et un deuxième appui annule.
 - **Overdub et Remplacer partent au début de la mesure** : touche le carré avant, le décompte s'affiche. Un deuxième appui annule. Dans « Réglages » du looper, ou à côté de « Carré plein » : « Début de la boucle » attend le prochain tour, « Tout de suite » part sans attendre.
 - **Carré vide** : un appui enregistre, le clavier ou l'entrée audio choisie. Pour mettre un son de ton ordinateur : « Mémoire », « Importer un son ».
 - **Prise sur** : la durée des prises que tu ajoutes à une boucle. Voir « Une phrase sur plusieurs tours ».
