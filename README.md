@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.43, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.45, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -250,12 +250,12 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
 - **Clic** : chaque appui passe au choix suivant. « Coupé » : aucun clic, décompte compris. « Décompte » : le clic donne le départ, puis se tait. « Aux prises » : il continue pendant que tu enregistres. « Toujours », dans « Réglages », le garde aussi à la lecture. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
-- **Déplacer une prise** : glisse son carré vers un autre, sur la même piste ou une autre. Si l'autre est plein, ils échangent leur place.
+- **Déplacer une prise** : dans l'onglet ou en concert, glisse son carré vers un autre, sur la même piste ou une autre. Si l'autre est plein, ils échangent leur place. Sur un téléphone, appuie un peu longtemps avant de glisser.
 - **Quantisation** : sur la page du looper, et en concert dans « Options ». Elle cale les notes jouées : noire, croche, triolet ou double-croche, pour les prises du câble USB. Un accord reste ensemble, les notes liées restent liées, et les doubles suivent le swing de Beat. Avec « Auto », Norrbro choisit lui-même. Si toute la prise est un peu en retard, ce retard est enlevé d'abord. Au départ, c'est « Non ». Ta prise d'origine est gardée : tu peux changer d'avis. Un carré peut avoir son propre calage, dans « Régler ».
 - **Exporter** : une piste, toutes les pistes ensemble ou tout le déroulé, en WAV ou en MP3. Ou les prises séparées pour Logic Pro. Avec des prises du câble USB : voir « Un WAV avec le son du Nord ». Et toute la séance : voir « Enregistrer la séance ».
 - Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, K pour rattraper, G pour le fondu de fin, flèches haut et bas pour changer de piste, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
 - **En concert**, deux flèches sous « Lire » : la première annule la dernière prise, la seconde la rétablit. Plusieurs appuis de suite remontent ou redescendent prise par prise. Une nouvelle prise efface ce qui restait à rétablir.
-- **En concert**, tout le looper est là. Les touches sous l'état de la boucle reprennent chaque réglage de l'onglet, avec les mêmes volets : réglages, boucle, tempo, pistes, effets, clic, carré plein, quantisation, source. Elles sont toutes visibles, rien ne défile de côté ; « Options » les replie. « Métronome » le lance et l'arrête d'un appui. Échap ferme d'abord le volet ouvert. « Mémoire », « Déroulé », « Exporter » et la vue détaillée restent dans l'onglet.
+- **En concert**, tout le looper est là. Les touches sous l'état de la boucle reprennent chaque réglage de l'onglet, avec les mêmes volets : réglages, boucle, tempo, pistes, effets, clic, carré plein, quantisation, source. Elles sont toutes visibles, rien ne défile de côté. Sur un écran large, « Carré plein », « Prise sur », « Fin de prise » et « Quantisation » se changent d'un appui, sans liste ; dans moins de place, c'est « Carré plein ». « Options » replie le tout, et une ligne garde ce qui sert en jouant. « Métronome » le lance et l'arrête d'un appui. Échap ferme d'abord le volet ouvert. « Mémoire », « Déroulé », « Exporter » et la vue détaillée restent dans l'onglet.
 
 ## Rattraper
 
