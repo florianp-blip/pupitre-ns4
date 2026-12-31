@@ -6319,7 +6319,7 @@ async function deplace(a,b,muet){
     if(u){t.no=a+loin;await copy(u,a);if(!at(a)){t.no=a;remove(ok);u.no=b;back=null;return draw()}met(a,mu)}
     for(const x of u?[t,u]:[t])if(tk().includes(x)){remove(x)}back=null;gc();save();
   }
-  msg=nm;if(!muet)Retour.note(u?`carrés ${a} et ${b} échangés`:`boucle déplacée du carré ${a} au ${b}`,()=>deplace(b,a,1),()=>deplace(a,b,1));draw();
+  msg=nm;/* en concert, « Annuler » est coupé et la bulle couvrirait les carrés : on reglisse */if(!muet&&!E('stage'))Retour.note(u?`carrés ${a} et ${b} échangés`:`boucle déplacée du carré ${a} au ${b}`,()=>deplace(b,a,1),()=>deplace(a,b,1));draw();
 }
 /* ce que l'appui vient de faire est défait, sauf si rien n'a bougé */
 function saisit(e,no){
