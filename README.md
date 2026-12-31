@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.25, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.27, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -508,8 +508,10 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Ses boutons, au départ** : A pour la page ou le morceau d'avant, B pour la page ou le morceau d'après, C pour enregistrer, D pour lire ou arrêter la boucle.
 - **Les changer** : onglet Concert, « Touches et pédale », « Ajouter », puis appuie sur le bouton. Hors concert, un appui dans cet onglet montre ce que fait le bouton.
 - **Dans les autres onglets** : C et D enregistrent et lisent dans Looper, D lance et arrête Beat. A et B tournent les pages dans Partitions, et agissent comme une pédale tourne-page dans Exercices.
-- **Ses modes** : elle marche en « Program Change » et en « Manufacturer Control ». Dans un mode à contrôleurs choisis soi-même, passe par « Ajouter » pour chaque bouton, d'un appui bref. En mode clavier, elle agit comme les touches de l'ordinateur.
-- **A et B, ou C et D, ensemble** : en « Program Change », la pédale passe à un autre groupe de quatre. Un groupe que tu n'as pas réglé fait comme le premier.
+- **L'appui long** : tiens le bouton une demi-seconde, l'action part sans attendre que tu lèves le pied. Au départ, A long pour la partie d'avant puis le morceau d'avant, B long pour le morceau suivant. Un bouton qui a un appui long fait son action brève quand le pied se lève : évite-le sur « Enregistrer ». C et D n'en ont pas au départ.
+- **Deux boutons ensemble** : A et B lancent ou arrêtent Beat, C et D arrêtent tout ou relancent ce qui jouait. Seules ces deux paires existent sur la pédale.
+- **Ses modes** : l'appui long demande « Manufacturer Control », à choisir dans CubeSuite, l'appli de la pédale. En « Program Change », tout le reste marche, mais la pédale ne dit pas quand le pied se lève. Dans un mode à contrôleurs choisis soi-même, passe par « Ajouter » pour chaque bouton. En mode clavier, elle agit comme les touches de l'ordinateur.
+- **Les groupes de quatre** : en « Program Change », A et B, ou C et D, ensemble changent aussi de groupe. Un groupe que tu n'as pas réglé fait comme le premier. Si tu en as réglé un, A+B et C+D n'ont plus d'action au départ, sauf si tu leur en donnes une.
 - **Débranchée en concert** : un bandeau prévient, et elle est retrouvée toute seule. « Vérifier » dit aussi si elle manque.
 - **Pas reconnue** : réglages, « Prises et canal », « Pédale MIDI ». « Messages échangés » montre ce qu'elle envoie.
 
