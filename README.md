@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.32, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.33, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -487,7 +487,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - Passer en concert ne coupe pas la boucle, sauf si le morceau demande une autre session.
 - Changer de morceau arrête la boucle, puis ouvre la session du morceau. Ce que tu as enregistré sans le mettre en mémoire y est rangé d'abord, sous « Concert : » et le titre du morceau.
 - **Le beat du morceau** s'ouvre à son tempo et attend. Le gros bouton ou la touche T le lance et l'arrête. Dans la setlist, « Garder le beat en cours » garde celui de l'onglet Beat sous le titre du morceau.
-- **Le looper** est visible si le morceau a sa session de boucles. Sur « Telles quelles » ou « Carrés vides », il est caché à l'ouverture du morceau : « Montrer les boucles » l'ouvre. Si une boucle joue déjà quand tu passes en concert, il reste visible. Les touches des pistes et la pédale marchent dans tous les cas ; les chiffres, qui lancent les carrés, seulement quand il est visible.
+- **Le looper** est visible si le morceau a sa session de boucles. Sur « Telles quelles » ou « Carrés vides », il est caché à l'ouverture du morceau : « Looper » l'ouvre. Si une boucle joue déjà quand tu passes en concert, il reste visible. Les touches des pistes et la pédale marchent dans tous les cas ; les chiffres, qui lancent les carrés, seulement quand il est visible.
 - **Les samples** sont là pour tous les morceaux. Les carrés de la page se jouent au doigt, ou avec Maj et leur touche. Un morceau réglé sur « Page en cours » garde la page ouverte, ou prend la première qui a des sons. Avec le looper ouvert, ses carrés tiennent sur une rangée : « Tout voir » montre les autres.
 - **La partition du morceau** s'affiche à côté des commandes, ou en pleine page (« Pleine page »). Sur un écran étroit, elle s'ouvre avec « Partition en grand ». Le choix reste le même d'un morceau à l'autre.
 - **Tourner les pages** : la même touche ou pédale que pour le morceau suivant. À la dernière page, appuie une deuxième fois pour passer au morceau suivant. N y passe tout de suite.
