@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.25, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.26, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -240,6 +240,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie. La même touche est dans le volet du tempo, en haut, quand un son est écouté.
+- **Tempo auto** : à côté de « Départ auto », avant la première prise. Joue sans clic, touche le carré sur le 1 pour finir : Norrbro compte les temps de ta boucle et trouve son tempo. Beat, le clic et les prises suivantes le prennent. Le son n'est pas étiré. S'il est deux fois trop lent ou trop rapide, touche « × 2 » ou « ÷ 2 ». Autre compte : « Tempo », « Temps comptés dans ta boucle ». Si Beat, le métronome ou une musique suivie tourne déjà, c'est son tempo qui est pris. Marche aussi avec « Rattraper ».
 - **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
 - **Clic** : chaque appui passe au choix suivant. « Coupé » : aucun clic, décompte compris. « Décompte » : le clic donne le départ, puis se tait. « Aux prises » : il continue pendant que tu enregistres. « Toujours », dans « Réglages », le garde aussi à la lecture. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
