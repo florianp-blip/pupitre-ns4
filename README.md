@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.24, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.28, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -102,7 +102,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps. Elle s'éteint quand plus rien ne joue et qu'aucune écoute n'est en cours.
 - **Le même volet lance Beat et règle le Nord** : « Régler le Nord » lui envoie le tempo affiché, « Rendre la main » lui rend le sien.
 - **Le « E », à côté du BPM**, est allumé pendant une écoute. Touche-le pour arrêter l'écoute du tempo : le métronome et Beat continuent. Éteint, il relance l'écoute avec la dernière source. Quand le tempo est envoyé au Nord sans écoute, un carré le remplace : il arrête cet envoi.
-- **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », en haut, dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
+- **Ouvrir Beat** : appui long sur n'importe quel bouton « Beat », en haut, dans ce volet, dans JamBro, dans le looper ou en concert. Un appui court le lance ou l'arrête. Depuis le concert, « Revenir au concert » ramène au même morceau, sans couper le beat ni la boucle.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.
 - **Changer de sortie** : passe du casque aux haut-parleurs quand tu veux. Norrbro voit le nouveau retard et se recale en une seconde environ. Les prises audio déjà faites ne bougent pas.
@@ -240,6 +240,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Vue détaillée** : à gauche de « Mémoire ». Entrée audio, sons par prise, délai.
 - **Boucle** : un temps de plus ou de moins, moitié, double.
 - **Tempo** : se change en direct, même avec des prises audio, sans changer la hauteur du son. « Caler maintenant » prend le tempo du son écouté. « Suivre » garde les boucles avec la musique qui joue, en se fiant surtout à la batterie. La même touche est dans le volet du tempo, en haut, quand un son est écouté.
+- **Tempo auto** : à côté de « Départ auto », avant la première prise. Joue sans clic, touche le carré sur le 1 pour finir : Norrbro compte les temps de ta boucle et trouve son tempo. Beat, le clic et les prises suivantes le prennent. Le son n'est pas étiré. S'il est deux fois trop lent ou trop rapide, touche « × 2 » ou « ÷ 2 ». Autre compte : « Tempo », « Temps comptés dans ta boucle ». Si Beat, le métronome ou une musique suivie tourne déjà, c'est son tempo qui est pris. Marche aussi avec « Rattraper ».
 - **Boucle libre** : dès que tu demandes un tempo ou « Suivre », Norrbro compte ses temps, puis l'étire. Si le compte est faux, choisis le bon dans « Tempo ».
 - **Clic** : chaque appui passe au choix suivant. « Coupé » : aucun clic, décompte compris. « Décompte » : le clic donne le départ, puis se tait. « Aux prises » : il continue pendant que tu enregistres. « Toujours », dans « Réglages », le garde aussi à la lecture. Il peut aussi sortir à part : voir « Le clic dans tes oreilles ».
 - **Mémoire** : garde plusieurs sessions de boucles, à rouvrir ou à supprimer.
@@ -247,6 +248,8 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Caler les notes jouées** : dans « Réglages ». Noire, croche, triolet ou double-croche, pour les prises du câble USB. Un accord reste ensemble, les notes liées restent liées, et les doubles suivent le swing de Beat. Avec « Auto », Norrbro choisit lui-même. Si toute la prise est un peu en retard, ce retard est enlevé d'abord. Au départ, c'est « Non ». Ta prise d'origine est gardée : tu peux changer d'avis. Un carré peut avoir son propre calage, dans « Régler ».
 - **Exporter** : une piste, toutes les pistes ensemble ou tout le déroulé, en WAV ou en MP3. Ou les prises séparées pour Logic Pro. Avec des prises du câble USB : voir « Un WAV avec le son du Nord ». Et toute la séance : voir « Enregistrer la séance ».
 - Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, K pour rattraper, G pour le fondu de fin, flèches haut et bas pour changer de piste, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
+- **En concert**, deux flèches sous « Lire » : la première annule la dernière prise, la seconde la rétablit. Plusieurs appuis de suite remontent ou redescendent prise par prise. Une nouvelle prise efface ce qui restait à rétablir.
+- **En concert**, tout le looper est là. La ligne sous l'état de la boucle reprend chaque réglage de l'onglet, avec les mêmes volets : mémoire, réglages, boucle, tempo, pistes, déroulé, effets, clic, carré plein, source, export. Elle défile au doigt ou à la molette ; « Options » la replie. « Métronome » le lance et l'arrête d'un appui. Échap ferme d'abord le volet ouvert. Seule la vue détaillée reste dans l'onglet.
 
 ## Rattraper
 
@@ -506,8 +509,10 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Ses boutons, au départ** : A pour la page ou le morceau d'avant, B pour la page ou le morceau d'après, C pour enregistrer, D pour lire ou arrêter la boucle.
 - **Les changer** : onglet Concert, « Touches et pédale », « Ajouter », puis appuie sur le bouton. Hors concert, un appui dans cet onglet montre ce que fait le bouton.
 - **Dans les autres onglets** : C et D enregistrent et lisent dans Looper, D lance et arrête Beat. A et B tournent les pages dans Partitions, et agissent comme une pédale tourne-page dans Exercices.
-- **Ses modes** : elle marche en « Program Change » et en « Manufacturer Control ». Dans un mode à contrôleurs choisis soi-même, passe par « Ajouter » pour chaque bouton, d'un appui bref. En mode clavier, elle agit comme les touches de l'ordinateur.
-- **A et B, ou C et D, ensemble** : en « Program Change », la pédale passe à un autre groupe de quatre. Un groupe que tu n'as pas réglé fait comme le premier.
+- **L'appui long** : tiens le bouton une demi-seconde, l'action part sans attendre que tu lèves le pied. Au départ, A long pour la partie d'avant puis le morceau d'avant, B long pour le morceau suivant. Un bouton qui a un appui long fait son action brève quand le pied se lève : évite-le sur « Enregistrer ». C et D n'en ont pas au départ.
+- **Deux boutons ensemble** : A et B lancent ou arrêtent Beat, C et D arrêtent tout ou relancent ce qui jouait. Seules ces deux paires existent sur la pédale.
+- **Ses modes** : l'appui long demande « Manufacturer Control », à choisir dans CubeSuite, l'appli de la pédale. En « Program Change », tout le reste marche, mais la pédale ne dit pas quand le pied se lève. Dans un mode à contrôleurs choisis soi-même, passe par « Ajouter » pour chaque bouton. En mode clavier, elle agit comme les touches de l'ordinateur.
+- **Les groupes de quatre** : en « Program Change », A et B, ou C et D, ensemble changent aussi de groupe. Un groupe que tu n'as pas réglé fait comme le premier. Si tu en as réglé un, A+B et C+D n'ont plus d'action au départ, sauf si tu leur en donnes une.
 - **Débranchée en concert** : un bandeau prévient, et elle est retrouvée toute seule. « Vérifier » dit aussi si elle manque.
 - **Pas reconnue** : réglages, « Prises et canal », « Pédale MIDI ». « Messages échangés » montre ce qu'elle envoie.
 
