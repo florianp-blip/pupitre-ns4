@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.33, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.34, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -144,6 +144,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - **Revenir à mon motif** : la batterie rejoue exactement les coups de ta grille. **Garder ce jeu dans mon motif** : les coups ajoutés s'écrivent dans la grille.
 - **Mesure** : à côté du style et du kit, de 2/4 à 7/4, 5/8, 7/8, 6/8, 9/8 et 12/8. La grille change de longueur, et les motifs s'y adaptent : une mesure plus courte les coupe, une plus longue les reprend au début. Si tu reviens à la mesure d'avant sans rien changer, ton motif revient entier.
 - En 6/8, 9/8 et 12/8, le tempo compte la noire pointée, et le swing ne sert plus. En 5/8 et 7/8, il compte la noire : le métronome et le looper comptent alors deux mesures à la fois.
+- **Une mesure par motif** : au départ, A, B, C et D ont la même. En bas de la liste « Mesure », « Une par motif » les sépare : touche un motif, puis choisis sa mesure. En « Morceau » ou en concert, elles s'enchaînent sans trou. Le métronome et le looper prennent celle du motif choisi. Avec une boucle, le beat repart au 1 à chaque tour. « La même partout » donne aux quatre la mesure du motif affiché.
 - La mesure est gardée avec le beat. Le métronome et le looper la prennent, sauf si une boucle est déjà enregistrée : elle garde alors la sienne. Un beat d'avant ce choix suit, comme toujours, les temps par mesure du looper.
 - **Breaks** : toutes les 8, 4 ou 2 mesures. Ils sont écrits un par un, pour chaque famille de styles : caisse claire, trois toms, puis la crash et la grosse caisse sur le 1. Courts au milieu d'une phrase, longs à la fin, et jamais deux fois le même de suite. Le jeu « Simple » les raccourcit, « Fort » les appuie.
 - **Écouter un break** : à chaque appui, le suivant. Pendant la lecture, il tombe à la fin de la mesure.
