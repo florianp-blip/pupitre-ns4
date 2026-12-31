@@ -1,7 +1,8 @@
 {
-  "version": "3.7.23",
+  "version": "3.7.24",
   "date": "31 décembre 2026",
   "notes": [
+    "Concert : la touche « Beat » du looper s'allume dès que le beat joue, et s'éteint quand il s'arrête.",
     "Concert : le volet des paroles ou de la partition se range d'un appui, sur la flèche dans son coin. Il reste une barre au bord de l'écran : un appui dessus le rouvre. Le choix reste le même d'un morceau à l'autre.",
     "Style « Nord Stage » : en haut, les sections, de « Mon Nord » à « Exercices », sont des touches gris clair, sur la même ligne qu'avant. La section ouverte est blanche, son témoin rouge s'allume.",
     "Réglages, « Simuler un iPad 11 pouces » : le cadre reste à 100 %, il n'est plus réduit. Si la fenêtre est trop petite, il défile.",
