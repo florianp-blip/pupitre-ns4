@@ -4,6 +4,8 @@
   "notes": [
     "Looper : « Overdub » et « Remplacer » peuvent aussi partir au début de la boucle. Le choix « Début de la boucle » s'ajoute à « Début de la mesure » et à « Tout de suite ».",
     "Concert : les réglages du looper sont tous visibles d'un coup, sans défiler de côté. « Prise sur », « Carré plein », « Prochaine prise » et « Joué par » sont des touches qui disent le choix en cours : un appui ouvre la liste. Le titre du morceau reste visible. Sur un téléphone, les réglages sont repliés au départ : « Options » les ouvre.",
+    "Beat : chaque motif, de A à D, peut avoir sa mesure. Au départ, elle est la même partout. Dans la liste « Mesure », tout en bas, choisis « Une par motif », touche A, B, C ou D, puis donne-lui sa mesure : elle s'écrit sous sa lettre. « La même partout » revient en arrière.",
+    "Beat : dans « Morceau », avec « Enchaîner », ou en concert d'une partie à l'autre, les mesures se suivent sans trou, par exemple de 4/4 à 7/8. Avec une boucle, le beat repart au 1 à chaque tour.",
     "Concert : la touche « Montrer les boucles » s'appelle maintenant « Looper ». Quand il est ouvert, elle dit « Cacher le looper ».",
     "Concert : les samples sont là pour tous les morceaux, au même endroit qu'avant. Un morceau sans page choisie montre la page en cours, ou la première qui a des sons. Avec le looper ouvert, ils tiennent sur une rangée : « Tout voir » montre les autres.",
     "Setlists : « Aucune » pour les boucles et « Aucun » pour les samples sont partis. Tes morceaux réglés ainsi passent à « Telles quelles » et « Page en cours ». Rien ne se lance tout seul.",
