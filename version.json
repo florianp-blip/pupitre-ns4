@@ -1,7 +1,8 @@
 {
-  "version": "3.7.35",
+  "version": "3.7.36",
   "date": "31 décembre 2026",
   "notes": [
+    "En haut, le tempo envoyé au Nord se voit directement sur le BPM : le nombre passe sur fond jaune. Le carré jaune, à droite, est parti. Un simple contour jaune : le Nord reçoit un autre tempo que celui affiché. Pour lui rendre le sien : touche le tempo, puis « Rendre la main ».",
     "Looper : « Overdub » et « Remplacer » peuvent aussi partir au début de la boucle. Le choix « Début de la boucle » s'ajoute à « Début de la mesure » et à « Tout de suite ».",
     "Concert : les réglages du looper sont tous visibles d'un coup, sans défiler de côté. « Prise sur », « Carré plein », « Prochaine prise » et « Joué par » sont des touches qui disent le choix en cours : un appui ouvre la liste. Le titre du morceau reste visible. Sur un téléphone, les réglages sont repliés au départ : « Options » les ouvre.",
     "Beat : chaque motif, de A à D, peut avoir sa mesure. Au départ, elle est la même partout. Dans la liste « Mesure », tout en bas, choisis « Une par motif », touche A, B, C ou D, puis donne-lui sa mesure : elle s'écrit sous sa lettre. « La même partout » revient en arrière.",
