@@ -1,7 +1,9 @@
 {
-  "version": "3.7.42",
+  "version": "3.7.43",
   "date": "31 décembre 2026",
   "notes": [
+    "Micro : Norrbro prend toujours celui de l'appareil où il est ouvert, dans « Écoute », le looper et les samples. Sur un Mac, celui de l'iPhone n'est plus jamais pris ni proposé.",
+    "« Carte son » n'ouvre plus jamais un micro, dans « Écoute » et les samples aussi. Pour enregistrer un sample au micro sans carte, touche « Prendre le micro ».",
     "En haut, le tempo envoyé au Nord se voit directement sur le BPM : le nombre passe sur fond jaune. Le carré jaune, à droite, est parti. Un simple contour jaune : le Nord reçoit un autre tempo que celui affiché. Pour lui rendre le sien : touche le tempo, puis « Rendre la main ».",
     "Looper : « Audio » devient deux choix, « Carte son » et « Micro ». Avec « Carte son », Norrbro n'enregistre jamais avec le micro. Si la carte n'est pas branchée, il le dit et n'enregistre rien.",
     "Looper : s'il y a plusieurs cartes ou micros, tu choisis lequel dans « Prochaine prise » en concert, ou avec la touche « Entrée » dans l'onglet Looper.",
