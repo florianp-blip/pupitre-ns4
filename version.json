@@ -1,8 +1,11 @@
 {
-  "version": "3.7.38",
+  "version": "3.7.42",
   "date": "31 décembre 2026",
   "notes": [
     "En haut, le tempo envoyé au Nord se voit directement sur le BPM : le nombre passe sur fond jaune. Le carré jaune, à droite, est parti. Un simple contour jaune : le Nord reçoit un autre tempo que celui affiché. Pour lui rendre le sien : touche le tempo, puis « Rendre la main ».",
+    "Looper : « Audio » devient deux choix, « Carte son » et « Micro ». Avec « Carte son », Norrbro n'enregistre jamais avec le micro. Si la carte n'est pas branchée, il le dit et n'enregistre rien.",
+    "Looper : s'il y a plusieurs cartes ou micros, tu choisis lequel dans « Prochaine prise » en concert, ou avec la touche « Entrée » dans l'onglet Looper.",
+    "Looper : la lecture peut partir dès la fin de l'enregistrement, même quand tu finis avec « Arrêter ». Choisis « Lecture » dans « Fin de prise », à côté de « Carré plein ». Pendant une prise, la touche dit alors « Lire » : un appui termine la prise et la boucle joue, un second arrête. Pareil avec Espace ou la pédale. Au départ, le choix est « Arrêt », comme avant.",
     "Looper : la quantisation est sur la page principale, à côté de « Carré plein ». Elle cale les notes jouées par le câble USB : « Non », « Auto », « Noire », « Croche », « Triolet » ou « Double-croche ». Elle est aussi en concert, dans « Options ».",
     "Concert : « Mémoire », « Déroulé » et « Exporter » ne sont plus dans les options du looper. Ils restent dans l'onglet Looper.",
     "Concert : les raccourcis clavier ne se posent plus sur le nom des parties, et les parties ne coupent plus le bas du titre. Avec les options du looper ouvertes, les parties restent visibles sur une ligne.",
