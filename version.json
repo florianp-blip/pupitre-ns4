@@ -1,7 +1,8 @@
 {
-  "version": "3.7.27",
+  "version": "3.7.28",
   "date": "31 décembre 2026",
   "notes": [
+    "Un appui long sur n'importe quel bouton « Beat », en concert et dans le looper aussi, ouvre l'onglet Beat, au doigt ou à la souris. Depuis le concert, « Revenir au concert » ramène au même morceau, et ce qui joue continue.",
     "Pédale M-Vave : trois gestes de plus, l'appui long, A et B ensemble, C et D ensemble. Chacun se règle dans Concert, « Touches et pédale », comme un bouton. Au départ : A long pour la partie ou le morceau d'avant, B long pour le morceau suivant, A+B pour Beat, C+D pour tout arrêter ou relancer. L'appui long demande le mode « Manufacturer Control » de la pédale.",
     "Concert, looper : deux flèches, retour arrière et retour avant. La première annule la dernière prise, la seconde la rétablit. Plusieurs appuis de suite remontent ou redescendent prise par prise, comme « Rétablir » dans l'onglet Looper.",
     "Concert : tout le looper est là. Une ligne sous l'état de la boucle reprend chaque réglage de l'onglet : mémoire, boucle, tempo, pistes, déroulé, effets, clic, carré plein, export. « Options » la replie. À côté, « Métronome » se lance d'un appui.",

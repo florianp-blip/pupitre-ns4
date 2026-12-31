@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.27, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.28, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -102,7 +102,7 @@ Ensuite, branche le Nord Stage 4 en USB et accepte l'accès MIDI. L'écran tacti
 - Touche la pastille du tempo, en haut à droite. La bande de lumière bat tout en haut de l'écran : ambre sur le 1, verte sur les autres temps. Elle s'éteint quand plus rien ne joue et qu'aucune écoute n'est en cours.
 - **Le même volet lance Beat et règle le Nord** : « Régler le Nord » lui envoie le tempo affiché, « Rendre la main » lui rend le sien.
 - **Le « E », à côté du BPM**, est allumé pendant une écoute. Touche-le pour arrêter l'écoute du tempo : le métronome et Beat continuent. Éteint, il relance l'écoute avec la dernière source. Quand le tempo est envoyé au Nord sans écoute, un carré le remplace : il arrête cet envoi.
-- **Ouvrir Beat au doigt** : appui long sur un bouton « Beat », en haut, dans ce volet ou dans JamBro. Un appui court le lance ou l'arrête.
+- **Ouvrir Beat** : appui long sur n'importe quel bouton « Beat », en haut, dans ce volet, dans JamBro, dans le looper ou en concert. Un appui court le lance ou l'arrête. Depuis le concert, « Revenir au concert » ramène au même morceau, sans couper le beat ni la boucle.
 - Il suit ce qui mène : la boucle, sinon Beat, sinon le son écouté. Si la musique s'arrête, il continue.
 - **Casque ou enceinte Bluetooth** : le son y arrive un quart de seconde en retard. Norrbro en tient compte : le clic et Beat partent en avance, pour que tu les entendes sur le temps. Le Nord, lui, sonne tout de suite. S'il reste un écart, « Clic en retard ? » dans le volet du métronome le corrige, et ce réglage est retenu pour cette sortie-là.
 - **Changer de sortie** : passe du casque aux haut-parleurs quand tu veux. Norrbro voit le nouveau retard et se recale en une seconde environ. Les prises audio déjà faites ne bougent pas.
