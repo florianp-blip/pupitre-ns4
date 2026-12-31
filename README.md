@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.31, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.32, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -441,7 +441,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **« Importer »**, dans le répertoire, ajoute des morceaux, leurs MP3 et des setlists depuis un fichier préparé. Un titre déjà là est complété là où c'était vide, jamais remplacé. « Annuler » défait tout l'ajout.
 - « Ajouter un morceau » cherche dans le répertoire. Un titre inconnu crée un nouveau morceau, avec le programme en cours sur le Nord et la session de boucles ouverte.
 - **Programme** : tape le début de son nom, la liste ne garde que ceux qui commencent ainsi. Sa place marche aussi, par exemple « A:2 ».
-- **Beat « Aucun », Boucles « Aucune »** : pour un morceau sans beat ou sans boucle. Leurs touches disparaissent de l'écran de concert, et rien ne peut partir par erreur. « Tel quel » et « Telles quelles » laissent ce qui est déjà en place.
+- **Beat « Aucun »** : pour un morceau sans beat. Sa touche disparaît de l'écran de concert, et rien ne peut partir par erreur. « Tel quel » et, pour les boucles, « Telles quelles » laissent ce qui est déjà en place.
 - ✕ retire le morceau de la setlist, pas du répertoire. Pour l'effacer partout : dans le répertoire, « Modifier », « Supprimer du répertoire ».
 - **« Vue courte »** : une ligne par morceau, à glisser pour changer l'ordre. En vue complète, glisse par le numéro.
 - **Pense-bête** : s'il est long, « Tout lire » l'ouvre en entier en concert.
@@ -487,7 +487,8 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - Passer en concert ne coupe pas la boucle, sauf si le morceau demande une autre session.
 - Changer de morceau arrête la boucle, puis ouvre la session du morceau. Ce que tu as enregistré sans le mettre en mémoire y est rangé d'abord, sous « Concert : » et le titre du morceau.
 - **Le beat du morceau** s'ouvre à son tempo et attend. Le gros bouton ou la touche T le lance et l'arrête. Dans la setlist, « Garder le beat en cours » garde celui de l'onglet Beat sous le titre du morceau.
-- **Les samples du morceau** : les carrés de sa page se jouent au doigt, ou avec Maj et leur touche.
+- **Le looper** est visible si le morceau a sa session de boucles. Sur « Telles quelles » ou « Carrés vides », il est caché à l'ouverture du morceau : « Montrer les boucles » l'ouvre. Si une boucle joue déjà quand tu passes en concert, il reste visible. Les touches des pistes et la pédale marchent dans tous les cas ; les chiffres, qui lancent les carrés, seulement quand il est visible.
+- **Les samples** sont là pour tous les morceaux. Les carrés de la page se jouent au doigt, ou avec Maj et leur touche. Un morceau réglé sur « Page en cours » garde la page ouverte, ou prend la première qui a des sons. Avec le looper ouvert, ses carrés tiennent sur une rangée : « Tout voir » montre les autres.
 - **La partition du morceau** s'affiche à côté des commandes, ou en pleine page (« Pleine page »). Sur un écran étroit, elle s'ouvre avec « Partition en grand ». Le choix reste le même d'un morceau à l'autre.
 - **Tourner les pages** : la même touche ou pédale que pour le morceau suivant. À la dernière page, appuie une deuxième fois pour passer au morceau suivant. N y passe tout de suite.
 - **Les parties d'un morceau** : dans la setlist, « + Partie » à côté de Programme, jusqu'à huit. Donne-leur un nom (couplet, solo), puis choisis pour chacune le programme, la scène, le motif du beat (A à D, ou arrêté) et la piste du looper (ou arrêtée). « Même… » ne change rien.

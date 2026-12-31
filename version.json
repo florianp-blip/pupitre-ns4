@@ -1,7 +1,10 @@
 {
-  "version": "3.7.31",
+  "version": "3.7.32",
   "date": "31 décembre 2026",
   "notes": [
+    "Concert : les samples sont là pour tous les morceaux, au même endroit qu'avant. Un morceau sans page choisie montre la page en cours, ou la première qui a des sons. Avec le looper ouvert, ils tiennent sur une rangée : « Tout voir » montre les autres.",
+    "Setlists : « Aucune » pour les boucles et « Aucun » pour les samples sont partis. Tes morceaux réglés ainsi passent à « Telles quelles » et « Page en cours ». Rien ne se lance tout seul.",
+    "Concert : sans session de boucles choisie, le looper est caché à l'ouverture du morceau. « Montrer les boucles » l'ouvre. Il reste visible si une boucle joue déjà quand tu passes en concert.",
     "Beat : choisis la mesure, à côté du style et du kit. De 2/4 à 7/4, 5/8 et 7/8, et 6/8, 9/8, 12/8, où chaque temps compte trois croches. La grille, les motifs et les breaks s'y adaptent.",
     "Beat : chaque beat gardé retient sa mesure. Le métronome et le looper la prennent aussi, tant qu'aucune boucle n'est enregistrée. En 6/8, 9/8 et 12/8, le tempo compte la noire pointée. Tes anciens beats ne changent pas : ils suivent toujours les temps par mesure du looper.",
     "Mon Nord : la tirette « Volume » est partie. Les sept tirettes des sons, de « Orgue A » à « Synthé C », prennent sa place et sont un peu plus larges.",
