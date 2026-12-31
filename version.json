@@ -1,7 +1,9 @@
 {
-  "version": "3.7.24",
+  "version": "3.7.25",
   "date": "31 décembre 2026",
   "notes": [
+    "Concert, looper : deux flèches, retour arrière et retour avant. La première annule la dernière prise, la seconde la rétablit. Plusieurs appuis de suite remontent ou redescendent prise par prise, comme « Rétablir » dans l'onglet Looper.",
+    "Concert : tout le looper est là. Une ligne sous l'état de la boucle reprend chaque réglage de l'onglet : mémoire, boucle, tempo, pistes, déroulé, effets, clic, carré plein, export. « Options » la replie. À côté, « Métronome » se lance d'un appui.",
     "Concert : la touche « Beat » du looper s'allume dès que le beat joue, et s'éteint quand il s'arrête.",
     "Concert : le volet des paroles ou de la partition se range d'un appui, sur la flèche dans son coin. Il reste une barre au bord de l'écran : un appui dessus le rouvre. Le choix reste le même d'un morceau à l'autre.",
     "Style « Nord Stage » : en haut, les sections, de « Mon Nord » à « Exercices », sont des touches gris clair, sur la même ligne qu'avant. La section ouverte est blanche, son témoin rouge s'allume.",
