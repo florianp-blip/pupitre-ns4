@@ -13,7 +13,7 @@ let sv=0;const keep=()=>{clearTimeout(sv);sv=setTimeout(()=>{st.set('cur',R.slim
 let ctx=null,node=null,q=[],starting=null;const send=m=>{if(node)node.port.postMessage(m);else if(m.t!=='on'&&m.t!=='off')q.push(m)};
 async function start(){if(ctx){if(ctx.state!=='running')ctx.resume();return starting}
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume();
-  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20261231e')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
+  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20261231f')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
     node=new AudioWorkletNode(ctx,'norrsken',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>vu(e.data);node.onprocessorerror=()=>dit('Le moteur sonore s\'est arrêté. Recharge la page.',0);
     q=[];pushAll();dit('')}catch(e){dit('Ce navigateur n\'a pas pu lancer le moteur sonore : '+e.message,0)}})()}
 const reso=q=>{const x={...q};if(x.lib&&sets['u:'+x.lib]){if('model'in x&&'timb'in x)x.model='u:'+x.lib;else {x.osc=3;x.smp='u:'+x.lib}}return R.jouee(x)};
@@ -273,7 +273,7 @@ const B={};function blocs(){
   const CV=[1,4,2,5,3,6];btn(270,65.5,'','Type de vibrato',()=>{const v=cur.p[io()].cv||cvm[io()]||6;set(io(),'cv',CV[(CV.indexOf(v)+1)%6])},()=>0);[[5,'C2',285,0],[3,'V3',291.5,0],[6,'C3',298,0],[2,'V2',285,1],[4,'C1',291.5,1],[1,'V1',298,1]].forEach(([v,t,x,b])=>H.push(`<button class="cv ${b?'cb':''}" data-e="${add({act:()=>set(io(),'cv',v),on:()=>cur.p[io()].cv===v})}" style="${pos(x,b?70.6:60.6)}">${b?'<i class="led"></i>'+t:t+'<i class="led"></i>'}</button>`));
   const cvo=()=>{const j=io(),v=cur.p[j].cv;if(v)cvm[j]=v;set(j,'cv',v?0:cvm[j]||6)};tog(268.5,84.6,'ON',est(io,'cv'),cvo,'vertl','Vibrato');btn(281,85,'gris','Vibrato, marche',cvo,est(io,'cv'));
   [[322,'VOLUME','SOFT','psoft','Percussion douce'],[343,'DECAY','FAST','pfast','Percussion rapide'],[364,'HARMONIC','THIRD','pthird','3e harmonique']].forEach(([x,a,t,k,al])=>{lab(x,55.8,a);tog(x,60.3,t,est(io,k),bas(io,k),'',al);btn(x,69,'',al,bas(io,k),est(io,k))});tog(331,84.6,'ON',est(io,'perc'),bas(io,'perc'),'vertl','Percussion');btn(343,85,'gris','Percussion, marche',bas(io,'perc'),est(io,'perc'));};
-  B.tir=()=>{for(let d=0;d<9;d++)H.push(`<div class="db n${d}" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="8" data-e="${add({db:d})}" style="${pos(218+d*19.4,140)}"><b></b><em></em><i></i><s></s></div>`);};
+  B.tir=(e=19.4)=>{for(let d=0;d<9;d++)H.push(`<div class="db n${d}" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="8" data-e="${add({db:d})}" style="${pos(218+d*e,140)}"><b></b><em></em><i></i><s></s></div>`);};
   /* piano */
   /* niveaux 1, 2, et 3 quand les deux voyants sont allumés */
   const deux=(x,y,i,k,al,h=5.6)=>{vg(x,y,'2',()=>cur.p[i()][k]>1,()=>set(i(),k,cur.p[i()][k]===2?0:2),'',al+', 2');vg(x,y+h,'1',()=>cur.p[i()][k]&1,()=>set(i(),k,cur.p[i()][k]===1?0:1),'',al+', 1');H.push(`<button class="gr dr" data-e="${add({act:()=>set(i(),k,cur.p[i()][k]===3?0:3),on:()=>cur.p[i()][k]===3})}" aria-label="${al}, 3" style="${pos(x+3,y+h/2)}">› 3</button>`)};
@@ -355,12 +355,9 @@ const enPages=()=>conf.vue==='pages',PAGES=['org','pia','syn','pro'];
 /* pose un bloc de la façade ailleurs : le point (x0,y0) de la façade vient en (x,y), agrandi k fois */
 const bloc=(x,y,x0,y0,f,k=1)=>{const a=[X0,Y0];H.push(`<div class="grp" style="${pos(x,y)};--k:${k}">`);X0=x0;Y0=y0;f();[X0,Y0]=a;H.push('</div>')};
 const dyn=(x,y,tx,c='')=>H.push(`<span class="lb ${c}" data-e="${add({tx})}" style="${pos(x,y)}"></span>`);
-/* bandeau de la section : son nom, marche, préréglages */
-function bandeau(k,x,w){box(x,0,w,12,'hd');box(x,12,w,PH-12,'pn');lab(x+3,6.4,{org:'ORGAN',pia:'PIANO',syn:'SYNTH'}[k],'ti');const v=()=>KS[k].some(j=>cur.p[j].on),a=()=>section(k),al='Allumer ou éteindre '+NOM[k],pr=()=>presets(k);
-  tog(x+w-83,6,'ON',v,a,'no vertl',al);btn(x+w-67,6,'',al,a,v);lab(x+w-37,6.2,'PRESETS','no');btn(x+w-13,6,'','Préréglages : '+NOM[k],pr,()=>0,()=>presets(k,true))}
-/* à la même place sur chaque page, comme sur le Nord : volume général et cabine à gauche, Programme à droite */
-const PH=135,PW=430,PK=.88,SX0=28,SW=272;
-function partout(){bloc(0,0,130.5,33,()=>{for(const k of['vol','rotBox','rotOrg','rotDrive','rotStop','rotVit'])B[k]()},PK);const x=SX0+SW+1.2;box(x,0,PW-x,PH,'pn');bloc(x+.6,0,487.5,32.4,B.pro,PK)}
+/* comme sur le Nord : volume général et cabine tout à gauche, puis Programme à droite de l'orgue et du piano, à gauche du synthé */
+const PH=135.2,Y1=31.4,PW=430,PK=.88,SW=272,GX=k=>k==='syn'?PW-SW:28;
+function partout(k){bloc(0,0,130.5,Y1,()=>{for(const k of['vol','rotBox','rotOrg','rotDrive','rotStop','rotVit'])B[k]()},PK);const x=k==='syn'?28:28+SW+1.2;box(x,0,PW-SW-29.2,PH,'pn');bloc(x+.6,0,487.5,Y1,B.pro,PK)}
 /* les effets de la couche choisie, dans l'ordre du Nord */
 function effets(k,y){const {fxm}=B._,F=77;box(0,y,PW,F,'pn');box(0,y,22,F,'rr');box(0,y,22,8,'hd sq');lab(11,y+4.2,'EFFECTS','no');
   tog(11,y+13,'ON',()=>cur.fx,fxm,'bl','Effets, marche');btn(11,y+21,'','Effets, marche',fxm,()=>!!cur.fx);dyn(11,y+31.5,()=>R.LAYERS[ix()].n.toUpperCase(),'bl');
@@ -369,14 +366,17 @@ function effets(k,y){const {fxm}=B._,F=77;box(0,y,PW,F,'pn');box(0,y,22,F,'rr');
   const c=(x,w,t,tx,dy=0,h=F)=>{box(x,y+dy,w,h,'li');lab(x+tx,y+dy+.6,t,'fr')};c(22,110,'MOD 1',32,0,38.5);c(22,110,'MOD 2',32,38.5,38.5);c(132,112,'AMP SIM / EQ',37);c(244,92,'DELAY',50);c(336,37,'COMP',18.5);c(373,57,'REVERB',28.5);
   bloc(24,y+1,947,47,B.mod1);bloc(24,y+39.5,947,84,B.mod2);bloc(135,y+7.5,947,120,B.amp);bloc(246.5,y+.5,1053,47,B.dly);bloc(338,y+9,1053,124,B.comp);bloc(374.5,y+9,1086,124,B.rev)}
 const PAGE={
-  org(){bloc(32,15.5,161.5,45,B.gOrg,1.04);bloc(41,107.5,165,158,B.oOrg,1);bloc(100,14.5,215,48,B.orgue,1.02);bloc(101,60.5,208.5,98,B.tir,.88);bloc(268,80,173,136,B.preset,1.1)},
-  pia(){bloc(30,18,387.5,45,B.gPia,1.28);bloc(94,20,390,131.5,B.tim,1.35);bloc(98,78,392,158,B.oPia,1.35);bloc(160,22,436.5,47.5,B.acou,1.48);bloc(236,21,440,112.5,B.sel,1.45)},
-  syn(){bloc(30,12,632.5,45,()=>{for(const k of['gSyn','oSyn','hold'])B[k]()},PK);bloc(39,12,632.5,45,()=>{for(const k of['es','fil','esk','mode','wav','arp','voix','bas'])B[k]()},PK)},
-  pro(){bloc(2,5,130.5,39,()=>{for(const k of['vol','rotBox','rotOrg','rotDrive','rotStop','rotVit'])B[k]()},1.25);box(43,3,174,186,'pn');bloc(44,5,489,33,B.pro,1.2);
-    [['org',220,55,'ORGAN',161.5,B.gOrg,165,B.oOrg],['pia',276,55,'PIANO',387.5,B.gPia,392,B.oPia],['syn',332,76,'SYNTH',632.5,B.gSyn,638,B.oSyn]].forEach(([k,x,w,t,x0,g,o0,o])=>{const v=()=>KS[k].some(j=>cur.p[j].on),a=()=>section(k),al='Allumer ou éteindre '+NOM[k];box(x,3,w,12,'hd');box(x,15,w,121,'pn');lab(x+2.5,9.4,t,'ti');tog(x+w-24.5,9,'ON',v,a,'no vertl',al);btn(x+w-10.5,9,'',al,a,v);bloc(x+1.5,20,x0,45,g);bloc(x+w/2-19,107,o0,158,o)});
+  /* mêmes places que sur la façade ; la largeur en plus va aux tirettes et aux marges */
+  org(){bloc(28,0,161.5,Y1,()=>entete('org',161.5,SW/PK,'ORGAN',231,83),PK);bloc(34,0,161.5,Y1,()=>{B.gOrg();B.preset();B.oOrg()},PK);bloc(106,14,215,48,B.orgue,1.01);bloc(102,61.3,208.5,98,()=>B.tir(21.6),.88)},
+  /* le piano touche Programme, comme sur le Nord ; à la place de l'orgue, les pianos en accès direct */
+  pia(){const x=28+SW-85;box(28,2.3,SW-86.2,9.8,'hd');box(28,12,SW-86.2,PH-12,'pn');lab(31,7.6,'SONS','ti');bloc(x,0,387.5,Y1,()=>{for(const k of['tPia','gPia','oPia','tim','acou','sel'])B[k]()},PK);
+    [0,1,2,3,5,4,6,7].forEach((v,j)=>H.push(`<button class="pg8" data-e="${add({act:()=>set(ip(),'model',v),on:()=>reso(cur.p[ip()]).model===v})}" style="${pos(33+(j%2)*89,17+(j>>1)*29)};width:calc(var(--u)*87)"><small>${['Grand','Upright','Electric','Electric','Digital','Clav','Misc','Misc'][v]}</small><b>${R.PIA[v][1]}</b></button>`))},
+  syn(){const x=GX('syn');bloc(x,0,632.5,Y1,()=>entete('syn',632.5,SW/PK,'SYNTH',728,107),PK);bloc(x+2,0,632.5,Y1,()=>{for(const k of['gSyn','oSyn','hold'])B[k]()},PK);bloc(x+11,0,632.5,Y1,()=>{for(const k of['es','fil','esk','mode','wav','arp','voix','bas'])B[k]()},PK)},
+  pro(){bloc(2,5,130.5,39,()=>{for(const k of['vol','rotBox','rotOrg','rotDrive','rotStop','rotVit'])B[k]()},1.25);box(157,3,174,186,'pn');bloc(158,5,489,33,B.pro,1.2);
+    [['org',43,55,'ORGAN',161.5,B.gOrg,165,B.oOrg],['pia',99,55,'PIANO',387.5,B.gPia,392,B.oPia],['syn',332.5,75.5,'SYNTH',632.5,B.gSyn,638,B.oSyn]].forEach(([k,x,w,t,x0,g,o0,o])=>{const v=()=>KS[k].some(j=>cur.p[j].on),a=()=>section(k),al='Allumer ou éteindre '+NOM[k];box(x,3,w,12,'hd');box(x,15,w,121,'pn');lab(x+2.5,9.4,t,'ti');tog(x+w-24.5,9,'ON',v,a,'no vertl',al);btn(x+w-10.5,9,'',al,a,v);bloc(x+1.5,20,x0,45,g);bloc(x+w/2-19,107,o0,158,o)});
     /* les huit programmes de la page, avec leur nom */
-    for(let j=0;j<8;j++){const g=()=>grp()[j],on=()=>{const q=g();return!!q&&q[1]===(liv?.on?'L'+liv.n:estVide()?'V'+cur.pos:at())};H.push(`<button class="pg8" data-e="${add({act:()=>touche8(j),on})}" style="${pos(220+(j%4)*47.2,139+(j>>2)*25.5)}"><small>${j+1}</small><b data-e="${add({tx:()=>{const q=g();return q?q[0]?.n??'Vide':'—'}})}"></b></button>`)}}};
-function pages(){const k=PAGES.includes(conf.page)?conf.page:'org';const e=k!=='pro';LW=e?PW:408;LH=e?PH+78:192;blocs();X0=Y0=0;if(e){partout();bandeau(k,SX0,SW)}PAGE[k]();if(e)effets(k,PH+1);X0=128;Y0=27}
+    for(let j=0;j<8;j++){const g=()=>grp()[j],on=()=>{const q=g();return!!q&&q[1]===(liv?.on?'L'+liv.n:estVide()?'V'+cur.pos:at())};H.push(`<button class="pg8" data-e="${add({act:()=>touche8(j),on})}" style="${j<4?pos(43+(j%2)*56,139+(j>>1)*25.5):pos(332.5+(j%2)*38,139+((j-4)>>1)*25.5)};width:calc(var(--u)*${j<4?55:37.5})"><small>${j+1}</small><b data-e="${add({tx:()=>{const q=g();return q?q[0]?.n??'Vide':'—'}})}"></b></button>`)}}};
+function pages(){const k=PAGES.includes(conf.page)?conf.page:'org';const e=k!=='pro';LW=e?PW:408;LH=e?PH+78:192;blocs();X0=Y0=0;if(e){partout(k)}PAGE[k]();if(e)effets(k,PH+1);X0=128;Y0=27}
 /* change de vue ou de page : tout est redessiné */
 function montrer(k){if(k&&PAGES.includes(k)&&conf.page!==k){conf.page=k;keep()}else if(k)return;EL.length=H.length=0;$('pan').innerHTML='';document.body.classList.toggle('pages',enPages());$('vue').setAttribute('aria-pressed',enPages());Q('#nav button').forEach(b=>enPages()?b.setAttribute('aria-pressed',b.dataset.go===conf.page):b.removeAttribute('aria-pressed'));$('bul').hidden=true;peindre();taille()}
 function vueVa(v){if(ens)ensemble(false);conf.vue=v;if(v==='pages')conf.page=PAGES.includes(conf.page)?conf.page:KS[foc.fx]?foc.fx:'org';keep();montrer();if(v!=='pages')vers(PAGES.includes(conf.page)?conf.page:'org')}
