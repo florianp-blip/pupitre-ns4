@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.33, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.35, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -234,7 +234,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Ajouter ou retirer une piste** : « Pistes », − et +, même pendant que ça joue. Seule la dernière piste se retire, et seulement si elle est vide. Les carrés changent alors de numéro, pas de contenu. Une session en mémoire garde son nombre de pistes.
 - Un carré vide enregistre. Le même carré, pendant la prise, la termine. Un carré plein se coupe ou revient.
 - **Carré plein** : choisis ce que fait un appui. Couper, Overdub (jouer par-dessus), Remplacer (refaire la prise), Copier (vers un autre carré, sur la même piste ou une autre) ou Régler (voir « Régler un carré »). En Overdub, l'ancien son peut baisser à chaque passage : « Réglages », « En ajoutant sur un carré ».
-- **Overdub et Remplacer partent au début de la mesure** : touche le carré avant, le décompte s'affiche. Un deuxième appui annule. Pour partir sans attendre : « Réglages » du looper, « Tout de suite ».
+- **Overdub et Remplacer partent au début de la mesure** : touche le carré avant, le décompte s'affiche. Un deuxième appui annule. Dans « Réglages » du looper, ou à côté de « Carré plein » : « Début de la boucle » attend le prochain tour, « Tout de suite » part sans attendre.
 - **Carré vide** : un appui enregistre, le clavier ou l'entrée audio choisie. Pour mettre un son de ton ordinateur : « Mémoire », « Importer un son ».
 - **Prise sur** : la durée des prises que tu ajoutes à une boucle. Voir « Une phrase sur plusieurs tours ».
 - **Départ auto** : avant la première prise, à la place du décompte. L'enregistrement part au premier son, en audio, ou à la première note, par le câble USB. L'attaque n'est pas coupée. Norrbro mesure d'abord le bruit de fond. S'il part tout seul : « Réglages », « En audio, partir », « Son fort ». Si Beat tourne déjà, c'est lui qui donne le départ.
@@ -252,7 +252,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **Exporter** : une piste, toutes les pistes ensemble ou tout le déroulé, en WAV ou en MP3. Ou les prises séparées pour Logic Pro. Avec des prises du câble USB : voir « Un WAV avec le son du Nord ». Et toute la séance : voir « Enregistrer la séance ».
 - Au clavier : la rangée des chiffres pour les carrés, Espace pour lire et arrêter, K pour rattraper, G pour le fondu de fin, flèches haut et bas pour changer de piste, R ou une pédale tourne-page pour le prochain carré libre, Retour arrière pour annuler.
 - **En concert**, deux flèches sous « Lire » : la première annule la dernière prise, la seconde la rétablit. Plusieurs appuis de suite remontent ou redescendent prise par prise. Une nouvelle prise efface ce qui restait à rétablir.
-- **En concert**, tout le looper est là. La ligne sous l'état de la boucle reprend chaque réglage de l'onglet, avec les mêmes volets : mémoire, réglages, boucle, tempo, pistes, déroulé, effets, clic, carré plein, source, export. Elle défile au doigt ou à la molette ; « Options » la replie. « Métronome » le lance et l'arrête d'un appui. Échap ferme d'abord le volet ouvert. Seule la vue détaillée reste dans l'onglet.
+- **En concert**, tout le looper est là. Les touches sous l'état de la boucle reprennent chaque réglage de l'onglet, avec les mêmes volets : mémoire, réglages, boucle, tempo, pistes, déroulé, effets, clic, carré plein, source, export. Elles sont toutes visibles, rien ne défile de côté ; « Options » les replie. « Métronome » le lance et l'arrête d'un appui. Échap ferme d'abord le volet ouvert. Seule la vue détaillée reste dans l'onglet.
 
 ## Rattraper
 
