@@ -3,6 +3,7 @@
   "date": "31 décembre 2026",
   "notes": [
     "Concert : tu peux déplacer une boucle dans le looper, comme dans l'onglet. Glisse son carré vers un autre, sur la même piste ou une autre. Si l'autre est plein, ils échangent leur place. Sur un téléphone, appuie un peu longtemps avant de glisser. Ce geste ne partait pas toujours dans l'onglet : c'est corrigé.",
+    "Concert : plus de réglages du looper se changent en direct, sans ouvrir de liste. Sur un écran large, « Carré plein », « Prise sur », « Fin de prise » et « Quantisation » montrent tous leurs choix. Quand « Options » est replié, une ligne garde ce qui sert en jouant. Dans moins de place, « Carré plein » reste en direct.",
     "En haut, le tempo envoyé au Nord se voit directement sur le BPM : le nombre passe sur fond jaune. Le carré jaune, à droite, est parti. Un simple contour jaune : le Nord reçoit un autre tempo que celui affiché. Pour lui rendre le sien : touche le tempo, puis « Rendre la main ».",
     "Looper : « Audio » devient deux choix, « Carte son » et « Micro ». Avec « Carte son », Norrbro n'enregistre jamais avec le micro. Si la carte n'est pas branchée, il le dit et n'enregistre rien.",
     "Looper : s'il y a plusieurs cartes ou micros, tu choisis lequel dans « Prochaine prise » en concert, ou avec la touche « Entrée » dans l'onglet Looper.",
