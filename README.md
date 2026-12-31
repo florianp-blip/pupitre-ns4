@@ -2,7 +2,7 @@
 
 Une page web pour lire et piloter un Nord Stage 4 relié en USB. Toute l'appli tient dans un seul fichier : `pupitre-ns4.html`. Les autres (`sw.js`, `manifest.webmanifest`, `icones`) servent seulement à ouvrir la version en ligne sans réseau et à l'installer.
 
-Version 3.7.22, du 30 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
+Version 3.7.23, du 31 décembre 2026. L'appli s'appelait « Pupitre » : le nom du fichier n'a pas changé.
 
 Son adresse a changé le 28 décembre 2026. Les setlists, boucles et réglages restent attachés à l'ancienne : ils se retrouvent ici avec une sauvegarde complète, par les réglages (le point en haut à droite), « Tes données », « Reprendre une sauvegarde ».
 
@@ -462,6 +462,7 @@ Dans les réglages, touche « Sauvegarde » pour ouvrir cette partie, et encore 
 - **En concert**, les paroles prennent la moitié de l'écran, et la ligne chantée reste au milieu. Le repère en cours, la mesure et le suivant restent en haut. Le texte part avec la boucle ou le beat du morceau. S'il n'en a pas, il part à la première note, au BPM du morceau. Tu peux aussi choisir de le lancer toi-même.
 - **Il se recale** : sur les mesures de la boucle et du beat, à chaque partie du même nom (« Couplet » trouve « Couplet 2 »), avec la touche V, ou en touchant une ligne. X revient en arrière. « Page suivante » avance d'un repère, puis change de morceau au dernier.
 - Avec un batteur, sans boucle ni beat, le texte compte au BPM écrit : un appui sur V au bon moment le remet en place.
+- **Ranger le volet**, paroles ou partition : la flèche dans son coin. Il reste une barre au bord de l'écran, un appui dessus le rouvre. Le texte continue d'avancer pendant ce temps.
 - Si le morceau a aussi une partition : « Voir les paroles », « Voir la partition ».
 
 ## Si quelque chose lâche en concert
