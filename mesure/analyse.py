@@ -104,6 +104,19 @@ if __name__ == "__main__":
             for p, q in zip(A[k]["notes"], B[k]["notes"]):
                 if p and q: bas = A[k]["bruit"] - list(p["niv"].values())[-1] + 8; print("%3d v%-3d N " % (p["n"], p["v"]) + " ".join("%4.0f" % v if v > bas else "   ·" for v in p["rel"]) + "\n         R " + " ".join("%4.0f" % v if v > bas else "   ·" for v in q["rel"]))
         sys.exit()
+    if sys.argv[1] == "ecartqueue":   # DOSSIER_NORD RENDU... : Norrsken moins Nord de 10 à 50 ms après le lâcher, une ligne par rendu et par piano
+        A = mesurer(sys.argv[2])
+        for d in sys.argv[3:]:
+            B = mesurer(d); print("##", d); S = {}
+            for k in A:
+                if k not in B or not k.endswith(("-base", "-mute")): continue
+                for p, q in zip(A[k]["notes"], B[k]["notes"]):
+                    if not (p and q): continue
+                    bas = A[k]["bruit"] - list(p["niv"].values())[-1] + 8; e = [b - a for a, b in list(zip(p["rel"], q["rel"]))[1:6] if a > bas]
+                    if len(e) > 1: S.setdefault(k, []).append((p["n"], p["v"], sum(e) / len(e)))
+            for k, l in S.items():
+                m = sorted(x[2] for x in l); print("%-24s médiane %+5.1f  étendue %+5.1f %+5.1f | " % (k, m[len(m) // 2], m[0], m[-1]) + " ".join("%d/%d:%+.0f" % x for x in l))
+        sys.exit()
     if sys.argv[1] == "relache":
         for d in sys.argv[2:]: relache(d)
         sys.exit()
