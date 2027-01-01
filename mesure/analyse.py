@@ -3,7 +3,7 @@
   python analyse.py mesurer DOSSIER...                 écrit mesures.json dans chaque dossier, affiche un tableau court
   python analyse.py comparer DOSSIER_NORD DOSSIER_NORRSKEN   écarts note par note, après retrait d'un écart de niveau commun
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 import numpy as np, soundfile as sf
 TIERS = [round(1000 * 2 ** (k / 3)) for k in range(-14, 13)]   # 39 Hz à 16 kHz
 dB = lambda x: 10 * np.log10(np.maximum(x, 1e-16))
@@ -100,7 +100,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "queue":   # niveau après le lâcher, en dB sous la note tenue : N = Nord, R = Norrsken
         A, B = mesurer(sys.argv[2]), mesurer(sys.argv[3]); print("ms        " + " ".join("%4d" % v for v in (0, 10, 20, 30, 40, 50, 70, 100, 150, 200, 300, 400)))
         for k in A:
-            if k not in B or not k.endswith(("-base", "-mute")): continue
+            if k not in B or not (k.endswith(("-base", "-mute")) if len(sys.argv) < 5 else re.search(sys.argv[4], k)): continue
+            if len(sys.argv) > 4: print("##", k)
             for p, q in zip(A[k]["notes"], B[k]["notes"]):
                 if p and q: bas = A[k]["bruit"] - list(p["niv"].values())[-1] + 8; print("%3d v%-3d N " % (p["n"], p["v"]) + " ".join("%4.0f" % v if v > bas else "   ·" for v in p["rel"]) + "\n         R " + " ".join("%4.0f" % v if v > bas else "   ·" for v in q["rel"]))
         sys.exit()
