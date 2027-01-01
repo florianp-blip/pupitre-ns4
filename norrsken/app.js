@@ -23,7 +23,7 @@ const geste=()=>{start();if(sobre&&!deb)reveil().then(()=>{deb=true;dors()}).cat
 const vidange=()=>{if(vid)return;const t=setTimeout(()=>{if(!eveille()){deb=false;if(starting&&node)dit('Touche l\'écran pour activer le son.',0)}},1200);vid=Promise.all([reveil(),starting]).then(()=>{deb=true;dernier=Date.now();const l=file,t=performance.now();file=[];for(const[m,t0,d]of l)if(m.t==='off'||(d?t-t0<600:t-t0<1000&&down.has(m.n)))send(m);if(/^Touche l/.test($('say').textContent))dit('')}).catch(()=>{file=[]}).finally(()=>{clearTimeout(t);vid=null})};
 async function start(){if(ctx){if(!sobre&&ctx.state!=='running')ctx.resume();return starting}
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});if(!sobre)ctx.resume();
-  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20270101e')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
+  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20270101f')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
     node=new AudioWorkletNode(ctx,'norrsken',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>vu(e.data);node.onprocessorerror=()=>dit('Le moteur sonore s\'est arrêté. Recharge la page.',0);
     q=[];pushAll();dit('')}catch(e){dit('Ce navigateur n\'a pas pu lancer le moteur sonore : '+e.message,0)}})()}
 /* chaque piano et chaque sample joue le son importé du même nom. S'il n'est pas sur l'appareil, la couche reste muette, comme sur le Nord.
