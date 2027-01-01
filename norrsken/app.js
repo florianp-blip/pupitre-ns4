@@ -39,7 +39,7 @@ function pushL(i){send({t:'layer',i,p:reso(cur.p[i]),m:cur.m[i]})}
 function pushG(){for(const[k,v]of Object.entries({bpm:cur.bpm,rot:cur.rot,split:cur.split,xf:cur.xf,master:conf.master,tune:conf.tune,trans:conf.trans+(cur.tr||0),fx:cur.fx,rm:cur.rm,ang:cur.ang}))send({t:'glob',k,v});soloDit=null}
 function pushAll(){for(let i=0;i<7;i++)pushL(i);pushG();need()}
 /* ---------- sons importés : chargés seulement quand un programme s'en sert ---------- */
-let lus=new Map;
+let lus=new Map,vieux=false;
 const wants=()=>{const s=new Set;cur.p.forEach((p,i)=>{if(!p.on&&!cur.sc[0].on[i]&&!cur.sc[1].on[i])return;const n=sien(p);if(n)s.add('u:'+n)});return s};
 function boucle(x){const n=x.l.length,sr=x.sr,le=Math.floor(n-.12*sr),len=Math.floor(Math.min(n*.5,2.2*sr)),ls=le-len,f=Math.floor(Math.min(len*.45,ls,.7*sr));if(f<64)return;for(const b of[x.l,x.rr])if(b)for(let i=0;i<f;i++){const t=(i+1)/f*Math.PI/2;b[le-f+i]=b[le-f+i]*Math.cos(t)+b[ls-f+i]*Math.sin(t)}x.ls=ls;x.le=le}
 function pare(l,r,sr){let pk=0;for(let i=0;i<l.length;i++){const a=Math.abs(l[i]);if(a>pk)pk=a}let on=0;while(on<l.length&&Math.abs(l[on])<pk*.015)on++;on=Math.max(0,on-Math.round(sr*.0015));let e=l.length;return[l.slice(on,e),r?r.slice(on,e):null]}
@@ -48,6 +48,7 @@ async function need(){if(!node)return;const w=wants();for(const id of w){if(lus.
   const poids=()=>[...lus.keys()].reduce((a,id)=>a+(sets[id]?.o||2e7),0);for(const id of[...lus.keys()])if(!w.has(id)&&(lus.size>6||poids()>28e7)){lus.delete(id);send({t:'unsmp',id})}}
 async function charge(id){try{const z=[],s=sets[id];if(!s)throw Error('absent');const brut=await base('get',s.name);
     if(s.f===2){const long=setTimeout(()=>dit(`Chargement de ${s.name}…`,0),500);try{const p=await Pianos.ouvrir(brut[0],souffle);if(!lus.has(id))return;node.port.postMessage({t:'smp',id,z:p.z,x:p.x},p.z.flatMap(y=>[y.l.buffer,...(y.rr?[y.rr.buffer]:[])]))}finally{clearTimeout(long);if(/^Chargement de/.test($('say').textContent))dit('')}return}
+    if(s.t==='p'&&!vieux){vieux=true;dit('Tes pianos viennent de l\'ancienne version. Ouvre ton backup une fois (Réglages > Ouvrir un backup) pour les entendre comme sur le Nord.',15000)}
     for(const x of brut){const f=a=>a&&Float32Array.from(a,v=>v/32767),y={r:x.r,v:x.v,g:x.g,l:f(x.l),rr:f(x.rr),sr:x.sr,ls:x.ls||0,le:x.le||0,lo:x.lo??s.lo??null,hi:x.hi??s.hi??null};if(y.l&&y.le>y.l.length)y.le=y.l.length;if(!(y.ls>0&&y.ls<y.le-32)){y.ls=0;y.le=0}if(s.loop&&!y.le)boucle(y);z.push(y)}
     node.port.postMessage({t:'smp',id,z},z.flatMap(y=>[y.l.buffer,...(y.rr?[y.rr.buffer]:[])]))}catch(e){lus.delete(id);dit(`Le son « ${id.slice(2)} » n'a pas pu être chargé.`)}}
 /* base locale de tes propres sons */

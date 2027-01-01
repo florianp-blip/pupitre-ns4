@@ -239,7 +239,7 @@ class Moteur extends AudioWorkletProcessor{
     case'smp':SETS[d.id]=d.x?range(d.z,d.x):d.z;break;case'unsmp':delete SETS[d.id];break;
     case'panic':for(const l of this.la){this.hush(l,true);l.arp.k=[];l.arp.c=[];l.hk.clear()}this.down.clear();this.sus=0;if(d.net)this.net=1;break}}
   // remise au silence complète, échos et réverbes compris : l'app vient d'être quittée ou rouverte
-  vide(){for(const v of this.v)v.on=false;for(const L of this.la){for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ;if(L.rs)L.rs=new Reso;L.tail=L.th=L.pk=0}this.joue=false;this.net=0}
+  vide(){for(const v of this.v)v.on=false;for(const L of this.la){for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ;if(L.rs)L.rs=new Reso;L.ft=null;L.ad0=L.ad1=L.tail=L.th=L.pk=0}this.joue=false;this.net=0}
   hush(L,now){for(const v of this.v)if(v.on&&v.L===L){if(now)v.kill=true;else this.rel(v)}if(L.org)L.org.clr();L.held=[];L.hk.clear()}
   // notes gardées par « KB Hold » : elles tiennent jusqu'aux suivantes
   lache(L){for(const n of L.hk)if(!this.down.has(n+1e3*(L.p.aux|0))){L.arp.k=L.arp.k.filter(k=>k.n!==n);this.untrig(L,n,false)}L.hk.clear()}
@@ -262,7 +262,7 @@ class Moteur extends AudioWorkletProcessor{
     this.voice(L,key,n,vv,g)}
   libre(){let b=null;for(const q of this.v)if(!q.on){b=q;break}if(!b){let bs=1e9;for(const q of this.v){const s=(q.rel?0:q.held?1e6:2e6)+q.amp*1e5+q.age*1e-3;if(s<bs){bs=s;b=q}}}return b}
   /* une touche d'un piano du Nord : choisit la frappe enregistrée et son niveau */
-  corde(b,x,n,v,un){const P=b.L.p,T=TPOS[P.touch|0][clamp(Math.round(v*127)-(this.soft?15:0),1,127)];let r=x.km[n]??255;if(r>127||!x.att[r])return false;
+  corde(b,x,n,v,un){const P=b.L.p,T=(TPOS[P.touch|0]||TPOS[0])[clamp(Math.round(v*127)-(this.soft?15:0),1,127)];let r=x.km[n]??255;if(r>127||!x.att[r])return false;
     if(un){const i=x.rac.indexOf(r);r=x.rac[Math.min(i+1,x.rac.length-1)]}
     const z=frappe(x.att[r],T),[a,o]=DYNC[P.dync|0],X=clamp(o+((128-a)*T/128),0,249),i=Math.max(0,z.a+2*(x.cl===7?X/4:X)+60-x.b1[n]-x.b2[n]-x.b3);
     b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60);b.dec=1;b.dmp=1;b.rt=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=P.uni?(un?-1:1)*P.uni:0;b.cl=x.cl;return true}
