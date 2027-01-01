@@ -24,8 +24,8 @@ def tiers(f, g, p, pas=6):
 def ecart(dos, ref, prises):
     t, A, sr = morceaux(dos, ref); T = {}
     for k in prises:
-        u, B, _ = morceaux(dos, k); F, G, W = [], [], []
-        for e, a, b in zip(t["notes"], A, B):
+        u, B, _ = morceaux(dos, k); F, G, W = [], [], []; ou = {(e["n"], e["v"]): a for e, a in zip(t["notes"], A)}
+        for e, a, b in ((e, ou.get((e["n"], e["v"])), b) for e, b in zip(u["notes"], B)):
             if a is None or b is None: continue
             f0 = mt(e["n"]); f, X = raies(a.mean(1), sr, f0); _, Y = raies(b.mean(1), sr, f0); px, py = (np.abs(X[:, 2:14]) ** 2).mean(1), (np.abs(Y[:, 2:14]) ** 2).mean(1); ok = (px > max(px.max() * 1e-6, 1e-10)) & (py > 1e-10); F += list(f[ok]); G += list(dB(py / px)[ok]); W += list(np.ones(ok.sum()))
         T[k] = tiers(np.array(F), np.array(G), np.array(W))
