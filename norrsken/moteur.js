@@ -298,7 +298,7 @@ class Moteur extends AudioWorkletProcessor{
       const t=A.op-->0?A.lv||1:0;A.g+=(t-A.g)*k;A.pl+=((A.tl??1)-A.pl)*.004;A.pr+=((A.tr??1)-A.pr)*.004;l[i]*=A.g*A.pl;r[i]*=A.g*A.pr}}
 
   /* rend une note de piano du Nord : déclin et boucle du fichier, puis l'étouffoir */
-  pianoN(v,L,a,n){const P=L.p,z=v.z,x=v.px,b=z.l,c=z.rr,pit=2**((this.bs*(P.bnd?2:0)+(this.g.tune+v.dt)/100+x.ft[v.n]*.007)/12),st=2**((v.n-z.r)/12)*z.sr/SR*pit,l=L.L,r=L.R;
+  pianoN(v,L,a,n){const P=L.p,z=v.z,x=v.px,b=z.l,c=z.rr,pit=2**((this.bs*(P.bnd?2:0)+(this.g.tune+v.dt)/100+x.ft[v.n]*.01)/12),st=2**((v.n-z.r)/12)*z.sr/SR*pit,l=L.L,r=L.R;
     v.dec*=10**(-(z.le&&v.pos>=z.ls?z.f:v.er)*n/SR/20);
     if(v.rel&&!v.rs&&v.n<x.top){v.rt+=n/SR;const doux=P.softrel&&x.doux,code=[1,2,3,5,6].includes(x.cl)?doux?z.cd:z.c:x.rk[v.n];
       if(x.ty===2&&x.rk[v.n]<50){const N=v.rt*21701*10**((21-x.rk[v.n])/20);v.dmp=Math.exp(-.0058*((Math.exp(Math.min(40,N*.0071))-1)/.0071-N))} // étouffoir mécanique : chute qui s'accélère
