@@ -52,12 +52,14 @@ NR = {"piano.type": (2, 32, 6), "piano.modele": (2, 33, None), "piano.variation"
       "piano.timbre": (2, 41, None), "piano.dyncomp": (2, 42, 4), "piano.toucher": (2, 43, 3), "piano.acoustique": (2, 44, None),
       "mod1": (2, 64, 2), "mod1.type": (2, 65, 12), "mod2": (2, 72, 2), "mod2.type": (2, 73, 12), "ampli": (2, 80, 2), "ampli.type": (2, 81, 10),
       "delay": (2, 88, 2), "delay.analog": (2, 89, 2), "delay.pingpong": (2, 91, 2), "comp": (2, 96, 2), "comp.fast": (2, 97, 2),
-      "reverb": (2, 104, 2), "reverb.type": (2, 105, 12)}
+      "reverb": (2, 104, 2), "reverb.type": (2, 105, 12), "reverb.ton": (2, 106, 3), "delay.filtre": (2, 92, 4), "delay.effet": (2, 90, 12),
+      "synth.banque": (3, 1, 4), "synth.famille": (3, 2, 8), "synth.onde": (3, 3, None), "synth.voix": (3, 16, 3), "synth.unisson": (3, 18, 4), "synth.vibrato": (3, 19, 6), "synth.filtre": (3, 48, 2), "synth.velocite": (3, 56, 4)}
 CC = {"fx": 84, "orgue.1": 9, "orgue.2": 2, "piano.1": 33, "piano.2": 3, "synth.1": 42, "synth.2": 5, "scene": 8, "pianoA.niveau": 34, "pianoB.niveau": 63,
       "piano.couches1": 72, "piano.couches2": 88, "piano.focus1": 109, "piano.octave": 35,
       "mod1.amount": 85, "mod1.rate": 86, "mod2.amount": 89, "mod2.rate": 90, "delay.mix": 93, "delay.tempo": 94, "delay.feedback": 95,
       "ampli.drive": 101, "ampli.bass": 102, "ampli.mid": 103, "ampli.treble": 104, "ampli.freq": 107, "reverb.mix": 113, "comp.amount": 117,
-      "rotor.vitesse": 108, "rotor.drive": 110}
+      "rotor.vitesse": 108, "rotor.drive": 110, "synth.couches1": 61, "synth.focus1": 115, "synthA.niveau": 43, "synthA.pan": 40, "synth.ctrl": 56, "synth.fin": 47, "synth.demi": 55, "synth.glide": 48,
+      "synth.attaque": 68, "synth.declin": 69, "synth.relache": 71, "synth.envosc": 58, "synth.lfo": 54, "synth.arp": 77, "synth.hold": 78, "fx.focus": 31}
 
 def regler(nord, l):
     for k, v in l:
@@ -99,6 +101,7 @@ def jouer(a):
             ev = []
             for n in t["notes"]: ev += [(n["t"], 1, n["n"], n["v"]), (n["t"] + n["d"], 0, n["n"], 0)]
             for p in t.get("pedale", []): ev.append((p["t"], 2, p["x"], 0))
+            for p in t.get("gestes", []): ev.append((p["t"], 3, [p["r"]], 0))
             ev.sort(key=lambda e: (e[0], e[1])); dur = max(e[0] for e in ev) + t.get("queue", 1.5)
             blocs = []; clips = [0]
             def cb(x, n, _t, etat):
@@ -110,7 +113,7 @@ def jouer(a):
                 for e in ev:
                     w = h0 + e[0] - time.perf_counter()
                     if w > 0: time.sleep(w)
-                    nord.on(e[2], e[3]) if e[1] == 1 else nord.off(e[2]) if e[1] == 0 else nord.pedale(e[2])
+                    nord.on(e[2], e[3]) if e[1] == 1 else nord.off(e[2]) if e[1] == 0 else nord.pedale(e[2]) if e[1] == 2 else regler(nord, e[2])
                 w = h0 + dur - time.perf_counter()
                 if w > 0: time.sleep(w)
             x = np.concatenate(blocs)[:, [v - 1 for v in voies]]; pic = float(np.abs(x).max())

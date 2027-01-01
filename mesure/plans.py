@@ -79,6 +79,48 @@ def plan(i, p, c):
         for t in (1, 2, 3): prise("dyn%d" % t, grille((60,), vs, .5, .5), [["piano.dyncomp", t]], dyn=t)
         for t in (1, 2, 3): prise("unisson%d" % t, grille((48, 60, 72), (100,), 2.5, .6), [["piano.unisson", t]], unisson=t)
     return dict(nom=p["nom"], prises=P)
+def source(progs):
+    """ programme de départ pour les effets : synthé A analogique, seul, sans partage ni arpège """
+    def cout(b): return 9 * bits(b, 1, 392) + 9 * bits(b, 1, 414) + 9 * (bits(b, 1, 3256) != 1) + 9 * bits(b, 1, 3336) + 9 * bits(b, 1, 3383) + 5 * (bits(b, 4, 3310) != 0) + 3 * (bits(b, 1, 670) != 1) + 3 * (bits(b, 4, 3306) != 15) + 2 * (bits(b, 2, 4482) != 0) + bits(b, 1, 699 - 0) * 0
+    return min(progs, key=lambda p: cout(p["b"]))["pos"]
+def effets(progs):
+    pos = source(progs); P = []
+    nu_ = [["scene", 0], ["orgue.1", 0], ["piano.1", 0], ["synth.1", 127], ["synth.couches1", 24], ["synth.focus1", 0], ["fx.focus", 107], ["fx", 127], ["synthA.niveau", 127], ["synthA.pan", 64], ["synth.banque", 0], ["synth.famille", 0],
+           ["synth.ctrl", 0], ["synth.fin", 64], ["synth.demi", 64], ["synth.glide", 0], ["synth.attaque", 0], ["synth.declin", 127], ["synth.relache", 0], ["synth.envosc", 64], ["synth.lfo", 0], ["synth.arp", 0], ["synth.hold", 0],
+           ["synth.voix", 0], ["synth.unisson", 0], ["synth.vibrato", 0], ["synth.filtre", 0], ["synth.velocite", 0], ["mod1", 0], ["mod2", 0], ["delay", 0], ["reverb", 0], ["comp", 0], ["ampli", 0], ["rotor.vitesse", 0]]
+    son = {"bruit": (6, 60), "sinus": (0, 81), "scie": (2, 45)}
+    def prise(nom, quoi, plus, fx, d=4.0, queue=1.0, notes=None, **k):
+        o, n = son[quoi]; P.append(dict(id=nom + "-" + quoi, programme=pos, reglages=nu_ + [["synth.onde", o]] + plus, notes=notes or [dict(t=.5, n=n, v=100, d=d)], queue=queue,
+            norrsken=dict(i=4, p=dict(osc=0, oc=0, ow=o, fon=0, ctrl=0, aa=0, ad=1, ar=0, vela=k.pop("vela", 0), **fx)), **k))
+    V = lambda x: x / 127
+    for q in son: prise("sec", q, [], {})
+    for u, M, c in (("mod1", [2, 1, 3, 5, 4, 6], "m1"), ("mod2", [1, 3, 4, 2, 5, 6], "m2")):
+        for t in range(12):
+            for q, l in (("bruit", ((40, 110), (80, 110), (80, 50))), ("sinus", ((60, 110),))):
+                for r, a in l: prise("%s-t%d-r%d-a%d" % (u, t, r, a), q, [[u + ".type", t], [u + ".rate", r], [u + ".amount", a], [u, 1]], {c: M[t >> 1], c + "v": t & 1, c + "rate": V(r), c + "amt": V(a)}, 6.0 if r < 60 else 4.0)
+    for t in range(10):
+        am = [0, 1, 1, 2, 2, 3, 3, 5, 6, 7][t]
+        if am == 5: continue
+        for d in (0, 50, 110):
+            for q in ("bruit", "scie"): prise("ampli-t%d-d%d" % (t, d), q, [["ampli.type", t], ["ampli.drive", d], ["ampli.bass", 64], ["ampli.mid", 64], ["ampli.treble", 64], ["ampli.freq", 64], ["ampli", 1]], dict(eq=1, amp=am, ampv=1 if 0 < am < 4 and not t & 1 else 0, drive=V(d), bass=.5, mid=.5, treb=.5, midf=V(64)), 2.0)
+    for n, b, m, h, f in (("bass+", 127, 64, 64, 64), ("bass-", 0, 64, 64, 64), ("treb+", 64, 64, 127, 64), ("treb-", 64, 64, 0, 64), ("mid+", 64, 127, 64, 64), ("mid-", 64, 0, 64, 64), ("mid+f20", 64, 127, 64, 20), ("mid+f110", 64, 127, 64, 110)):
+        g = lambda v: max(0, min(1, .5 + max(-15, min(15, (v - 64) / 4)) / 30)); prise("eq-" + n, "bruit", [["ampli.type", 0], ["ampli.drive", 0], ["ampli.bass", b], ["ampli.mid", m], ["ampli.treble", h], ["ampli.freq", f], ["ampli", 1]], dict(eq=1, amp=0, drive=0, bass=g(b), mid=g(m), treb=g(h), midf=V(f)), 2.0)
+    bref = [dict(t=.5, n=60, v=100, d=.06)]
+    for t in range(12): prise("delay-e%d" % t, "bruit", [["delay.effet", t], ["delay.filtre", 0], ["delay.analog", 0], ["delay.pingpong", 0], ["delay.tempo", 70], ["delay.feedback", 80], ["delay.mix", 64], ["delay", 1]], dict(dl=1, dfx=[0, 0, 3, 3, 2, 2, 1, 1, 4, 4, 5, 5][t], dfv=t & 1 if t > 1 else 0, dtime=V(70), dfb=V(80), dmix=V(64)), notes=bref, queue=4.0)
+    for n, x, y in (("lp", [["delay.filtre", 1]], dict(dfl=1)), ("hp", [["delay.filtre", 2]], dict(dfl=2)), ("bp", [["delay.filtre", 3]], dict(dfl=3)), ("ana", [["delay.analog", 1]], dict(dana=1)), ("pp", [["delay.pingpong", 1]], dict(dpp=1)), ("t30", [["delay.tempo", 30]], dict(dtime=V(30))), ("fb30", [["delay.feedback", 30]], dict(dfb=V(30))), ("fb110", [["delay.feedback", 110]], dict(dfb=V(110))), ("mix30", [["delay.mix", 30]], dict(dmix=V(30))), ("mix110", [["delay.mix", 110]], dict(dmix=V(110)))):
+        prise("delay-" + n, "bruit", [["delay.effet", 0], ["delay.filtre", 0], ["delay.analog", 0], ["delay.pingpong", 0], ["delay.tempo", 70], ["delay.feedback", 80], ["delay.mix", 64]] + x + [["delay", 1]], dict(dict(dl=1, dtime=V(70), dfb=V(80), dmix=V(64)), **y), notes=bref, queue=4.0)
+    RT = [6, 0, 1, 2, 3, 4]
+    for t in range(12): prise("rev-t%d" % t, "bruit", [["reverb.type", t], ["reverb.ton", 0], ["reverb.mix", 127], ["reverb", 1]], dict(rv=1, rty=RT[t >> 1], rvv=t & 1, rmix=1, rtone=0), notes=bref, queue=3.5 if t < 6 else 7.0)
+    for t in (0, 6, 8):
+        for c in (1, 2): prise("rev-t%d-ton%d" % (t, c), "bruit", [["reverb.type", t], ["reverb.ton", c], ["reverb.mix", 127], ["reverb", 1]], dict(rv=1, rty=RT[t >> 1], rvv=0, rmix=1, rtone=c), notes=bref, queue=4.0)
+    for m in (30, 64, 100): prise("rev-t8-m%d" % m, "bruit", [["reverb.type", 8], ["reverb.ton", 0], ["reverb.mix", m], ["reverb", 1]], dict(rv=1, rty=RT[4], rmix=V(m), rtone=0), notes=bref, queue=3.0)
+    marches = [dict(t=.5 + .9 * j, n=45, v=v, d=.7) for j, v in enumerate((20, 50, 80, 110, 127))]
+    prise("comp-0", "scie", [["synth.velocite", 3]], dict(), notes=marches, vela=3)
+    for a in (40, 80, 127):
+        for f in (0, 1): prise("comp-a%d-f%d" % (a, f), "scie", [["synth.velocite", 3], ["comp.amount", a], ["comp.fast", f], ["comp", 1]], dict(cp=1, comp=V(a), cpf=f), notes=marches, vela=3)
+    for d in (0, 90):
+        for q in son: prise("rotor-d%d" % d, q, [["rotor.drive", d], ["ampli.type", 7], ["ampli", 1]], dict(eq=1, amp=5, drive=V(d)), notes=[dict(t=4.0, n=son[q][1], v=100, d=14.0)], gestes=[dict(t=10.0, r=["rotor.vitesse", 127])], rotor=[[0, 1], [10.0, 2]])
+    return dict(nom="effets", prises=P)
 def court(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 if __name__ == "__main__":
@@ -88,6 +130,9 @@ if __name__ == "__main__":
         for i, p in l:
             c = ch.get(i); q = {k: v for k, v in p.items() if k not in ("nom", "fichier")}
             print(p["nom"], "|", ("%s couche %s" % (c[1], "AB"[c[2]])) if c else "aucun programme", "|", json.dumps(q, separators=(",", ":")))
+    elif sys.argv[2] == "effets":
+        x = effets(progs); os.makedirs(sys.argv[3], exist_ok=True); json.dump(x, open(os.path.join(sys.argv[3], "effets.json"), "w"))
+        print("%d prises, %.0f min" % (len(x["prises"]), sum(max(n["t"] + n["d"] for n in t["notes"]) + t["queue"] + 3.2 for t in x["prises"]) / 60))
     else:
         os.makedirs(sys.argv[3], exist_ok=True); s = 0
         for i, p in l:

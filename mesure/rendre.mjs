@@ -10,11 +10,12 @@ let progs=null;const programme=async pos=>{if(!progs){const l=await R.lire([{nam
 function wav(x,y){const n=x.length,b=Buffer.alloc(44+n*6);b.write('RIFF',0);b.writeUInt32LE(36+n*6,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(2,22);b.writeUInt32LE(SR,24);b.writeUInt32LE(SR*6,28);b.writeUInt16LE(6,32);b.writeUInt16LE(24,34);b.write('data',36);b.writeUInt32LE(n*6,40);for(let i=0;i<n;i++)for(const[k,v]of[[0,x[i]],[3,y[i]]])b.writeIntLE(Math.max(-8388608,Math.min(8388607,Math.round(v*8388607))),44+i*6+k,3);return b}
 fs.mkdirSync(out,{recursive:true});
 for(const pl of plans){const plan=JSON.parse(fs.readFileSync(pl,'utf8'));let set=null,cle='';
-  for(const t of plan.prises){const m=new P.norrsken,send=(...l)=>l.forEach(d=>m.msg(d));
+  for(const t of plan.prises){if(process.env.SEUL&&!new RegExp(process.env.SEUL).test(t.id))continue;const m=new P.norrsken,send=(...l)=>l.forEach(d=>m.msg(d));
     const s=R.full({v:2,n:'mesure',p:{}});
     if(t.piano){if(cle!==t.piano){set=await piano(t.piano);cle=t.piano}const p=s.p[2];Object.assign(p,{on:1,vol:1,lib:t.piano,model:'u:'+t.piano,pvar:t.variation|0,uni:t.unisson|0,dync:t.dyn|0,touch:[2,0,1][t.toucher??1],reson:0,pno:0,eq:0,rv:0,dl:0,m1:0,m2:0,cp:0});p.timb=set.x.cl===4?t.timbre|0:[0,1,4,2,3,5][t.timbre|0];
       send({t:'smp',id:'u:'+t.piano,z:set.z,x:structuredClone(set.x)})}
+    if(t.norrsken){const p=s.p[t.norrsken.i];Object.assign(p,{on:1,vol:1,pan:.5,lfodst:4,vsrc:-1},t.norrsken.p)}
     s.p.forEach((p,i)=>send({t:'layer',i,p,m:{}}));send({t:'glob',k:'master',v:.8});
-    const ev=t.notes.flatMap(n=>[[n.t,{t:'on',n:n.n,v:n.v/127}],[n.t+n.d,{t:'off',n:n.n}]]).concat((t.pedale||[]).map(p=>[p.t,{t:'sus',v:p.x/127}])).sort((a,b)=>a[0]-b[0]),dur=Math.max(...ev.map(e=>e[0]))+(t.queue??1.5),N=Math.ceil(dur*SR/128)*128,L=new Float32Array(N),Rr=new Float32Array(N);let j=0;
+    const ev=t.notes.flatMap(n=>[[n.t,{t:'on',n:n.n,v:n.v/127}],[n.t+n.d,{t:'off',n:n.n}]]).concat((t.pedale||[]).map(p=>[p.t,{t:'sus',v:p.x/127}]),(t.rotor||[]).map(r=>[r[0],{t:'glob',k:'rot',v:r[1]}])).sort((a,b)=>a[0]-b[0]),dur=Math.max(...ev.map(e=>e[0]))+(t.queue??1.5),N=Math.ceil(dur*SR/128)*128,L=new Float32Array(N),Rr=new Float32Array(N);let j=0;
     for(let i=0;i<N;i+=128){while(j<ev.length&&ev[j][0]*SR<=i)send(ev[j++][1]);m.process([],[[L.subarray(i,i+128),Rr.subarray(i,i+128)]])}
     fs.writeFileSync(path.join(out,t.id+'.wav'),wav(L,Rr));let pic=0;for(const v of L)pic=Math.max(pic,Math.abs(v));fs.writeFileSync(path.join(out,t.id+'.json'),JSON.stringify({...t,debut:0,pic:+(20*Math.log10(pic+1e-9)).toFixed(1)}));console.log(t.id,'pic',(20*Math.log10(pic+1e-9)).toFixed(1))}}
