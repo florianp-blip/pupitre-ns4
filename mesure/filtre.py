@@ -2,6 +2,7 @@
 """Retrouve les filtres du Nord en comparant des prises qui jouent les mêmes notes.
   python filtre.py ecart DOSSIER REF PRISE...            réponse de chaque prise par rapport à REF (ou autre/dossier/REF), harmonique par harmonique
   python filtre.py unisson NORD SEULE DESSUS DESSOUS PRISE...   voix de l'unisson : désaccord et place de chacune
+  python filtre.py chute NORD TENUE RELEVE PRISE         chute de la note et bruit de touche après le lâcher
   python filtre.py canaux NORD REND0 REND1 PRISE...      part de chaque canal du son d'origine dans chaque prise du Nord
 REND0 et REND1 : les mêmes prises rendues par Norrsken avec un seul canal (VAR=0 NU=1, puis VAR=1 NU=1)
 """
@@ -37,30 +38,34 @@ def ecart(dos, ref, prises):
     print("niveau propre à chaque note/force :")
     for q in sorted({q for v in P.values() for q in v}, key=lambda q: [int(z) for z in q.split("/")]): print("%7s " % q + " ".join("%+7.1f" % P[k][q] if q in P[k] else "      ·" for k in prises))
 def unisson(nord, r0, r1, rm, prises, fmax=2200.):
-    """ retrouve les voix de l'unisson : r0 = la note seule, r1 et rm = la même jouée avec le son enregistré au-dessus et au-dessous """
+    """ retrouve les deux voix de l'unisson. r0 : la note seule, r1 et rm : la même jouée avec le son enregistré juste au-dessus et juste au-dessous.
+        Chaque voix a son désaccord, son retard et sa place ; on cherche l'une, puis l'autre dans ce qui reste, et on recommence """
     from scipy.signal import butter, sosfiltfilt
-    cents = np.arange(-14, 14.1, .5)
+    cents = np.arange(-12, 12.1, .5); noms = ("seule", "dessus", "dessous"); D = 4
     for k in prises:
-        t, Y, sr = morceaux(nord, k, 2.4); X = [ouvre(r, k)[1] for r in (r0, r1, rm)]; so = butter(4, fmax, fs=sr, output="sos"); print("##", k)
+        t, Y, sr = morceaux(nord, k, 2.4); X = [ouvre(r, k)[1] for r in (r0, r1, rm)]; so = butter(4, fmax, fs=sr, output="sos"); print("##", k, flush=True)
         for e, y in zip(t["notes"], Y):
             if y is None: continue
-            u = depart(np.abs(X[0]).max(1), sr, e["t"]); i = int((u - .004) * sr); m = len(y); S = [sosfiltfilt(so, x[i:i + m].mean(1)) for x in X]; y = sosfiltfilt(so, y, axis=0)[:len(S[0])]; n = len(y); D = 8
-            # calage : retard commun, cherché sur l'attaque
-            c = np.correlate(y[:int(.12 * sr)].sum(1), S[0][:int(.1 * sr)], "full"); best = None
-            for dl in range(-24, 25):
-                d0 = int(np.argmax(c[int(.1 * sr) - 300:int(.1 * sr) + 300])) - 300 + 1 + dl; B = np.array([np.roll(decale(s, (2 ** (q / 1200) - 1) - 338e-6, 0, n), d0)[::D] for s in S for q in cents]) if dl == -24 else B
-                Z = np.roll(y, -(dl + 24), 0)[::D]; G = B @ B.T; V = B @ Z; E0 = (Z ** 2).sum(); nc = len(cents)
-                def err(ix): g = np.linalg.lstsq(G[np.ix_(ix, ix)] + np.eye(len(ix)) * 1e-9, V[ix], rcond=None)[0]; return 1 - (g * V[ix]).sum() / E0, g
-                # recherche : la voix principale et une voix ajoutée, puis les trois
-                if dl % 3 == 0:
-                    for w in (1, 2):
-                        ix = [nc // 2, nc * w + nc // 2]
-                        for _ in range(3):
-                            for z in range(len(ix)):
-                                o = nc * (ix[z] // nc); ix[z] = min((o + q for q in range(nc)), key=lambda q: err(ix[:z] + [q] + ix[z + 1:])[0])
-                        r, g = err(ix)
-                        if best is None or r < best[0]: best = (r, dl, [(("seule", "dessus", "dessous")[a // nc], float(cents[a % nc]), [round(float(v), 2) for v in h]) for a, h in zip(ix, g)])
-            print("%d v%d reste %.0f dB, calage %d :" % (e["n"], e["v"], dB(best[0]), best[1]), "; ".join("%s %+.1f c, gauche %.2f droite %.2f" % (a, b, *h) for a, b, h in best[2]))
+            u = depart(np.abs(X[0]).max(1), sr, e["t"]); i = int((u - .004) * sr); m = len(y); y = sosfiltfilt(so, y, axis=0)[::D]; n = len(y); N = 2 * n; fy = np.fft.rfft(y, N, axis=0).T; E0 = (y ** 2).sum(); L = int(.02 * sr / D)
+            S = np.array([[decale(sosfiltfilt(so, x[i:i + m].mean(1)), (2 ** (q / 1200) - 1) - 338e-6, 0, m)[::D][:n] for q in cents] for x in X]); FS = np.fft.rfft(S, N, axis=2); En = (S ** 2).sum(2)
+            def cherche(fr, qui):
+                best = (-1,)
+                for w in qui:
+                    for q in range(len(cents)):
+                        C = np.fft.irfft(fr * np.conj(FS[w, q]), N, axis=1); C = np.concatenate([C[:, -L:], C[:, :L]], 1); z = (C ** 2).sum(0); a = int(np.argmax(z))
+                        if z[a] / En[w, q] > best[0]: best = (z[a] / En[w, q], w, q, a - L)
+                return best[1:]
+            def forme(v): w, q, d = v; return FS[w, q] * np.exp(-2j * np.pi * np.arange(N // 2 + 1) * d / N)
+            def cale(vs):
+                B = np.array([np.fft.irfft(forme(v), N)[:n] for v in vs]); g = np.linalg.lstsq(B.T, y, rcond=None)[0]; return g, float(((y - B.T @ g) ** 2).sum() / E0)
+            fin = []
+            for c in range(3):
+                a = cherche(fy[1:], (0,)) ; vs = [a]
+                for tour in range(5):
+                    g, _ = cale(vs); b = cherche(fy - np.outer(g[0], forme(vs[0])), (c,)); g, r = cale([vs[0], b]); a = cherche(fy - np.outer(g[1], forme(b)), (0,)); vs = [a, b]
+                g, r = cale(vs); fin.append((r, c, vs, g))
+            fin.sort(key=lambda z: z[0])
+            for r, c, vs, g in fin: print("%d v%d reste %5.1f dB : " % (e["n"], e["v"], dB(r)) + " ; ".join("%s %+.1f c, retard %+.2f ms, gauche %+.2f droite %+.2f" % (noms[w], cents[q], d * D / sr * 1000, *h) for (w, q, d), h in zip(vs, g)), flush=True)
 
 def derive(y, xs, sr, f0):
     """ écart de vitesse entre deux prises de la même note, par la rotation de phase des harmoniques """
@@ -102,7 +107,28 @@ def canaux(nord, r0, r1, prises, L=512, av=48):
         print("départ retenu :", best[2]); res, h = resoudre(D, L, av, 14, best[2]); print("vitesse (ppm) :", " ".join("%d:%+d" % q for q in vit))
         f = [60, 90, 130, 200, 300, 450, 650, 900, 1300, 1900, 2700, 3900, 5500, 7800]; E = np.exp(-2j * np.pi * np.outer(f, np.arange(L) - av) / sr); a, b = E @ h[:L], E @ h[L:]
         print("## %s  reste %s dB" % (k, " ".join("%.0f" % v for v in res))); print("  Hz      " + " ".join("%6d" % v for v in f)); print("  canal 0 " + " ".join("%6.1f" % (2 * dB(abs(v)) ) for v in a)); print("  canal 1 " + " ".join("%6.1f" % (2 * dB(abs(v))) for v in b)); print("  phase 1-0 " + " ".join("%5.0f°" % np.degrees(np.angle(v * np.conj(u))) for u, v in zip(a, b)))
+def chute(nord, ra, rk, prise, forces=(80, 120)):
+    """ après le lâcher : chute de la note (ra : rendue sans jamais relâcher) et niveau du bruit de touche (rk : rendu seul), toutes les 4 ms """
+    t, x, sr = ouvre(nord, prise); xa, xk = (ouvre(r, prise)[1].mean(1) for r in (ra, rk)); m = x.mean(1); t0 = t.get("debut", 0); inst = (0, 4, 8, 12, 16, 20, 28, 36, 48, 60, 80, 100, 140, 200, 280); print("##", prise, "  ms " + " ".join("%4d" % v for v in inst))
+    for e in t["notes"]:
+        if e["v"] not in forces: continue
+        u, ua = depart(m, sr, t0 + e["t"]), depart(xa, sr, e["t"])
+        if u is None or ua is None: continue
+        i, ia = int((u - .004) * sr), int((ua - .004) * sr); n = int((e["d"] + .35) * sr); y, a = m[i:i + n], xa[ia:ia + n]; k = xk[ia:ia + n]; c = int(min(.8, e["d"] - .05) * sr); r = derive(y[:c], (a[:c],), sr, mt(e["n"])); a = decale(a, r, 0, len(y)); k = decale(k, r, 0, len(y))
+        z = int(.1 * sr); w0 = int((e["d"] - .35) * sr); C = np.correlate(y[w0:w0 + 2 * z], a[w0 + 100:w0 + 2 * z - 100], "valid"); d = int(np.argmax(np.abs(C))) - 100; a = np.roll(a, d); g = float((y[w0:w0 + 2 * z] * a[w0:w0 + 2 * z]).sum() / (a[w0:w0 + 2 * z] ** 2).sum())
+        off = int(e["d"] * sr); best = None
+        def fen(p): return slice(off + int(p * sr / 1000) - int(.004 * sr), off + int(p * sr / 1000) + int(.006 * sr))
+        for dk in range(-220, 420, 6):   # instant exact du lâcher
+            K = np.roll(k, dk); res = 0; T = []
+            for p in range(0, 120, 4):
+                s = fen(p); A = np.stack([a[s], K[s]], 1); G = A.T @ A + np.eye(2) * 1e-12; q = np.linalg.solve(G, A.T @ y[s]); res += ((y[s] - A @ q) ** 2).sum()
+            if best is None or res < best[0]: best = (res, dk)
+        K = np.roll(k, best[1]); D, H, Z = [], [], []
+        for p in inst:
+            s = fen(p); A = np.stack([a[s], K[s]], 1); G = A.T @ A + np.eye(2) * 1e-12; q = np.linalg.solve(G, A.T @ y[s]); D.append(2 * dB(abs(q[0] / g))); H.append(2 * dB(abs(q[1] / g))); Z.append(dB(((y[s] - A @ q) ** 2).sum() / (y[s] ** 2).sum()))
+        print("%d v%d lâcher %+.1f ms\n   note   %s\n   touche %s\n   reste  %s" % (e["n"], e["v"], best[1] / sr * 1000, *(" ".join("%4.0f" % max(-99, v) for v in l) for l in (D, H, Z))))
 if __name__ == "__main__":
     if sys.argv[1] == "ecart": ecart(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif sys.argv[1] == "chute": chute(*sys.argv[2:6])
     elif sys.argv[1] == "unisson": unisson(*sys.argv[2:6], sys.argv[6:])
     else: canaux(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:])
