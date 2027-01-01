@@ -217,10 +217,12 @@ const SM=['vol','pan','cut','res','ctrl','lfoamt','vib','mix','fenv','m1rate','m
 /* vitesse libre de l'arpège, en battements par minute (huit crans du bouton entre deux valeurs) */
 const ABP=[16,34,54,70,84,96,108,124,142,170,204,252,318,428,632,910,1150],abpm=v=>{const x=clamp(v,0,1)*15.875,i=x|0;return ABP[i]+(ABP[i+1]-ABP[i])*(x-i)};
 /* réglages TIMBRE des pianos du Nord, selon la famille du son : [type, fréquence, gain en dB, largeur], puis niveau en dB */
-const TIMB={clav:{1:[['h',900,-9],['p',300,4,.8]],2:[['p',1600,7,.9]],3:[['p',1600,5,.9],['h',3500,-6]],4:[['l',500,-14],['p',3200,6,.8]],5:[['l',350,-8],['p',2400,4,.8]],6:[['l',450,-9],['p',2400,7,.7]],7:[['l',300,-5],['p',2200,5,.6]]},
-  elec:{1:[['h',1800,-10]],4:[['p',1600,8,.7]],2:[['h',1800,11]],3:[['h',2600,14]],5:[['l',220,5],['h',2600,14]]},
-  acou:{1:[['h',2200,-9]],4:[['p',800,6,.8]],2:[['h',2600,9]]}};
-function timbre(L,x,l,r,n){const P=L.p,F=TIMB[x.cl===4?'clav':x.cl===2||x.cl===3?'elec':'acou'][P.timb|0];if(!F)return;const B=L.ft??=Array.from({length:8},()=>new Shelf);F.forEach(([t,f,g,q],j)=>{for(let c=0;c<2;c++){const b=B[j*2+c];b.set(t,f,g,q);const y=c?r:l;for(let i=0;i<n;i++)y[i]=b.run(y[i])}})}
+const TIMB={ // le premier nombre est le niveau en dB. Clavinet : relevé sur un vrai Stage 4, à 0,1 dB près de 60 Hz à 10 kHz
+  clav:{1:[3.8,['h',826,-16.2,.5],['l',41,-28.3,.36]],2:[1.91,['p',1271,5.1,.59],['l',97,-11.8,1.14]],3:[-5.85,['p',1229,3.9,.59],['h',577,7.7,.73]],4:[-7.15,['l',89,-30,.36],['p',10472,7.3,.7],['p',3009,15.8,.4]],
+    5:[-5.71,['p',591,-18.1,2.29],['p',2548,4.1,.57],['h',1402,9.6,.68]],6:[8,['p',3431,-16.8,2.11],['l',106,-18.8,1.02],['p',4137,10.9,2.31]],7:[-4.51,['p',3574,-26.2,4.52],['p',1453,9.7,.65],['h',3299,6.8,5.15],['p',2717,14.3,2.12]]},
+  elec:{1:[0,['h',1800,-10]],4:[0,['p',1600,8,.7]],2:[0,['h',1800,11]],3:[0,['h',2600,14]],5:[0,['l',220,5],['h',2600,14]]},
+  acou:{1:[0,['h',2200,-9]],4:[0,['p',800,6,.8]],2:[0,['h',2600,9]]}};
+function timbre(L,x,l,r,n){const P=L.p,F=TIMB[x.cl===4?'clav':x.cl===2||x.cl===3?'elec':'acou'][P.timb|0];if(!F)return;const B=L.ft??=Array.from({length:8},()=>new Shelf),k=dbl(F[0]);for(let i=0;i<n;i++){l[i]*=k;r[i]*=k}for(let j=1;j<F.length;j++){const[t,f,g,q]=F[j];for(let c=0;c<2;c++){const b=B[j*2-2+c];b.set(t,f,g,q);const y=c?r:l;for(let i=0;i<n;i++)y[i]=b.run(y[i])}}}
 class Layer{constructor(i){this.i=i;this.kind=i<2?'org':i<4?'pia':'syn';this.p=null;this.m={};this.s={db:new Float32Array(9)};this.org=i<2?new Organ:null;this.held=[];this.L=new Float32Array(BL);this.R=new Float32Array(BL);
     this.m1=new Mod1;this.m2=new Mod2;this.amp=new Amp;this.cp=new Comp;this.dl=new Dly;this.rv=new Verb;this.rs=i===2||i===3?new Reso:null;this.tb=[0,1,2,3,4,5].map(()=>new Shelf);this.tail=0;this.lfo=0;this.sh=0;this.lv=0;this.arp={k:[],i:0,t:0,c:[],st:0,gt:0,op:0,g:0,pl:1,pr:1};this.hk=new Set;this.pl=this.pr=1;this.th=0;this.tn=0;this.gl=null;this.pk=0;this.g0=0;this.pn=.5}
   tgt(k,src){let v=this.p[k];const m=this.m[k];if(m)for(let j=0;j<3;j++)if(m[j]!=null)v+=src[j]*(m[j]-this.p[k]);return v}
