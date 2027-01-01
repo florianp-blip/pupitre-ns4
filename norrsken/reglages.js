@@ -8,7 +8,7 @@ const FX={m1:0,m1sync:0,m1rate:.55,m1amt:.6,m2:0,m2rate:.4,m2amt:.5,eq:0,amp:0,d
 const BASE={on:0,vol:.7,pan:.5,oct:0,sus:1,bnd:2,aux:0,zones:[1,1,1,1]};
 const DEF={
   org:{...BASE,bnd:0,...FX,eq:1,amp:5,drive:.15,model:0,d0:8,d1:8,d2:8,d3:0,d4:0,d5:0,d6:0,d7:0,d8:0,cv:0,perc:0,pthird:0,pfast:1,psoft:0,click:.4,pre:1},
-  pia:{...BASE,bnd:0,...FX,model:0,timb:0,touch:0,uni:0,dync:0,softrel:0,reson:1,reso:.5,pno:0},
+  pia:{...BASE,bnd:0,...FX,model:0,timb:0,touch:0,uni:0,dync:0,softrel:0,reson:1,reso:.5,pno:0,pvar:0},
   /* synthé : positions des boutons du Nord, de 0 à 1 ; mêmes types, familles et ondes, dans le même ordre */
   syn:{...BASE,...FX,osc:0,oc:0,ow:2,smp:'absent',ctrl:0,semi:0,fine:0,uni:0,mode:0,glide:0,fon:1,ft:1,cut:1,res:0,fenv:0,ktrk:2,velf:0,fdrv:0,vela:0,aa:10/127,ad:1,as:0,ar:.2,ma:0,md:67/127,ms:0,mr:0,menvc:0,menvp:0,oa:0,od:59/127,or:0,oamt:0,opit:0,ovel:0,vrate:74/127,vdly:.8,prio:0,sopt:0,sbr:0,lfow:0,lforate:64/127,lfosync:0,lfoamt:32/127,lfodst:4,vib:.5,vsrc:-1,arp:0,adir:1,arpm:0,arpz:0,arpk:1,arpdiv:5,arprate:.45,arpr:0,gate:.6,arpp:0,arpl:16,pacc:Array(16).fill(0),pdur:Array(16).fill(0),ppan:Array(16).fill(0),hold:0,hx:0,ext:0,touch:0}};
 for(const k in DEF)Object.assign(DEF[k],{dfb:.4,rmix:.35,midf:.5,dtime:.6});
@@ -89,7 +89,7 @@ function decode(b,name,cat){b=norm(b);const B=N4.B,g=k=>bit(b,...B.g[k]),bt=(o,w
     x.zones=zon(bt([896,1144,1936,2032,3306,3714,4122][i],4));x.sus=bt([904,1152,1945,2041,3319,3727,4135][i]);
     x.oct=Math.max(-6,Math.min(6,sg(q(k==='org'?'ooct':k==='pia'?'poct':'soct'),4)));
     if(k==='org'){for(let d=0;d<9;d++){x['d'+d]=Math.min(8,q('db'+(d+1)));morph('d'+d,at('db'+(d+1)),v=>v,{w:5,gap:4,c:8,mx:8,bw:4})}const m=q('omodel'),cv=bt(874,7);x.model=m>5?0:m;x.pre=bt(908+248*l);x.bnd=bt(820)?2:0;x.cv=q('ovib')?[[1,4,2,5,3,6][cv>>4]||6,[1,2,3][cv>>2&3]||3,[1,2,5,6][cv&3],4,4][x.model%5]:0;x.perc=q('operc');x.pthird=q('oph');x.pfast=q('ops');x.psoft=q('opl')}
-    if(k==='pia'){const nm=nomSon(q('pid'));x.model=piano(nm,q('ptype'));x.pt=q('ptype');x.lib=nm||`Type ${['queue','droit','électrique','clavi','numérique','divers'][q('ptype')]||q('ptype')}, emplacement ${q('pslot')+1}`;const t=q('ptim');x.timb=x.model===5?0:[0,1,4,2,3,5][t]??0;x.pno=q('pno');x.touch=[2,0,1,0][q('ptouch')];x.uni=q('puni');x.softrel=q('srel');x.reson=q('sres');x.bnd=bt([1944,2040][l])?2:0;x.dync=q('pdyn')}
+    if(k==='pia'){const nm=nomSon(q('pid'));x.model=piano(nm,q('ptype'));x.pt=q('ptype');x.lib=nm||`Type ${['queue','droit','électrique','clavi','numérique','divers'][q('ptype')]||q('ptype')}, emplacement ${q('pslot')+1}`;const t=q('ptim');if(/^clavinet/i.test(nm)){x.timb=t;x.pvar=q('pvar')}else x.timb=q('ptype')===3?0:[0,1,4,2,3,5][t]??0;x.pno=q('pno');x.touch=[2,0,1,0][q('ptouch')];x.uni=q('puni');x.softrel=q('srel');x.reson=q('sres');x.bnd=bt([1944,2040][l])?2:0;x.dync=q('pdyn')}
     if(k==='syn'){const S=o=>o+408*l,Y=o=>o+384*l;if(bt(S(3336))){ext.push(i);x.ext=1;notes.add('couche externe muette')}
       if(q('ana')){x.osc=[0,1,2,4][q('aty')];x.oc=bt(Y(4484),6)&7;x.ow=bt(Y(4490),7)&63;if(x.osc===4&&x.oc>4)x.oc=4;x.ow=Math.min(x.ow,ondes(x).length-1)}else{x.osc=3;x.lib=nomSon(q('sid'))||'Sample sans nom connu'}
       x.ctrl=q('oc')/127;morph('ctrl',at('oc'),c127);x.semi=sg(q('opc'),6);x.fine=sg(q('opf'),7);x.mode=q('lega')?2:q('mono')?1:0;x.uni=q('su');x.glide=q('gl')/127;x.bnd=bt(S(3314))?[1,2,3,4,5,7,10,12,2,2][bt(S(3315),4)]??2:0;
