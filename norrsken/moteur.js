@@ -221,17 +221,19 @@ class Moteur extends AudioWorkletProcessor{
     case'src':this.src[d.i]=d.v;break;case'bend':this.bend=d.v;break;
     case'sus':this.pedal(d.v);break;case'sos':this.sost(d.v);break;case'soft':this.soft=d.v;break;
     case'smp':SETS[d.id]=d.z;break;case'unsmp':delete SETS[d.id];break;
-    case'panic':for(const l of this.la){this.hush(l,true);l.arp.k=[];l.arp.c=[];l.hk.clear()}this.down.clear();this.sus=0;break}}
+    case'panic':for(const l of this.la){this.hush(l,true);l.arp.k=[];l.arp.c=[];l.hk.clear()}this.down.clear();this.sus=0;if(d.net)this.net=1;break}}
+  // remise au silence complète, échos et réverbes compris : l'app vient d'être quittée ou rouverte
+  vide(){for(const v of this.v)v.on=false;for(const L of this.la){for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ;if(L.rs)L.rs=new Reso;L.tail=L.th=L.pk=0}this.joue=false;this.net=0}
   hush(L,now){for(const v of this.v)if(v.on&&v.L===L){if(now)v.kill=true;else this.rel(v)}if(L.org)L.org.clr();L.held=[];L.hk.clear()}
   // notes gardées par « KB Hold » : elles tiennent jusqu'aux suivantes
   lache(L){for(const n of L.hk)if(!this.down.has(n+1e3*(L.p.aux|0))){L.arp.k=L.arp.k.filter(k=>k.n!==n);this.untrig(L,n,false)}L.hk.clear()}
   rel(v){v.rel=true;v.held=false;v.env.off();v.mod.off();v.oe.off()}
-  pedal(x){const was=this.sus;this.sus=x;if((was<.35)!==(x<.35))for(const l of this.la)if(l.kind==='pia'&&l.p?.on&&l.p.pno){l.th=x<.35?.6:1;l.tail=Math.max(l.tail,SR)}if(was>=.35&&x<.35){for(const v of this.v)if(v.on&&v.held&&!v.sost)this.rel(v);for(const l of this.la){if(l.org)l.org.lift();l.arp.k=l.arp.k.filter(k=>!k.h)}}}
+  pedal(x){const was=this.sus;this.sus=x;if(this.joue&&(was<.35)!==(x<.35))for(const l of this.la)if(l.kind==='pia'&&l.p?.on&&l.p.pno){l.th=x<.35?.6:1;l.tail=Math.max(l.tail,SR)}if(was>=.35&&x<.35){for(const v of this.v)if(v.on&&v.held&&!v.sost)this.rel(v);for(const l of this.la){if(l.org)l.org.lift();l.arp.k=l.arp.k.filter(k=>!k.h)}}}
   sost(on){this.sos=on;for(const v of this.v)if(v.on){if(on&&!v.rel&&!v.held)v.sost=true;else if(!on&&v.sost){v.sost=false;if(v.held&&this.sus<.35)this.rel(v)}}}
   zg(L,n){ // gain de la couche à cette touche, selon les points de partage
     const z=L.p.zones,sp=this.g.split;let g=0;let lo=-1e3;const pts=[];sp.forEach((s,i)=>{if(s!=null)pts.push([s,[0,6,12][this.g.xf[i]||0]])});
     for(let k=0;k<=pts.length;k++){if(!z[k])continue;let a=1;if(k>0){const[s,w]=pts[k-1];a=Math.min(a,w?clamp((n-s+w+.5)/(2*w),0,1):n>=s?1:0)}if(k<pts.length){const[s,w]=pts[k];a=Math.min(a,w?clamp((s+w-n-.5)/(2*w),0,1):n<s?1:0)}g+=a}return Math.min(1,g)}
-  noteOn(n,v,x){this.down.set(n+1e3*x,v);for(const L of this.la){if(!L.p||!L.p.on||(L.p.aux|0)!==x)continue;const P=L.p,g=this.zg(L,n);if(g<=.01)continue;if(L.hk.size){if(this.down.size===1)this.lache(L);else L.hk.delete(n)}
+  noteOn(n,v,x){this.joue=true;this.down.set(n+1e3*x,v);for(const L of this.la){if(!L.p||!L.p.on||(L.p.aux|0)!==x)continue;const P=L.p,g=this.zg(L,n);if(g<=.01)continue;if(L.hk.size){if(this.down.size===1)this.lache(L);else L.hk.delete(n)}
       if(P.arp){const A=L.arp;A.k=A.k.filter(k=>k.n!==n);if(!A.k.length)this.depart(L);A.k.push({n,v,g,h:false});if(P.arpm!==2)continue}this.trig(L,n,v,g)}}
   // départ de l'arpège : tout de suite, ou sur la grille si un autre tourne déjà et que « KB Sync » est éteint
   depart(L){const A=L.arp,P=L.p,seul=!this.la.some(l=>l!==L&&l.p?.arp&&l.arp.k.length);A.t=0;A.gt=0;if(P.arpk||!P.arpdiv||seul){A.i=0;A.st=0;if(seul)this.beat=0;return}const b=this.beat*DIV[P.arpdiv],f=b-Math.floor(b);A.i=0;A.st=Math.floor(b)+(f>.3?1:0);if(f>.3)A.t=A.gt=(1-f)*this.pas(L);else A.late=f}
@@ -356,7 +358,7 @@ class Moteur extends AudioWorkletProcessor{
       if(fx){if(P.cp)L.cp.run(l,r,n,s.comp,P.cpf);if(P.dl)L.dl.run(l,r,n,s.dtime,P.dsync|0,G.bpm,s.dfb,s.dmix,P.dpp,P.dana,P.dfl|0,P.dfx|0,P.dfv);if(P.rv)L.rv.run(l,r,n,P.rty|0,s.rmix,P.rtone|0,P.rvv)}
       if(cab)L.amp.rot.run(l,r,n,rot,s.drive,G.ang); // la cabine est au bout de la chaîne
       const g=P.on&&(G.solo<0||G.solo===L.i)?s.vol*s.vol*.992:0,g0=L.g0,pa=s.pan??.5,p0=L.pn;L.g0+=(g-g0)*.3;L.pn=pa;let pk=0;for(let i=0;i<n;i++){const h=g0+(L.g0-g0)*i/n,x=l[i]*h*Math.min(1,2-2*pa),y=r[i]*h*Math.min(1,2*pa);ml[i]+=x;mr[i]+=y;const q=Math.abs(x)+Math.abs(y);if(q>pk)pk=q}L.pk=Math.max(pk*.5,L.pk*.94);if(!(pk<50)){this.hush(L,true);for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ}}
-    const M0=this.ma;this.ma+=(G.master-this.ma)*.2;let pk=0;for(let i=0;i<n;i++){const m=(M0+(this.ma-M0)*i/n)**2*1.5;let x=ml[i]*m,y=mr[i]*m;this.d0=(this.d0||0)+(x-(this.d0||0))*.0009;this.d1=(this.d1||0)+(y-(this.d1||0))*.0009;x-=this.d0;y-=this.d1;const a=Math.max(Math.abs(x),Math.abs(y));const w=a>.89?.89/a:1;this.lim+=(w-this.lim)*(w<this.lim?.08:.00008);x*=this.lim;y*=this.lim;x=Math.abs(x)>.9?Math.sign(x)*(.9+.1*tanh((Math.abs(x)-.9)*10)):x;y=Math.abs(y)>.9?Math.sign(y)*(.9+.1*tanh((Math.abs(y)-.9)*10)):y;OL[at+i]=x;OR[at+i]=y;if(a>pk)pk=a}
+    const M0=this.ma;this.ma+=(G.master-this.ma)*.2;if(this.net){const f0=1-(this.net-1)/8,f1=1-this.net/8;for(let i=0;i<n;i++){const f=f0+(f1-f0)*i/n;ml[i]*=f;mr[i]*=f}if(++this.net>8)this.vide()}let pk=0;for(let i=0;i<n;i++){const m=(M0+(this.ma-M0)*i/n)**2*1.5;let x=ml[i]*m,y=mr[i]*m;this.d0=(this.d0||0)+(x-(this.d0||0))*.0009;this.d1=(this.d1||0)+(y-(this.d1||0))*.0009;x-=this.d0;y-=this.d1;const a=Math.max(Math.abs(x),Math.abs(y));const w=a>.89?.89/a:1;this.lim+=(w-this.lim)*(w<this.lim?.08:.00008);x*=this.lim;y*=this.lim;x=Math.abs(x)>.9?Math.sign(x)*(.9+.1*tanh((Math.abs(x)-.9)*10)):x;y=Math.abs(y)>.9?Math.sign(y)*(.9+.1*tanh((Math.abs(y)-.9)*10)):y;OL[at+i]=x;OR[at+i]=y;if(a>pk)pk=a}
     this.pkL=Math.max(pk,this.pkL*.95);this.n+=n;if(this.n>SR*.05){this.n=0;let c=0;for(const v of this.v)if(v.on)c++;this.port.postMessage({t:'vu',m:this.pkL,l:this.la.map(L=>L.pk),v:c,ph:this.la[0].amp.rot.h})}}
 }
 /* modèles de piano : nom de banque enregistrée, ou numéro d'un modèle calculé */
