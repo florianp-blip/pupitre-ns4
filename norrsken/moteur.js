@@ -96,7 +96,7 @@ function herm(b,p,ls,le){const i=p|0,f=p-i,n=b.length;const w=j=>le&&j>=le?j-(le
 /* position de la frappe : 200 au plus doux, 0 au plus fort. Points relevés pour les trois touchers, reliés par une courbe lisse */
 const TX=[1,10,33,64,90,100,120,127],TPOS=[[200,178,131,78,40,27,2,0],[200,163,118,68,32,19,0,0],[200,192,143,88,49,35,8,0]].map(y=>{const n=8,d=[],m=[],o=new Float32Array(128);for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(TX[i+1]-TX[i]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
   for(let v=0;v<128;v++){let i=0;while(i<n-2&&v>TX[i+1])i++;const h=TX[i+1]-TX[i],t=clamp((v-TX[i])/h,0,1),a=t*t,b=a*t;o[v]=(2*b-3*a+1)*y[i]+(b-2*a+t)*h*m[i]+(3*a-2*b)*y[i+1]+(b-a)*h*m[i+1]}return o});
-const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=-11,RPOS=99; // NIVP : niveau des pianos face aux orgues et synthés ; MET : écart du niveau lu au lâcher
+const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=-12,RPOS=11.5; // NIVP : niveau des pianos face aux orgues et synthés ; MET et RPOS : niveau et frappe du bruit de touche, réglés sur des enregistrements
 /* range les notes d'un piano par banque et par hauteur, de la plus forte à la plus douce */
 function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);z.x=x;return z}
 const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
