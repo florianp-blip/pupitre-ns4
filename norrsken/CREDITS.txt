@@ -16,5 +16,7 @@ Polices
 Texte de la licence : https://openfontlicense.org
 
 Lien avec le clavier
+- Lecture des samples .nsmp, .nsmp3 et .nsmp4 : décodeur dérivé d'OpenNord, rsteel1, AGPL-3.0-or-later, https://github.com/rsteel1/opennord — texte complet : LICENCE-opennord.txt
+- Lecture des pianos .npno (Nord Piano Library) : décodeur dérivé de drawbar-format, John Moore, BSD 3-Clause, https://github.com/jmoo/drawbar — texte complet : LICENCE-drawbar.txt
 - Lecture des programmes par USB : échange décrit par le projet OpenNord
 - Numéros de contrôleurs MIDI : midi.guide, CC BY-SA 4.0, https://midi.guide ; valeurs des sélecteurs : ns4mcp, gbulfon, licence MIT, https://github.com/gbulfon/ns4mcp

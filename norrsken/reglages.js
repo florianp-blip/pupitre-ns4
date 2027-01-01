@@ -143,12 +143,18 @@ const u16=(d,o)=>d.getUint16(o,true),u32=(d,o)=>d.getUint32(o,true),u64=(d,o)=>u
 async function zip(f){const base=Math.max(0,f.size-66000),t=await part(f,base,f.size);let e=t.byteLength-22;while(e>=0&&u32(t,e)!==0x06054b50)e--;if(e<0)throw Error('zip');let n=u16(t,e+10),size=u32(t,e+12),off=u32(t,e+16);
   if((n===65535||off===0xffffffff||size===0xffffffff)&&e>=20&&u32(t,e-20)===0x07064b50){const z=await part(f,u64(t,e-12),u64(t,e-12)+56);size=u64(z,40);off=u64(z,48)}
   const c=await part(f,off,off+size),out=[],td=new TextDecoder;let p=0;while(p+46<=c.byteLength&&u32(c,p)===0x02014b50){const nl=u16(c,p+28),xl=u16(c,p+30),k=u16(c,p+32);let cs=u32(c,p+20),us=u32(c,p+24),lo=u32(c,p+42);
-    if(cs===0xffffffff||us===0xffffffff||lo===0xffffffff){let x=p+46+nl;const end=x+xl;while(x+4<=end){const id=u16(c,x),l=u16(c,x+2);if(id===1){let y=x+4;if(us===0xffffffff)y+=8;if(cs===0xffffffff){cs=u64(c,y);y+=8}if(lo===0xffffffff)lo=u64(c,y)}x+=4+l}}
-    out.push({name:td.decode(new Uint8Array(c.buffer,p+46,nl)).normalize('NFC'),m:u16(c,p+10),cs,lo});p+=46+nl+xl+k}return out}
+    if(cs===0xffffffff||us===0xffffffff||lo===0xffffffff){let x=p+46+nl;const end=x+xl;while(x+4<=end){const id=u16(c,x),l=u16(c,x+2);if(id===1){let y=x+4;if(us===0xffffffff){us=u64(c,y);y+=8}if(cs===0xffffffff){cs=u64(c,y);y+=8}if(lo===0xffffffff)lo=u64(c,y)}x+=4+l}}
+    out.push({name:td.decode(new Uint8Array(c.buffer,p+46,nl)).normalize('NFC'),m:u16(c,p+10),cs,us,lo});p+=46+nl+xl+k}return out}
+const MORCEAU=4*1024*1024,GROS=32*1024*1024;
+async function morceau(f,a,n,progres){if(n>0x7fffffff)throw Error('fichier trop gros');const out=new Uint8Array(n);for(let o=0;o<n;){const c=Math.min(MORCEAU,n-o),buf=new Uint8Array(await f.slice(a+o,a+o+c).arrayBuffer());if(buf.length!==c)throw Error('lecture coupée');out.set(buf,o);o+=c;if(progres)await progres(o,n)}return out}
+async function gonfler(f,a,n,progres,maxOut){let read=0;const input=new ReadableStream({async pull(controller){if(read>=n){controller.close();return}const c=Math.min(1024*1024,n-read),buf=new Uint8Array(await f.slice(a+read,a+read+c).arrayBuffer());read+=buf.length;controller.enqueue(buf);if(progres)await progres(read,n);if(buf.length<c||read>=n)controller.close()}});const reader=input.pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let got=0;const cap=maxOut||Infinity;while(got<cap){const {done,value}=await reader.read();if(done)break;const room=cap-got;parts.push(value.length>room?value.subarray(0,room):value);got+=Math.min(value.length,room)}try{await reader.cancel()}catch{}const out=new Uint8Array(got);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+async function lieu(f,e){const h=await part(f,e.lo,e.lo+30),a=e.lo+30+u16(h,26)+u16(h,28);return{a,m:e.m,n:+e.cs||0,us:+(e.us??e.cs)||0}}
+async function corps(f,e,progres){const p=await lieu(f,e);if(p.m===0)return morceau(f,p.a,p.n,progres);if(p.m===8)return gonfler(f,p.a,p.n,progres);throw Error('compression '+p.m)}
+async function amorce(f,e,n=2200){const p=await lieu(f,e);if(p.m===0)return new Uint8Array(await f.slice(p.a,p.a+Math.min(p.n,n)).arrayBuffer());if(p.m===8)return gonfler(f,p.a,p.n,null,n);throw Error('compression '+p.m)}
 async function body(f,e){const h=await part(f,e.lo,e.lo+30),a=e.lo+30+u16(h,26)+u16(h,28),b=f.slice(a,a+e.cs);return e.m===0?new Uint8Array(await b.slice(0,8192).arrayBuffer()):new Uint8Array(await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
 function head(path,b){if(b.length<868)return null;const d=new DataView(b.buffer,b.byteOffset,b.byteLength);if(u32(d,0)!==0x4e494243||u32(d,8)!==0x7034736e)return null;const k=u16(d,12),s=u16(d,14);if(k>7||s>63)return null;
   const x=decode(b,path.replace(/^.*\//,'').replace(/\.ns4p$/i,''));x.id=`nord-${k}-${s}`;x.pos='ABCDEFGH'[k]+(s>>3)+1;x.pos='ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);BRUT[x.id]=b.slice(0,4096);return x}
-/* seuls les programmes sont lus : les pianos et samples du backup ne sont ni ouverts ni copiés */
+/* les programmes sont décodés ici ; l'audio des samples et pianos est lu à part, sans changer le moteur */
 async function lire(files,dit=()=>{}){const out=[];for(const f of files){if(/\.ns4p$/i.test(f.name)){const x=head(f.name,new Uint8Array(await f.slice(0,8192).arrayBuffer()));if(x)out.push(x);continue}
     const tout=await zip(f);for(const e of tout){const m=e.name.match(/([^/]+)\.(nsmp\d?|npno)$/i);if(m){const n=m[2][0]==='n'&&/npno/i.test(m[2])?m[1].replace(/_/g,' '):m[1];NOMS[numero(n)]=n}}
     const l=tout.filter(e=>/\.ns4p$/i.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name));for(let i=0;i<l.length;i++){const x=head(l[i].name,await body(f,l[i]));if(x)out.push(x);if(i%25===0)dit(`Lecture des programmes, ${i+1} sur ${l.length}`)}}return out}
@@ -156,5 +162,7 @@ async function lire(files,dit=()=>{}){const out=[];for(const f of files){if(/\.n
 function fiche(id,n,b){const[,k,s]=id.split('-'),v=k==='L',x=decode(b,n,v?'Mode Live':'Mon Nord');x.id=id;x.pos=v?'L1'+(+s+1):'ABCDEFGH'[k]+((s>>3)+1)+((s&7)+1);return x}
 /* ce que le moteur reçoit : une voix chantée du Nord est jouée par une onde de synthèse */
 const jouee=q=>q.osc===3&&q.smp==='voix'?{...q,osc:4,oc:5,ow:0,ctrl:.25}:q;
-globalThis.Reg={norm,jouee,aff,affLP,LPT,TYP,fams,ondes,nomOnde,roleCtrl,rang,abpm,FX:Object.keys(FX),BRUT,fiche,NOMS,numero,nomSon,LAYERS,DV,SY,DEF,SMP,PIA,DB,full,slim,USINE,lire,decode,B:N4.B};
+const PAR=new Map;for(const v of Object.values(N4.SN||{})){const k=String(v).toLowerCase();if(k&&!PAR.has(k))PAR.set(k,v)}
+const nomConnu=s=>PAR.get(String(s||'').trim().toLowerCase())||'';
+globalThis.Reg={norm,jouee,aff,affLP,LPT,TYP,fams,ondes,nomOnde,roleCtrl,rang,abpm,FX:Object.keys(FX),BRUT,fiche,NOMS,numero,nomSon,nomConnu,LAYERS,DV,SY,DEF,SMP,PIA,DB,full,slim,USINE,lire,decode,zip,corps,amorce,lieu,morceau,GROS,B:N4.B};
 })();
