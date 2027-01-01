@@ -98,7 +98,9 @@ const TX=[1,10,33,64,90,100,120,127],TPOS=[[200,178,131,78,40,27,2,0],[200,163,1
   for(let v=0;v<128;v++){let i=0;while(i<n-2&&v>TX[i+1])i++;const h=TX[i+1]-TX[i],t=clamp((v-TX[i])/h,0,1),a=t*t,b=a*t;o[v]=(2*b-3*a+1)*y[i]+(b-2*a+t)*h*m[i]+(3*a-2*b)*y[i+1]+(b-a)*h*m[i+1]}return o});
 const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=-12,RPOS=11.5; // NIVP : niveau des pianos face aux orgues et synthés ; MET et RPOS : niveau et frappe du bruit de touche, réglés sur des enregistrements
 /* range les notes d'un piano par banque et par hauteur, de la plus forte à la plus douce */
-function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);z.x=x;return z}
+function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);x.pol={};for(const r of x.rac){let s=0;if(x.cl===2)for(const q of x.att[r])s+=crete(q);x.pol[r]=s<0?-1:1}z.x=x;return z}
+/* côté où part la première crête d'une frappe : sur un piano électrique, le Nord fait partir toutes ses touches du même côté */
+const CRF=.3,CRD=.03;function crete(z){const l=z.l,r=z.rr||l,n=Math.min(l.length-1,z.sr*CRD|0);let m=0;for(let i=0;i<n;i++)m=Math.max(m,Math.abs(l[i]+r[i]));m*=CRF;for(let i=1;i<n;i++){const y=l[i]+r[i];if(Math.abs(y)>=m&&(y-l[i-1]-r[i-1])*(l[i+1]+r[i+1]-y)<=0)return Math.sign(y)}return 0}
 const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
 /* adoucissement propre à chaque son, appliqué par le Nord à la sortie des pianos : pôle à 43,4 kHz */
 /* Clavinet, niveau de chaque micro en CA, CB, DA et DB : relevé sur un vrai Stage 4 */
@@ -273,7 +275,7 @@ class Moteur extends AudioWorkletProcessor{
   corde(b,x,n,v,un){const P=b.L.p,T=(TPOS[P.touch|0]||TPOS[0])[clamp(Math.round(v*127)-(this.soft?15:0),1,127)];let r=x.km[n]??255;if(r>127||!x.att[r])return false;
     const m=un?(r=x.rac[Math.min(x.rac.indexOf(r)+1,x.rac.length-1)]):n; // la voix de l'unisson garde l'accord et le niveau de sa propre touche
     const z=frappe(x.att[r],T),[a,o]=DYNC[P.dync|0],X=clamp(o+((128-a)*T/128),0,249),i=Math.max(0,z.a+2*(x.cl===7?X/4:X)+60-x.b1[m]-x.b2[m]-x.b3);
-    b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60)*timn(x,P.timb|0,n);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=(P.uni?(un?-1:1)*P.uni:0)+x.ft[m];b.cl=x.cl;return true}
+    b.z=z;b.px=x;b.pos=un?-.00017*z.sr*2**((n-r)/12):0;b.un=un&&x.cl===2?x.pol[r]*x.pol[x.km[n]]:un;b.T=T;b.X=X;b.gp=2**(-i/60)*timn(x,P.timb|0,n);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=(P.uni?(un?-1:1)*P.uni:0)+x.ft[m];b.cl=x.cl;return true}
   /* le bruit de la touche qui remonte : il suit le niveau qu'a la note, son comprise, au moment où on la lâche */
   releve(v){const x=v.px,l=x.rel[v.z.r];if(!l||v.n>=x.top)return;const P=v.L.p,baisse=clamp(MET-20*Math.log10(Math.max(1e-5,v.pk*v.gp*v.dec)),1,96);
     // une note déjà affaiblie prend la frappe plus douce qui correspond à son niveau du moment
@@ -313,9 +315,9 @@ class Moteur extends AudioWorkletProcessor{
       else v.dmp=Math.exp(-v.rt/(.044*2**((code-46)/6)))}
     const g0=v.t?v.amp:v.g*v.gp,g1=v.g*v.gp*v.dec*v.dmp*(v.kill?0:1);v.amp=g1;v.t+=n;const k=NIVP/32768;let p=v.pos,gl=v.pl,gr=v.pr,pk=v.pk*32768*Math.exp(-n/SR/.06);
     if(x.cl===4&&c){ // Clavinet : un micro par canal, seuls ou ensemble, en phase ou en opposition
-      const[m0,m1]=MICROS[P.pvar&3];for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const ya=herm(b,p,z.ls,z.le),yb=herm(c,p,z.ls,z.le),y=(ya*m0+yb*m1)*(g0+(g1-g0)*i/n)*k;if(ya>pk)pk=ya;if(yb>pk)pk=yb;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
-    else{if(P.uni&&!v.rs){gl*=v.un?-.77:.34;gr*=v.un?-.33:.81}
-      for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const g=(g0+(g1-g0)*i/n)*k,y=herm(b,p,z.ls,z.le),yc=c?herm(c,p,z.ls,z.le):y;if(y>pk)pk=y;if(yc>pk)pk=yc;l[a+i]+=y*g*gl;r[a+i]+=yc*g*gr;p+=st}}
+      const[m0,m1]=MICROS[P.pvar&3];for(let i=0;i<n;i++){if(p<0){p+=st;continue}if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const ya=herm(b,p,z.ls,z.le),yb=herm(c,p,z.ls,z.le),y=(ya*m0+yb*m1)*(g0+(g1-g0)*i/n)*k;if(ya>pk)pk=ya;if(yb>pk)pk=yb;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
+    else{if(P.uni&&!v.rs){gl*=v.un?v.un*.8036:.3393;gr*=v.un?v.un*.3393:.8036}
+      for(let i=0;i<n;i++){if(p<0){p+=st;continue}if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const g=(g0+(g1-g0)*i/n)*k,y=herm(b,p,z.ls,z.le),yc=c?herm(c,p,z.ls,z.le):y;if(y>pk)pk=y;if(yc>pk)pk=yc;l[a+i]+=y*g*gl;r[a+i]+=yc*g*gr;p+=st}}
     v.pos=p;v.pk=pk/32768;if(v.kill||g1<(v.rel?2e-5:3e-6))v.on=false}
   piano(v,L,a,n){ // un sous-bloc de n échantillons
     if(v.px)return this.pianoN(v,L,a,n);

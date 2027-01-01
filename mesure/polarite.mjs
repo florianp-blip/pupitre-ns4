@@ -20,3 +20,10 @@ const m=new Map,note=(k,ok)=>{const q=m.get(k)||[0,0];q[0]+=ok;q[1]++;m.set(k,q)
 for(const p of P)for(const[r,s]of p.s)for(const q of p.lib.strokes)if(q.root===r&&q.bank===0){const B=1022*p.lib.channels,at=q.audioAt,b=p.lib.body;for(let k=0;k<2&&k<q.blocks;k++){const o=at+k*B,w=b[o]<<8|b[o+1],e=b[o+B-2]<<8|b[o+B-1];for(let c=0;c<16;c++){note('bloc '+k+' premier mot bit '+c,(w>>c&1)===s);note('bloc '+k+' dernier mot bit '+c,(e>>c&1)===s)}}}
 [...m].map(([k,[a,n]])=>[Math.max(a,n-a)/n*100,k,n]).sort((a,b)=>b[0]-a[0]).slice(0,10).forEach(x=>console.log(x[0].toFixed(1)+' %',x[1],'('+x[2]+')'));
 for(const p of P.slice(3,5))console.log(p.k,p.s.map(([r,s])=>{const q=p.lib.strokes.find(q=>q.root===r&&q.bank===0);return r+(s?'+':'-')+' '+[...p.lib.body.subarray(q.audioAt,q.audioAt+4)].map(x=>x.toString(16).padStart(2,'0')).join('')}).join(' | '));
+// 4) règle de la première crête (moteur.js) : part des racines où elle suit le relevé, au signe près de chaque piano
+const src=fs.readFileSync(path.join(V,'moteur.js'),'utf8').match(/const CRF=[\s\S]*?return 0\}/)[0],Z=[];
+for(const p of P.filter(p=>p.k.startsWith('EP'))){const e=tout.find(e=>/\.npno$/i.test(e.name)&&!/__MACOSX|\/\._/.test(e.name)&&e.name.split('/').pop().replace(/_/g,' ').startsWith(p.k+' ')),b=await R.corps(f,e),l=NordPiano.lire(b),x=await Pianos.ouvrir(await Pianos.extraire(l,l.tete,async s=>l.body.subarray(s.audioAt,s.audioAt+s.octets)));Z.push([p,x.z])}
+const bilan=[];for(const F of[.1,.2,.3,.4,.5,.6,.8,1])for(const D of[.005,.01,.02,.03,.06]){const g=(0,eval)('(()=>{'+src.replace('CRF=.3',`CRF=${F}`).replace('CRD=.03',`CRD=${D}`)+';return crete})()');let ok=0,n=0;const faux=[];
+  for(const[p,z]of Z){const l=p.s.map(([r,s])=>{let t=0;for(const q of z)if(q.r===r&&q.b!==2)t+=g(q);return[r,(t<0?-1:1)===(s?1:-1)]}),b=l.filter(x=>x[1]).length,inv=b<l.length-b;ok+=Math.max(b,l.length-b);n+=l.length;for(const[r,v]of l)if(v===inv)faux.push(p.k+' '+r)}
+  bilan.push([ok/n,F,D,faux])}
+bilan.sort((a,b)=>b[0]-a[0]);for(const[x,F,D,q]of bilan.slice(0,6))console.log('première crête, seuil',F,'durée',D,(x*100).toFixed(0)+' %','faux :',q.join(', ')||'aucun');
