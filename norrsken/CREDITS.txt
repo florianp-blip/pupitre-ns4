@@ -1,9 +1,6 @@
 Norrsken : instrument original, sans lien avec Clavia/Nord.
 
-Sons enregistrés (convertis en MP3, raccourcis)
-- Piano à queue : Salamander Grand Piano V3, Alexander Holm, CC BY 3.0, https://archive.org/details/SalamanderGrandPianoV3
-- Tines 1977 : jRhodes3d, Jeff Learman, CC BY 4.0, https://github.com/sfzinstruments/jlearman.jRhodes3d
-- Piano droit, cordes, vents, cuivres, percussions, orgue d'église : VS Chamber Orchestra Community Edition, Versilian Studios, CC0
+Aucun programme ni son enregistré n'est livré avec l'instrument : chacun importe les siens.
 
 Lecture des programmes Nord Stage 4 : ns4decode, licence MIT
 Copyright (c) 2024 Randy
