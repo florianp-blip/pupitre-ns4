@@ -59,9 +59,9 @@ const B=Reg.B,rd=(b,w,o)=>{let v=0;for(let k=o;k<o+w;k++)v=v*2+(b[k>>3]>>7-(k&7)
 const CC={13:'orgA',14:'orgB',34:'piaA',63:'piaB',43:'synA',37:'synB',39:'synC',40:'pa',41:'pb',36:'pc',110:'rdrive',108:'rotor',8:'scene',9:'oon1',2:'oon2',33:'pon1',3:'pon2',42:'son1',5:'son2',80:'ol1',81:'ol2',72:'pl1',88:'pl2',61:'sl1',75:'sl2',
   59:'fc',60:'fr',73:'fea',49:'fa',50:'fde',51:'fre',68:'aa',69:'ad',71:'ar',56:'oc',55:'opc',47:'opf',48:'gl',45:'va',46:'vr',79:'lr',54:'la',74:'arr',76:'arg',
   85:'m1a',86:'m1r',89:'m2a',90:'m2r',93:'dm',94:'dt',95:'df',113:'rea',101:'amd',102:'amb',103:'amm',107:'amf',104:'amh',117:'coa'};for(let i=0;i<9;i++)CC[16+i]='db'+(i+1);
-const NR={'2:16':'omodel','2:20':'ovib','2:19':'ovibt','2:18':'operc','2:21':'oph','2:22':'ops','2:23':'opl','2:32':'ptype','2:33':'pmodel','2:34':'pmodel','2:41':'ptim','2:43':'ptouch','2:42':'pdyn','2:40':'puni','3:51':'ft','3:49':'fd','3:50':'fk','3:1':'owt','3:2':'owf','3:3':'owv','3:16':'vm','3:18':'su','3:80':'lw','3:81':'ld','3:72':'arm','3:74':'ard','3:73':'arp',
+const NR={'2:16':'omodel','2:20':'ovib','2:19':'ovibt','2:18':'operc','2:21':'oph','2:22':'ops','2:23':'opl','2:32':'ptype','2:33':'pmodel','2:34':'pvar','2:41':'ptim','2:43':'ptouch','2:42':'pdyn','2:40':'puni','3:51':'ft','3:49':'fd','3:50':'fk','3:1':'owt','3:2':'owf','3:3':'owv','3:16':'vm','3:18':'su','3:80':'lw','3:81':'ld','3:72':'arm','3:74':'ard','3:73':'arp',
   '2:64':'m1','2:65':'m1t','2:72':'m2','2:73':'m2t','2:88':'de','2:91':'dp','2:89':'dan','2:104':'re','2:105':'ret','2:80':'am','2:81':'amt','2:96':'co','2:97':'cof'};
-const NB={omodel:6,ovibt:6,oph:2,ops:2,opl:2,ptype:6,ptim:6,ptouch:3,pdyn:4,puni:4,ft:6,fd:4,fk:4,owt:4,owf:8,vm:3,su:4,lw:5,ld:4,arm:3,ard:4,m1t:12,m2t:12,ret:12,amt:10},FOC={82:['org',0],83:['org',1],109:['pia',0],112:['pia',1],115:['syn',0],119:['syn',1],31:['fx',0],91:['fxp',0]};
+const NB={omodel:6,ovibt:6,oph:2,ops:2,opl:2,ptype:6,pvar:4,ptim:6,ptouch:3,pdyn:4,puni:4,ft:6,fd:4,fk:4,owt:4,owf:8,vm:3,su:4,lw:5,ld:4,arm:3,ard:4,m1t:12,m2t:12,ret:12,amt:10},FOC={82:['org',0],83:['org',1],109:['pia',0],112:['pia',1],115:['syn',0],119:['syn',1],31:['fx',0],91:['fxp',0]};
 const INCONNU=1; // numéro de son réservé : « choisi sur le Nord, nom inconnu »
 const cases=k=>k in B.org?['org',B.org[k]]:k in B.pia?['pia',B.pia[k]]:k in B.syn?['syn',B.syn[k]]:k in B.fx?['fx',B.fx[k]]:null;
 class Suivi{
@@ -79,7 +79,7 @@ class Suivi{
     switch(k){
       case'ovibt':if(rd(b,B.org.omodel[0],B.org.omodel[f.org+1])!==0&&rd(b,B.org.omodel[0],B.org.omodel[f.org+1])!==5)return false;wr(b,3,874,i);return true;
       case'ptype':case'pmodel':if(k==='ptype')put('ptype',i);put('pid',INCONNU);return true;
-      case'ptim':if(rd(b,B.pia.ptype[0],B.pia.ptype[f.pia+1])===3)return false;break;
+      case'ptim':{const t=rd(b,B.pia.ptype[0],B.pia.ptype[f.pia+1]),x=v>>4;put('ptim',t===3?x:t===2?x%6:x&3);return true} // huit valeurs sur le fil, mesuré sur un vrai Stage 4
       case'owt':put('ana',1);put('aty',i);return true;
       case'owf':wr(b,6,[4484,4868,5252][S],i);return true;
       case'owv':wr(b,7,[4490,4874,5258][S],v);return true;

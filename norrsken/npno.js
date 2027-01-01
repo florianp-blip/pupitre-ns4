@@ -60,7 +60,7 @@
       });
       at += bytes;
     }
-    return { version: stream >= 0x464 ? 6 : 5, channels, name, variant, gain, keyMap, strokes, body: complet ? body : null, bodyStart: debut };
+    return { version: stream >= 0x464 ? 6 : 5, channels, name, variant, gain, keyMap, strokes, classe: body[0x18], tete: body.subarray(0, dirEnd), body: complet ? body : null, bodyStart: debut };
   }
   /* Où lire une note dans le fichier, sans charger le reste du piano. */
   function noteAt(lib, stroke) {
@@ -166,5 +166,7 @@
     if (pos !== frames) throw Error("la note ne fait pas la longueur annoncée");
     return { l: out[0], r: out[1] || null, sr: RATE };
   }
-  globalThis.NordPiano = { lire, carte, noteAt, decoder, apercu, RATE };
+  /* depuis l'en-tête seul, tel que gardé dans le navigateur */
+  const repertoire = tete => carteDepuis(tete, 0, false);
+  globalThis.NordPiano = { lire, carte, repertoire, noteAt, decoder, apercu, RATE };
 })();

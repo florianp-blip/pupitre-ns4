@@ -92,6 +92,19 @@ function zone(set,n,vel){const z=SETS[set];if(!z||!z.length)return null;let b=nu
 function herm(b,p,ls,le){const i=p|0,f=p-i,n=b.length;const w=j=>le&&j>=le?j-(le-ls):j;const a=b[i>0?i-1:0],c=b[i],d=b[w(i+1)]||0,e=b[w(i+2)]||0,
   c1=.5*(d-a),c2=a-2.5*c+2*d-.5*e,c3=.5*(e-a)+1.5*(c-d);return((c3*f+c2)*f+c1)*f+c}
 
+/* ---------- pianos du Nord ---------- */
+/* position de la frappe : 200 au plus doux, 0 au plus fort. Points relevés pour les trois touchers, reliés par une courbe lisse */
+const TX=[1,10,33,64,90,100,120,127],TPOS=[[200,178,131,78,40,27,2,0],[200,163,118,68,32,19,0,0],[200,192,143,88,49,35,8,0]].map(y=>{const n=8,d=[],m=[],o=new Float32Array(128);for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(TX[i+1]-TX[i]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
+  for(let v=0;v<128;v++){let i=0;while(i<n-2&&v>TX[i+1])i++;const h=TX[i+1]-TX[i],t=clamp((v-TX[i])/h,0,1),a=t*t,b=a*t;o[v]=(2*b-3*a+1)*y[i]+(b-2*a+t)*h*m[i]+(3*a-2*b)*y[i+1]+(b-a)*h*m[i+1]}return o});
+const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=-12,RPOS=11.5; // NIVP : niveau des pianos face aux orgues et synthés ; MET et RPOS : niveau et frappe du bruit de touche, réglés sur des enregistrements
+/* range les notes d'un piano par banque et par hauteur, de la plus forte à la plus douce */
+function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);z.x=x;return z}
+const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
+/* adoucissement propre à chaque son, appliqué par le Nord à la sortie des pianos : pôle à 43,4 kHz */
+/* Clavinet, niveau de chaque micro en CA, CB, DA et DB : relevé sur un vrai Stage 4 */
+const MICROS=[[1,0],[0,.805],[.624,.624],[.54,-.861]];
+const ADOUX=[0,.6351,.7367].map(a=>a?a**(43402/SR):0);
+
 /* ---------- effets ---------- */
 class Rot{constructor(){this.lo=new SVF;this.d=new Line(.02);this.b=new Line(.02);this.h=0;this.r=.3;this.hs=.8;this.rs=.7;this.c1=0;this.c2=0}
   run(L,R,n,sp,drive,ang){if(!sp&&ang&&this.hs<.12){const t=[0,.82,0,.64,.5,.14,.32][ang]||0,k=1-Math.exp(-n/SR/.4);for(const q of['h','r']){let d=t-this[q];d-=Math.round(d);this[q]+=d*k;this[q]-=Math.floor(this[q])}}const th=sp===2?6.7:sp===1?.8:0,tr_=sp===2?5.9:sp===1?.7:0,kh=1-Math.exp(-n/SR/(th>this.hs?.35:.6)),kr=1-Math.exp(-n/SR/(tr_>this.rs?1.7:1.3));
@@ -203,6 +216,17 @@ class Organ{constructor(){this.ph=new Float64Array(WH);this.g=new Float32Array(W
 const SM=['vol','pan','cut','res','ctrl','lfoamt','vib','mix','fenv','m1rate','m1amt','m2rate','m2amt','drive','bass','mid','midf','treb','comp','dtime','dfb','dmix','rmix','click','reso','tone','lforate','oamt'];
 /* vitesse libre de l'arpège, en battements par minute (huit crans du bouton entre deux valeurs) */
 const ABP=[16,34,54,70,84,96,108,124,142,170,204,252,318,428,632,910,1150],abpm=v=>{const x=clamp(v,0,1)*15.875,i=x|0;return ABP[i]+(ABP[i+1]-ABP[i])*(x-i)};
+/* réglages TIMBRE des pianos du Nord, selon la famille du son : [type, fréquence, gain en dB, largeur], puis niveau en dB */
+const TIMB={ // le premier nombre est le niveau en dB. Clavinet : relevé sur un vrai Stage 4, à 0,1 dB près de 60 Hz à 10 kHz
+  clav:{1:[3.8,['h',826,-16.2,.5],['l',41,-28.3,.36]],2:[1.91,['p',1271,5.1,.59],['l',97,-11.8,1.14]],3:[-5.85,['p',1229,3.9,.59],['h',577,7.7,.73]],4:[-7.15,['l',89,-30,.36],['p',10472,7.3,.7],['p',3009,15.8,.4]],
+    5:[-5.71,['p',591,-18.1,2.29],['p',2548,4.1,.57],['h',1402,9.6,.68]],6:[8,['p',3431,-16.8,2.11],['l',106,-18.8,1.02],['p',4137,10.9,2.31]],7:[-4.51,['p',3574,-26.2,4.52],['p',1453,9.7,.65],['h',3299,6.8,5.15],['p',2717,14.3,2.12]]},
+  // pianos électriques (tous les mêmes) : 1 Soft, 4 Mid, 2 Bright, 3 Dyno 1 relevés de 60 Hz à 4,5 kHz ; 5 Dyno 2 : Dyno 1 avec plus de grave, pas encore relevé
+  elec:{1:[1.91,['h',3647,-10.7,2.15],['p',2685,-8.5,1.34]],4:[-1.5,['p',2000,10,.7]],2:[-1.55,['p',1924,5.6,.97],['h',3265,20,.37]],3:[1.21,['h',1200,12,1.24],['p',5221,3.6,.77],['l',181,-8.1,.25],['p',826,-1.5,3.78]],
+    5:[1.21,['h',1200,12,1.24],['p',5221,3.6,.77],['l',181,3,.5],['p',826,-1.5,3.78]]},
+  acou:{1:[0,['h',2200,-9]],4:[0,['p',800,6,.8]],2:[0,['h',2600,9]]}};
+/* ces timbres baissent aussi les notes aiguës : niveau en dB des notes 36, 48, 60, 72 et 84 */
+const TIMN={4:[1.1,1.1,.8,-.1,-2.8],2:[1.1,1.1,.9,-.1,-3],3:[.5,.6,.6,.6,-2.2],5:[.5,.6,.6,.6,-2.2]},timn=(x,t,n)=>{const a=(x.cl===2||x.cl===3)&&TIMN[t];if(!a)return 1;const q=clamp((n-36)/12,0,3.999),i=q|0;return dbl(a[i]+(a[i+1]-a[i])*(q-i))};
+function timbre(L,x,l,r,n){const P=L.p,F=TIMB[x.cl===4?'clav':x.cl===2||x.cl===3?'elec':'acou'][P.timb|0];if(!F)return;const B=L.ft??=Array.from({length:8},()=>new Shelf),k=dbl(F[0]);for(let i=0;i<n;i++){l[i]*=k;r[i]*=k}for(let j=1;j<F.length;j++){const[t,f,g,q]=F[j];for(let c=0;c<2;c++){const b=B[j*2-2+c];b.set(t,f,g,q);const y=c?r:l;for(let i=0;i<n;i++)y[i]=b.run(y[i])}}}
 class Layer{constructor(i){this.i=i;this.kind=i<2?'org':i<4?'pia':'syn';this.p=null;this.m={};this.s={db:new Float32Array(9)};this.org=i<2?new Organ:null;this.held=[];this.L=new Float32Array(BL);this.R=new Float32Array(BL);
     this.m1=new Mod1;this.m2=new Mod2;this.amp=new Amp;this.cp=new Comp;this.dl=new Dly;this.rv=new Verb;this.rs=i===2||i===3?new Reso:null;this.tb=[0,1,2,3,4,5].map(()=>new Shelf);this.tail=0;this.lfo=0;this.sh=0;this.lv=0;this.arp={k:[],i:0,t:0,c:[],st:0,gt:0,op:0,g:0,pl:1,pr:1};this.hk=new Set;this.pl=this.pr=1;this.th=0;this.tn=0;this.gl=null;this.pk=0;this.g0=0;this.pn=.5}
   tgt(k,src){let v=this.p[k];const m=this.m[k];if(m)for(let j=0;j<3;j++)if(m[j]!=null)v+=src[j]*(m[j]-this.p[k]);return v}
@@ -220,16 +244,16 @@ class Moteur extends AudioWorkletProcessor{
     case'on':this.noteOn(d.n,d.v,d.x|0);break;case'off':this.noteOff(d.n,d.x|0);break;
     case'src':this.src[d.i]=d.v;break;case'bend':this.bend=d.v;break;
     case'sus':this.pedal(d.v);break;case'sos':this.sost(d.v);break;case'soft':this.soft=d.v;break;
-    case'smp':SETS[d.id]=d.z;break;case'unsmp':delete SETS[d.id];break;
+    case'smp':SETS[d.id]=d.x?range(d.z,d.x):d.z;break;case'unsmp':delete SETS[d.id];break;
     case'panic':for(const l of this.la){this.hush(l,true);l.arp.k=[];l.arp.c=[];l.hk.clear()}this.down.clear();this.sus=0;if(d.net)this.net=1;break}}
   // remise au silence complète, échos et réverbes compris : l'app vient d'être quittée ou rouverte
-  vide(){for(const v of this.v)v.on=false;for(const L of this.la){for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ;if(L.rs)L.rs=new Reso;L.tail=L.th=L.pk=0}this.joue=false;this.net=0}
+  vide(){for(const v of this.v)v.on=false;for(const L of this.la){for(const k of['m1','m2','amp','cp','dl','rv'])L[k]=new L[k].constructor;if(L.org)L.org=new Organ;if(L.rs)L.rs=new Reso;L.ft=null;L.ad0=L.ad1=L.tail=L.th=L.pk=0}this.joue=false;this.net=0}
   hush(L,now){for(const v of this.v)if(v.on&&v.L===L){if(now)v.kill=true;else this.rel(v)}if(L.org)L.org.clr();L.held=[];L.hk.clear()}
   // notes gardées par « KB Hold » : elles tiennent jusqu'aux suivantes
   lache(L){for(const n of L.hk)if(!this.down.has(n+1e3*(L.p.aux|0))){L.arp.k=L.arp.k.filter(k=>k.n!==n);this.untrig(L,n,false)}L.hk.clear()}
-  rel(v){v.rel=true;v.held=false;v.env.off();v.mod.off();v.oe.off()}
-  pedal(x){const was=this.sus;this.sus=x;if(this.joue&&(was<.35)!==(x<.35))for(const l of this.la)if(l.kind==='pia'&&l.p?.on&&l.p.pno){l.th=x<.35?.6:1;l.tail=Math.max(l.tail,SR)}if(was>=.35&&x<.35){for(const v of this.v)if(v.on&&v.held&&!v.sost)this.rel(v);for(const l of this.la){if(l.org)l.org.lift();l.arp.k=l.arp.k.filter(k=>!k.h)}}}
-  sost(on){this.sos=on;for(const v of this.v)if(v.on){if(on&&!v.rel&&!v.held)v.sost=true;else if(!on&&v.sost){v.sost=false;if(v.held&&this.sus<.35)this.rel(v)}}}
+  rel(v,bruit){v.rel=true;v.held=false;if(v.px){if(bruit&&!v.rs&&!v.un)this.releve(v);return}v.env.off();v.mod.off();v.oe.off()}
+  pedal(x){const was=this.sus;this.sus=x;if(this.joue&&(was<.35)!==(x<.35))for(const l of this.la)if(l.kind==='pia'&&l.p?.on&&l.p.pno){l.th=x<.35?.6:1;l.tail=Math.max(l.tail,SR)}if(was>=.35&&x<.35){for(const v of this.v)if(v.on&&v.held&&!v.sost)this.rel(v,1);for(const l of this.la){if(l.org)l.org.lift();l.arp.k=l.arp.k.filter(k=>!k.h)}}}
+  sost(on){this.sos=on;for(const v of this.v)if(v.on){if(on&&!v.rel&&!v.held)v.sost=true;else if(!on&&v.sost){v.sost=false;if(v.held&&this.sus<.35)this.rel(v,1)}}}
   zg(L,n){ // gain de la couche à cette touche, selon les points de partage
     const z=L.p.zones,sp=this.g.split;let g=0;let lo=-1e3;const pts=[];sp.forEach((s,i)=>{if(s!=null)pts.push([s,[0,6,12][this.g.xf[i]||0]])});
     for(let k=0;k<=pts.length;k++){if(!z[k])continue;let a=1;if(k>0){const[s,w]=pts[k-1];a=Math.min(a,w?clamp((n-s+w+.5)/(2*w),0,1):n>=s?1:0)}if(k<pts.length){const[s,w]=pts[k];a=Math.min(a,w?clamp((s+w-n-.5)/(2*w),0,1):n<s?1:0)}g+=a}return Math.min(1,g)}
@@ -241,19 +265,31 @@ class Moteur extends AudioWorkletProcessor{
   noteOff(n,x){this.down.delete(n+1e3*x);for(const L of this.la){if(!L.p||(L.p.aux|0)!==x)continue;const P=L.p;if(P.hold&&L.kind==='syn'){if(P.on&&this.zg(L,n)>.01){L.hk.add(n);continue}}const S=this.sus>=.35&&P.sus;if(P.arp){for(const k of L.arp.k)if(k.n===n)k.h=true;if(!S)L.arp.k=L.arp.k.filter(k=>k.n!==n);if(P.arpm!==2)continue}this.untrig(L,n,S)}}
   trig(L,key,v,g){const P=L.p,n=key+this.g.trans+(P.oct|0)*12;
     if(L.kind==='org'){if(n>=12&&n<=120)L.org.on(n,v,g,P);L.tail=SR;return}
-    L.tail=SR*8;const pr=P.prio|0,mieux=()=>L.held.reduce((a,b)=>pr===1?b.n<a.n?b:a:pr===2?b.n>a.n?b:a:b),curve=[1,.65,1.5,0][P.touch|0],vv=curve?v**curve:.8;
+    L.tail=SR*8;const pr=P.prio|0,mieux=()=>L.held.reduce((a,b)=>pr===1?b.n<a.n?b:a:pr===2?b.n>a.n?b:a:b),nord=L.kind==='pia'&&SETS[P.model]?.x,curve=nord?1:[1,.65,1.5,0][P.touch|0],vv=curve?v**curve:.8;
     if(L.kind==='syn'&&P.mode){const old=this.v.find(q=>q.on&&q.L===L&&!q.rel&&!q.kill&&!q.u);L.held=L.held.filter(h=>h.key!==key);L.held.push({key,n,v:vv,g});if(old&&pr&&mieux().key!==key)return;if(old){old.pl=L.pl;old.pr=L.pr;for(const q of this.v)if(q.on&&q.L===L&&!q.rel&&!q.kill){q.key=key;q.n=n;q.held=false;if(P.mode===1){q.v=vv;q.env.on();q.mod.on();q.oe.on()}}return}}
     this.voice(L,key,n,vv,g)}
+  libre(){let b=null;for(const q of this.v)if(!q.on){b=q;break}if(!b){let bs=1e9;for(const q of this.v){const s=(q.rel?0:q.held?1e6:2e6)+q.amp*1e5+q.age*1e-3;if(s<bs){bs=s;b=q}}}return b}
+  /* une touche d'un piano du Nord : choisit la frappe enregistrée et son niveau */
+  corde(b,x,n,v,un){const P=b.L.p,T=(TPOS[P.touch|0]||TPOS[0])[clamp(Math.round(v*127)-(this.soft?15:0),1,127)];let r=x.km[n]??255;if(r>127||!x.att[r])return false;
+    const m=un?(r=x.rac[Math.min(x.rac.indexOf(r)+1,x.rac.length-1)]):n; // la voix de l'unisson garde l'accord et le niveau de sa propre touche
+    const z=frappe(x.att[r],T),[a,o]=DYNC[P.dync|0],X=clamp(o+((128-a)*T/128),0,249),i=Math.max(0,z.a+2*(x.cl===7?X/4:X)+60-x.b1[m]-x.b2[m]-x.b3);
+    b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60)*timn(x,P.timb|0,n);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=(P.uni?(un?-1:1)*P.uni:0)+x.ft[m];b.cl=x.cl;return true}
+  /* le bruit de la touche qui remonte : il suit le niveau qu'a la note, son comprise, au moment où on la lâche */
+  releve(v){const x=v.px,l=x.rel[v.z.r];if(!l||v.n>=x.top)return;const P=v.L.p,baisse=clamp(MET-20*Math.log10(Math.max(1e-5,v.pk*v.gp*v.dec)),1,96);
+    // une note déjà affaiblie prend la frappe plus douce qui correspond à son niveau du moment
+    const T=Math.max(v.T,v.z.p5,Math.min(249,5*(baisse-RPOS)-(60-x.b1[v.n]-x.b2[v.n]-x.b3)/2-(v.X-v.T)));let z=frappe(l,T);for(let q=T+5;T>z.p5&&q<250;q+=5)z=frappe(l,q);
+    const i=z.a+10*baisse-2*(P.softrel&&x.doux?x.bd:x.bk)[v.n],b=this.libre();if(i>900)return;
+    b.start(v.L,-1,v.n,v.v,v.g,'pia');b.pl=v.pl;b.pr=v.pr;b.z=z;b.px=x;b.pos=0;b.un=0;b.rs=true;b.rel=true;b.T=v.T;b.X=v.X;b.gp=2**(-Math.max(0,i)/60);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(v.n-z.r,0,13)]||0;b.dt=x.ft[v.n];b.cl=x.cl;b.mdl=-1}
   voice(L,key,n,v,g){const P=L.p;for(const q of this.v)if(q.on&&q.L===L&&q.key===key&&!q.kill&&L.kind==='pia')this.rel(q);
-    let b=null;for(const q of this.v)if(!q.on){b=q;break}if(!b){let bs=1e9;for(const q of this.v){const s=(q.rel?0:q.held?1e6:2e6)+q.amp*1e5+q.age*1e-3;if(s<bs){bs=s;b=q}}}
-    b.start(L,key,n,v,g,L.kind);b.pl=L.pl;b.pr=L.pr;b.env.v=0;b.env.on();b.mod.on();b.oe.on();const glide=P.glide>.01&&L.gl!=null;b.pn=glide?L.gl:n;L.gl=n;
+    const b=this.libre();b.start(L,key,n,v,g,L.kind);b.pl=L.pl;b.pr=L.pr;b.env.v=0;b.env.on();b.mod.on();b.oe.on();const glide=P.glide>.01&&L.gl!=null;b.pn=glide?L.gl:n;L.gl=n;
     for(let i=0;i<24;i++)b.ph[i]=L.kind==='syn'?Math.random():0;
-    const set=L.kind==='pia'?PIA[P.model]??P.model:P.osc===3?P.smp:null;b.z=null;
+    const set=L.kind==='pia'?PIA[P.model]??P.model:P.osc===3?P.smp:null;b.z=null;b.px=null;b.un=0;b.rs=false;
+    if(L.kind==='pia'&&SETS[set]?.x){if(!this.corde(b,SETS[set].x,n,v,0))b.on=false;else if(P.uni){const u=this.libre();u.start(L,key,n,v,g,'pia');u.pl=L.pl;u.pr=L.pr;if(!this.corde(u,SETS[set].x,n,v,1))u.on=false}return}
     if(typeof set==='string'){const so=L.kind==='syn'?P.sopt|0:0;if(so===1||so===2)b.v=v=.8;b.z=zone(set,n,v);b.pos=L.kind==='syn'&&b.z?Math.min(b.z.l.length*.3,(so>1?.07:0)*b.z.sr):0;if(!b.z){b.on=false;return}}
     b.mdl=typeof set==='number'?set:-1;if(b.mdl===0)this.pluck(b)}
   untrig(L,key,S){if(L.org){for(const n of[key+this.g.trans+(L.p.oct|0)*12])L.org.off(n,S);return}
     if(L.kind==='syn'&&L.p.mode){L.held=L.held.filter(h=>h.key!==key);const pr=L.p.prio|0,h=L.held.length?L.held.reduce((a,b)=>pr===1?b.n<a.n?b:a:pr===2?b.n>a.n?b:a:b):null;if(h&&(!L.p.arp||L.p.arpm===2)){for(const q of this.v)if(q.on&&q.L===L&&q.key===key&&!q.rel){q.key=h.key;q.n=h.n;if(L.p.mode===1&&0)q.env.on()}return}}
-    for(const v of this.v)if(v.on&&v.L===L&&v.key===key&&!v.rel){if(S||v.sost)v.held=true;else this.rel(v)}}
+    for(const v of this.v)if(v.on&&v.L===L&&v.key===key&&!v.rel){if(S||v.sost)v.held=true;else this.rel(v,1)}}
   pluck(b){ // clavier à cordes frappées : corde simulée, excitée par un petit choc
     const f=mtof(b.n),T_=SR/f,N=Math.min(4000,Math.floor(T_-1));b.kn=T_;b.kw=0;b.ks.fill(0);const w=Math.max(3,Math.floor(T_*.12)),v=.35+.65*b.v;let l=0;for(let i=0;i<N;i++){const x=i<w?Math.sin(Math.PI*i/w):0,y=x+rnd()*.25*b.v*(i<w*2?1:.1);l+=(y-l)*(.25+.7*b.v);b.ks[i]=l*v}b.kw=N;b.kl=0}
   arps(L,n){const A=L.arp,P=L.p;for(const c of A.c)c.t-=n;const dead=A.c.filter(c=>c.t<=0);if(dead.length){A.c=A.c.filter(c=>c.t>0);for(const c of dead)this.untrig(L,c.key,false)}
@@ -268,7 +304,21 @@ class Moteur extends AudioWorkletProcessor{
     for(let i=0;i<n;i++){if(--A.gt<=0){A.gt+=step*(1-(A.late||0));A.late=0;const pt=P.arpp?A.st%P.arpl:0,du=P.arpp?P.pdur[pt]:0,pn=P.arpp?P.ppan[pt]:0;A.st++;A.op=du===3?0:step*(du===1?.3:du===2?1.01:.56);if(du!==3){A.lv=ac?P.pacc[pt]?1.2:.72:1;A.tl=pn===2?.25:1;A.tr=pn===1?.25:1}}
       const t=A.op-->0?A.lv||1:0;A.g+=(t-A.g)*k;A.pl+=((A.tl??1)-A.pl)*.004;A.pr+=((A.tr??1)-A.pr)*.004;l[i]*=A.g*A.pl;r[i]*=A.g*A.pr}}
 
+  /* rend une note de piano du Nord : déclin et boucle du fichier, puis l'étouffoir */
+  pianoN(v,L,a,n){const P=L.p,z=v.z,x=v.px,b=z.l,c=z.rr,pit=2**((this.bs*(P.bnd?2:0)+(this.g.tune+v.dt)/100)/12),st=2**((v.n-z.r)/12)*z.sr/SR*pit,l=L.L,r=L.R;
+    v.dec*=10**(-(z.le&&v.pos>=z.ls?z.f:v.er)*n/SR/20);
+    if(v.rel&&!v.rs&&v.n<x.top){v.rt+=n/SR;const doux=P.softrel&&x.doux,code=[1,2,3,5,6].includes(x.cl)?doux?z.cd:z.c:x.rk[v.n];
+      if(x.ty===2&&x.rk[v.n]<50){const N=v.rt*21701*10**((21-x.rk[v.n])/20);v.dmp=Math.exp(-.0058*((Math.exp(Math.min(40,N*.0071))-1)/.0071-N))} // étouffoir mécanique : chute qui s'accélère
+      else if(x.ty===1&&!doux)v.dmp=Math.max(0,1-v.rt*1000/10**(x.rk[v.n]/20));
+      else v.dmp=Math.exp(-v.rt/(.044*2**((code-46)/6)))}
+    const g0=v.t?v.amp:v.g*v.gp,g1=v.g*v.gp*v.dec*v.dmp*(v.kill?0:1);v.amp=g1;v.t+=n;const k=NIVP/32768;let p=v.pos,gl=v.pl,gr=v.pr,pk=v.pk*32768*Math.exp(-n/SR/.06);
+    if(x.cl===4&&c){ // Clavinet : un micro par canal, seuls ou ensemble, en phase ou en opposition
+      const[m0,m1]=MICROS[P.pvar&3];for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const ya=herm(b,p,z.ls,z.le),yb=herm(c,p,z.ls,z.le),y=(ya*m0+yb*m1)*(g0+(g1-g0)*i/n)*k;if(ya>pk)pk=ya;if(yb>pk)pk=yb;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
+    else{if(P.uni&&!v.rs){gl*=v.un?-.77:.34;gr*=v.un?-.33:.81}
+      for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const g=(g0+(g1-g0)*i/n)*k,y=herm(b,p,z.ls,z.le),yc=c?herm(c,p,z.ls,z.le):y;if(y>pk)pk=y;if(yc>pk)pk=yc;l[a+i]+=y*g*gl;r[a+i]+=yc*g*gr;p+=st}}
+    v.pos=p;v.pk=pk/32768;if(v.kill||g1<(v.rel?2e-5:3e-6))v.on=false}
   piano(v,L,a,n){ // un sous-bloc de n échantillons
+    if(v.px)return this.pianoN(v,L,a,n);
     const P=L.p,pit=2**((this.bs*(P.bnd?2:0)+this.g.tune/100)/12);const vv=P.dync?.85-(.85-v.v)*(v.v<.85?1-.26*P.dync:1):v.v;let e=v.g*(.12+.88*vv**1.35)*(this.soft?.6:1);
     if(v.rel){const h=v.n>88&&v.z&&P.model<2;const r=P.softrel?.32:v.n<45?.13:.085;v.dmp=(v.dmp??1)*(h?1:Math.exp(-n/SR/r))}else v.dmp=1;
     const g0=v.amp,g1=e*v.dmp*(v.kill?0:1);v.amp=g1;const l=L.L,r=L.R;let sp=(v.n-64)/90;
@@ -348,7 +398,9 @@ class Moteur extends AudioWorkletProcessor{
       else{L.lfr=P.lfosync?G.bpm/60*DIV[P.lfosync]:lfoh(s.lforate??.5);
         for(let a=0;a<n;a+=SUB){const m=Math.min(SUB,n-a);if(L.kind==='syn'){L.lfo+=L.lfr*m/SR;if(L.lfo>=1){L.lfo-=Math.floor(L.lfo);L.sh=rnd()}L.vp=((L.vp||0)+(2+6*(P.vrate??.6))*m/SR)%1;const p=L.lfo,t=[p<.5?4*p-1:3-4*p,1-2*p,2*p-1,p<.5?1:-1,L.sh][P.lfow|0];L.lv+=(t-L.lv)*(P.lfow===0?1:.55)}
           for(const v of this.v)if(v.on&&v.L===L){act=true;L.kind==='syn'?this.synth(v,L,a,m):this.piano(v,L,a,m)}}
-        if(act&&L.kind==='pia'&&P.timb){const[b,t,md]=[[0,0,0],[2,-9,0],[-1,5,1],[-5,8,3],[-3,-3,5],[-8,10,6]][P.timb|0],B=L.tb,fm=P.timb===4?900:P.timb===5?1900:1500;for(let c=0;c<2;c++){B[c].set('l',180,b);B[c+2].set('h',2600,t);B[c+4].set('p',fm,md,.8)}for(let i=0;i<n;i++){l[i]=B[4].run(B[2].run(B[0].run(l[i])));r[i]=B[5].run(B[3].run(B[1].run(r[i])))}}}
+        const nx=L.kind==='pia'?SETS[P.model]?.x:null;
+        if(act&&nx){const q=ADOUX[nx.de]||0;if(q)for(let i=0;i<n;i++){L.ad0=l[i]*(1-q)+(L.ad0||0)*q;L.ad1=r[i]*(1-q)+(L.ad1||0)*q;l[i]=L.ad0;r[i]=L.ad1}timbre(L,nx,l,r,n)}
+        else if(act&&L.kind==='pia'&&P.timb){const[b,t,md]=[[0,0,0],[2,-9,0],[-1,5,1],[-5,8,3],[-3,-3,5],[-8,10,6]][P.timb|0],B=L.tb,fm=P.timb===4?900:P.timb===5?1900:1500;for(let c=0;c<2;c++){B[c].set('l',180,b);B[c+2].set('h',2600,t);B[c+4].set('p',fm,md,.8)}for(let i=0;i<n;i++){l[i]=B[4].run(B[2].run(B[0].run(l[i])));r[i]=B[5].run(B[3].run(B[1].run(r[i])))}}}
       if(L.th>.002){act=true;for(let i=0;i<n;i++){const x=rnd();L.tn+=(x-L.tn)*.035;const y=L.tn*L.th*.16*(L.th<.9?1:.9);l[i]+=y;r[i]+=y;L.th*=.99965}}else L.th=0;
       if(P.arp&&P.arpm===2&&act)this.gate(L,l,r,n);
       if(act)L.tail=SR*(P.rv?RV[P.rty|0][1]*1.3+1:1)+(P.dl?SR*(2+8*(s.dfb||0)):0);else if(L.tail<=0){L.pk*=.9;continue}else L.tail-=n;
