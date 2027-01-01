@@ -96,7 +96,7 @@ function herm(b,p,ls,le){const i=p|0,f=p-i,n=b.length;const w=j=>le&&j>=le?j-(le
 /* position de la frappe : 200 au plus doux, 0 au plus fort. Points relevés pour les trois touchers, reliés par une courbe lisse */
 const TX=[1,10,33,64,90,100,120,127],TPOS=[[200,178,131,78,40,27,2,0],[200,163,118,68,32,19,0,0],[200,192,143,88,49,35,8,0]].map(y=>{const n=8,d=[],m=[],o=new Float32Array(128);for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(TX[i+1]-TX[i]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
   for(let v=0;v<128;v++){let i=0;while(i<n-2&&v>TX[i+1])i++;const h=TX[i+1]-TX[i],t=clamp((v-TX[i])/h,0,1),a=t*t,b=a*t;o[v]=(2*b-3*a+1)*y[i]+(b-2*a+t)*h*m[i]+(3*a-2*b)*y[i+1]+(b-a)*h*m[i+1]}return o});
-const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=0; // NIVP : niveau des pianos face aux orgues et synthés ; MET : écart du niveau lu au lâcher
+const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5,MET=-11; // NIVP : niveau des pianos face aux orgues et synthés ; MET : écart du niveau lu au lâcher
 /* range les notes d'un piano par banque et par hauteur, de la plus forte à la plus douce */
 function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);z.x=x;return z}
 const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
@@ -275,7 +275,7 @@ class Moteur extends AudioWorkletProcessor{
     const z=frappe(x.att[r],T),[a,o]=DYNC[P.dync|0],X=clamp(o+((128-a)*T/128),0,249),i=Math.max(0,z.a+2*(x.cl===7?X/4:X)+60-x.b1[m]-x.b2[m]-x.b3);
     b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60)*timn(x,P.timb|0,n);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=(P.uni?(un?-1:1)*P.uni:0)+x.ft[m];b.cl=x.cl;return true}
   /* le bruit de la touche qui remonte : il suit le niveau qu'a la note, son comprise, au moment où on la lâche */
-  releve(v){const x=v.px,l=x.rel[v.z.r];if(!l||v.n>=x.top)return;const P=v.L.p,T=Math.max(v.T,v.z.p5);let z=frappe(l,T);for(let q=T+5;T>z.p5&&q<250;q+=5)z=frappe(l,q);const baisse=clamp(MET-20*Math.log10(Math.max(1e-5,v.pk*v.gp*v.dec)),1,96),i=z.a+10*baisse-2*(P.softrel&&x.doux?x.bd:x.bk)[v.n],b=this.libre();if(i>420)return;
+  releve(v){const x=v.px,l=x.rel[v.z.r];if(!l||v.n>=x.top)return;const P=v.L.p,T=Math.max(v.T,v.z.p5);let z=frappe(l,T);for(let q=T+5;T>z.p5&&q<250;q+=5)z=frappe(l,q);const baisse=clamp(MET-20*Math.log10(Math.max(1e-5,v.pk*v.gp*v.dec)),1,96),i=z.a+10*baisse-2*(P.softrel&&x.doux?x.bd:x.bk)[v.n],b=this.libre();if(i>900)return;
     b.start(v.L,-1,v.n,v.v,v.g,'pia');b.pl=v.pl;b.pr=v.pr;b.z=z;b.px=x;b.pos=0;b.un=0;b.rs=true;b.rel=true;b.T=v.T;b.X=v.X;b.gp=2**(-Math.max(0,i)/60);b.dec=1;b.dmp=1;b.rt=0;b.pk=0;b.er=z.e[clamp(v.n-z.r,0,13)]||0;b.dt=x.ft[v.n];b.cl=x.cl;b.mdl=-1}
   voice(L,key,n,v,g){const P=L.p;for(const q of this.v)if(q.on&&q.L===L&&q.key===key&&!q.kill&&L.kind==='pia')this.rel(q);
     const b=this.libre();b.start(L,key,n,v,g,L.kind);b.pl=L.pl;b.pr=L.pr;b.env.v=0;b.env.on();b.mod.on();b.oe.on();const glide=P.glide>.01&&L.gl!=null;b.pn=glide?L.gl:n;L.gl=n;

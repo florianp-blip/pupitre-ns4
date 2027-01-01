@@ -3,7 +3,7 @@
 import fs from 'node:fs';import path from 'node:path';
 const [V,bk,out,...plans]=process.argv.slice(2),SR=+process.env.SR||44100;
 globalThis.sampleRate=SR;globalThis.AudioWorkletProcessor=class{constructor(){this.port={postMessage(){},onmessage:null}}};const P={};globalThis.registerProcessor=(n,c)=>P[n]=c;
-for(const f of['npno.js','pianos.js','nsmp.js','reglages.js','moteur.js'])(0,eval)(fs.readFileSync(path.join(V,f),'utf8').replace(/\bMET=0;/,`MET=${+process.env.MET||0};`));
+for(const f of['npno.js','pianos.js','nsmp.js','reglages.js','moteur.js'])(0,eval)(fs.readFileSync(path.join(V,f),'utf8').replace(/\bMET=(-?[\d.]+);/,(_,d)=>`MET=${process.env.MET??d};`));
 if(process.env.VOISIN){const c=P.norrsken.prototype.corde,d=+process.env.VOISIN;P.norrsken.prototype.corde=function(b,x,n,v){const i=x.rac.indexOf(x.km[n]),km=x.km.slice();km[n]=x.rac[Math.max(0,Math.min(x.rac.length-1,i+d))];return c.call(this,b,{...x,km},n,v,0)}}
 if(process.env.MORCEAU==='tenue'){const c=P.norrsken.prototype.noteOn;P.norrsken.prototype.rel=function(){};P.norrsken.prototype.noteOn=function(...a){for(const v of this.v)v.on=false;return c.apply(this,a)}}
 if(process.env.MORCEAU==='releve'){const c=P.norrsken.prototype.pianoN;P.norrsken.prototype.pianoN=function(v,L,a,n){if(v.rs)return c.call(this,v,L,a,n);const x=L.L.slice(a,a+n),y=L.R.slice(a,a+n);c.call(this,v,L,a,n);L.L.set(x,a);L.R.set(y,a)}}
