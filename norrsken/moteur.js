@@ -102,7 +102,7 @@ function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.
 const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
 /* adoucissement propre à chaque son, appliqué par le Nord à la sortie des pianos : pôle à 43,4 kHz */
 /* Clavinet, niveau de chaque micro en CA, CB, DA et DB : relevé sur un vrai Stage 4 */
-const MICROS=[[1.6,0],[0,1.3],[1,1],[.87,-1.39]];
+const MICROS=[[1,0],[0,.805],[.624,.624],[.54,-.861]];
 const ADOUX=[0,.6351,.7367].map(a=>a?a**(43402/SR):0);
 
 /* ---------- effets ---------- */

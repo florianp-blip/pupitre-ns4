@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Retrouve les filtres du Nord en comparant des prises qui jouent les mêmes notes.
-  python filtre.py ecart DOSSIER REF PRISE...            réponse de chaque prise par rapport à REF, harmonique par harmonique
+  python filtre.py ecart DOSSIER REF PRISE...            réponse de chaque prise par rapport à REF (ou autre/dossier/REF), harmonique par harmonique
   python filtre.py canaux NORD REND0 REND1 PRISE...      part de chaque canal du son d'origine dans chaque prise du Nord
 REND0 et REND1 : les mêmes prises rendues par Norrsken avec un seul canal (VAR=0 NU=1, puis VAR=1 NU=1)
 """
@@ -22,7 +22,7 @@ def raies(y, sr, f0, hmax=40):
 def tiers(f, g, p, pas=6):
     b = np.round(pas * np.log2(f / 1000)); return [(round(1000 * 2 ** (k / pas)), float(np.average(g[b == k], weights=p[b == k])), float(np.ptp(g[b == k])), int((b == k).sum())) for k in sorted(set(b))]
 def ecart(dos, ref, prises):
-    t, A, sr = morceaux(dos, ref); T = {}
+    t, A, sr = morceaux(*(os.path.split(ref) if os.sep in ref else (dos, ref))); T = {}
     for k in prises:
         u, B, _ = morceaux(dos, k); F, G, W = [], [], []; ou = {(e["n"], e["v"]): a for e, a in zip(t["notes"], A)}
         for e, a, b in ((e, ou.get((e["n"], e["v"])), b) for e, b in zip(u["notes"], B)):

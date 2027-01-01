@@ -78,14 +78,28 @@ def comparer(a, b):
     if not D: return print("rien à comparer")
     g = float(np.median([np.median([q["niv"][x] - p["niv"][x] for x in p["niv"]]) for _, p, q, _ in D])); print("écart de niveau commun (Norrsken moins Nord) : %+.1f dB" % g); tot = {}
     for k, p, q, so in D:
-        niv = {x: q["niv"][x] - p["niv"][x] - g for x in p["niv"]}; e = np.array(q["corps"]) - np.array(p["corps"]) - g; u = (np.array(p["corps"]) > max(p["corps"]) - 50) & (np.array(p["corps"]) > so)
+        niv = {x: q["niv"][x] - p["niv"][x] - g for x in p["niv"] if p["niv"][x] > A[k]["bruit"] + 12}; e = np.array(q["corps"]) - np.array(p["corps"]) - g; u = (np.array(p["corps"]) > max(p["corps"]) - 50) & (np.array(p["corps"]) > so)
         ea = np.array(q["att"]) - np.array(p["att"]) - g; ua = (np.array(p["att"]) > max(p["att"]) - 45) & (np.array(p["att"]) > so); coul = float(np.sqrt((e[u] ** 2).mean())); tot.setdefault(k, []).append((coul, np.sqrt((ea[ua] ** 2).mean()), np.mean(np.abs(list(niv.values())))))
         print("%-38s %3d v%-3d %+5.1fc niv %s | couleur %.1f : %s | LR %+.1f/%+.1f c %.2f/%.2f | t20 %s/%s" % (k, p["n"], p["v"], q["cents"] - p["cents"], " ".join("%+.0f" % v for v in niv.values()), coul, " ".join(("%+.0f" % v) if o else "·" for v, o in zip(e, u)), p["lr"], q["lr"], p["corr"], q["corr"], p["t20"], q["t20"]))
     print("\nrésumé : prise, écart de couleur (dB), écart de l'attaque (dB), écart de niveau (dB)")
     for k, v in tot.items(): print("%-38s %.1f  %.1f  %.1f" % (k, *np.mean(v, 0)))
     print("moyenne : %.1f  %.1f  %.1f" % tuple(np.mean([np.mean(v, 0) for v in tot.values()], 0)))
 
+def relache(dossier, forces=(80, 100, 120)):
+    """ durée de la chute après le lâcher : instants (ms) où la note a perdu 3, 6, 10, 15, 20, 30 et 40 dB """
+    for f in sorted(glob.glob(os.path.join(dossier, "*-base.json"))):
+        t = json.load(open(f)); x, sr = sf.read(f[:-5] + ".wav", always_2d=True); t0 = t.get("debut", 0); m = x.mean(1); print("##", t["id"])
+        for e in t["notes"]:
+            if e["v"] not in forces: continue
+            u = depart(m, sr, t0 + e["t"])
+            if u is None: continue
+            w = int(max(.006, 1.5 / mt(e["n"])) * sr); i = int((u + e["d"] - .06) * sr); y = m[i:i + int(.75 * sr)]; c = np.concatenate([[0], np.cumsum(y * y)]); p = (c[w:] - c[:-w]) / w; r = dB(p / p[:int(.04 * sr)].mean()); q = []
+            for s in (3, 6, 10, 15, 20, 30, 40): k = np.nonzero(r < -s)[0]; q.append("%.0f" % ((k[0] + w / 2) / sr * 1000 - 60) if len(k) else "-")
+            print("%d v%d %s | à 60/120/250/500 ms %s" % (e["n"], e["v"], " ".join(q), " ".join("%.0f" % r[min(len(r) - 1, int((z + .06) * sr))] for z in (.06, .12, .25, .5))))
 if __name__ == "__main__":
+    if sys.argv[1] == "relache":
+        for d in sys.argv[2:]: relache(d)
+        sys.exit()
     if sys.argv[1] == "mesurer":
         for d in sys.argv[2:]: court(mesurer(d))
     else: comparer(sys.argv[2], sys.argv[3])
