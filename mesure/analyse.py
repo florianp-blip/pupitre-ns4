@@ -59,7 +59,7 @@ def mesurer(dossier):
         t = json.load(open(f)); w = f[:-5] + ".wav"
         if "notes" not in t or not os.path.exists(w): continue
         x, sr = sf.read(w, always_2d=True); t0 = t.get("debut", 0); bruit = float((x[:int((t0 + .3) * sr)] ** 2).mean())
-        out[t["id"]] = dict(bruit=round(float(dB(bruit)), 1), pic=t.get("pic"), notes=[note(x, sr, e, t0, bruit) for e in t["notes"]])
+        z = x[int(.02 * sr):int((t0 + .35) * sr)]; F, P0 = spectre(z[:, 0], sr); bb = [round(float(v), 1) for v in dB(bandes(F, (P0 + spectre(z[:, 1], sr)[1]) / 2))]; out[t["id"]] = dict(bruit=round(float(dB(bruit)), 1), pic=t.get("pic"), souffle=bb, notes=[note(x, sr, e, t0, bruit) for e in t["notes"]])
     json.dump(out, open(os.path.join(dossier, "mesures.json"), "w")); return out
 
 def court(d):
@@ -70,16 +70,16 @@ def court(d):
             print("  %3d v%-3d %+6.1fc pic %5.1f | niv %s | LR %+.1f c%.2f | harm %s | t10/20/40 %s/%s/%s" % (r["n"], r["v"], r["cents"], r["pic"], " ".join("%.0f" % v for v in r["niv"].values()), r["lr"], r["corr"], " ".join("%.0f" % v for v in r["harm"]), r["t10"], r["t20"], r["t40"]))
 
 def comparer(a, b):
-    A, B = mesurer(a) if not os.path.exists(a + "/mesures.json") else json.load(open(a + "/mesures.json")), mesurer(b); D = []
+    A, B = mesurer(a), mesurer(b); D = []
     for k in B:
         if k in A:
             for p, q in zip(A[k]["notes"], B[k]["notes"]):
-                if p and q: D.append((k, p, q))
+                if p and q: D.append((k, p, q, np.array(A[k].get("souffle", [-200] * len(TIERS))) + 8))
     if not D: return print("rien à comparer")
-    g = float(np.median([np.median([q["niv"][x] - p["niv"][x] for x in p["niv"]]) for _, p, q in D])); print("écart de niveau commun (Norrsken moins Nord) : %+.1f dB" % g); tot = {}
-    for k, p, q in D:
-        niv = {x: q["niv"][x] - p["niv"][x] - g for x in p["niv"]}; e = np.array(q["corps"]) - np.array(p["corps"]) - g; u = np.array(p["corps"]) > max(p["corps"]) - 50
-        ea = np.array(q["att"]) - np.array(p["att"]) - g; ua = np.array(p["att"]) > max(p["att"]) - 45; coul = float(np.sqrt((e[u] ** 2).mean())); tot.setdefault(k, []).append((coul, np.sqrt((ea[ua] ** 2).mean()), np.mean(np.abs(list(niv.values())))))
+    g = float(np.median([np.median([q["niv"][x] - p["niv"][x] for x in p["niv"]]) for _, p, q, _ in D])); print("écart de niveau commun (Norrsken moins Nord) : %+.1f dB" % g); tot = {}
+    for k, p, q, so in D:
+        niv = {x: q["niv"][x] - p["niv"][x] - g for x in p["niv"]}; e = np.array(q["corps"]) - np.array(p["corps"]) - g; u = (np.array(p["corps"]) > max(p["corps"]) - 50) & (np.array(p["corps"]) > so)
+        ea = np.array(q["att"]) - np.array(p["att"]) - g; ua = (np.array(p["att"]) > max(p["att"]) - 45) & (np.array(p["att"]) > so); coul = float(np.sqrt((e[u] ** 2).mean())); tot.setdefault(k, []).append((coul, np.sqrt((ea[ua] ** 2).mean()), np.mean(np.abs(list(niv.values())))))
         print("%-38s %3d v%-3d %+5.1fc niv %s | couleur %.1f : %s | LR %+.1f/%+.1f c %.2f/%.2f | t20 %s/%s" % (k, p["n"], p["v"], q["cents"] - p["cents"], " ".join("%+.0f" % v for v in niv.values()), coul, " ".join(("%+.0f" % v) if o else "·" for v, o in zip(e, u)), p["lr"], q["lr"], p["corr"], q["corr"], p["t20"], q["t20"]))
     print("\nrésumé : prise, écart de couleur (dB), écart de l'attaque (dB), écart de niveau (dB)")
     for k, v in tot.items(): print("%-38s %.1f  %.1f  %.1f" % (k, *np.mean(v, 0)))

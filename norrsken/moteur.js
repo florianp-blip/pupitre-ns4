@@ -101,6 +101,8 @@ const DYNC=[[19,0],[38,5],[57,10],[76,15]],PAS=.1003,dbl=x=>10**(x/20),NIVP=.5; 
 function range(z,x){x.att={};x.rel={};for(const q of z){const m=q.b===2?x.rel:x.att;(m[q.r]??=[]).push(q)}for(const m of[x.att,x.rel])for(const r in m)m[r].sort((a,b)=>a.t-b.t);x.rac=Object.keys(x.att).map(Number).sort((a,b)=>a-b);z.x=x;return z}
 const frappe=(l,T)=>{let b=l[0];for(const q of l)if(q.t<=T)b=q;return b};
 /* adoucissement propre à chaque son, appliqué par le Nord à la sortie des pianos : pôle à 43,4 kHz */
+/* Clavinet, niveau de chaque micro en CA, CB, DA et DB : relevé sur un vrai Stage 4 */
+const MICROS=[[1.6,0],[0,1.3],[1,1],[.87,-1.39]];
 const ADOUX=[0,.6351,.7367].map(a=>a?a**(43402/SR):0);
 
 /* ---------- effets ---------- */
@@ -301,8 +303,8 @@ class Moteur extends AudioWorkletProcessor{
       else if(x.ty===1&&!doux)v.dmp=Math.max(0,1-v.rt*1000/10**(x.rk[v.n]/20));
       else v.dmp=Math.exp(-v.rt/(.044*2**((code-46)/6)))}
     const g0=v.t?v.amp:v.g*v.gp,g1=v.g*v.gp*v.dec*v.dmp*(v.kill?0:1);v.amp=g1;v.t+=n;const k=NIVP/32768;let p=v.pos,gl=v.pl,gr=v.pr;
-    if(x.cl===4&&c){ // Clavinet : deux micros, chevalet et manche, seuls ou ensemble, en phase ou en opposition
-      const w=P.pvar|0,m0=w===1?0:1,m1=w===0?0:w===3?-1:1;for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const y=(herm(b,p,z.ls,z.le)*m0+herm(c,p,z.ls,z.le)*m1)*(g0+(g1-g0)*i/n)*k;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
+    if(x.cl===4&&c){ // Clavinet : un micro par canal, seuls ou ensemble, en phase ou en opposition
+      const[m0,m1]=MICROS[P.pvar&3];for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const y=(herm(b,p,z.ls,z.le)*m0+herm(c,p,z.ls,z.le)*m1)*(g0+(g1-g0)*i/n)*k;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
     else{if(P.uni&&!v.rs){gl*=v.un?.34:.8;gr*=v.un?.8:.34}
       for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const g=(g0+(g1-g0)*i/n)*k,y=herm(b,p,z.ls,z.le);l[a+i]+=y*g*gl;r[a+i]+=(c?herm(c,p,z.ls,z.le):y)*g*gr;p+=st}}
     v.pos=p;if(v.kill||g1<(v.rel?2e-5:3e-6))v.on=false}
