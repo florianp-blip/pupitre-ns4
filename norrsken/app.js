@@ -11,9 +11,17 @@ let sv=0;const ecrit=()=>{if(!sv)return;clearTimeout(sv);sv=0;st.set('cur',R.sli
 
 /* ---------- son ---------- */
 let ctx=null,node=null,q=[],starting=null;const send=m=>{if(node)node.port.postMessage(m);else if(m.t!=='on'&&m.t!=='off')q.push(m)};
-async function start(){if(ctx){if(ctx.state!=='running')ctx.resume();return starting}
-  ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume();
-  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20270101b')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
+/* sur téléphone et tablette, un moteur allumé fait apparaître le haut-parleur du système : il ne tourne que pendant qu'on joue.
+   Le premier toucher donne le droit de sonner, puis le moteur se rendort ; chaque note le réveille. Sur ordinateur, il reste allumé. */
+const sobre=navigator.maxTouchPoints>0;let deb=false,dort=false,dernier=0,REPOS=60000,file=[],vid=null;
+const eveille=()=>!!node&&ctx.state==='running'&&!dort,reveil=()=>{dort=false;dernier=Date.now();return ctx?ctx.resume():Promise.resolve()};
+const dors=()=>{if(!sobre||!ctx||dort||enr||file.length||down.size)return;dort=true;ctx.suspend().catch(()=>{})};
+const geste=()=>{start();if(sobre&&!deb)reveil().then(()=>{deb=true;dors()}).catch(()=>{})};
+/* notes arrivées pendant le réveil : jouées dans l'ordre dès que le moteur tourne. Si le son n'était pas encore permis, seule une note encore tenue passe */
+const vidange=()=>{if(vid)return;const t=setTimeout(()=>{if(!eveille()){deb=false;if(starting&&node)dit('Touche l\'écran pour activer le son.',0)}},1200);vid=Promise.all([reveil(),starting]).then(()=>{deb=true;dernier=Date.now();const l=file,t=performance.now();file=[];for(const[m,t0,d]of l)if(m.t==='off'||(d?t-t0<600:t-t0<1000&&down.has(m.n)))send(m);if(/^Touche l/.test($('say').textContent))dit('')}).catch(()=>{file=[]}).finally(()=>{clearTimeout(t);vid=null})};
+async function start(){if(ctx){if(!sobre&&ctx.state!=='running')ctx.resume();return starting}
+  ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});if(!sobre)ctx.resume();
+  return starting=(async()=>{try{try{await ctx.audioWorklet.addModule('moteur.js?v=20270101c')}catch(e){const t=await(await fetch('moteur.js')).text();await ctx.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(t))}
     node=new AudioWorkletNode(ctx,'norrsken',{numberOfInputs:0,outputChannelCount:[2]});node.connect(ctx.destination);node.port.onmessage=e=>vu(e.data);node.onprocessorerror=()=>dit('Le moteur sonore s\'est arrêté. Recharge la page.',0);
     q=[];pushAll();dit('')}catch(e){dit('Ce navigateur n\'a pas pu lancer le moteur sonore : '+e.message,0)}})()}
 const reso=q=>{const x={...q};if(x.lib&&sets['u:'+x.lib]){if('model'in x&&'timb'in x)x.model='u:'+x.lib;else {x.osc=3;x.smp='u:'+x.lib}}return R.jouee(x)};
@@ -37,9 +45,8 @@ const lisSets=async()=>{try{sets=Object.fromEntries((await base('list')).map(s=>
 async function garde(name,z,loop,lo=null,hi=null,muet){const i16=a=>!a?a:a instanceof Int16Array?a:Int16Array.from(a,v=>clamp(v,-1,1)*32767);await base('put',name,{name,loop,lo,hi,n:z.length},z.map(x=>({...x,l:i16(x.l),rr:i16(x.rr)})));await lisSets();lus.delete('u:'+name);if(!muet){pushAll();draw()}}
 
 /* ---------- jeu ---------- */
-const down=new Map;function on(n,v,x=0){start();down.set(n,1);key(n,1);const m={t:'on',n,v,x};if(!ctx||ctx.state==='running'){send(m);return}
-  /* son pas encore permis par l'appareil : la note part si elle est encore tenue un instant après, sinon elle se perd au lieu de sortir plus tard */
-  const t=performance.now();ctx.resume().then(()=>{if(down.has(n)&&performance.now()-t<250)send(m)}).catch(()=>{})}function off(n,x=0){down.delete(n);send({t:'off',n,x});key(n,0)}
+const down=new Map;function on(n,v,x=0){start();down.set(n,1);key(n,1);const m={t:'on',n,v,x};if(eveille()){dernier=Date.now();send(m)}else{file.push([m,performance.now(),deb]);vidange()}}
+function off(n,x=0){down.delete(n);const m={t:'off',n,x};if(file.length)file.push([m,0,1]);else send(m);key(n,0)}
 const src=[0,0,0],source=(i,v)=>{src[i]=v;send({t:'src',i,v});if(i===0)$('wheel').value=v};let susU=false;const pedal=v=>send({t:'sus',v:Math.max(v,susU?1:0)});
 /* ---------- lien avec le Nord : programmes lus, puis suivi en direct ---------- */
 let suivi=null,banque=[0,0],nrpn=[0,0],suivT=0,suivA=null,bruts=new Map;
@@ -406,7 +413,7 @@ function peindre(){const P=$('pan');if(enPages()&&KS[conf.page])foc.fx=conf.page
   P.classList.toggle('orgoff',!KS.org.some(i=>cur.p[i].on));head()}
 function refresh(){draw()}
 function head(){const r=nrem();$('name').children[0].textContent=cur.n+(dirty?' *':'');$('name').children[1].textContent=[liv?.on?'Live '+(liv.n+1):cur.pos?cur.pos[0]+':'+cur.pos.slice(1):cur.c,r&&`${r} son${r>1?'s':''} remplacé${r>1?'s':''}`].filter(Boolean).join(' · ')}
-function vu(d){if(d.t!=='vu')return;ACTIF=d.l;for(const e of EL)if(e.vm!=null&&e.n)e.n.lastChild.style.setProperty('--p',V_(clamp(Math.sqrt(d.l[e.vm])*.95)));else if(e.ac&&e.n){const p=cur.p[ix()];e.n.classList.toggle('on',!!p.cp&&!!cur.fx&&d.l[ix()]>.05)}}
+function vu(d){if(d.t!=='vu')return;if(sobre){if(d.m>1e-4||d.v||down.size||enr||ecoute)dernier=Date.now();else if(Date.now()-dernier>REPOS)dors()}ACTIF=d.l;for(const e of EL)if(e.vm!=null&&e.n)e.n.lastChild.style.setProperty('--p',V_(clamp(Math.sqrt(d.l[e.vm])*.95)));else if(e.ac&&e.n){const p=cur.p[ix()];e.n.classList.toggle('on',!!p.cp&&!!cur.fx&&d.l[ix()]>.05)}}
 /* la bulle montre la valeur pendant le geste */
 let tb=0;const bulle=d=>{const b=$('bul'),r=d.n.getBoundingClientRect();b.innerHTML=`<small>${esc(d.l?d.l():'Tirette '+R.DB[cur.p[io()].model][d.db])}</small>${esc(d.txt?d.txt():cur.p[io()]['d'+d.db])}`;b.hidden=false;const w=b.offsetWidth;b.style.left=clamp(r.left+r.width/2-w/2,6,innerWidth-w-6)+'px';b.style.top=Math.max(4,r.top-b.offsetHeight-8)+'px';clearTimeout(tb);tb=setTimeout(()=>b.hidden=true,900)};
 /* taille : toute la hauteur en détail, toute la largeur en vue d'ensemble */
@@ -571,7 +578,7 @@ async function echant(name){await start();await connect();let mics=[];try{const 
   <div class="row"><button class="pri" id="ego"${pret?'':' disabled'}>Commencer</button><small id="et"></small></div><progress id="ep" max="1" value="0" hidden></progress><p id="em" role="status"></p>`);
   const plan=()=>{const o=[];for(let n=+$('ea').value;n<=+$('ez').value;n+=+$('es').value)for(const v of{1:[90],2:[55,110],3:[36,78,118]}[$('ev').value])o.push([n,v]);return o},dur=()=>{const p=plan();$('et').textContent=`${p.length} notes, environ ${Math.ceil(p.length*(+$('ed').value+.9)/60)} min`};Q('#ea,#ez,#es,#ev,#ed').forEach(e=>e.onchange=dur);dur();$('eb').onclick=()=>$('eb').setAttribute('aria-pressed',$('eb').getAttribute('aria-pressed')!=='true');
   $('ego').onclick=async()=>{if(enr){enr.stop=true;return}const nm=$('en').value.trim();if(!nm){$('em').textContent='Donne un nom à ce son.';return}const out=midi.outputs.get($('eo').value),ch=+$('ec').value-1,p=plan(),D=+$('ed').value,loop=$('eb').getAttribute('aria-pressed')==='true';let stream;
-    enr={stop:false};$('ego').textContent='Arrêter';$('ep').hidden=false;send({t:'panic'});let mic,cap;const z=[];try{stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('ei').value?{exact:$('ei').value}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2}});
+    reveil();enr={stop:false};$('ego').textContent='Arrêter';$('ep').hidden=false;send({t:'panic'});let mic,cap;const z=[];try{stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:$('ei').value?{exact:$('ei').value}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:2}});
       mic=ctx.createMediaStreamSource(stream);cap=new AudioWorkletNode(ctx,'capteur',{numberOfOutputs:1});const mute=ctx.createGain();mute.gain.value=0;mic.connect(cap);cap.connect(mute);mute.connect(ctx.destination);let buf=null;cap.port.onmessage=e=>buf?.push(e.data);
       const prise=async ms=>{buf=[];await pause(ms);const b=buf;buf=null;const n=b.reduce((s,x)=>s+x[0].length,0),o=[0,1].map(c=>{const a=new Float32Array(n);let q=0;for(const x of b){a.set(x[c],q);q+=x[c].length}return a});return o};
       const bruit=await prise(700);let fond=0;for(const x of bruit[0])fond=Math.max(fond,Math.abs(x));let muet=0;
@@ -615,12 +622,12 @@ $('od').onclick=()=>{conf.low=Math.max(24,conf.low-12);clavier();keep()};$('ou')
 const PC={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16},held={};
 addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$('dlg').open)return;const k=PC[e.code];if(k==null)return;e.preventDefault();held[e.code]=conf.low+12+k;on(held[e.code],.75)});
 addEventListener('keyup',e=>{const n=held[e.code];if(n!=null){delete held[e.code];off(n)}});addEventListener('blur',()=>{for(const c in held){off(held[c]);delete held[c]}});
-for(const t of['pointerdown','touchend','keydown'])addEventListener(t,()=>start(),{passive:true});/* rien ne doit sonner tout seul : en quittant l'app sur une tablette, ou au retour si l'appareil avait coupé le son, notes et échos s'arrêtent */
-const taire=()=>{send({t:'panic',net:1});down.clear();Q('.dn').forEach(x=>x.classList.remove('dn'));for(const c in held)delete held[c];pt.clear();if(susU)$('sus').click()};let parti=null;
-const quitte=()=>{ecrit();if(parti||!node)return;parti=[Date.now(),ctx.currentTime];if(navigator.maxTouchPoints>0)taire()},revient=()=>{if(ctx){if(parti&&Date.now()-parti[0]>(ctx.currentTime-parti[1])*1000+700)taire();ctx.resume()}parti=null;navigator.wakeLock?.request('screen').catch(()=>{})};
+for(const t of['pointerdown','touchend','keydown'])addEventListener(t,geste,{passive:true});/* rien ne doit sonner tout seul : en quittant l'app sur une tablette, ou au retour si l'appareil avait coupé le son, notes et échos s'arrêtent */
+const taire=()=>{file=[];send({t:'panic',net:1});down.clear();Q('.dn').forEach(x=>x.classList.remove('dn'));for(const c in held)delete held[c];pt.clear();if(susU)$('sus').click()};let parti=null;
+const quitte=()=>{ecrit();if(parti||!node)return;parti=[Date.now(),ctx.currentTime];if(sobre){taire();setTimeout(dors,90)}},revient=()=>{if(ctx&&!sobre){if(parti&&Date.now()-parti[0]>(ctx.currentTime-parti[1])*1000+700)taire();ctx.resume()}parti=null;navigator.wakeLock?.request('screen').catch(()=>{})};
 document.addEventListener('visibilitychange',()=>document.hidden?quitte():revient());addEventListener('pagehide',quitte);addEventListener('pageshow',e=>{if(e.persisted)revient()});document.addEventListener('contextmenu',e=>{if(!e.target.closest('dialog'))e.preventDefault()});
 let rs=0;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{clavier();taille()},120)});
 clavier();if(conf.clav){$('kb').hidden=false;$('kbt').setAttribute('aria-pressed',true)}habille();if(enPages()&&!PAGES.includes(conf.page))conf.page='org';if(enPages()||enDeux())montrer();else{taille();peindre()}if(!enPages())vers(['org','pia','syn'].find(q=>KS[q].some(i=>cur.p[i].on))||'org');dit('Touche l\'écran pour activer le son.',0);lisSets().then(()=>{redraw();if(node)pushAll()});connect();relisBruts().then(()=>{const b=brutDe(cur.id);if(b&&avant&&!(avant.v>=2)&&!dirty){const x=mine.find(x=>x.id===cur.id);if(x)load(x)}avant=null;if(b&&!suivi){suivi=new Nord.Suivi(b);suivi.id=cur.id}if(!mine.some(x=>/^nord-/.test(x.id))&&Nord.norrbro().length)prendreNorrbro()}).catch(()=>{});navigator.wakeLock?.request('screen').catch(()=>{});
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-globalThis.Norrsken={get cur(){return cur},get mine(){return mine},get sets(){return sets},get foc(){return foc},vers,get node(){return node},get ctx(){return ctx},load,go,importer,wavs,echant,rx,get liv(){return liv},get conf(){return conf},set,all,get histo(){return histo},motif,presets,get suivi(){return suivi},poserNord};
+globalThis.Norrsken={get cur(){return cur},get mine(){return mine},get sets(){return sets},get foc(){return foc},vers,get node(){return node},get ctx(){return ctx},load,go,importer,wavs,echant,rx,get liv(){return liv},get conf(){return conf},set,all,get histo(){return histo},motif,presets,get suivi(){return suivi},poserNord,set repos(v){REPOS=v}};
 }

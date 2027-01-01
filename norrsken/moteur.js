@@ -233,7 +233,7 @@ class Moteur extends AudioWorkletProcessor{
   zg(L,n){ // gain de la couche à cette touche, selon les points de partage
     const z=L.p.zones,sp=this.g.split;let g=0;let lo=-1e3;const pts=[];sp.forEach((s,i)=>{if(s!=null)pts.push([s,[0,6,12][this.g.xf[i]||0]])});
     for(let k=0;k<=pts.length;k++){if(!z[k])continue;let a=1;if(k>0){const[s,w]=pts[k-1];a=Math.min(a,w?clamp((n-s+w+.5)/(2*w),0,1):n>=s?1:0)}if(k<pts.length){const[s,w]=pts[k];a=Math.min(a,w?clamp((s+w-n-.5)/(2*w),0,1):n<s?1:0)}g+=a}return Math.min(1,g)}
-  noteOn(n,v,x){this.joue=true;this.down.set(n+1e3*x,v);for(const L of this.la){if(!L.p||!L.p.on||(L.p.aux|0)!==x)continue;const P=L.p,g=this.zg(L,n);if(g<=.01)continue;if(L.hk.size){if(this.down.size===1)this.lache(L);else L.hk.delete(n)}
+  noteOn(n,v,x){if(this.net)this.vide();this.joue=true;this.down.set(n+1e3*x,v);for(const L of this.la){if(!L.p||!L.p.on||(L.p.aux|0)!==x)continue;const P=L.p,g=this.zg(L,n);if(g<=.01)continue;if(L.hk.size){if(this.down.size===1)this.lache(L);else L.hk.delete(n)}
       if(P.arp){const A=L.arp;A.k=A.k.filter(k=>k.n!==n);if(!A.k.length)this.depart(L);A.k.push({n,v,g,h:false});if(P.arpm!==2)continue}this.trig(L,n,v,g)}}
   // départ de l'arpège : tout de suite, ou sur la grille si un autre tourne déjà et que « KB Sync » est éteint
   depart(L){const A=L.arp,P=L.p,seul=!this.la.some(l=>l!==L&&l.p?.arp&&l.arp.k.length);A.t=0;A.gt=0;if(P.arpk||!P.arpdiv||seul){A.i=0;A.st=0;if(seul)this.beat=0;return}const b=this.beat*DIV[P.arpdiv],f=b-Math.floor(b);A.i=0;A.st=Math.floor(b)+(f>.3?1:0);if(f>.3)A.t=A.gt=(1-f)*this.pas(L);else A.late=f}
