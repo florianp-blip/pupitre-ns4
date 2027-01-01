@@ -121,6 +121,25 @@ def effets(progs):
     for d in (0, 90):
         for q in son: prise("rotor-d%d" % d, q, [["rotor.drive", d], ["ampli.type", 7], ["ampli", 1]], dict(eq=1, amp=5, drive=V(d)), notes=[dict(t=4.0, n=son[q][1], v=100, d=14.0)], gestes=[dict(t=10.0, r=["rotor.vitesse", 127])], rotor=[[0, 1], [10.0, 2]])
     return dict(nom="effets", prises=P)
+def complements(pianos, progs, ch):
+    """ ce que les premiers plans n'ont pas dit : timbres électriques selon la force, Dyno 2, unisson du Clavinet, niveau de l'orgue """
+    P = []
+    for i, p in pianos.items():
+        if i not in ch: continue
+        _, pos, l, _, _ = ch[i]; e = nu(l); clav = p["classe"] == 4
+        def prise(nom, notes, plus=(), **k): P.append(dict(id="%s-%s" % (court(p["nom"]), nom), programme=pos, reglages=e + [list(x) for x in plus], notes=notes, piano=p["nom"], classe=p["classe"], **k))
+        if p["nom"].startswith("EP1"):
+            prise("force0", grille((48, 60, 72), (30, 120), 1.0, .6))
+            for t in range(1, 6): prise("force%d" % t, grille((48, 60, 72), (30, 120), 1.0, .6), [["piano.timbre", [t, 8]]])
+            prise("dyno2", grille((36, 48, 60, 72, 84), (100,), 1.0, .6), [["piano.timbre", [5, 8]]])
+            prise("lachers", [dict(t=.5, n=60, v=100, d=.3), dict(t=2.5, n=60, v=100, d=4.0), dict(t=8.5, n=43, v=100, d=.3), dict(t=10.5, n=43, v=100, d=6.0)])
+        if clav:
+            for t in (1, 3): prise("unisson%d" % t, grille((48, 60, 72), (100,), 2.5, .6), [["piano.variation", 2], ["piano.unisson", t]], variation=2, unisson=t)
+    pos = source(progs)
+    def orgue(nom, t, n): P.append(dict(id="niveau-orgue-" + nom, programme=pos, reglages=[["scene", 0], ["synth.1", 0], ["piano.1", 0], ["orgue.1", 127], ["orgue.couches1", 48], ["orgue.focus1", 0], ["fx", 0], ["orgueA.niveau", 127], ["orgue.modele", 0], ["orgue.vibrato", 0], ["orgue.percussion", 0], ["ampli", 0], ["reverb", 0], ["delay", 0], ["comp", 0], ["mod1", 0], ["mod2", 0]]
+        + [["orgue.tirette%d" % (k + 1), round(127 * int(c) / 8)] for k, c in enumerate(t)], notes=[dict(t=.5 + 2.2 * j, n=x, v=100, d=1.6) for j, x in enumerate(n)], norrsken=dict(i=0, p=dict(model=0, perc=0, cv=0, **{"d%d" % k: int(c) for k, c in enumerate(t)}))))
+    orgue("8pieds", "008000000", (48, 60, 72)); orgue("888", "888000000", (48, 60, 72)); orgue("plein", "888888888", (48, 60)); orgue("4", "004000000", (60,))
+    return dict(nom="complements", prises=P)
 def court(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 if __name__ == "__main__":
@@ -133,6 +152,9 @@ if __name__ == "__main__":
     elif sys.argv[2] == "effets":
         x = effets(progs); os.makedirs(sys.argv[3], exist_ok=True); json.dump(x, open(os.path.join(sys.argv[3], "effets.json"), "w"))
         print("%d prises, %.0f min" % (len(x["prises"]), sum(max(n["t"] + n["d"] for n in t["notes"]) + t["queue"] + 3.2 for t in x["prises"]) / 60))
+    elif sys.argv[2] == "complements":
+        x = complements(pianos, progs, ch); os.makedirs(sys.argv[3], exist_ok=True); json.dump(x, open(os.path.join(sys.argv[3], "complements.json"), "w"), ensure_ascii=False)
+        print("%d prises, %.1f min" % (len(x["prises"]), sum(max(n["t"] + n["d"] for n in t["notes"]) + 3.3 for t in x["prises"]) / 60))
     else:
         os.makedirs(sys.argv[3], exist_ok=True); s = 0
         for i, p in l:

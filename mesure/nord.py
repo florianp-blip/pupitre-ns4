@@ -48,7 +48,7 @@ class Nord:
         s.pedale(0); s._e("control_change", control=123, value=0)
 
 # noms lisibles des réglages : [msb, lsb, nombre de choix] ou numéro de CC
-NR = {"piano.type": (2, 32, 6), "piano.modele": (2, 33, None), "piano.variation": (2, 34, 4), "piano.unisson": (2, 40, 4),
+NR = {"orgue.modele": (2, 16, 6), "orgue.vibrato": (2, 20, 2), "orgue.percussion": (2, 18, 2), "piano.type": (2, 32, 6), "piano.modele": (2, 33, None), "piano.variation": (2, 34, 4), "piano.unisson": (2, 40, 4),
       "piano.timbre": (2, 41, None), "piano.dyncomp": (2, 42, 4), "piano.toucher": (2, 43, 3), "piano.acoustique": (2, 44, None),
       "mod1": (2, 64, 2), "mod1.type": (2, 65, 12), "mod2": (2, 72, 2), "mod2.type": (2, 73, 12), "ampli": (2, 80, 2), "ampli.type": (2, 81, 10),
       "delay": (2, 88, 2), "delay.analog": (2, 89, 2), "delay.pingpong": (2, 91, 2), "comp": (2, 96, 2), "comp.fast": (2, 97, 2),
@@ -59,6 +59,7 @@ CC = {"fx": 84, "orgue.1": 9, "orgue.2": 2, "piano.1": 33, "piano.2": 3, "synth.
       "mod1.amount": 85, "mod1.rate": 86, "mod2.amount": 89, "mod2.rate": 90, "delay.mix": 93, "delay.tempo": 94, "delay.feedback": 95,
       "ampli.drive": 101, "ampli.bass": 102, "ampli.mid": 103, "ampli.treble": 104, "ampli.freq": 107, "reverb.mix": 113, "comp.amount": 117,
       "rotor.vitesse": 108, "rotor.drive": 110, "synth.couches1": 61, "synth.focus1": 115, "synthA.niveau": 43, "synthA.pan": 40, "synth.ctrl": 56, "synth.fin": 47, "synth.demi": 55, "synth.glide": 48,
+      "orgue.couches1": 80, "orgue.focus1": 82, "orgueA.niveau": 13, **{"orgue.tirette%d" % (k + 1): 16 + k for k in range(9)},
       "synth.attaque": 68, "synth.declin": 69, "synth.relache": 71, "synth.envosc": 58, "synth.lfo": 54, "synth.arp": 77, "synth.hold": 78, "fx.focus": 31}
 
 def regler(nord, l):
