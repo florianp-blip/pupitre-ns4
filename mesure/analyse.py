@@ -97,6 +97,13 @@ def relache(dossier, forces=(80, 100, 120)):
             for s in (3, 6, 10, 15, 20, 30, 40): k = np.nonzero(r < -s)[0]; q.append("%.0f" % ((k[0] + w / 2) / sr * 1000 - 60) if len(k) else "-")
             print("%d v%d %s | à 60/120/250/500 ms %s" % (e["n"], e["v"], " ".join(q), " ".join("%.0f" % r[min(len(r) - 1, int((z + .06) * sr))] for z in (.06, .12, .25, .5))))
 if __name__ == "__main__":
+    if sys.argv[1] == "queue":   # niveau après le lâcher, en dB sous la note tenue : N = Nord, R = Norrsken
+        A, B = mesurer(sys.argv[2]), mesurer(sys.argv[3]); print("ms        " + " ".join("%4d" % v for v in (0, 10, 20, 30, 40, 50, 70, 100, 150, 200, 300, 400)))
+        for k in A:
+            if k not in B or not k.endswith(("-base", "-mute")): continue
+            for p, q in zip(A[k]["notes"], B[k]["notes"]):
+                if p and q: bas = A[k]["bruit"] - list(p["niv"].values())[-1] + 8; print("%3d v%-3d N " % (p["n"], p["v"]) + " ".join("%4.0f" % v if v > bas else "   ·" for v in p["rel"]) + "\n         R " + " ".join("%4.0f" % v if v > bas else "   ·" for v in q["rel"]))
+        sys.exit()
     if sys.argv[1] == "relache":
         for d in sys.argv[2:]: relache(d)
         sys.exit()
