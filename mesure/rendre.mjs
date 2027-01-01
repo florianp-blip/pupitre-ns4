@@ -13,6 +13,7 @@ for(const pl of plans){const plan=JSON.parse(fs.readFileSync(pl,'utf8'));let set
   for(const t of plan.prises){if(process.env.SEUL&&!new RegExp(process.env.SEUL).test(t.id))continue;const m=new P.norrsken,send=(...l)=>l.forEach(d=>m.msg(d));
     const s=R.full({v:2,n:'mesure',p:{}});
     if(t.piano){if(cle!==t.piano){set=await piano(t.piano);cle=t.piano}const p=s.p[2];Object.assign(p,{on:1,vol:1,lib:t.piano,model:'u:'+t.piano,pvar:t.variation|0,uni:t.unisson|0,dync:t.dyn|0,touch:[2,0,1][t.toucher??1],reson:0,pno:0,eq:0,rv:0,dl:0,m1:0,m2:0,cp:0});p.timb=set.x.cl===4?t.timbre|0:[0,1,4,2,3,5][t.timbre|0];
+      if(process.env.VAR)p.pvar=+process.env.VAR;if(process.env.NU){p.timb=0;set.x.de=0}
       send({t:'smp',id:'u:'+t.piano,z:set.z,x:structuredClone(set.x)})}
     if(t.norrsken){const p=s.p[t.norrsken.i];Object.assign(p,{on:1,vol:1,pan:.5,lfodst:4,vsrc:-1},t.norrsken.p)}
     s.p.forEach((p,i)=>send({t:'layer',i,p,m:{}}));send({t:'glob',k:'master',v:.8});
