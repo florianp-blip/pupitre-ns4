@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Retrouve les filtres du Nord en comparant des prises qui jouent les mêmes notes.
   python filtre.py ecart DOSSIER REF PRISE...            réponse de chaque prise par rapport à REF (ou autre/dossier/REF), harmonique par harmonique
+  python filtre.py unisson NORD SEULE DESSUS DESSOUS PRISE...   voix de l'unisson : désaccord et place de chacune
   python filtre.py canaux NORD REND0 REND1 PRISE...      part de chaque canal du son d'origine dans chaque prise du Nord
 REND0 et REND1 : les mêmes prises rendues par Norrsken avec un seul canal (VAR=0 NU=1, puis VAR=1 NU=1)
 """
@@ -22,15 +23,44 @@ def raies(y, sr, f0, hmax=40):
 def tiers(f, g, p, pas=6):
     b = np.round(pas * np.log2(f / 1000)); return [(round(1000 * 2 ** (k / pas)), float(np.average(g[b == k], weights=p[b == k])), float(np.ptp(g[b == k])), int((b == k).sum())) for k in sorted(set(b))]
 def ecart(dos, ref, prises):
-    t, A, sr = morceaux(*(os.path.split(ref) if os.sep in ref else (dos, ref))); T = {}
+    """ chaque écart = une courbe commune à toutes les notes + un niveau propre à chaque note """
+    t, A, sr = morceaux(*(os.path.split(ref) if os.sep in ref else (dos, ref))); T = {}; P = {}
     for k in prises:
-        u, B, _ = morceaux(dos, k); F, G, W = [], [], []; ou = {(e["n"], e["v"]): a for e, a in zip(t["notes"], A)}
+        u, B, _ = morceaux(dos, k); F, G, Q = [], [], []; ou = {(e["n"], e["v"]): a for e, a in zip(t["notes"], A)}
         for e, a, b in ((e, ou.get((e["n"], e["v"])), b) for e, b in zip(u["notes"], B)):
             if a is None or b is None: continue
-            f0 = mt(e["n"]); f, X = raies(a.mean(1), sr, f0); _, Y = raies(b.mean(1), sr, f0); px, py = (np.abs(X[:, 2:14]) ** 2).mean(1), (np.abs(Y[:, 2:14]) ** 2).mean(1); ok = (px > max(px.max() * 1e-6, 1e-10)) & (py > 1e-10); F += list(f[ok]); G += list(dB(py / px)[ok]); W += list(np.ones(ok.sum()))
-        T[k] = tiers(np.array(F), np.array(G), np.array(W))
-    fr = sorted({r[0] for v in T.values() for r in v}); print("Hz    " + " ".join("%7s" % k.split("-")[-1][-7:] for k in prises) + "   (dispersion)")
-    for f in fr: q = {k: {r[0]: r for r in v}.get(f) for k, v in T.items()}; print("%5d " % f + " ".join("%+7.1f" % q[k][1] if q[k] else "      ·" for k in prises) + "   " + " ".join("%.1f" % q[k][2] if q[k] else "·" for k in prises))
+            f0 = mt(e["n"]); f, X = raies(a.mean(1), sr, f0); _, Y = raies(b.mean(1), sr, f0); px, py = (np.abs(X[:, 2:14]) ** 2).mean(1), (np.abs(Y[:, 2:14]) ** 2).mean(1); ok = (px > max(px.max() * 1e-6, 1e-10)) & (py > 1e-10); F += list(f[ok]); G += list(dB(py / px)[ok]); Q += ["%d/%d" % (e["n"], e["v"])] * int(ok.sum())
+        F, G, Q = np.array(F), np.array(G), np.array(Q); b = np.round(6 * np.log2(F / 1000)).astype(int); ub, ib = np.unique(b, return_inverse=True); uq = sorted(set(Q), key=lambda q: [int(z) for z in q.split("/")]); iq = np.array([uq.index(q) for q in Q]); M = np.zeros((len(F) + 1, len(ub) + len(uq))); M[np.arange(len(F)), ib] = 1; M[np.arange(len(F)), len(ub) + iq] = 1; M[-1, len(ub):] = 1; x = np.linalg.lstsq(M, np.append(G, 0), rcond=None)[0]; e = np.abs(G - M[:-1] @ x)
+        T[k] = {int(c): (x[z], e[ib == z].max()) for z, c in enumerate(ub)}; P[k] = dict(zip(uq, x[len(ub):]))
+    print("Hz    " + " ".join("%7s" % k.split("-")[-1][-7:] for k in prises) + "   (écart au modèle)")
+    for c in sorted({c for v in T.values() for c in v}): print("%5d " % round(1000 * 2 ** (c / 6)) + " ".join("%+7.1f" % T[k][c][0] if c in T[k] else "      ·" for k in prises) + "   " + " ".join("%.1f" % T[k][c][1] if c in T[k] else "·" for k in prises))
+    print("niveau propre à chaque note/force :")
+    for q in sorted({q for v in P.values() for q in v}, key=lambda q: [int(z) for z in q.split("/")]): print("%7s " % q + " ".join("%+7.1f" % P[k][q] if q in P[k] else "      ·" for k in prises))
+def unisson(nord, r0, r1, rm, prises, fmax=2200.):
+    """ retrouve les voix de l'unisson : r0 = la note seule, r1 et rm = la même jouée avec le son enregistré au-dessus et au-dessous """
+    from scipy.signal import butter, sosfiltfilt
+    cents = np.arange(-14, 14.1, .5)
+    for k in prises:
+        t, Y, sr = morceaux(nord, k, 2.4); X = [ouvre(r, k)[1] for r in (r0, r1, rm)]; so = butter(4, fmax, fs=sr, output="sos"); print("##", k)
+        for e, y in zip(t["notes"], Y):
+            if y is None: continue
+            u = depart(np.abs(X[0]).max(1), sr, e["t"]); i = int((u - .004) * sr); m = len(y); S = [sosfiltfilt(so, x[i:i + m].mean(1)) for x in X]; y = sosfiltfilt(so, y, axis=0)[:len(S[0])]; n = len(y); D = 8
+            # calage : retard commun, cherché sur l'attaque
+            c = np.correlate(y[:int(.12 * sr)].sum(1), S[0][:int(.1 * sr)], "full"); best = None
+            for dl in range(-24, 25):
+                d0 = int(np.argmax(c[int(.1 * sr) - 300:int(.1 * sr) + 300])) - 300 + 1 + dl; B = np.array([np.roll(decale(s, (2 ** (q / 1200) - 1) - 338e-6, 0, n), d0)[::D] for s in S for q in cents]) if dl == -24 else B
+                Z = np.roll(y, -(dl + 24), 0)[::D]; G = B @ B.T; V = B @ Z; E0 = (Z ** 2).sum(); nc = len(cents)
+                def err(ix): g = np.linalg.lstsq(G[np.ix_(ix, ix)] + np.eye(len(ix)) * 1e-9, V[ix], rcond=None)[0]; return 1 - (g * V[ix]).sum() / E0, g
+                # recherche : la voix principale et une voix ajoutée, puis les trois
+                if dl % 3 == 0:
+                    for w in (1, 2):
+                        ix = [nc // 2, nc * w + nc // 2]
+                        for _ in range(3):
+                            for z in range(len(ix)):
+                                o = nc * (ix[z] // nc); ix[z] = min((o + q for q in range(nc)), key=lambda q: err(ix[:z] + [q] + ix[z + 1:])[0])
+                        r, g = err(ix)
+                        if best is None or r < best[0]: best = (r, dl, [(("seule", "dessus", "dessous")[a // nc], float(cents[a % nc]), [round(float(v), 2) for v in h]) for a, h in zip(ix, g)])
+            print("%d v%d reste %.0f dB, calage %d :" % (e["n"], e["v"], dB(best[0]), best[1]), "; ".join("%s %+.1f c, gauche %.2f droite %.2f" % (a, b, *h) for a, b, h in best[2]))
 
 def derive(y, xs, sr, f0):
     """ écart de vitesse entre deux prises de la même note, par la rotation de phase des harmoniques """
@@ -74,4 +104,5 @@ def canaux(nord, r0, r1, prises, L=512, av=48):
         print("## %s  reste %s dB" % (k, " ".join("%.0f" % v for v in res))); print("  Hz      " + " ".join("%6d" % v for v in f)); print("  canal 0 " + " ".join("%6.1f" % (2 * dB(abs(v)) ) for v in a)); print("  canal 1 " + " ".join("%6.1f" % (2 * dB(abs(v))) for v in b)); print("  phase 1-0 " + " ".join("%5.0f°" % np.degrees(np.angle(v * np.conj(u))) for u, v in zip(a, b)))
 if __name__ == "__main__":
     if sys.argv[1] == "ecart": ecart(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif sys.argv[1] == "unisson": unisson(*sys.argv[2:6], sys.argv[6:])
     else: canaux(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:])

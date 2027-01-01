@@ -72,7 +72,7 @@ def plan(i, p, c):
     prise("tenue", grille([43, 67], (100,), 6.0, 1.0), variation=c[4] if clav else None)
     if elec or p["nom"].lower().startswith(("white grand", "amber", "dx7")):
         n = 6 if elec else 4
-        for t in range(1, n): prise("timbre%d" % t, grille((36, 48, 60, 72, 84), (100,), 1.0, .6), [["piano.timbre", [t, n]]], timbre=t)
+        for t in range(1, n): prise("timbre%d" % t, grille((36, 48, 60, 72, 84), (100,), 1.0, .6), [["piano.timbre", [t, 8]]], timbre=t)
     if p["nom"].startswith(("EP1", "White Grand")):
         vs = (10, 22, 34, 46, 58, 70, 82, 94, 106, 118, 127)
         for t, n in enumerate(("lourd", "normal", "leger")): prise("toucher-" + n, grille((60,), vs, .5, .5), [["piano.toucher", t]], toucher=t)

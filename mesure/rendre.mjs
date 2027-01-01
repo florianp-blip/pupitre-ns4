@@ -4,6 +4,7 @@ import fs from 'node:fs';import path from 'node:path';
 const [V,bk,out,...plans]=process.argv.slice(2),SR=+process.env.SR||44100;
 globalThis.sampleRate=SR;globalThis.AudioWorkletProcessor=class{constructor(){this.port={postMessage(){},onmessage:null}}};const P={};globalThis.registerProcessor=(n,c)=>P[n]=c;
 for(const f of['npno.js','pianos.js','nsmp.js','reglages.js','moteur.js'])(0,eval)(fs.readFileSync(path.join(V,f),'utf8'));
+if(process.env.VOISIN){const c=P.norrsken.prototype.corde,d=+process.env.VOISIN;P.norrsken.prototype.corde=function(b,x,n,v){const i=x.rac.indexOf(x.km[n]),km=x.km.slice();km[n]=x.rac[Math.max(0,Math.min(x.rac.length-1,i+d))];return c.call(this,b,{...x,km},n,v,0)}}
 const R=globalThis.Reg,f=await fs.openAsBlob(bk);f.name=path.basename(bk);const tout=await R.zip(f),nom=e=>e.name.split('/').pop().replace(/\.npno$/i,'').replace(/_/g,' ');
 async function piano(n){const e=tout.find(e=>/\.npno$/i.test(e.name)&&!/__MACOSX|\/\._/.test(e.name)&&nom(e)===n);if(!e)throw Error('piano absent : '+n);const b=await R.corps(f,e),lib=NordPiano.lire(b),x=await Pianos.extraire(lib,lib.tete,async s=>lib.body.subarray(s.audioAt,s.audioAt+s.octets),null,+process.env.PLACE||undefined);return Pianos.ouvrir(x)}
 let progs=null;const programme=async pos=>{if(!progs){const l=await R.lire([{name:f.name,size:f.size,slice:(a,b)=>f.slice(a,b)}]);progs=new Map(l.map(x=>[x.pos,x]))}return R.full(progs.get(pos))};
@@ -13,7 +14,7 @@ for(const pl of plans){const plan=JSON.parse(fs.readFileSync(pl,'utf8'));let set
   for(const t of plan.prises){if(process.env.SEUL&&!new RegExp(process.env.SEUL).test(t.id))continue;const m=new P.norrsken,send=(...l)=>l.forEach(d=>m.msg(d));
     const s=R.full({v:2,n:'mesure',p:{}});
     if(t.piano){if(cle!==t.piano){set=await piano(t.piano);cle=t.piano;if(process.env.INFOS){const x=set.x,l=k=>[...x[k]].slice(21,109).join(' ');console.log('##',t.piano,JSON.stringify(Object.fromEntries(['cl','de','ty','top','doux','b3','v','ch'].map(k=>[k,x[k]]))));for(const k of['km','ft','b1','b2','bk','bd','rk'])console.log(k,'(note 21 à 108)',l(k));console.log('racines',[...new Set(set.z.map(z=>z.r+'/'+z.b+'x'+set.z.filter(y=>y.r===z.r&&y.b===z.b).length))].join(' '));break}}const p=s.p[2];Object.assign(p,{on:1,vol:1,lib:t.piano,model:'u:'+t.piano,pvar:t.variation|0,uni:t.unisson|0,dync:t.dyn|0,touch:[2,0,1][t.toucher??1],reson:0,pno:0,eq:0,rv:0,dl:0,m1:0,m2:0,cp:0});p.timb=set.x.cl===4?t.timbre|0:[0,1,4,2,3,5][t.timbre|0];
-      if(process.env.VAR)p.pvar=+process.env.VAR;if(process.env.NU){p.timb=0;set.x.de=0}
+      if(process.env.VAR)p.pvar=+process.env.VAR;if(process.env.NU){p.timb=0;p.uni=0;set.x.de=0}
       send({t:'smp',id:'u:'+t.piano,z:set.z,x:structuredClone(set.x)})}
     if(t.norrsken){const p=s.p[t.norrsken.i];Object.assign(p,{on:1,vol:1,pan:.5,lfodst:4,vsrc:-1},t.norrsken.p)}
     s.p.forEach((p,i)=>send({t:'layer',i,p,m:{}}));send({t:'glob',k:'master',v:.8});
