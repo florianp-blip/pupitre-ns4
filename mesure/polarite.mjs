@@ -15,5 +15,8 @@ for(let o=0;o<Math.min(lim,4096);o++)for(let c=0;c<8;c++){let ok=0;for(const p o
 const DIR=0x732,REC=118;for(const p of P)p.taille=REC;
 for(const taille of[REC])for(let o=0;o<taille;o++)for(let c=0;c<8;c++){let ok=0,t=0;for(const p of P){const d=DIR;for(const[r,s]of p.s)p.lib.strokes.forEach((q,i)=>{if(q.root!==r||q.bank!==0)return;t++;if((p.b[d+i*taille+o]>>c&1)===s)ok++})}res.push([Math.max(ok,t-ok)/t*N,'fiche +0x'+o.toString(16)+' bit '+c+(ok<t-ok?' inversé':'')])}
 res.sort((a,b)=>b[0]-a[0]);for(const[x,t]of res.slice(0,15))console.log((x/N*100).toFixed(1)+' %',t);
-// 3) valeurs propres à chaque racine, pour voir à l'œil
-for(const p of P.slice(3,5)){const d=DIR;for(const[r,s]of p.s){const i=p.lib.strokes.findIndex(q=>q.root===r&&q.bank===0);console.log(p.k,r,s?'+':'-',[...p.b.subarray(d+i*p.taille,d+(i+1)*p.taille)].map(x=>x.toString(16).padStart(2,'0')).join(''))}}
+// 3) mots d'en-tête des blocs audio : bits 8 à 15 du premier mot, et fin du bloc
+const m=new Map,note=(k,ok)=>{const q=m.get(k)||[0,0];q[0]+=ok;q[1]++;m.set(k,q)};
+for(const p of P)for(const[r,s]of p.s)for(const q of p.lib.strokes)if(q.root===r&&q.bank===0){const B=1022*p.lib.channels,at=q.audioAt,b=p.lib.body;for(let k=0;k<2&&k<q.blocks;k++){const o=at+k*B,w=b[o]<<8|b[o+1],e=b[o+B-2]<<8|b[o+B-1];for(let c=0;c<16;c++){note('bloc '+k+' premier mot bit '+c,(w>>c&1)===s);note('bloc '+k+' dernier mot bit '+c,(e>>c&1)===s)}}}
+[...m].map(([k,[a,n]])=>[Math.max(a,n-a)/n*100,k,n]).sort((a,b)=>b[0]-a[0]).slice(0,10).forEach(x=>console.log(x[0].toFixed(1)+' %',x[1],'('+x[2]+')'));
+for(const p of P.slice(3,5))console.log(p.k,p.s.map(([r,s])=>{const q=p.lib.strokes.find(q=>q.root===r&&q.bank===0);return r+(s?'+':'-')+' '+[...p.lib.body.subarray(q.audioAt,q.audioAt+4)].map(x=>x.toString(16).padStart(2,'0')).join('')}).join(' | '));
