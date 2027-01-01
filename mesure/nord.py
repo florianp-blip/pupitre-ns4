@@ -108,7 +108,10 @@ def jouer(a):
                 if etat: clips[0] += 1
                 blocs.append(x.copy())
             with sd.InputStream(device=i, channels=max(voies), samplerate=sr, dtype="float32", callback=cb, blocksize=512):
-                while not blocs: time.sleep(.005)
+                t0 = time.perf_counter()
+                while not blocs:
+                    if time.perf_counter() - t0 > 5: raise SystemExit("le flux audio s'est ouvert sans rien livrer : relancer la commande")
+                    time.sleep(.005)
                 h0 = time.perf_counter(); deb = len(blocs) * 512 / sr
                 for e in ev:
                     w = h0 + e[0] - time.perf_counter()
