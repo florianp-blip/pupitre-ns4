@@ -79,7 +79,7 @@ class Suivi{
     switch(k){
       case'ovibt':if(rd(b,B.org.omodel[0],B.org.omodel[f.org+1])!==0&&rd(b,B.org.omodel[0],B.org.omodel[f.org+1])!==5)return false;wr(b,3,874,i);return true;
       case'ptype':case'pmodel':if(k==='ptype')put('ptype',i);put('pid',INCONNU);return true;
-      case'ptim':if(rd(b,B.pia.ptype[0],B.pia.ptype[f.pia+1])===3){put('ptim',v>>4);return true}break;
+      case'ptim':{const t=rd(b,B.pia.ptype[0],B.pia.ptype[f.pia+1]),x=v>>4;put('ptim',t===3?x:t===2?x%6:x&3);return true} // huit valeurs sur le fil, mesuré sur un vrai Stage 4
       case'owt':put('ana',1);put('aty',i);return true;
       case'owf':wr(b,6,[4484,4868,5252][S],i);return true;
       case'owv':wr(b,7,[4490,4874,5258][S],v);return true;

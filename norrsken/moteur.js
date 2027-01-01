@@ -220,8 +220,12 @@ const ABP=[16,34,54,70,84,96,108,124,142,170,204,252,318,428,632,910,1150],abpm=
 const TIMB={ // le premier nombre est le niveau en dB. Clavinet : relevé sur un vrai Stage 4, à 0,1 dB près de 60 Hz à 10 kHz
   clav:{1:[3.8,['h',826,-16.2,.5],['l',41,-28.3,.36]],2:[1.91,['p',1271,5.1,.59],['l',97,-11.8,1.14]],3:[-5.85,['p',1229,3.9,.59],['h',577,7.7,.73]],4:[-7.15,['l',89,-30,.36],['p',10472,7.3,.7],['p',3009,15.8,.4]],
     5:[-5.71,['p',591,-18.1,2.29],['p',2548,4.1,.57],['h',1402,9.6,.68]],6:[8,['p',3431,-16.8,2.11],['l',106,-18.8,1.02],['p',4137,10.9,2.31]],7:[-4.51,['p',3574,-26.2,4.52],['p',1453,9.7,.65],['h',3299,6.8,5.15],['p',2717,14.3,2.12]]},
-  elec:{1:[0,['h',1800,-10]],4:[0,['p',1600,8,.7]],2:[0,['h',1800,11]],3:[0,['h',2600,14]],5:[0,['l',220,5],['h',2600,14]]},
+  // pianos électriques (tous les mêmes) : 1 Soft, 4 Mid, 2 Bright, 3 Dyno 1 relevés de 60 Hz à 4,5 kHz ; 5 Dyno 2 : Dyno 1 avec plus de grave, pas encore relevé
+  elec:{1:[1.91,['h',3647,-10.7,2.15],['p',2685,-8.5,1.34]],4:[-1.5,['p',2000,10,.7]],2:[-1.55,['p',1924,5.6,.97],['h',3265,20,.37]],3:[1.21,['h',1200,12,1.24],['p',5221,3.6,.77],['l',181,-8.1,.25],['p',826,-1.5,3.78]],
+    5:[1.21,['h',1200,12,1.24],['p',5221,3.6,.77],['l',181,3,.5],['p',826,-1.5,3.78]]},
   acou:{1:[0,['h',2200,-9]],4:[0,['p',800,6,.8]],2:[0,['h',2600,9]]}};
+/* ces timbres baissent aussi les notes aiguës : niveau en dB des notes 36, 48, 60, 72 et 84 */
+const TIMN={4:[1.1,1.1,.8,-.1,-2.8],2:[1.1,1.1,.9,-.1,-3],3:[.5,.6,.6,.6,-2.2],5:[.5,.6,.6,.6,-2.2]},timn=(x,t,n)=>{const a=(x.cl===2||x.cl===3)&&TIMN[t];if(!a)return 1;const q=clamp((n-36)/12,0,3.999),i=q|0;return dbl(a[i]+(a[i+1]-a[i])*(q-i))};
 function timbre(L,x,l,r,n){const P=L.p,F=TIMB[x.cl===4?'clav':x.cl===2||x.cl===3?'elec':'acou'][P.timb|0];if(!F)return;const B=L.ft??=Array.from({length:8},()=>new Shelf),k=dbl(F[0]);for(let i=0;i<n;i++){l[i]*=k;r[i]*=k}for(let j=1;j<F.length;j++){const[t,f,g,q]=F[j];for(let c=0;c<2;c++){const b=B[j*2-2+c];b.set(t,f,g,q);const y=c?r:l;for(let i=0;i<n;i++)y[i]=b.run(y[i])}}}
 class Layer{constructor(i){this.i=i;this.kind=i<2?'org':i<4?'pia':'syn';this.p=null;this.m={};this.s={db:new Float32Array(9)};this.org=i<2?new Organ:null;this.held=[];this.L=new Float32Array(BL);this.R=new Float32Array(BL);
     this.m1=new Mod1;this.m2=new Mod2;this.amp=new Amp;this.cp=new Comp;this.dl=new Dly;this.rv=new Verb;this.rs=i===2||i===3?new Reso:null;this.tb=[0,1,2,3,4,5].map(()=>new Shelf);this.tail=0;this.lfo=0;this.sh=0;this.lv=0;this.arp={k:[],i:0,t:0,c:[],st:0,gt:0,op:0,g:0,pl:1,pr:1};this.hk=new Set;this.pl=this.pr=1;this.th=0;this.tn=0;this.gl=null;this.pk=0;this.g0=0;this.pn=.5}
@@ -269,7 +273,7 @@ class Moteur extends AudioWorkletProcessor{
   corde(b,x,n,v,un){const P=b.L.p,T=(TPOS[P.touch|0]||TPOS[0])[clamp(Math.round(v*127)-(this.soft?15:0),1,127)];let r=x.km[n]??255;if(r>127||!x.att[r])return false;
     if(un){const i=x.rac.indexOf(r);r=x.rac[Math.min(i+1,x.rac.length-1)]}
     const z=frappe(x.att[r],T),[a,o]=DYNC[P.dync|0],X=clamp(o+((128-a)*T/128),0,249),i=Math.max(0,z.a+2*(x.cl===7?X/4:X)+60-x.b1[n]-x.b2[n]-x.b3);
-    b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60);b.dec=1;b.dmp=1;b.rt=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=P.uni?(un?-1:1)*P.uni:0;b.cl=x.cl;return true}
+    b.z=z;b.px=x;b.pos=0;b.un=un;b.T=T;b.X=X;b.gp=2**(-i/60)*timn(x,P.timb|0,n);b.dec=1;b.dmp=1;b.rt=0;b.er=z.e[clamp(n-r,0,13)]||0;b.dt=P.uni?(un?-1:1)*P.uni:0;b.cl=x.cl;return true}
   /* le bruit de la touche qui remonte, plus doux si la note s'est déjà éteinte */
   releve(v){const x=v.px,l=x.rel[v.z.r];if(!l||v.n>=x.top)return;const P=v.L.p,z=frappe(l,Math.max(v.T,v.z.p5)),baisse=Math.max(1,-20*Math.log10(Math.max(1e-5,v.dec*2**(-v.X/30)))),i=z.a+10*baisse-2*(P.softrel&&x.doux?x.bd:x.bk)[v.n],b=this.libre();if(i>420)return;
     b.start(v.L,-1,v.n,v.v,v.g,'pia');b.pl=v.pl;b.pr=v.pr;b.z=z;b.px=x;b.pos=0;b.un=0;b.rs=true;b.rel=true;b.T=v.T;b.X=v.X;b.gp=2**(-Math.max(0,i)/60);b.dec=1;b.dmp=1;b.rt=0;b.er=z.e[clamp(v.n-z.r,0,13)]||0;b.dt=0;b.cl=x.cl;b.mdl=-1}
@@ -307,7 +311,7 @@ class Moteur extends AudioWorkletProcessor{
     const g0=v.t?v.amp:v.g*v.gp,g1=v.g*v.gp*v.dec*v.dmp*(v.kill?0:1);v.amp=g1;v.t+=n;const k=NIVP/32768;let p=v.pos,gl=v.pl,gr=v.pr;
     if(x.cl===4&&c){ // Clavinet : un micro par canal, seuls ou ensemble, en phase ou en opposition
       const[m0,m1]=MICROS[P.pvar&3];for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const y=(herm(b,p,z.ls,z.le)*m0+herm(c,p,z.ls,z.le)*m1)*(g0+(g1-g0)*i/n)*k;l[a+i]+=y*gl;r[a+i]+=y*gr;p+=st}}
-    else{if(P.uni&&!v.rs){gl*=v.un?.34:.8;gr*=v.un?.8:.34}
+    else{if(P.uni&&!v.rs){gl*=v.un?.8:.34;gr*=v.un?.34:.8}
       for(let i=0;i<n;i++){if(!z.le&&p>=b.length-4){v.on=false;break}if(z.le&&p>=z.le)p-=z.le-z.ls;const g=(g0+(g1-g0)*i/n)*k,y=herm(b,p,z.ls,z.le);l[a+i]+=y*g*gl;r[a+i]+=(c?herm(c,p,z.ls,z.le):y)*g*gr;p+=st}}
     v.pos=p;if(v.kill||g1<(v.rel?2e-5:3e-6))v.on=false}
   piano(v,L,a,n){ // un sous-bloc de n échantillons
